@@ -2,7 +2,9 @@ import {crashPoint,multiplierAt,payoutCents,HOUSE_EDGE} from "./math.js";
 export const Phase=Object.freeze({COUNTDOWN:"countdown",RUNNING:"running",CRASHED:"crashed"});
 export class CrashEngine extends EventTarget{
  constructor({countdownMs=7000,growthRate=.000075,edge=HOUSE_EDGE,random=Math.random}={}){super();this.config={countdownMs,growthRate,edge,random};this.phase=Phase.COUNTDOWN;this.round=0;this.deadline=0;this.startedAt=0;this.crashAt=1;this.multiplier=1;this.balance=this.loadBalance();this.bet=null;this.history=[];this.timer=null;}
- loadBalance(){try{const saved=Number(localStorage.getItem('arcade-balance-cents'));return Number.isSafeInteger(saved)&&saved>=0?saved:100000;}catch{return 100000;}}\n persistBalance(){try{localStorage.setItem('arcade-balance-cents',String(this.balance));}catch{}}\n emit(type,detail={}){this.dispatchEvent(new CustomEvent(type,{detail:{...this.snapshot(),...detail}}));}
+ loadBalance(){try{const saved=Number(localStorage.getItem('arcade-balance-cents'));return Number.isSafeInteger(saved)&&saved>=0?saved:100000;}catch{return 100000;}}
+ persistBalance(){try{localStorage.setItem('arcade-balance-cents',String(this.balance));}catch{}}
+ emit(type,detail={}){this.dispatchEvent(new CustomEvent(type,{detail:{...this.snapshot(),...detail}}));}
  snapshot(){return{phase:this.phase,round:this.round,balance:this.balance,bet:this.bet?{...this.bet}:null,multiplier:this.multiplier,history:[...this.history],deadline:this.deadline,startedAt:this.startedAt};}
  start(){if(this.timer)return;this.beginCountdown();this.timer=setInterval(()=>this.tick(),40);}
  stop(){if(this.timer){clearInterval(this.timer);this.timer=null;}}
