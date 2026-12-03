@@ -1,4 +1,5 @@
-const CACHE="crash-demo-v1";const FILES=["./","./index.html","./styles.css","./manifest.webmanifest","./js/app.js","./js/engine.js","./js/math.js","./js/ui.js","./assets/icon.svg"];
-self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
-self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));
-self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(res=>{if(res.ok&&new URL(e.request.url).origin===location.origin)caches.open(CACHE).then(c=>c.put(e.request,res.clone()));return res;}).catch(()=>caches.match("./index.html"))));});
+const CACHE="arcade-offline-v2";
+const CORE=["./","./index.html","./crash.html","./dice.html","./hub.css","./dice.css","./styles.css","./manifest.webmanifest","./js/app.js","./js/engine.js","./js/math.js","./js/ui.js","./js/dice.js","./assets/icon.svg"];
+self.addEventListener("install",event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(CORE);await self.skipWaiting();})()));
+self.addEventListener("activate",event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim();})()));
+self.addEventListener("fetch",event=>{if(event.request.method!=="GET")return;const url=new URL(event.request.url);if(url.origin!==location.origin)return;event.respondWith((async()=>{const cache=await caches.open(CACHE);const cached=await cache.match(event.request);if(cached)return cached;try{const response=await fetch(event.request);if(response.ok)cache.put(event.request,response.clone());return response;}catch{if(event.request.mode==="navigate")return cache.match("./index.html");return new Response("",{status:503,statusText:"Offline"});}})());});
