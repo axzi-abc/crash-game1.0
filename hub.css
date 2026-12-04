@@ -12,3 +12,5 @@
 .admin-summary{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff12;color:#35e6a1;font:10px ui-monospace,monospace}
 .admin-summary p{color:#aab8ca;font:12px system-ui,sans-serif}
 .account-error{border-color:#75404b}
+
+.balance-refresh{border:1px solid #33425a;border-radius:8px;padding:8px 11px;background:#192438;color:#dce7f5;font-size:11px}.balance-refresh:disabled{opacity:.5;cursor:wait}.account-balance-info{display:flex;flex-direction:column;gap:4px}
