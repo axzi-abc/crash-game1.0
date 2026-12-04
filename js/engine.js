@@ -71,7 +71,17 @@ export class CrashEngine extends EventTarget{
    if(result.outcome==="loss"){this.multiplier=result.multiplier;this.endRound();return false;}
    this.bet.cashedOut=true;this.bet.payout=result.payoutCents;this.bet.at=result.multiplier;
    this.multiplier=result.multiplier;this.serverCrashActive=false;this.emit("cashout",{payout:result.payoutCents,multiplier:result.multiplier});return true;
-  }catch(error){this.pending=false;this.emit("error",{message:error.message});this.emit("pending");return false;}
+  }catch(error){
+   this.pending=false;
+   try{
+    const state=await getCrashStateFromServer();this.balance=state.balanceCents;
+    if(!state.bet&&this.bet){
+     if(state.outcome==="loss"){this.multiplier=state.multiplier||this.multiplier;this.crashAt=state.multiplier||this.multiplier;this.endRound();}
+     else{this.bet=null;this.serverCrashActive=false;this.emit("balance");}
+    }
+   }catch{}
+   this.emit("error",{message:error.message});this.emit("pending");return false;
+  }
  }
  async pollServer(){
   if(!this.serverMode||!this.bet||this.bet.cashedOut||this.pending||this.polling||Date.now()-this.lastServerPoll<600)return;
