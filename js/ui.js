@@ -57,8 +57,8 @@ export class GameUI{
    el("countdownBar").style.width="0%";el("countdownBar").parentElement.classList.remove("active");
    this.drawCurve(s.multiplier,true);
   }else{
-   button.disabled=!!bet||!!s.pending||s.balance<1000;button.classList.remove("cashout");
-   title.textContent=s.pending?"ОБРАБОТКА…":bet?"ВЫ УЖЕ В РАУНДЕ":s.balance<1000?"НЕДОСТАТОЧНО МОНЕТ":"УЧАСТВОВАТЬ";
+   button.disabled=!!bet||!!s.pending||!s.accountReady||s.balance<1000;button.classList.remove("cashout");
+   title.textContent=s.pending?"ОБРАБОТКА…":!s.accountReady?"ПОДКЛЮЧЕНИЕ…":bet?"ВЫ УЖЕ В РАУНДЕ":s.balance<1000?"НЕДОСТАТОЧНО МОНЕТ":"УЧАСТВОВАТЬ";
    sub.textContent=bet?"Ставка принята · ждём старт":"Сделайте ставку до начала раунда";
    el("cashoutAmount").textContent=bet?formatCoins(bet.stake)+" ₵":"—";
    el("cashoutHint").textContent=bet?"Ставка принята":"Войдите в раунд, чтобы играть";
