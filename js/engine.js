@@ -28,6 +28,7 @@ export class CrashEngine extends EventTarget{
   this.bet=null;this.serverCrashActive=false;this.emit("countdown",{remaining:this.config.countdownMs});
  }
  async restoreServerState(){
+  this.balance=await loadServerBalance();
   const state=await getCrashStateFromServer();this.balance=state.balanceCents;
   if(!state.bet){this.persistBalance();if(state.outcome==="loss"){this.history.unshift({round:this.round,multiplier:state.multiplier,won:false,stake:0,payout:0});this.history=this.history.slice(0,12);}return;}
   const b=state.bet;this.bet={stake:b.stakeCents,cashedOut:false,payout:0,at:0};this.serverCrashActive=true;this.crashAt=Infinity;
