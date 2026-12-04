@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0a0908"><meta name="description" content="ARCADE — premium virtual casino.">
 <title>ARCADE — Premium Casino</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./design-system.css?v=10"><link rel="stylesheet" href="./hub.css?v=10">
+<link rel="stylesheet" href="./design-system.css?v=11"><link rel="stylesheet" href="./hub.css?v=11">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -32,7 +32,7 @@
  </section>
 
  <section class="lobby-section" id="games">
-  <div class="section-heading"><div><div class="eyebrow">THE COLLECTION</div><h2>Выберите игру</h2></div><span class="section-count">02 <i>ИГРЫ ДОСТУПНО</i></span></div>
+  <div class="section-heading"><div><div class="eyebrow">THE COLLECTION</div><h2>Выберите игру</h2></div><span class="section-count">04 <i>ИГРЫ ДОСТУПНО</i></span></div>
   <div class="game-cards">
    <a class="game-card crash-card" href="./crash.html">
     <div class="card-top"><span class="game-number">01 / LIVE MULTIPLIER</span><span class="arrow">↗</span></div>
@@ -47,6 +47,17 @@
     <div class="game-art dice-art"><div class="dice-platform"></div><div class="dice-cube"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="dice-number">DICE / 01</span><div class="dice-glint"></div></div>
     <div class="card-copy"><div class="card-title-row"><h3>DICE</h3><span class="card-status"><i></i> LIVE</span></div><p>Настрой вероятность, выбери риск и доверь результат случаю.</p><div class="card-meta"><span>ВЕРОЯТНОСТЬ / РИСК</span><span>ОТКРЫТЬ ИГРУ ↗</span></div></div>
    </a>
+   <a class="game-card roulette-card" href="./roulette.html">
+    <div class="card-top"><span class="game-number">03 / EUROPEAN WHEEL</span><span class="arrow">↗</span></div>
+    <div class="game-art roulette-art"><div class="roulette-wheel"><div class="roulette-spokes"></div><div class="roulette-hub">A</div></div><div class="roulette-ball"></div><span class="roulette-caption">37 POCKETS · ONE ZERO</span></div>
+    <div class="card-copy"><div class="card-title-row"><h3>ROULETTE</h3><span class="card-status"><i></i> LIVE</span></div><p>Запусти колесо европейской рулетки и следи за движением шарика.</p><div class="card-meta"><span>LUCK / PRECISION</span><span>ОТКРЫТЬ ИГРУ ↗</span></div></div>
+   </a>
+   <a class="game-card plinko-card" href="./plinko.html">
+    <div class="card-top"><span class="game-number">04 / DROP ENGINE</span><span class="arrow">↗</span></div>
+    <div class="game-art plinko-art"><div class="plinko-preview-board">
+     <div class="plinko-preview-row"><i></i><i></i><i></i></div><div class="plinko-preview-row"><i></i><i></i><i></i><i></i></div><div class="plinko-preview-row"><i></i><i></i><i></i><i></i><i></i></div><div class="plinko-preview-row"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="plinko-preview-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><span class="plinko-preview-ball"></span><span class="plinko-caption">FIND YOUR MULTIPLIER</span></div>
+    <div class="card-copy"><div class="card-title-row"><h3>PLINKO</h3><span class="card-status"><i></i> LIVE</span></div><p>Отпусти шарик по каскаду штырьков — каждый маршрут уникален.</p><div class="card-meta"><span>RISK / REWARD</span><span>ОТКРЫТЬ ИГРУ ↗</span></div></div>
+   </a>
   </div>
  </section>
 
@@ -55,6 +66,6 @@
 </main>
 <footer class="hub-footer" id="footer"><span>ARCADE <b>·</b> PRIVATE GAME LOUNGE</span><span>DESIGNED FOR PLAY · 2026</span></footer>
 </div>
-<script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=10",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}</script>
-<script type="module" src="./js/telegram.js?v=10"></script>
+<script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=11",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}</script>
+<script type="module" src="./js/telegram.js?v=11"></script>
 </body></html>
