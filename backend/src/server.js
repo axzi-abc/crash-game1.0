@@ -100,7 +100,6 @@ app.get("/api/me", telegramUser, async (req, res, next) => {
 
 app.post("/api/games/dice/play", telegramUser, async (req, res, next) => {
   try {
-    await ensureUser(req.telegramUser);
     const result = await playDice(req.telegramUser.id, req.body || {});
     res.json(result);
   } catch (error) { next(error); }
@@ -108,7 +107,6 @@ app.post("/api/games/dice/play", telegramUser, async (req, res, next) => {
 
 app.post("/api/games/crash/bet", telegramUser, async (req, res, next) => {
   try {
-    await ensureUser(req.telegramUser);
     const result = await placeCrashBet(req.telegramUser.id, req.body || {});
     res.json(result);
   } catch (error) { next(error); }
@@ -116,7 +114,6 @@ app.post("/api/games/crash/bet", telegramUser, async (req, res, next) => {
 
 app.get("/api/games/crash/status", telegramUser, async (req, res, next) => {
   try {
-    await ensureUser(req.telegramUser);
     const result = await getCrashState(req.telegramUser.id);
     res.json(result);
   } catch (error) { next(error); }
@@ -124,7 +121,6 @@ app.get("/api/games/crash/status", telegramUser, async (req, res, next) => {
 
 app.post("/api/games/crash/cashout", telegramUser, async (req, res, next) => {
   try {
-    await ensureUser(req.telegramUser);
     const result = await cashOutCrash(req.telegramUser.id);
     res.json(result);
   } catch (error) { next(error); }
