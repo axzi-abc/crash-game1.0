@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070812"><meta name="description" content="Европейская рулетка на виртуальные монеты.">
+<title>Рулетка — ARCADE</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./css/app.css">
+</head>
+<body data-page="roulette" data-back>
+<div class="app">
+<main class="screen">
+  <div class="game-head">
+    <div class="gh-title"><span class="gh-ic" id="gIcon"></span><h1>Рулетка</h1></div>
+    <label class="select"><select id="mode" aria-label="Режим"><option value="classic">Классическая</option><option value="fast">Быстрая</option></select></label>
+  </div>
+
+  <section class="stage roul-stage" aria-live="polite">
+    <canvas id="cv" aria-label="Колесо рулетки"></canvas>
+    <div class="roul-out" id="out"><div class="res" id="res">Выберите ставку и запустите колесо</div></div>
+  </section>
+  <div class="chips-row" id="history"><span class="empty">Вращений пока не было</span></div>
+
+  <section class="bet-card">
+    <div id="bet"></div>
+    <div class="bets" id="bets"></div>
+    <dl class="sum"><div><dt>Выбрано ставок</dt><dd id="sumCount">0</dd></div><div><dt>Общая ставка</dt><dd id="sumBet">0,00 ₵</dd></div></dl>
+    <button class="btn-gold" id="go" disabled>Запустить колесо</button>
+    <div class="rules"><span id="infoIc"></span><p>Европейская рулетка, 37 карманов. Можно выбрать несколько ставок — сумма ставки применяется к каждой. RTP ≈ 97,3%. Только виртуальные монеты.</p></div>
+  </section>
+</main>
+</div>
+<script type="module" src="./js/roulette.js"></script>
+</body></html>

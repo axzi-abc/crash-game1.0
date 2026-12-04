@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070812"><meta name="description" content="Кейсы с призами на виртуальные монеты.">
+<title>Кейсы — ARCADE</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./css/app.css">
+</head>
+<body data-page="cases" data-back>
+<div class="app">
+<main class="screen">
+  <div class="game-head">
+    <div class="gh-title"><span class="gh-ic" id="gIcon"></span><h1>Кейсы</h1></div>
+    <label class="select"><span>Режим:</span><select id="speed" aria-label="Скорость"><option value="normal">Обычный</option><option value="fast">Быстрый</option></select></label>
+  </div>
+  <div class="case-pick" id="pick"></div>
+  <div class="roller" id="roller"><div class="needle"></div><div class="rail" id="rail"></div></div>
+  <div class="case-out" id="out">Выберите кейс и откройте его</div>
+  <section class="bet-card">
+    <div><span class="lbl">Возможные призы</span><div class="drops" id="drops"></div></div>
+    <dl class="sum"><div><dt>Цена кейса</dt><dd id="sumPrice">—</dd></div><div><dt>Возврат (RTP)</dt><dd id="sumRtp" class="gold">—</dd></div></dl>
+    <button class="btn-gold" id="go">Открыть кейс</button>
+    <div class="rules"><span id="infoIc"></span><p>Приз — множитель от цены кейса. Шансы указаны в списке призов, средний возврат ≈ 96,5%. Приз определяется до начала анимации. Только виртуальные монеты.</p></div>
+  </section>
+</main>
+</div>
+<script type="module" src="./js/cases.js"></script>
+</body></html>

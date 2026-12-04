@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070812"><meta name="description" content="Слоты на виртуальные монеты.">
+<title>Слоты — ARCADE</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./css/app.css">
+</head>
+<body data-page="slots" data-back>
+<div class="app">
+<main class="screen">
+  <div class="game-head">
+    <div class="gh-title"><span class="gh-ic" id="gIcon"></span><h1>Слоты</h1></div>
+    <label class="select"><span>Скорость:</span><select id="speed" aria-label="Скорость"><option value="normal">Обычная</option><option value="fast">Быстрая</option></select></label>
+  </div>
+  <section class="stage slots-stage" aria-live="polite">
+    <div class="machine"><div class="reels" id="reels"><div class="payline" id="payline"></div></div></div>
+    <div class="slot-res" id="res">Нажмите «Крутить»</div>
+  </section>
+  <div class="chips-row" id="history"><span class="empty">Вращений пока не было</span></div>
+  <section class="bet-card">
+    <div id="bet"></div>
+    <div class="paytable" id="pay"></div>
+    <dl class="sum"><div><dt>Ставка</dt><dd id="sumBet">100,00 ₵</dd></div><div><dt>Максимум (777)</dt><dd id="sumMax" class="gold">—</dd></div></dl>
+    <button class="btn-gold" id="go">Крутить</button>
+    <label class="toggle"><span>Автокрутка</span><input type="checkbox" id="auto"><i></i></label>
+    <div class="rules"><span id="infoIc"></span><p>Выигрышная линия — центральная. Три одинаковых символа — выплата по таблице, две вишни — 1.8×. RTP ≈ 96,5%. Только виртуальные монеты.</p></div>
+  </section>
+</main>
+</div>
+<script type="module" src="./js/slots.js"></script>
+</body></html>

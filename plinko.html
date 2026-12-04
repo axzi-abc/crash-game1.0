@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070812"><meta name="description" content="Плинко — шарики, множители, виртуальные монеты.">
+<title>Плинко — ARCADE</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./css/app.css">
+</head>
+<body data-page="plinko" data-back>
+<div class="app">
+<main class="screen">
+  <div class="game-head">
+    <div class="gh-title"><span class="gh-ic" id="gIcon"></span><h1>Плинко</h1></div>
+    <label class="select"><span>Риск:</span><select id="risk" aria-label="Риск"><option value="low">Низкий</option><option value="medium" selected>Средний</option><option value="high">Высокий</option></select></label>
+  </div>
+
+  <section class="stage plinko-stage">
+    <div class="plinko-wrap" id="wrap" style="position:relative"><canvas id="cv" aria-label="Поле Плинко" style="position:absolute;inset:0"></canvas></div>
+  </section>
+  <div class="chips-row" id="history"><span class="empty">Шаров пока не было</span></div>
+
+  <section class="bet-card">
+    <div><span class="lbl">Количество рядов</span><div class="seg" id="rows"><button data-n="8">8</button><button data-n="12">12</button><button data-n="16" class="on">16</button></div></div>
+    <div id="bet"></div>
+    <dl class="sum"><div><dt>Ставка на шар</dt><dd id="sumBet">100,00 ₵</dd></div><div><dt>Максимальный множитель</dt><dd id="sumMax" class="gold">—</dd></div><div><dt>Шаров в игре</dt><dd id="sumBalls">0</dd></div></dl>
+    <button class="btn-gold" id="go">Бросить шар</button>
+    <label class="toggle" style="margin-top:12px"><span>Автоброски (каждые 0.8 с)</span><input type="checkbox" id="auto"><i></i></label>
+    <div class="rules"><span id="infoIc"></span><p>Шар падает по случайному пути: каждый ряд — «влево» или «вправо» с вероятностью 50/50. Множители подобраны так, что RTP ≈ 97%. Только виртуальные монеты.</p></div>
+  </section>
+</main>
+</div>
+<script type="module" src="./js/plinko.js"></script>
+</body></html>
