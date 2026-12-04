@@ -80,7 +80,7 @@ export class CrashEngine extends EventTarget{
    const state=await getCrashStateFromServer();this.balance=state.balanceCents;
    if(!state.bet){
     if(this.bet&&!this.bet.cashedOut){
-     if(state.outcome==="loss"){this.multiplier=state.multiplier||this.multiplier;this.endRound();}
+     if(state.outcome==="loss"){this.multiplier=state.multiplier||this.multiplier;this.crashAt=state.multiplier||this.multiplier;this.endRound();}
      else{this.bet=null;this.serverCrashActive=false;this.emit("balance");}
     }
     return;
