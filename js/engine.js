@@ -5,18 +5,20 @@ export class CrashEngine extends EventTarget{
  constructor({countdownMs=7000,growthRate=.000075,edge=HOUSE_EDGE,random=Math.random}={}){
   super();this.config={countdownMs,growthRate,edge,random};this.serverMode=hasTelegramAccount();
   this.phase=Phase.COUNTDOWN;this.round=0;this.deadline=0;this.startedAt=0;this.crashAt=1;this.multiplier=1;
-  this.balance=this.loadBalance();this.bet=null;this.history=[];this.timer=null;this.pending=false;
+  this.balance=this.serverMode?0:this.loadBalance();this.accountReady=!this.serverMode;this.bet=null;this.history=[];this.timer=null;this.pending=false;
   this.lastServerPoll=0;this.polling=false;this.serverCrashActive=false;
  }
  loadBalance(){try{const raw=localStorage.getItem("arcade-balance-cents");if(raw===null)return 100000;const saved=Number(raw);return Number.isSafeInteger(saved)&&saved>=0?saved:100000;}catch{return 100000;}}
  persistBalance(){if(this.serverMode)return;try{localStorage.setItem("arcade-balance-cents",String(this.balance));}catch{}}
  emit(type,detail={}){this.dispatchEvent(new CustomEvent(type,{detail:{...this.snapshot(),...detail}}));}
- snapshot(){return{phase:this.phase,round:this.round,balance:this.balance,bet:this.bet?{...this.bet}:null,multiplier:this.multiplier,history:[...this.history],deadline:this.deadline,startedAt:this.startedAt,pending:this.pending};}
+ snapshot(){return{phase:this.phase,round:this.round,balance:this.balance,bet:this.bet?{...this.bet}:null,multiplier:this.multiplier,history:[...this.history],deadline:this.deadline,startedAt:this.startedAt,pending:this.pending,accountReady:this.accountReady};}
  async start(){
   if(this.timer)return;
   if(this.serverMode){
-   try{await this.restoreServerState();}
+   this.pending=true;this.emit("pending");
+   try{await this.restoreServerState();this.accountReady=true;}
    catch(error){this.emit("error",{message:"Не удалось подключиться к игровому серверу: "+error.message});}
+   finally{this.pending=false;this.emit("balance");}
   }
   if(!this.bet)this.beginCountdown();
   this.timer=setInterval(()=>this.tick(),40);
@@ -39,12 +41,12 @@ export class CrashEngine extends EventTarget{
  }
  async refreshBalance(){
   if(!this.serverMode)return this.balance;
-  try{this.balance=await loadServerBalance();this.emit("balance");return this.balance;}
+  try{this.balance=await loadServerBalance();this.accountReady=true;this.emit("balance");return this.balance;}
   catch(error){this.emit("error",{message:error.message});throw error;}
  }
  async resetBalance(){return this.refreshBalance();}
  async placeBet(stakeCents,startsInMs=this.deadline-performance.now()){
-  if(this.phase!==Phase.COUNTDOWN||this.bet||this.pending||!Number.isInteger(stakeCents)||stakeCents<1000||stakeCents>this.balance)return false;
+  if(this.phase!==Phase.COUNTDOWN||this.bet||this.pending||(this.serverMode&&!this.accountReady)||!Number.isInteger(stakeCents)||stakeCents<1000||stakeCents>this.balance)return false;
   if(!this.serverMode){this.balance-=stakeCents;this.persistBalance();this.bet={stake:stakeCents,cashedOut:false,payout:0,at:0};this.emit("bet",{stake:stakeCents});return true;}
   this.pending=true;this.emit("pending");
   try{
