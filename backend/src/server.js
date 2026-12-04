@@ -7,29 +7,60 @@ import { startBot, stopBot } from "./bot.js";
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
-app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
-app.use(express.json({ limit: "32kb" }));
+
+// Log request metadata only. Never log Telegram initData, bot tokens, or request bodies.
+app.use((req, res, next) => {
+  const startedAt = Date.now();
+  res.on("finish", () => {
+    console.log(`HTTP ${req.method} ${req.path} -> ${res.statusCode} (${Date.now() - startedAt}ms) origin=${req.headers.origin || "none"}`);
+  });
+  next();
+});
 
 const allowedOrigins = (process.env.ALLOWED_ORIGINS || process.env.MINI_APP_URL || "")
   .split(",").map((x) => x.trim()).filter(Boolean);
+
 app.use((req, res, next) => {
   const origin = req.headers.origin;
-  if (origin && (allowedOrigins.includes(origin) || allowedOrigins.includes("*"))) {
+  const originAllowed = !origin || allowedOrigins.includes("*") || allowedOrigins.includes(origin);
+
+  if (origin && originAllowed) {
     res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Vary", "Origin");
     res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Telegram-Init-Data");
     res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   }
-  if (req.method === "OPTIONS") return res.sendStatus(204);
+
+  if (req.method === "OPTIONS") {
+    if (!originAllowed) {
+      console.warn(`CORS blocked preflight: origin=${origin}; allowedOrigins=${allowedOrigins.join(",") || "(empty)"}`);
+      return res.status(403).json({ error: "Origin not allowed by CORS" });
+    }
+    return res.sendStatus(204);
+  }
+
+  if (origin && !originAllowed) {
+    console.warn(`CORS blocked request: method=${req.method} path=${req.path} origin=${origin}`);
+    return res.status(403).json({ error: "Origin not allowed by CORS" });
+  }
+
   next();
 });
 
+app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
+app.use(express.json({ limit: "32kb" }));
+
 function telegramUser(req, res, next) {
-  const user = verifyTelegramInitData(
-    req.get("X-Telegram-Init-Data"),
-    process.env.BOT_TOKEN
-  );
-  if (!user) return res.status(401).json({ error: "Telegram authorization failed" });
+  const initData = req.get("X-Telegram-Init-Data");
+  const user = verifyTelegramInitData(initData, process.env.BOT_TOKEN);
+
+  if (!user) {
+    console.warn(
+      `Telegram auth rejected: path=${req.path} initDataPresent=${Boolean(initData)} botTokenConfigured=${Boolean(process.env.BOT_TOKEN)} origin=${req.headers.origin || "none"}`
+    );
+    return res.status(401).json({ error: "Telegram authorization failed" });
+  }
+
   req.telegramUser = user;
   next();
 }
@@ -108,15 +139,15 @@ app.get("/api/admin/overview", telegramUser, async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
-app.use((error, _req, res, _next) => {
-  console.error(error);
+app.use((error, req, res, _next) => {
+  console.error(`API error: method=${req.method} path=${req.path}`, error);
   res.status(500).json({ error: "Internal server error" });
 });
 
 await initializeDatabase();
 
 // RUN_BOT_IN_API=false: the API serves HTTP only and a separate bot worker
-// (`npm run start:bot`) owns Telegram long polling. Default (unset/true) keeps the old behaviour.
+// (npm run start:bot) owns Telegram long polling. Default (unset/true) keeps the old behaviour.
 if (process.env.RUN_BOT_IN_API === "false") {
   console.log("RUN_BOT_IN_API=false: Telegram polling is handled by the separate bot worker.");
 } else {
