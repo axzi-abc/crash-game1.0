@@ -74,7 +74,7 @@ export class CrashEngine extends EventTarget{
   }catch(error){this.pending=false;this.emit("error",{message:error.message});this.emit("pending");return false;}
  }
  async pollServer(){
-  if(!this.serverMode||!this.bet||this.bet.cashedOut||this.polling||Date.now()-this.lastServerPoll<350)return;
+  if(!this.serverMode||!this.bet||this.bet.cashedOut||this.polling||Date.now()-this.lastServerPoll<600)return;
   this.polling=true;this.lastServerPoll=Date.now();
   try{
    const state=await getCrashStateFromServer();this.balance=state.balanceCents;
