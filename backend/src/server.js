@@ -4,6 +4,7 @@ import helmet from "helmet";
 import { pool, initializeDatabase } from "./db.js";
 import { verifyTelegramInitData } from "./telegram-auth.js";
 import { startBot, stopBot } from "./bot.js";
+import { playDice, placeCrashBet, getCrashState, cashOutCrash } from "./games.js";
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
@@ -97,6 +98,38 @@ app.get("/api/me", telegramUser, async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
+app.post("/api/games/dice/play", telegramUser, async (req, res, next) => {
+  try {
+    await ensureUser(req.telegramUser);
+    const result = await playDice(req.telegramUser.id, req.body || {});
+    res.json(result);
+  } catch (error) { next(error); }
+});
+
+app.post("/api/games/crash/bet", telegramUser, async (req, res, next) => {
+  try {
+    await ensureUser(req.telegramUser);
+    const result = await placeCrashBet(req.telegramUser.id, req.body || {});
+    res.json(result);
+  } catch (error) { next(error); }
+});
+
+app.get("/api/games/crash/status", telegramUser, async (req, res, next) => {
+  try {
+    await ensureUser(req.telegramUser);
+    const result = await getCrashState(req.telegramUser.id);
+    res.json(result);
+  } catch (error) { next(error); }
+});
+
+app.post("/api/games/crash/cashout", telegramUser, async (req, res, next) => {
+  try {
+    await ensureUser(req.telegramUser);
+    const result = await cashOutCrash(req.telegramUser.id);
+    res.json(result);
+  } catch (error) { next(error); }
+});
+
 app.get("/api/history", telegramUser, async (req, res, next) => {
   try {
     const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 20));
@@ -117,8 +150,11 @@ app.get("/api/history", telegramUser, async (req, res, next) => {
 app.get("/api/leaderboard", async (_req, res, next) => {
   try {
     const result = await pool.query(
-      `SELECT username, first_name, balance_cents
-       FROM users ORDER BY balance_cents DESC, created_at ASC LIMIT 50`
+`SELECT u.username, u.first_name,
+              u.balance_cents + COALESCE(a.stake_cents, 0) AS balance_cents
+       FROM users u
+       LEFT JOIN active_crash_games a ON a.telegram_id = u.telegram_id
+       ORDER BY balance_cents DESC, u.created_at ASC LIMIT 50`
     );
     res.json({ items: result.rows.map((row, index) => ({
       rank: index + 1, username: row.username,
@@ -143,7 +179,7 @@ app.get("/api/admin/overview", telegramUser, async (req, res, next) => {
 
 app.use((error, req, res, _next) => {
   console.error(`API error: method=${req.method} path=${req.path}`, error);
-  res.status(500).json({ error: "Internal server error" });
+  res.status(error.status || 500).json({ error: error.status ? error.message : "Internal server error" });
 });
 
 await initializeDatabase();
