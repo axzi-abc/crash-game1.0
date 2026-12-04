@@ -42,7 +42,7 @@ async function roll(){
  $("diceResult").className="dice-result rolling";$("diceResult").textContent="…";
  $("diceMessage").textContent="Сервер рассчитывает результат…";
  try{
-  const result=await playDiceOnServer(bet()*100,chance());
+  const [result]=await Promise.all([playDiceOnServer(bet()*100,chance()),new Promise(resolve=>setTimeout(resolve,1150))]);
   balance=result.balanceCents;
   $("diceResult").className="dice-result "+(result.win?"win":"lose");
   $("diceResult").textContent=String(result.roll);
