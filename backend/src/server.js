@@ -4,7 +4,7 @@ import helmet from "helmet";
 import { pool, initializeDatabase } from "./db.js";
 import { verifyTelegramInitData } from "./telegram-auth.js";
 import { startBot, stopBot } from "./bot.js";
-import { playDice, placeCrashBet, getCrashState, cashOutCrash } from "./games.js";
+import { playDice, placeCrashBet, getCrashState, cashOutCrash, playRoulette, playPlinko } from "./games.js";
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
@@ -125,6 +125,9 @@ app.post("/api/games/crash/cashout", telegramUser, async (req, res, next) => {
     res.json(result);
   } catch (error) { next(error); }
 });
+
+app.post("/api/games/roulette/play", telegramUser, async (req,res,next) => { try { res.json(await playRoulette(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
+app.post("/api/games/plinko/play", telegramUser, async (req,res,next) => { try { res.json(await playPlinko(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
 
 app.get("/api/history", telegramUser, async (req, res, next) => {
   try {
