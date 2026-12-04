@@ -31,5 +31,12 @@ export async function initializeDatabase() {
     CREATE INDEX IF NOT EXISTS game_history_user_date_idx
       ON game_history(telegram_id, created_at DESC);
     CREATE INDEX IF NOT EXISTS users_balance_idx ON users(balance_cents DESC);
+    CREATE TABLE IF NOT EXISTS active_crash_games (
+      telegram_id BIGINT PRIMARY KEY REFERENCES users(telegram_id) ON DELETE CASCADE,
+      stake_cents BIGINT NOT NULL CHECK (stake_cents > 0),
+      crash_at NUMERIC(12, 2) NOT NULL CHECK (crash_at >= 1),
+      starts_at TIMESTAMPTZ NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
   `);
 }
