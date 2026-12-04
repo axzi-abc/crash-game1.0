@@ -4,6 +4,19 @@ const root = document.querySelector(".hub-main");
 const money = cents => (Number(cents || 0) / 100).toLocaleString("ru-RU", {minimumFractionDigits:2, maximumFractionDigits:2});
 const node = (tag, cls, value) => { const el = document.createElement(tag); if (cls) el.className = cls; if (value !== undefined) el.textContent = value; return el; };
 
+async function api(path, options = {}) {
+  const response = await fetch(API_BASE + path, {
+    ...options,
+    headers: {
+      "X-Telegram-Init-Data": tg.initData,
+      ...(options.body ? { "Content-Type": "application/json" } : {})
+    }
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "Ошибка API");
+  return data;
+}
+
 async function start() {
   const panel = node("section", "account-panel");
   const heading = node("div", "account-heading", "TELEGRAM / ЛИЧНЫЙ КАБИНЕТ");
@@ -16,20 +29,32 @@ async function start() {
     return;
   }
 
-  tg.ready();
-  tg.expand();
+  tg.ready(); tg.expand();
   try {
-    const response = await fetch(API_BASE + "/api/auth/telegram", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": tg.initData }
-    });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Не удалось авторизоваться");
-    const user = data.user;
+    const auth = await api("/api/auth/telegram", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+    const user = auth.user;
     status.textContent = (user.firstName || user.username || "Игрок") + " · аккаунт подключён";
     const balance = node("div", "account-balance");
-    balance.append(node("span", "", "Ваш отдельный баланс"), node("strong", "", money(user.balanceCents) + " ₵"));
+    const balanceInfo = node("div", "account-balance-info");
+    balanceInfo.append(node("span", "", "Общий баланс"), node("strong", "", money(user.balanceCents) + " ₵"));
+    const refreshButton = node("button", "balance-refresh", "↻ Обновить");
+    balance.append(balanceInfo, refreshButton);
     panel.append(balance);
+
+    refreshButton.addEventListener("click", async () => {
+      refreshButton.disabled = true;
+      refreshButton.textContent = "Обновление…";
+      try {
+        const latest = await api("/api/me");
+        balanceInfo.querySelector("strong").textContent = money(latest.balanceCents) + " ₵";
+        status.textContent = "Баланс синхронизирован с сервером.";
+      } catch (error) {
+        status.textContent = "Не удалось обновить баланс: " + error.message;
+      } finally {
+        refreshButton.disabled = false;
+        refreshButton.textContent = "↻ Обновить";
+      }
+    });
 
     const actions = node("div", "account-actions");
     const historyButton = node("button", "", "История игр");
@@ -44,15 +69,18 @@ async function start() {
       try {
         const result = await api("/api/history");
         if (!result.items.length) details.append(node("p", "", "Пока нет завершённых игр."));
-        result.items.forEach(item => details.append(node("p", "account-row", item.game.toUpperCase() + " · " + item.outcome + " · ставка " + money(item.stakeCents) + " ₵")));
-      } catch (e) { details.append(node("p", "", e.message)); }
+        result.items.forEach(item => details.append(node("p", "account-row",
+          item.game.toUpperCase() + " · " + (item.outcome === "win" ? "победа" : "поражение") +
+          " · ставка " + money(item.stakeCents) + " ₵ · выплата " + money(item.payoutCents) + " ₵")));
+      } catch (error) { details.append(node("p", "", error.message)); }
     });
     ratingButton.addEventListener("click", async () => {
-      details.replaceChildren(node("h3", "", "Топ игроков"));
+      details.replaceChildren(node("h3", "", "Рейтинг по текущему балансу"));
       try {
         const result = await api("/api/leaderboard");
-        result.items.forEach(item => details.append(node("p", "account-row", item.rank + ". " + item.displayName + " — " + money(item.balanceCents) + " ₵")));
-      } catch (e) { details.append(node("p", "", e.message)); }
+        result.items.forEach(item => details.append(node("p", "account-row",
+          item.rank + ". " + item.displayName + " — " + money(item.balanceCents) + " ₵")));
+      } catch (error) { details.append(node("p", "", error.message)); }
     });
 
     try {
@@ -65,13 +93,6 @@ async function start() {
     status.textContent = "Ошибка подключения к серверу: " + error.message;
     panel.classList.add("account-error");
   }
-}
-
-async function api(path) {
-  const response = await fetch(API_BASE + path, { headers: { "X-Telegram-Init-Data": tg.initData } });
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error || "Ошибка API");
-  return data;
 }
 
 start();
