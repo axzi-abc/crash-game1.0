@@ -1,0 +1,69 @@
+/* ARCADE Premium Design System — Stage 1 */
+:root{
+  color-scheme:dark;
+  --arcade-bg:#0b0b0d;
+  --arcade-surface:#141416;
+  --arcade-surface-raised:#1b1b1f;
+  --arcade-line:#303035;
+  --arcade-text:#f3f0e9;
+  --arcade-muted:#a09b91;
+  --arcade-gold:#c6a86a;
+  --arcade-gold-bright:#e1c98e;
+  --arcade-gold-dim:#806a3e;
+  --arcade-win:#70c9a0;
+  --arcade-loss:#d97878;
+  --arcade-radius:16px;
+  --arcade-shadow:0 18px 48px #0006;
+  --bg:var(--arcade-bg);
+  --panel:var(--arcade-surface);
+  --line:var(--arcade-line);
+  --text:var(--arcade-text);
+  --muted:var(--arcade-muted);
+  --green:var(--arcade-gold);
+  --red:var(--arcade-loss);
+}
+html{background:var(--arcade-bg);-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(ellipse at 50% -28%,#30271a 0,transparent 52%),var(--arcade-bg);color:var(--arcade-text)}
+a,button,input{ -webkit-tap-highlight-color:transparent }
+button{font:inherit;transition:background-color .18s,border-color .18s,color .18s,transform .18s,box-shadow .18s}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--arcade-gold-bright);outline-offset:3px}
+.hub-header,.topbar{border-color:#ffffff12}
+.hub-brand,.brand{color:var(--arcade-text)}
+.brand-mark,.brand-icon{background:linear-gradient(145deg,var(--arcade-gold-bright),#987943);color:#17130b;box-shadow:0 5px 18px #c6a86a22}
+.hub-brand>span:last-child,.brand-dot,footer b,.hub-footer b{color:var(--arcade-gold)}
+.demo-pill,.demo-tag,.back-link{border-color:#55472e;color:#b9ad96}
+.demo-pill i,.demo-tag i,.status-pill i{background:var(--arcade-gold);box-shadow:0 0 9px #c6a86a77}
+.eyebrow,.account-heading,.virtual-label,.card-meta span:last-child{color:var(--arcade-gold)}
+h1 span{color:var(--arcade-gold-bright)}
+.game-card,.arena,.bet-panel,.dice-stage,.dice-panel,.account-panel{background:linear-gradient(145deg,#1b1a18,#121214);border-color:#39352d;box-shadow:0 14px 40px #0003}
+.game-card:hover{border-color:var(--arcade-gold-dim);box-shadow:var(--arcade-shadow)}
+.game-art{background-color:#111114;border-color:#ffffff12}
+.card-meta,.arena-top,.history-panel,.bet-summary,.hub-footer,footer{border-color:#ffffff12}
+.card-meta span:last-child{color:var(--arcade-gold-bright)}
+.balance-value small,.account-balance strong,.cashout-box strong,.bet-summary div:last-child strong,.chance-row strong,.dice-stat .green{color:var(--arcade-gold-bright)}
+.balance-refresh,.account-actions button,.quick-bets button,.amount-box button,.sound-btn{background:#24221d;border-color:#4b412e;color:#e3d7bd}
+.balance-refresh:hover,.account-actions button:hover,.quick-bets button:hover,.amount-box button:hover,.sound-btn:hover{border-color:var(--arcade-gold);color:#fff2cf}
+.amount-box{background:#101012;border-color:#4b412e}
+.amount-box>span{color:var(--arcade-gold)}
+.play-button,.roll-button{background:linear-gradient(105deg,#a8894e,#dfc58b);color:#1a160e;box-shadow:0 8px 24px #c6a86a20}
+.play-button:hover:not(:disabled),.roll-button:hover:not(:disabled){background:linear-gradient(105deg,#b99a5c,#f0dca8);box-shadow:0 10px 28px #c6a86a35}
+.play-button:disabled,.roll-button:disabled{background:#302d27;color:#817966;box-shadow:none}
+.play-button.cashout{background:linear-gradient(105deg,#b99a5c,#ead49c);color:#1a160e}
+.cashout-box{background:#1b1a15;border-color:#5a4b30}
+.cashout-box>span,.cashout-box small{color:#b7a77e}
+.status-pill.running{color:var(--arcade-gold-bright);border-color:#806a3e}
+.status-pill.crashed,.multiplier-display.busted{color:var(--arcade-loss)}
+.countdown-track div{background:linear-gradient(90deg,#987943,#e1c98e)}
+.countdown-meta span:last-child{color:var(--arcade-gold-bright)}
+.history-chip{background:#29251d;color:#e0c98e;border-color:#5c4d30}
+.history-chip.low{background:#382326;color:#e49a9a;border-color:#704044}
+.dice-result{border-color:#c6a86a88;background:linear-gradient(145deg,#f1dfb7,#c6a86a);color:#241b0d;box-shadow:0 20px 60px #c6a86a22}
+.dice-result.lose{border-color:#d9787888;background:linear-gradient(145deg,#f2dada,#c98282);color:#421d20}
+.dice-history span{background:#29251d;color:#e0c98e}
+.dice-history span.lose{background:#382326;color:#e49a9a}
+.dice-panel input[type=range]{accent-color:var(--arcade-gold)}
+.account-panel{border-color:#51452e}
+.account-error{border-color:#75404b}
+@media(hover:hover){.game-card:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
