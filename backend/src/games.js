@@ -173,7 +173,7 @@ export async function cashOutCrash(telegramId) {
     const crashAt = Number(game.crash_at);
     if (multiplier >= crashAt) {
       await settleCrashLoss(client, telegramId, game);
-      return { outcome: "loss", multiplier: crashAt, payoutCents: 0, balanceCents: Number(user.balance_cents) };
+      return { outcome: "loss", multiplier: crashAt, crashAt, payoutCents: 0, balanceCents: Number(user.balance_cents) };
     }
     const finalMultiplier = Math.floor(multiplier * 100) / 100;
     const stake = Number(game.stake_cents);
@@ -189,7 +189,7 @@ export async function cashOutCrash(telegramId) {
       [String(telegramId), stake, payout, finalMultiplier]
     );
     return {
-      outcome: "win", multiplier: finalMultiplier, payoutCents: payout,
+      outcome: "win", multiplier: finalMultiplier, crashAt, payoutCents: payout,
       balanceCents: Number(updated.rows[0].balance_cents)
     };
   });
