@@ -150,11 +150,8 @@ app.get("/api/history", telegramUser, async (req, res, next) => {
 app.get("/api/leaderboard", async (_req, res, next) => {
   try {
     const result = await pool.query(
-`SELECT u.username, u.first_name,
-              u.balance_cents + COALESCE(a.stake_cents, 0) AS balance_cents
-       FROM users u
-       LEFT JOIN active_crash_games a ON a.telegram_id = u.telegram_id
-       ORDER BY balance_cents DESC, u.created_at ASC LIMIT 50`
+`SELECT username, first_name, balance_cents
+       FROM users ORDER BY balance_cents DESC, created_at ASC LIMIT 50`
     );
     res.json({ items: result.rows.map((row, index) => ({
       rank: index + 1, username: row.username,
