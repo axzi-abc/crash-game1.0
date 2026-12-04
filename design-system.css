@@ -67,3 +67,14 @@ h1 span{color:var(--arcade-gold-bright)}
 .account-error{border-color:#75404b}
 @media(hover:hover){.game-card:hover{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Align inline game artwork with the gold accent palette. */
+.crash-art svg path:first-of-type{stroke:var(--arcade-gold-bright)}
+.crash-art svg path:last-of-type{fill:var(--arcade-gold);opacity:.13}
+.chart #line stop{stop-color:var(--arcade-gold-bright)}
+.chart #area stop{stop-color:var(--arcade-gold)}
+.chart-path{filter:drop-shadow(0 0 7px #c6a86a55)}
+#chartDot{fill:#f1dfb7;stroke:var(--arcade-gold)}
+.dice-art{background:radial-gradient(ellipse at center,#3a3020,#111114 68%)}
+.dice-cube{border-color:#c6a86a88;background:linear-gradient(145deg,#f1dfb7,#c6a86a);box-shadow:0 15px 50px #c6a86a35}
+.dice-cube i{background:#493719}
