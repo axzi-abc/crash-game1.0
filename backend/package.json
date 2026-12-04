@@ -4,7 +4,12 @@
   "private": true,
   "type": "module",
   "engines": { "node": ">=20" },
-  "scripts": { "start": "node src/server.js", "dev": "node --watch src/server.js" },
+  "scripts": {
+    "start": "node src/server.js",
+    "start:bot": "node src/bot-worker.js",
+    "dev": "node --watch src/server.js",
+    "dev:bot": "node --watch src/bot-worker.js"
+  },
   "dependencies": {
     "dotenv": "^16.4.7",
     "express": "^4.21.2",

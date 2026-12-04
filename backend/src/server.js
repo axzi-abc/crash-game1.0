@@ -3,7 +3,7 @@ import express from "express";
 import helmet from "helmet";
 import { pool, initializeDatabase } from "./db.js";
 import { verifyTelegramInitData } from "./telegram-auth.js";
-import { startBot } from "./bot.js";
+import { startBot, stopBot } from "./bot.js";
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
@@ -114,5 +114,25 @@ app.use((error, _req, res, _next) => {
 });
 
 await initializeDatabase();
-startBot();
-app.listen(PORT, () => console.log(`ARCADE API listening on ${PORT}`));
+
+// RUN_BOT_IN_API=false: the API serves HTTP only and a separate bot worker
+// (`npm run start:bot`) owns Telegram long polling. Default (unset/true) keeps the old behaviour.
+if (process.env.RUN_BOT_IN_API === "false") {
+  console.log("RUN_BOT_IN_API=false: Telegram polling is handled by the separate bot worker.");
+} else {
+  startBot();
+}
+
+const server = app.listen(PORT, () => console.log(`ARCADE API listening on ${PORT}`));
+
+async function shutdown(signal) {
+  console.log(`${signal} received, shutting down.`);
+  const force = setTimeout(() => process.exit(1), 10_000);
+  force.unref();
+  server.close();
+  await stopBot();
+  await pool.end().catch(() => {});
+  process.exit(0);
+}
+process.once("SIGTERM", () => void shutdown("SIGTERM"));
+process.once("SIGINT", () => void shutdown("SIGINT"));
