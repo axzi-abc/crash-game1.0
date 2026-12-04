@@ -26,7 +26,7 @@ export class GameUI{
  render(type,s){
   el("balance").innerHTML=formatCoins(s.balance)+' <small>₵</small>';
   el("roundId").textContent="РАУНД #"+String(s.round).padStart(3,"0");
-  const running=s.phase===Phase.RUNNING,crashed=s.phase===Phase.CRASHED,bet=s.bet,pill=el("statusPill");
+  const running=s.phase===Phase.RUNNING,crashed=s.phase===Phase.CRASHED,bet=s.bet,pill=el("statusPill");\n  el("rideVehicle")?.closest(".arena")?.classList.toggle("is-crashed",crashed);
   pill.className="status-pill"+(running?" running":crashed?" crashed":"");
   pill.innerHTML='<i></i> '+(running?"РАУНД ИДЁТ":crashed?"КРАШ":"ПОДГОТОВКА");
   el("multiplier").innerHTML=(s.multiplier||1).toFixed(2)+'<span>x</span>';
@@ -79,7 +79,7 @@ export class GameUI{
   el("chartPath").setAttribute("d",curve);el("chartArea").setAttribute("d",curve+" L"+x+" 330 L0 330Z");
   el("chartDot").setAttribute("cx",x);el("chartDot").setAttribute("cy",y);
   el("chartPath").style.stroke=busted?"#ff5d78":"";el("chartDot").style.stroke=busted?"#ff5d78":"";
-  el("chartArea").style.opacity=busted?".08":"1";
+  el("chartArea").style.opacity=busted?".08":"1";\n  const ride=el("rideVehicle");\n  if(ride){const controlX=x*.45,controlY=300-(300-y)*.18;const angle=Math.atan2(2*(y-controlY),2*(x-controlX))*180/Math.PI;ride.setAttribute("transform",`translate(${x} ${y}) rotate(${angle})`);}
  }
  renderHistory(history){
   const host=el("history");host.innerHTML="";
