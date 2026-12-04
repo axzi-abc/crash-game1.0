@@ -21,13 +21,15 @@ export async function initializeDatabase() {
     CREATE TABLE IF NOT EXISTS game_history (
       id BIGSERIAL PRIMARY KEY,
       telegram_id BIGINT NOT NULL REFERENCES users(telegram_id) ON DELETE CASCADE,
-      game TEXT NOT NULL CHECK (game IN ('crash', 'dice')),
+      game TEXT NOT NULL CHECK (game IN ('crash', 'dice', 'roulette', 'plinko')),
       stake_cents BIGINT NOT NULL CHECK (stake_cents > 0),
       payout_cents BIGINT NOT NULL DEFAULT 0 CHECK (payout_cents >= 0),
       multiplier NUMERIC(12, 4),
       outcome TEXT NOT NULL CHECK (outcome IN ('win', 'loss')),
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+    ALTER TABLE game_history DROP CONSTRAINT IF EXISTS game_history_game_check;
+    ALTER TABLE game_history ADD CONSTRAINT game_history_game_check CHECK (game IN ('crash', 'dice', 'roulette', 'plinko'));
     CREATE INDEX IF NOT EXISTS game_history_user_date_idx
       ON game_history(telegram_id, created_at DESC);
     CREATE INDEX IF NOT EXISTS users_balance_idx ON users(balance_cents DESC);
