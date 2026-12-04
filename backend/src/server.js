@@ -17,11 +17,13 @@ app.use((req, res, next) => {
   next();
 });
 
+// Normalize configured origins so a trailing slash cannot break CORS matching.
+const normalizeOrigin = (value) => value.trim().replace(/\\/+$/, "");
 const allowedOrigins = (process.env.ALLOWED_ORIGINS || process.env.MINI_APP_URL || "")
-  .split(",").map((x) => x.trim()).filter(Boolean);
+  .split(",").map(normalizeOrigin).filter(Boolean);
 
 app.use((req, res, next) => {
-  const origin = req.headers.origin;
+  const origin = req.headers.origin ? normalizeOrigin(req.headers.origin) : undefined;
   const originAllowed = !origin || allowedOrigins.includes("*") || allowedOrigins.includes(origin);
 
   if (origin && originAllowed) {
