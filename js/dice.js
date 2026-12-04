@@ -27,6 +27,11 @@ async function refresh(){
   const data=await loadServerBalance();
   if(data===null)throw new Error("Откройте игру через Telegram-бота.");
   balance=data;balanceReady=true;render();
+  try{
+   const h=await accountApi("/api/history?limit=10");
+   history=h.items.filter(x=>x.game==="dice").slice(0,10).map(x=>({roll:null,outcome:x.outcome}));
+   showHistory();
+  }catch{}
   $("diceMessage").textContent="Баланс обновлён с сервера.";
  }catch(error){$("diceMessage").textContent=error.message;}
  finally{$("resetBalance").disabled=false;}
@@ -61,6 +66,3 @@ $("maxBet").addEventListener("click",()=>{$("betInput").value=Math.floor(balance
 $("resetBalance").addEventListener("click",refresh);
 render();
 refresh();
-loadServerBalance().then(async value=>{
- if(value!==null){balance=value;balanceReady=true;render();const h=await accountApi("/api/history?limit=10");history=h.items.filter(x=>x.game==="dice").slice(0,10).map(x=>({roll:null,outcome:x.outcome}));showHistory();}
-}).catch(error=>{$("diceMessage").textContent=error.message;});
