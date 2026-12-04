@@ -92,3 +92,18 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 78% 0%,#302
 @media(max-width:720px){.hub-shell{width:calc(100% - 28px)}.hub-header{height:68px;gap:10px}.hub-nav{gap:15px}.hub-nav a{font-size:10px}.demo-pill{font-size:8px;padding:7px 8px}.hub-main{padding:22px 0 38px}.hero-panel{min-height:315px}.hero-copy{padding:35px 27px;max-width:100%}.hero-panel h1{font-size:clamp(38px,9vw,54px);letter-spacing:-2.7px}.hero-art{right:-13%;width:55%;opacity:.48}.hero-copy{max-width:75%}.hero-note{display:none}.lobby-section{padding-top:34px}.game-cards{grid-template-columns:1fr;gap:13px}.game-art{height:170px}.section-heading h2{font-size:22px}.hero-index{right:14px;top:14px}.club-strip{padding:14px}.hub-footer{flex-direction:column;line-height:1.7}}
 @media(max-width:430px){.hub-nav{gap:10px}.hub-nav a{font-size:9px}.hub-brand{font-size:14px;gap:7px}.brand-mark{width:32px;height:32px}.demo-pill{letter-spacing:.4px}.hero-copy{padding:32px 20px;max-width:88%}.hero-panel h1{font-size:39px}.hero-intro{font-size:12px}.hero-art{right:-24%;opacity:.35}.hero-actions{margin-top:22px}.hero-cta{padding:11px 13px}.game-art{height:158px}.card-copy{padding:16px}.section-count i{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+.roulette-art{display:grid;place-items:center;background:radial-gradient(ellipse at center,#392b17,#100e0b 72%)}
+.roulette-wheel{position:relative;width:142px;height:142px;border:7px solid #b89457;border-radius:50%;background:repeating-conic-gradient(#9b2927 0 9.73deg,#171614 9.73deg 19.46deg);box-shadow:0 0 0 4px #4d3a22,0 0 35px #c8a96e44;animation:wheelIdle 18s linear infinite}
+.roulette-wheel:before{content:"";position:absolute;inset:10px;border:1px solid #e8cf98;border-radius:50%}
+.roulette-spokes{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 4.86deg,transparent 0 9.45deg,#d9bd83 9.45deg 9.73deg)}
+.roulette-hub{position:absolute;inset:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f2dfb6,#98713d 65%,#332313);border:2px solid #e8d4a7;color:#251a0d;font:20px Georgia;box-shadow:0 0 14px #0009}
+.roulette-ball{position:absolute;top:23px;left:calc(50% + 45px);width:9px;height:9px;border-radius:50%;background:#fff5d8;box-shadow:0 0 12px #fff;animation:ballOrbit 4s linear infinite}
+.roulette-caption,.plinko-caption{position:absolute;bottom:13px;right:14px;color:#a38b62;font:8px var(--mono);letter-spacing:1.5px}
+.plinko-art{display:flex;align-items:flex-start;justify-content:center;padding-top:17px;background:radial-gradient(ellipse at 50% 70%,#302516,#100e0b 75%)}
+.plinko-preview-board{display:flex;flex-direction:column;align-items:center;gap:8px}
+.plinko-preview-row{display:flex;gap:15px}.plinko-preview-row i{width:5px;height:5px;border-radius:50%;background:#dfc58e;box-shadow:0 0 7px #c8a96e88}
+.plinko-preview-ball{position:absolute;top:23px;left:50%;width:9px;height:9px;border-radius:50%;background:#fff1c8;box-shadow:0 0 13px #fff;animation:plinkoDrop 2.5s ease-in-out infinite}
+@keyframes wheelIdle{to{transform:rotate(360deg)}}
+@keyframes ballOrbit{to{transform:rotate(360deg) translateX(52px) rotate(-360deg)}}
+@keyframes plinkoDrop{0%{transform:translate(-50%,0)}50%{transform:translate(24px,110px)}100%{transform:translate(-50%,185px);opacity:0}}
