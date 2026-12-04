@@ -194,3 +194,30 @@ export async function cashOutCrash(telegramId) {
     };
   });
 }
+
+const ROULETTE_RED = new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+export async function playRoulette(telegramId, input) {
+ const stake=validateStake(input.stakeCents), choice=String(input.choice||"");
+ if(!["red","black","green"].includes(choice)) fail(400,"Выберите красное, чёрное или зеро.");
+ return transaction(telegramId,async(client,user)=>{
+  if(stake>Number(user.balance_cents)) fail(409,"Недостаточно средств.");
+  const pocket=randomInt(0,37), color=pocket===0?"green":ROULETTE_RED.has(pocket)?"red":"black";
+  const win=color===choice, multiplier=choice==="green"?36:2, payout=win?stake*multiplier:0;
+  const updated=await client.query("UPDATE users SET balance_cents=balance_cents-$2+$3 WHERE telegram_id=$1 RETURNING balance_cents",[String(telegramId),stake,payout]);
+  await client.query("INSERT INTO game_history (telegram_id,game,stake_cents,payout_cents,multiplier,outcome) VALUES ($1,'roulette',$2,$3,$4,$5)",[String(telegramId),stake,payout,win?multiplier:0,win?"win":"loss"]);
+  return {pocket,color,choice,win,stakeCents:stake,payoutCents:payout,multiplier:win?multiplier:0,balanceCents:Number(updated.rows[0].balance_cents)};
+ });
+}
+const PLINKO_MULTIPLIERS={low:[3.7,1.5,1.1,.9,.8,.9,1.1,1.5,3.7],medium:[10,2.7,1.35,.68,.38,.68,1.35,2.7,10],high:[18,4,1.4,.35,.15,.35,1.4,4,18]};
+export async function playPlinko(telegramId,input) {
+ const stake=validateStake(input.stakeCents),risk=String(input.risk||"medium");
+ if(!Object.hasOwn(PLINKO_MULTIPLIERS,risk)) fail(400,"Некорректный уровень риска.");
+ return transaction(telegramId,async(client,user)=>{
+  if(stake>Number(user.balance_cents)) fail(409,"Недостаточно средств.");
+  const path=Array.from({length:8},()=>randomInt(0,2)),slot=path.reduce((sum,step)=>sum+step,0);
+  const multiplier=PLINKO_MULTIPLIERS[risk][slot],payout=Math.floor(stake*multiplier),win=payout>=stake;
+  const updated=await client.query("UPDATE users SET balance_cents=balance_cents-$2+$3 WHERE telegram_id=$1 RETURNING balance_cents",[String(telegramId),stake,payout]);
+  await client.query("INSERT INTO game_history (telegram_id,game,stake_cents,payout_cents,multiplier,outcome) VALUES ($1,'plinko',$2,$3,$4,$5)",[String(telegramId),stake,payout,multiplier,win?"win":"loss"]);
+  return {path,slot,risk,multiplier,win,stakeCents:stake,payoutCents:payout,balanceCents:Number(updated.rows[0].balance_cents)};
+ });
+}
