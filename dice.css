@@ -6,3 +6,10 @@
 .dice-result.win{box-shadow:0 0 0 7px #35e6a11c,0 0 65px #35e6a177}
 .dice-result.lose{box-shadow:0 0 0 7px #ff82961c,0 0 55px #ff829655}
 @keyframes diceTumble{0%{transform:translateY(-65px) rotateX(0) rotateY(0) rotateZ(-8deg) scale(.8)}18%{transform:translateY(12px) rotateX(190deg) rotateY(130deg) rotateZ(18deg) scale(1.08)}38%{transform:translateY(-27px) rotateX(390deg) rotateY(290deg) rotateZ(-16deg)}58%{transform:translateY(7px) rotateX(560deg) rotateY(470deg) rotateZ(10deg)}76%{transform:translateY(-7px) rotateX(700deg) rotateY(620deg) rotateZ(-5deg)}100%{transform:translateY(0) rotateX(720deg) rotateY(720deg) rotateZ(-7deg) scale(1)}}
+
+.dice-stage{perspective:900px;background:radial-gradient(ellipse at 50% 55%,#263b4a 0,#111a28 58%,#0d1422 100%)}
+.dice-result{position:relative;border-radius:19px;transform-style:preserve-3d;will-change:transform;transition:box-shadow .3s}
+.dice-result:before{content:"";position:absolute;inset:8px;border:1px solid #ffffff66;border-radius:13px;pointer-events:none}
+.dice-result.rolling{animation:diceTumble 1.15s cubic-bezier(.2,.7,.25,1) both}
+.dice-result.win{box-shadow:0 0 0 7px #35e6a11c,0 0 65px #35e6a177}.dice-result.lose{box-shadow:0 0 0 7px #ff82961c,0 0 55px #ff829655}
+@keyframes diceTumble{0%{transform:translateY(-65px) rotateX(0) rotateY(0) rotateZ(-8deg) scale(.8)}18%{transform:translateY(12px) rotateX(190deg) rotateY(130deg) rotateZ(18deg) scale(1.08)}38%{transform:translateY(-27px) rotateX(390deg) rotateY(290deg) rotateZ(-16deg)}58%{transform:translateY(7px) rotateX(560deg) rotateY(470deg) rotateZ(10deg)}76%{transform:translateY(-7px) rotateX(700deg) rotateY(620deg) rotateZ(-5deg)}100%{transform:translateY(0) rotateX(720deg) rotateY(720deg) rotateZ(-7deg) scale(1)}}
