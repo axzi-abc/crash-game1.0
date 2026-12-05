@@ -1,6 +1,6 @@
 import {loadServerBalance,playRouletteOnServer} from "./game-account.js";
 const $=id=>document.getElementById(id);
-let balance=0,choice="red",busy=false,ready=false,currentRotation=0;
+let balance=0,choice="red",busy=false,ready=false,currentRotation=0,autoRunning=false,autoRemaining=0;
 const order=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
 const red=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
 const fmt=n=>(n/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -12,10 +12,10 @@ function buildWheel(){
  numbers.replaceChildren();
  order.forEach((n,i)=>{const span=document.createElement("span");span.textContent=n;const a=i*step;const radius=wheel.clientWidth*.405;span.style.transform="rotate("+a+"deg) translateY(-"+radius+"px) rotate("+(-a)+"deg)";span.style.color=n===0?"#e9fff2":"#fff4dc";numbers.append(span);});
 }
-function render(){$("balance").innerHTML=fmt(balance)+' <small>₵</small>';$("betInput").max=Math.floor(balance/100);$("spinButton").disabled=!ready||busy||balance<1000||bet()*100>balance;}
+function render(){$("balance").innerHTML=fmt(balance)+' <small>₵</small>';$("betInput").max=Math.floor(balance/100);$("spinButton").disabled=!ready||busy||autoRunning||balance<1000||bet()*100>balance;const a=$("autoRoulette");if(a){a.textContent=autoRunning?"ОСТАНОВИТЬ · "+autoRemaining:"АВТОСТАВКА";a.classList.toggle("active",autoRunning);a.disabled=!autoRunning&&(!ready||bet()*100>balance);}if($("autoRouletteCountValue"))$("autoRouletteCountValue").textContent=$("autoRouletteCount").value;}
 async function refresh(){try{const b=await loadServerBalance();if(b===null)throw new Error("Откройте игру через Telegram-бота.");balance=b;ready=true;render();$("rouletteMessage").textContent="Баланс синхронизирован.";}catch(e){$("rouletteMessage").textContent=e.message;}}
 async function spin(){
- if(!ready||busy||bet()*100>balance)return;
+ if(!ready||busy||bet()*100>balance)return false;
  busy=true;render();$("rouletteResult").textContent="КОЛЕСО ВРАЩАЕТСЯ";$("rouletteMessage").textContent="Определяем результат…";
  try{
   const [r]=await Promise.all([playRouletteOnServer(bet()*100,choice),new Promise(resolve=>setTimeout(resolve,80))]);
@@ -26,11 +26,25 @@ async function spin(){
   balance=r.balanceCents;
   $("rouletteResult").textContent=r.pocket+" · "+(r.color==="red"?"КРАСНОЕ":r.color==="black"?"ЧЁРНОЕ":"ZERO");
   $("rouletteMessage").textContent=r.win?"ПОБЕДА · ВЫПЛАТА "+fmt(r.payoutCents)+" ₵":"СТАВКА НЕ СЫГРАЛА · "+fmt(r.stakeCents)+" ₵";
- }catch(e){$("rouletteMessage").textContent=e.message;await refresh();}
+  await new Promise(resolve=>setTimeout(resolve,1500));
+  return true;
+ }catch(e){$("rouletteMessage").textContent=e.message;await refresh();return false;}
  finally{busy=false;render();}
 }
+async function runAutoRoulette(){
+ if(autoRunning){autoRunning=false;render();return;}
+ if(!ready||busy||bet()*100>balance)return;
+ autoRunning=true;autoRemaining=Number($("autoRouletteCount").value)||10;render();
+ while(autoRunning&&autoRemaining>0){
+  if(bet()*100>balance){$("rouletteMessage").textContent="Автоставка остановлена: недостаточно монет";break;}
+  autoRemaining--;render();
+  const ok=await spin();if(!ok)break;
+  if(autoRunning&&autoRemaining>0)await new Promise(resolve=>setTimeout(resolve,900));
+ }
+ autoRunning=false;autoRemaining=0;render();
+}
 document.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>{if(busy)return;choice=b.dataset.choice;document.querySelectorAll("[data-choice]").forEach(x=>x.classList.toggle("selected",x===b));}));
-$("spinButton").addEventListener("click",spin);$("resetBalance").addEventListener("click",refresh);
+$("spinButton").addEventListener("click",spin);$("autoRoulette").addEventListener("click",runAutoRoulette);$("autoRouletteCount").addEventListener("input",render);$("resetBalance").addEventListener("click",refresh);
 $("minusBet").addEventListener("click",()=>{$("betInput").value=Math.max(10,bet()-10);render();});
 $("plusBet").addEventListener("click",()=>{$("betInput").value=Math.min(Math.floor(balance/100),bet()+10);render();});
 document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{$("betInput").value=Math.max(10,Math.min(Math.floor(balance/100),bet()+Number(b.dataset.add)));render();}));
