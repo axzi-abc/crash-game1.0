@@ -94,7 +94,7 @@ app.post("/api/auth/telegram", telegramUser, async (req, res, next) => {
 app.get("/api/me", telegramUser, async (req, res, next) => {
   try {
     const user = await ensureUser(req.telegramUser);
-    res.json({ id: String(user.telegram_id), username: user.username, firstName: user.first_name, balanceCents: Number(user.balance_cents) });
+    res.json({ id: String(user.telegram_id), username: user.username, firstName: user.first_name, balanceCents: Number(user.balance_cents), cashBalanceCents: Number(user.cash_balance_cents), freeSpins: Number(user.slots_free_spins || 0), isAdmin: String(req.telegramUser.id) === String(process.env.ADMIN_TELEGRAM_ID) });
   } catch (error) { next(error); }
 });
 
@@ -200,7 +200,7 @@ app.post("/api/admin/balances/adjust", telegramUser, requireAdmin, async (req, r
   const wallet = String(req.body?.wallet || "");
   const amountCents = Number(req.body?.amountCents);
   const reason = String(req.body?.reason || "").trim().slice(0, 240);
-  if (!/^\\d{5,20}$/.test(telegramId) || !["virtual","cash"].includes(wallet) ||
+  if (!/^\d{5,20}$/.test(telegramId) || !["virtual","cash"].includes(wallet) ||
       !Number.isSafeInteger(amountCents) || amountCents === 0 || Math.abs(amountCents) > 1000000000 ||
       !reason) return res.status(400).json({ error: "Проверьте ID, тип баланса, сумму и причину операции." });
   const column = wallet === "virtual" ? "balance_cents" : "cash_balance_cents";
