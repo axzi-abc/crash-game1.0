@@ -139,7 +139,7 @@ async function spin(){
   if(bonusActive){updateBonusLive(totalPayout,true);$("lastWin").textContent=(totalPayout/Math.max(1,stake)).toFixed(2)+"x";$("winMessage").classList.remove("bonus-result","big-win");$("winMessage").classList.add("has-win");$("winMessage").textContent="ВЫИГРЫШ СЕРИИ: "+fmt(totalPayout)+" ₵";}
   else $("lastWin").textContent=(totalPayout/Math.max(1,stake)).toFixed(2)+"x";
   while(freeSpins>0){
-   $("winMessage").textContent="БЕСПЛАТНОЕ ВРАЩЕНИЕ "+(totalSpins+1)+" · "+freeSpins+" ОСТАЛОСЬ";
+   // Keep the accumulated payout visible while the next free spin is rolling.
    updateBonusLive(totalPayout,true);
    $("reels").classList.add("spinning");
    await wait(450);
