@@ -4,6 +4,7 @@ const el=id=>document.getElementById(id);
 export class GameUI{
  constructor(engine){
   this.engine=engine;this.betInput=el("betInput");
+  ["riderActiveImage","riderCrashImage"].forEach(id=>el(id)?.addEventListener("error",()=>el(id)?.classList.add("asset-missing"),{once:true}));
   ["countdown","tick","start","crash","bet","cashout","balance-reset","balance","pending"].forEach(t=>engine.addEventListener(t,e=>this.render(t,e.detail)));
   engine.addEventListener("error",e=>{el("playButtonSub").textContent=e.detail.message;});
   this.bind();this.render("init",engine.snapshot());
