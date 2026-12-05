@@ -5,10 +5,33 @@ export class GameUI{
  constructor(engine){
   this.engine=engine;this.betInput=el("betInput");
   ["riderActiveImage","riderCrashImage"].forEach(id=>el(id)?.addEventListener("error",()=>el(id)?.classList.add("asset-missing"),{once:true}));
+  this.initSceneAtmosphere();
   ["countdown","tick","start","crash","bet","cashout","balance-reset","balance","pending"].forEach(t=>engine.addEventListener(t,e=>this.render(t,e.detail)));
   engine.addEventListener("error",e=>{el("playButtonSub").textContent=e.detail.message;});
   this.bind();this.render("init",engine.snapshot());
  }
+
+ initSceneAtmosphere(){
+  const scene=el("crashScene");
+  if(!scene||scene.querySelector(".snow-canvas"))return;
+  const canvas=document.createElement("canvas");
+  canvas.className="snow-canvas";canvas.setAttribute("aria-hidden","true");
+  scene.insertBefore(canvas,scene.querySelector(".scene-vignette"));
+  const ctx=canvas.getContext("2d",{alpha:true});if(!ctx)return;
+  let width=0,height=0,raf=0,last=0;
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const flakes=Array.from({length:64},()=>({x:Math.random(),y:Math.random(),r:.45+Math.random()*1.7,v:.12+Math.random()*.42,drift:(Math.random()-.5)*.11,a:.22+Math.random()*.55,phase:Math.random()*6.28}));
+  const resize=()=>{const rect=scene.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);width=rect.width;height=rect.height;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=width+"px";canvas.style.height=height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);};
+  resize();new ResizeObserver(resize).observe(scene);
+  const draw=time=>{
+   if(!width||!height)return;const dt=Math.min(40,time-last||16)/16;last=time;ctx.clearRect(0,0,width,height);
+   for(const f of flakes){if(!reduced){f.y+=f.v*dt/height*13;f.x+=f.drift*dt/width*8+Math.sin(time*.00045+f.phase)*.0007;}if(f.y>1.03){f.y=-.03;f.x=Math.random();}if(f.x>1.02)f.x=-.02;if(f.x<-.02)f.x=1.02;ctx.beginPath();ctx.fillStyle="rgba(245,248,255,"+f.a+")";ctx.arc(f.x*width,f.y*height,f.r,0,Math.PI*2);ctx.fill();}
+   if(!reduced){const wind=Math.sin(time*.00115)*3.2;ctx.save();ctx.globalCompositeOperation="screen";ctx.lineCap="round";for(let i=0;i<5;i++){const x=width*(.585+i*.019),y=height*(.315+i*.027);ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x+wind*.22,y+height*.035,x+wind*.9+4,y+height*.09,x+wind+8,y+height*(.145+i*.009));ctx.strokeStyle="rgba(255,218,206,"+(.12+i*.018)+")";ctx.lineWidth=1+(i%2)*.45;ctx.stroke();}ctx.restore();raf=requestAnimationFrame(draw);}
+  };
+  draw(0);if(!reduced)raf=requestAnimationFrame(draw);
+  this.sceneAnimationCleanup=()=>cancelAnimationFrame(raf);
+ }
+
  bind(){
   el("minusBet").addEventListener("click",()=>this.changeBet(-1000));
   el("plusBet").addEventListener("click",()=>this.changeBet(1000));
