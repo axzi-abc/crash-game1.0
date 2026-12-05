@@ -23,7 +23,7 @@ async function searchUsers(q){
    const card=el("div","user-card"),title=el("div");
    title.append(el("b","",u.firstName||u.username||"Игрок"),el("small","","@"+(u.username||"—")+" · ID "+u.telegramId));
    const pills=el("div","wallet-pills");
-   pills.append(el("span","","VIRTUAL "+fmt(u.virtualBalanceCents)+" ₵"),el("span","","CASH "+fmt(u.cashBalanceCents)+" CASH"));
+   pills.append(el("span","","VIRTUAL "+fmt(u.virtualBalanceCents)+" ₵"),el("span","","CASH "+fmt(u.cashBalanceCents)+" ед."));
    const choose=el("button","","Выбрать");choose.type="button";choose.addEventListener("click",()=>{$("targetId").value=u.telegramId;$("wallet").focus();});
    card.append(title,pills,choose);root.append(card);
   });
@@ -49,7 +49,7 @@ $("adjustForm").addEventListener("submit",async e=>{
  $("adjustStatus").textContent="Обрабатываем операцию…";
  try{
   const result=await accountApi("/api/admin/balances/adjust",{method:"POST",body:JSON.stringify({telegramId:$("targetId").value.trim(),wallet:$("wallet").value,amountCents:signed,reason:$("reason").value.trim()})});
-  $("adjustStatus").textContent="Готово. Новый баланс: "+fmt(result.balanceCents)+($("wallet").value==="virtual"?" ₵":" ₽");
+  $("adjustStatus").textContent="Готово. Новый баланс: "+fmt(result.balanceCents)+($("wallet").value==="virtual"?" ₵":" ед.");
   $("amount").value="";$("reason").value="";
   await Promise.all([searchUsers($("userSearch").value.trim()),loadLedger()]);
  }catch(err){$("adjustStatus").textContent=err.message;}
