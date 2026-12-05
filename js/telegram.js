@@ -22,7 +22,7 @@ async function start() {
   const heading = node("div", "account-heading", "TELEGRAM / ЛИЧНЫЙ КАБИНЕТ");
   const status = node("p", "account-status", "Проверяем подключение…");
   panel.append(heading, status);
-  root?.prepend(panel);
+  panel.id = "account";\n  root?.append(panel);
 
   if (!tg?.initData) {
     status.textContent = "Откройте ARCADE через Telegram-бота, чтобы войти в личный аккаунт.";
