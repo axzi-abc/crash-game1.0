@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#090a18"><meta name="description" content="ARCADE — игровое пространство.">
 <title>ARCADE — Game Lounge</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./design-system.css?v=16"><link rel="stylesheet" href="./hub.css?v=16">
+<link rel="stylesheet" href="./design-system.css?v=17"><link rel="stylesheet" href="./hub.css?v=17">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -31,7 +31,7 @@
    <a class="game-card roulette-card" href="./roulette.html"><div class="game-art roulette-art"><span class="tile-wheel">◉</span></div><div class="card-copy"><h3>Рулетка</h3><p>Классика</p></div></a>
    <a class="game-card dice-card" href="./dice.html"><div class="game-art dice-art"><span class="tile-dice">⚄ ⚅</span></div><div class="card-copy"><h3>Кубик</h3><p>Dice</p></div></a>
    <a class="game-card plinko-card" href="./plinko.html"><div class="game-art plinko-art"><span class="tile-balls">● ● ●</span></div><div class="card-copy"><h3>Плинко</h3><p>Падение шара</p></div></a>
-   <div class="game-card slots-card coming-soon" aria-label="Слоты скоро"><div class="game-art slots-art"><span>777</span></div><div class="card-copy"><h3>Слоты</h3><p>Автоматы · скоро</p></div></div>
+   <a class="game-card slots-card" href="./slots.html"><div class="game-art slots-art"><span>🐶</span></div><div class="card-copy"><h3>DOG SLOTS</h3><p>Барабаны и бонусы</p></div></a>
    <div class="game-card cases-card coming-soon" aria-label="Кейсы скоро"><div class="game-art cases-art"><span>▣</span></div><div class="card-copy"><h3>Кейсы</h3><p>Сюрпризы · скоро</p></div></div>
   </div>
  </section>
@@ -48,15 +48,15 @@
  <nav class="drawer-links">
   <a class="selected" href="./">⌂ <span>Главная</span></a>
   <div class="drawer-label">ИГРЫ</div>
-  <a href="./crash.html">🚀 <span>Crash</span><b>›</b></a><a href="./roulette.html">◉ <span>Рулетка</span><b>›</b></a><a href="./dice.html">⚄ <span>Кубик</span><b>›</b></a><a href="./plinko.html">✣ <span>Плинко</span><b>›</b></a><a class="muted-link" href="#games">▦ <span>Слоты · скоро</span></a><a class="muted-link" href="#games">▣ <span>Кейсы · скоро</span></a>
-  <div class="drawer-label">АККАУНТ</div>
+  <a href="./crash.html">🚀 <span>Crash</span><b>›</b></a><a href="./roulette.html">◉ <span>Рулетка</span><b>›</b></a><a href="./dice.html">⚄ <span>Кубик</span><b>›</b></a><a href="./plinko.html">✣ <span>Плинко</span><b>›</b></a><a href="./slots.html">🐾 <span>DOG SLOTS</span><b>›</b></a><a class="muted-link" href="#games">▣ <span>Кейсы · скоро</span></a>
+  <div class="drawer-label">АККАУНТ</div><a id="adminMenuLink" href="./admin.html" hidden>♛ <span>Админ-панель</span><b>›</b></a>
   <a href="#club">♧ <span>Бонусы</span></a><a href="./account.html">♙ <span>Личный кабинет</span></a>
  </nav>
  <div class="drawer-foot">ARCADE · VIRTUAL PLAY</div>
 </aside>
 <script>
 (()=>{const drawer=document.getElementById("sideDrawer"),back=document.getElementById("drawerBackdrop");const open=()=>{drawer.classList.add("open");back.classList.add("show");drawer.setAttribute("aria-hidden","false");document.body.classList.add("drawer-open")};const close=()=>{drawer.classList.remove("open");back.classList.remove("show");drawer.setAttribute("aria-hidden","true");document.body.classList.remove("drawer-open")};document.getElementById("menuOpen").addEventListener("click",open);document.getElementById("menuClose").addEventListener("click",close);back.addEventListener("click",close);document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});document.querySelectorAll(".drawer-links a").forEach(a=>a.addEventListener("click",close));const update=()=>{const source=document.querySelector(".account-balance strong");if(source){document.getElementById("headerBalance").textContent=source.textContent.replace("₵","").trim();document.getElementById("drawerBalance").textContent=source.textContent}};new MutationObserver(update).observe(document.querySelector(".hub-main"),{childList:true,subtree:true,characterData:true});setTimeout(update,800);})();
-if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=16",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=17",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}
 </script>
-<script type="module" src="./js/telegram.js?v=16"></script>
+<script type="module" src="./js/telegram.js?v=17"></script>
 </body></html>
