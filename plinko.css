@@ -30,3 +30,11 @@
 .risk-choices button.selected{border-color:#b99aff;color:#e8dcff;background:#382852;box-shadow:0 0 15px #a987ee33}
 .plinko-panel .roll-button{background:linear-gradient(110deg,#7252b6,#a889e8);color:#fff;border:1px solid #c2a8ff55;box-shadow:0 8px 26px #8e6bd744}
 .plinko-panel .roll-button:hover:not(:disabled){background:linear-gradient(110deg,#8463cb,#b99aff)}
+
+.plinko-stage,.plinko-panel{background:linear-gradient(145deg,#211936,#100e1d);border-color:#4c3b6d}
+.plinko-stage:before{background:radial-gradient(ellipse at 50% 40%,#8c63d633,transparent 65%)}
+.plinko-ball{border-color:#f0e9ff;background:radial-gradient(circle at 30% 25%,#fff,#d5c2ff 45%,#7652b8);box-shadow:0 0 18px #b99aff,0 0 34px #9b7be866}
+.peg-row i{background:radial-gradient(circle at 30% 25%,#f3eaff,#a889e8 65%);box-shadow:0 0 9px #a889e888}
+.plinko-slots span.hit{border-color:#d6c3ff;background:linear-gradient(135deg,#d9c8ff,#9670d5);color:#211535;box-shadow:0 0 22px #a987ee88}
+.risk-choices button.selected{border-color:#b99aff;color:#e8dcff;background:#382852;box-shadow:0 0 15px #a987ee33}
+.plinko-panel .roll-button{background:linear-gradient(110deg,#7252b6,#a889e8);color:#fff;border:1px solid #c2a8ff55;box-shadow:0 8px 26px #8e6bd744}
