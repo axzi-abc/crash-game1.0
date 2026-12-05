@@ -10,7 +10,7 @@ function buildWheel(){
  const stops=order.map((n,i)=>{const c=n===0?"#08734f":red.has(n)?"#a82b43":"#171923";return c+" "+(i*step)+"deg "+((i+1)*step)+"deg";});
  wheel.style.background="conic-gradient(from "+(-step/2)+"deg,"+stops.join(",")+")";
  numbers.replaceChildren();
- order.forEach((n,i)=>{const span=document.createElement("span");span.textContent=n;const a=i*step;const radius=wheel.clientWidth*.405;span.style.transform="translate(-50%,-50%) rotate("+a+"deg) translateY(-"+radius+"px) rotate("+(-a)+"deg)";span.style.color=n===0?"#e9fff2":"#fff4dc";numbers.append(span);});
+ order.forEach((n,i)=>{const span=document.createElement("span");span.textContent=n;const a=i*step;const radius=wheel.clientWidth*.405;span.style.transform="rotate("+a+"deg) translateY(-"+radius+"px) rotate("+(-a)+"deg)";span.style.color=n===0?"#e9fff2":"#fff4dc";numbers.append(span);});
 }
 function render(){$("balance").innerHTML=fmt(balance)+' <small>₵</small>';$("betInput").max=Math.floor(balance/100);$("spinButton").disabled=!ready||busy||balance<1000||bet()*100>balance;}
 async function refresh(){try{const b=await loadServerBalance();if(b===null)throw new Error("Откройте игру через Telegram-бота.");balance=b;ready=true;render();$("rouletteMessage").textContent="Баланс синхронизирован.";}catch(e){$("rouletteMessage").textContent=e.message;}}
