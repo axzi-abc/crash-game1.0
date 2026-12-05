@@ -55,13 +55,13 @@ async function spin(){
  if(busy)return;
  if(!freeSpins&&stake>balance){$("winMessage").textContent="Недостаточно виртуальных монет";return;}
  busy=true;update();$("reels").classList.add("spinning");
- let totalPayout=0,totalSpins=0,awarded=0;
+ let totalPayout=0,totalSpins=0,awarded=0;const startedAsBonus=freeSpins>0;
  try{
   $("winMessage").textContent=freeSpins>0?"БОНУСНАЯ СЕРИЯ · СМОТРИТЕ НА БАРАБАНЫ":"Барабаны вращаются…";
   let result=await spinOnce();
   totalPayout+=Number(result.payoutCents||0);totalSpins++;
   awarded+=Number(result.awardedFreeSpins||0);
-  const bonusActive=freeSpins>0||Number(result.awardedFreeSpins||0)>0;
+  const bonusActive=startedAsBonus||freeSpins>0||Number(result.awardedFreeSpins||0)>0;
   if(bonusActive){$("lastWin").textContent=(totalPayout/Math.max(1,stake)).toFixed(2)+"x";$("winMessage").classList.remove("bonus-result","big-win");$("winMessage").classList.add("has-win");$("winMessage").textContent="ВЫИГРЫШ СЕРИИ: "+fmt(totalPayout)+" ₵";}
   else $("lastWin").textContent=(result.multiplier||0).toFixed(2)+"x";
   while(freeSpins>0){
@@ -77,7 +77,7 @@ async function spin(){
    $("winMessage").textContent="ВЫИГРЫШ СЕРИИ: "+fmt(totalPayout)+" ₵";
   }
   $("reels").classList.remove("spinning");
-  if(totalSpins>1){
+  if(totalSpins>1||startedAsBonus||awarded>0){
    if(totalPayout>0)showBonusWin(totalPayout,totalSpins);
    else{$("winMessage").textContent="Бонусная серия завершена без выигрыша";$ ("winMessage").classList.remove("bonus-result");}
   }else{
