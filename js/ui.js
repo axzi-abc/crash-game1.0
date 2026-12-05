@@ -43,7 +43,6 @@ export class GameUI{
    if(this.engine.phase===Phase.RUNNING)this.engine.cashOut();
    else this.engine.placeBet(this.normalizedBet()*100,Math.max(0,this.engine.deadline-performance.now()));
   });
-  el("resetBalance").addEventListener("click",()=>this.engine.refreshBalance().catch(()=>{}));
   el("soundToggle").addEventListener("click",()=>el("soundToggle").classList.toggle("active"));
  }
  normalizedBet(){const n=Math.floor(Number(this.betInput.value)||10);return Math.max(10,Math.min(n,Math.floor(this.engine.balance/100)));}
