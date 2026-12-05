@@ -446,7 +446,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 }
 
 
-/* v30 — hard-remove legacy DOG CLUB pseudo lettering from the lobby dog tile */
+
+
+/* v31 — keep the original dog emoji; suppress only legacy lettering overlays */
 .hub-main #games .game-cards .slots-card .game-art > span::before,
 .hub-main #games .game-cards .slots-card .game-art > span::after,
 .hub-main #games .game-cards .slots-card .game-art::before,
@@ -455,17 +457,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   display: none !important;
 }
 .hub-main #games .game-cards .slots-card .game-art > span {
-  color: transparent !important;
-  font-size: 0 !important;
+  color: inherit !important;
+  font-size: clamp(64px, 9vw, 86px) !important;
   text-shadow: none !important;
-  letter-spacing: 0 !important;
-  background: none !important;
-  filter: none !important;
-}
-.hub-main #games .game-cards .slots-card .game-art > span::marker { content: none !important; }
-.hub-main #games .game-cards .slots-card .game-art > span {
-  font-size: 0 !important;
-}
-.hub-main #games .game-cards .slots-card .game-art > span::after {
-  content: none !important;
+  letter-spacing: normal !important;
+  filter: drop-shadow(0 10px 14px #0009) !important;
 }
