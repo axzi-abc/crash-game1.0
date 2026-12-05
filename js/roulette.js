@@ -44,7 +44,7 @@ async function runAutoRoulette(){
  autoRunning=false;autoRemaining=0;render();
 }
 document.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>{if(busy)return;choice=b.dataset.choice;document.querySelectorAll("[data-choice]").forEach(x=>x.classList.toggle("selected",x===b));}));
-$("spinButton").addEventListener("click",spin);$("autoRoulette").addEventListener("click",runAutoRoulette);$("autoRouletteCount").addEventListener("input",render);$("resetBalance").addEventListener("click",refresh);
+$("spinButton").addEventListener("click",spin);$("autoRoulette").addEventListener("click",runAutoRoulette);$("autoRouletteCount").addEventListener("input",render);
 $("minusBet").addEventListener("click",()=>{$("betInput").value=Math.max(10,bet()-10);render();});
 $("plusBet").addEventListener("click",()=>{$("betInput").value=Math.min(Math.floor(balance/100),bet()+10);render();});
 document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{$("betInput").value=Math.max(10,Math.min(Math.floor(balance/100),bet()+Number(b.dataset.add)));render();}));
