@@ -15,21 +15,38 @@ export async function initializeDatabase() {
       username TEXT,
       first_name TEXT NOT NULL DEFAULT '',
       balance_cents BIGINT NOT NULL DEFAULT 100000 CHECK (balance_cents >= 0),
+      cash_balance_cents BIGINT NOT NULL DEFAULT 0 CHECK (cash_balance_cents >= 0),
+      slots_free_spins INTEGER NOT NULL DEFAULT 0 CHECK (slots_free_spins >= 0),
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       last_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
     CREATE TABLE IF NOT EXISTS game_history (
       id BIGSERIAL PRIMARY KEY,
       telegram_id BIGINT NOT NULL REFERENCES users(telegram_id) ON DELETE CASCADE,
-      game TEXT NOT NULL CHECK (game IN ('crash', 'dice', 'roulette', 'plinko')),
-      stake_cents BIGINT NOT NULL CHECK (stake_cents > 0),
+      game TEXT NOT NULL CHECK (game IN ('crash', 'dice', 'roulette', 'plinko', 'slots')),
+      stake_cents BIGINT NOT NULL CHECK (stake_cents >= 0),
       payout_cents BIGINT NOT NULL DEFAULT 0 CHECK (payout_cents >= 0),
       multiplier NUMERIC(12, 4),
       outcome TEXT NOT NULL CHECK (outcome IN ('win', 'loss')),
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
     ALTER TABLE game_history DROP CONSTRAINT IF EXISTS game_history_game_check;
-    ALTER TABLE game_history ADD CONSTRAINT game_history_game_check CHECK (game IN ('crash', 'dice', 'roulette', 'plinko'));
+    ALTER TABLE game_history ADD CONSTRAINT game_history_game_check CHECK (game IN ('crash', 'dice', 'roulette', 'plinko', 'slots'));
+    ALTER TABLE users ADD COLUMN IF NOT EXISTS cash_balance_cents BIGINT NOT NULL DEFAULT 0 CHECK (cash_balance_cents >= 0);
+    ALTER TABLE users ADD COLUMN IF NOT EXISTS slots_free_spins INTEGER NOT NULL DEFAULT 0 CHECK (slots_free_spins >= 0);
+    ALTER TABLE game_history DROP CONSTRAINT IF EXISTS game_history_stake_cents_check;
+    ALTER TABLE game_history ADD CONSTRAINT game_history_stake_cents_check CHECK (stake_cents >= 0);
+    CREATE TABLE IF NOT EXISTS balance_ledger (
+      id BIGSERIAL PRIMARY KEY,
+      telegram_id BIGINT NOT NULL REFERENCES users(telegram_id) ON DELETE CASCADE,
+      admin_telegram_id BIGINT NOT NULL,
+      wallet TEXT NOT NULL CHECK (wallet IN ('virtual', 'cash')),
+      amount_cents BIGINT NOT NULL CHECK (amount_cents <> 0),
+      balance_after_cents BIGINT NOT NULL CHECK (balance_after_cents >= 0),
+      reason TEXT NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS balance_ledger_user_date_idx ON balance_ledger(telegram_id, created_at DESC);
     CREATE INDEX IF NOT EXISTS game_history_user_date_idx
       ON game_history(telegram_id, created_at DESC);
     CREATE INDEX IF NOT EXISTS users_balance_idx ON users(balance_cents DESC);
