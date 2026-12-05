@@ -26,7 +26,7 @@ async function loadHistory(reset=false){
 }
 async function refresh(){
  $("refreshAccount").disabled=true;
- try{const user=await accountApi("/api/me");$("accountBalance").textContent=fmt(user.balanceCents)+" ₵";$("cashBalance").textContent=fmt(user.cashBalanceCents)+" ₽";const adminLink=$("adminBottomLink");if(adminLink)adminLink.hidden=!user.isAdmin;$("profileName").textContent=user.firstName||user.username||"Игрок ARCADE";$("profileUsername").textContent=user.username?"@"+user.username:"Telegram ID · "+user.id;$("profileAvatar").textContent=(user.firstName||user.username||"A").trim().charAt(0).toUpperCase();await loadHistory(true);}
+ try{const user=await accountApi("/api/me");$("accountBalance").textContent=fmt(user.balanceCents)+" ₵";$("cashBalance").textContent=fmt(user.cashBalanceCents);const adminLink=$("adminBottomLink");if(adminLink)adminLink.hidden=!user.isAdmin;$("profileName").textContent=user.firstName||user.username||"Игрок ARCADE";$("profileUsername").textContent=user.username?"@"+user.username:"Telegram ID · "+user.id;$("profileAvatar").textContent=(user.firstName||user.username||"A").trim().charAt(0).toUpperCase();await loadHistory(true);}
  catch(e){$("accountBalance").textContent="Нет соединения";$("historyList").textContent=e.message;}
  finally{$("refreshAccount").disabled=false;}
 }
