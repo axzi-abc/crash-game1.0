@@ -167,7 +167,7 @@ const curvePoint = (t) => {
   const left = 26, right = W - 70, base = H - 34, top = 58;
   return [left + (right - left) * (1 - Math.pow(1 - t, 1.35)) * 0.96 + (right - left) * 0.04 * t, base - (base - top) * Math.pow(t, 0.82)];
 };
-const progress = (m) => Math.min(1, Math.log(Math.max(1, m)) / Math.log(40));
+const progress = (m) => Math.pow(Math.min(1, Math.log(Math.max(1, m)) / Math.log(25)), 0.62);
 
 function drawVehicle(x, y, ang, t, running) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(ang);

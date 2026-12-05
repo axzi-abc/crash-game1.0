@@ -265,7 +265,7 @@ body[data-nav] .app{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 
 /* ───── Плинко ───── */
 .plinko-stage{background:radial-gradient(90% 60% at 50% 0,#3a1456,#0c0a1c 70%)}
-.plinko-wrap{aspect-ratio:1/1.12}
+.plinko-wrap{aspect-ratio:1/1.0}
 .plinko-meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px;color:var(--muted)}
 .plinko-meta b{color:var(--soft)}
 

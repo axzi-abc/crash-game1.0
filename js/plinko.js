@@ -21,7 +21,7 @@ function layout() {
   const y0 = top;
   const avail = H - top - slotH - bottom - 14;
   const dy = Math.min(dx * 0.92, avail / rows);
-  const pr = Math.max(2.2, Math.min(5, dx * 0.085));        // радиус колышка
+  const pr = Math.max(2.6, Math.min(5.5, dx * 0.12));        // радиус колышка
   const br = Math.max(3.2, Math.min(11, Math.min(dx * 0.3, dy * 0.32))); // радиус шарика: заведомо меньше просвета между колышками
   const cx = W / 2;
   const slotTop = y0 + (rows - 1) * dy + dy * 0.82;
@@ -86,7 +86,7 @@ function segmentPoint(ball, t) {
   let y = y0 + (y1 - y0) * t * t - Math.abs(y1 - y0) * 0.42 * 4 * t * (1 - t) * (ball.kick ? 1 : 0.2);
   // запрет перекрытия колышков: шарик скользит по окружности радиуса pr+br
   const r = ball.row;
-  for (let rr = Math.max(0, r - 1); rr <= Math.min(rows - 1, r + 1); rr++) {
+  for (let rr = Math.max(0, r - 2); rr <= Math.min(rows - 1, r + 2); rr++) {
     for (let j = 0; j <= rr; j++) {
       const [px, py] = pegXY(rr, j), dxp = x - px, dyp = y - py, d = Math.hypot(dxp, dyp);
       if (d < L.rho - 0.01 && d > 0.0001) { x = px + (dxp / d) * L.rho; y = py + (dyp / d) * L.rho; }
@@ -144,7 +144,6 @@ function frame(now) {
     let t = (now - b.t0) / b.dur;
     while (t >= 1 && !b.done) {
       b.t0 += b.dur; b.row++;
-      if (b.row >= rows + 0 && b.row > rows - 1 + 1) break;
       if (b.row > rows - 1) { land(b); break; }
       nextSegment(b); t = (now - b.t0) / b.dur;
     }
