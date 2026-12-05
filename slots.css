@@ -30,3 +30,5 @@
 .payout-table>*:nth-child(-n+5){background:#34264a;color:#e5d7ff;font-weight:700}
 .payout-table>b{font-size:17px}
 @media(max-width:360px){.payout-table{font-size:8px;gap:3px}.payout-table>*{padding:6px 1px}}
+
+.reels.spinning .reel-col.stopped{animation:none!important;filter:none!important;transform:none!important}
