@@ -67,7 +67,7 @@ async function spinOnce(){
     cell.classList.toggle("wild",id==="wild");
     cell.classList.toggle("scatter",id==="scatter");
    }
-  },45);
+  },22);
  });
  let result;
  try{
