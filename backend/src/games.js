@@ -290,7 +290,10 @@ export async function playSlots(telegramId, input) {
       grid, wins, scatterCount, awardedFreeSpins, freeSpins: Number(updated.rows[0].slots_free_spins),
       isFreeSpin, stakeCents: stake, payoutCents: payout,
       multiplier: stake > 0 ? payout / stake : 0,
-      balanceCents: Number(updated.rows[0].balance_cents)
+      balanceCents: Number(updated.rows[0].balance_cents),
+      pendingPayoutCents: bonusFinished ? 0 : pendingAfter,
+      bonusFinished,
+      creditedPayoutCents: balanceCredit
     };
   });
 }
