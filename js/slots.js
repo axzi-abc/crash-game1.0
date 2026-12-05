@@ -58,9 +58,9 @@ async function init(){
  try{const me=await accountApi("/api/me");balance=me.balanceCents;freeSpins=me.freeSpins||0;update();if(freeSpins>0)spin();}
  catch(e){$("winMessage").textContent=e.message;$("spin").disabled=true;}
 }
-async function spinOnce(){
+async function spinOnce(payoutBefore=0){
  const root=$("reels");
- // The client shows only rapidly changing decoy symbols until the server result is ready.
+ // Symbols keep moving until the server result is ready.
  const cols=[...root.children];
  const timers=cols.map(col=>{
   col.classList.remove("stopped");
@@ -78,20 +78,35 @@ async function spinOnce(){
  let result;
  try{
   result=await accountApi("/api/games/slots/spin",{method:"POST",body:JSON.stringify({stakeCents:stake})});
-  // Reveal the actual server-generated result quickly, one reel after another.
+  const targetMultiplier=(Number(payoutBefore||0)+Number(result.payoutCents||0))/Math.max(1,stake);
+  const startMultiplier=Number(payoutBefore||0)/Math.max(1,stake);
+  const revealDuration=cols.length*95;
+  const started=performance.now();
+  let frame=0;
+  const animateMultiplier=now=>{
+   const progress=Math.min(1,(now-started)/revealDuration);
+   const eased=1-Math.pow(1-progress,3);
+   $("lastWin").textContent=(startMultiplier+(targetMultiplier-startMultiplier)*eased).toFixed(2)+"x";
+   if(progress<1)frame=requestAnimationFrame(animateMultiplier);
+  };
+  frame=requestAnimationFrame(animateMultiplier);
+  // The multiplier counts up during the reveal and locks on the exact frame the last reel stops.
   for(let reel=0;reel<cols.length;reel++){
    await wait(95);
    clearInterval(timers[reel]);
    renderColumn(cols[reel],Array.from({length:3},(_,row)=>result.grid[row][reel]));
    cols[reel].classList.remove("rolling");
    cols[reel].classList.add("stopped");
+   if(reel===cols.length-1){
+    cancelAnimationFrame(frame);
+    $("lastWin").textContent=targetMultiplier.toFixed(2)+"x";
+   }
   }
  }catch(error){
   timers.forEach(clearInterval);
   cols.forEach(col=>col.classList.remove("rolling"));
   throw error;
  }
- // Short result hold: 0.7 seconds, then continue the bonus/autospin flow.
  await wait(700);
  balance=result.balanceCents;freeSpins=result.freeSpins;update();
  return result;
@@ -103,22 +118,22 @@ async function spin(){
  let totalPayout=0,totalSpins=0,awarded=0;const startedAsBonus=freeSpins>0;updateBonusLive(0,startedAsBonus);
  try{
   $("winMessage").textContent=freeSpins>0?"БОНУСНАЯ СЕРИЯ · СМОТРИТЕ НА БАРАБАНЫ":"Барабаны вращаются…";
-  let result=await spinOnce();
+  let result=await spinOnce(totalPayout);
   totalPayout+=Number(result.payoutCents||0);totalSpins++;
   awarded+=Number(result.awardedFreeSpins||0);
   const bonusActive=startedAsBonus||freeSpins>0||Number(result.awardedFreeSpins||0)>0;
   if(bonusActive){updateBonusLive(totalPayout,true);$("lastWin").textContent=(totalPayout/Math.max(1,stake)).toFixed(2)+"x";$("winMessage").classList.remove("bonus-result","big-win");$("winMessage").classList.add("has-win");$("winMessage").textContent="ВЫИГРЫШ СЕРИИ: "+fmt(totalPayout)+" ₵";}
-  else $("lastWin").textContent=(result.multiplier||0).toFixed(2)+"x";
+  else $("lastWin").textContent=(totalPayout/Math.max(1,stake)).toFixed(2)+"x";
   while(freeSpins>0){
    $("winMessage").textContent="БЕСПЛАТНОЕ ВРАЩЕНИЕ "+(totalSpins+1)+" · "+freeSpins+" ОСТАЛОСЬ";
    updateBonusLive(totalPayout,true);
    $("reels").classList.add("spinning");
    await wait(450);
-   result=await spinOnce();
+   result=await spinOnce(totalPayout);
    totalPayout+=Number(result.payoutCents||0);totalSpins++;
    awarded+=Number(result.awardedFreeSpins||0);
    updateBonusLive(totalPayout,true);
-   $("lastWin").textContent=(totalPayout/Math.max(1,stake)).toFixed(2)+"x";
+
    $("winMessage").classList.remove("bonus-result","big-win");
    $("winMessage").classList.add("has-win");
    $("winMessage").textContent="ВЫИГРЫШ СЕРИИ: "+fmt(totalPayout)+" ₵";
