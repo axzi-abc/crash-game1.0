@@ -55,3 +55,15 @@
 @keyframes chairliftFade{0%,55%{opacity:1}100%{opacity:0}}@keyframes riderFall{0%{transform:translateY(0) rotate(0)}55%{transform:translate(10px,24px) rotate(22deg)}100%{transform:translate(28px,58px) rotate(42deg)}}
 @keyframes buriedReveal{from{opacity:0}to{opacity:1}}
 @media(max-width:680px){.lift-cable{stroke-width:4}.rider-helmet{stroke-width:4}.rider-goggle{stroke-width:3}}
+
+/* CRASH alpine dusk scene */
+.arena{background:linear-gradient(160deg,#17172f,#11172a 72%);border-color:#51436e}
+.chart-wrap{background:linear-gradient(180deg,#34274f 0%,#76517d 42%,#c18a9a 59%,#38425e 60%,#17243a 100%)}
+.chart-wrap:before{content:"";position:absolute;inset:0;z-index:0;opacity:.72;background:
+ linear-gradient(145deg,transparent 0 52%,#202a45 52.2% 70%,transparent 70.2%),
+ linear-gradient(35deg,transparent 0 46%,#34405d 46.2% 67%,transparent 67.2%),
+ linear-gradient(125deg,transparent 0 61%,#1d2b45 61.2% 82%,transparent 82.2%),
+ radial-gradient(ellipse at 75% 35%,#ffd1a755,transparent 28%)}
+.chart-wrap:after{content:"";position:absolute;z-index:0;left:0;right:0;bottom:0;height:20%;background:linear-gradient(180deg,#e5e9f4aa,#aabbd7 45%,#5a6c8c);clip-path:polygon(0 42%,15% 28%,28% 50%,42% 23%,58% 47%,72% 20%,87% 45%,100% 25%,100% 100%,0 100%);opacity:.5}
+.chart{z-index:1}.ride-layer{z-index:2}.multiplier-display{z-index:3}
+.arena.is-crashed .chart-wrap{filter:saturate(.72)}
