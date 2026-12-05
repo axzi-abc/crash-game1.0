@@ -7,7 +7,7 @@
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./design-system.css?v=18"><link rel="stylesheet" href="./hub.css?v=26">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
- <link rel="stylesheet" href="./arcade-premium.css?v=30">
+ <link rel="stylesheet" href="./arcade-premium.css?v=31">
 </head>
 <body>
 <div class="hub-shell">
@@ -57,7 +57,7 @@
 </aside>
 <script>
 (()=>{const drawer=document.getElementById("sideDrawer"),back=document.getElementById("drawerBackdrop");const open=()=>{drawer.classList.add("open");back.classList.add("show");drawer.setAttribute("aria-hidden","false");document.body.classList.add("drawer-open")};const close=()=>{drawer.classList.remove("open");back.classList.remove("show");drawer.setAttribute("aria-hidden","true");document.body.classList.remove("drawer-open")};document.getElementById("menuOpen").addEventListener("click",open);document.getElementById("menuClose").addEventListener("click",close);back.addEventListener("click",close);document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});document.querySelectorAll(".drawer-links a").forEach(a=>a.addEventListener("click",close));const update=()=>{const source=document.querySelector(".account-balance strong");if(source){document.getElementById("headerBalance").textContent=source.textContent.replace("₵","").trim();document.getElementById("drawerBalance").textContent=source.textContent}};new MutationObserver(update).observe(document.querySelector(".hub-main"),{childList:true,subtree:true,characterData:true});setTimeout(update,800);})();
-if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=30",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=31",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}
 </script>
 <script type="module" src="./js/telegram.js?v=18"></script>
 </body></html>
