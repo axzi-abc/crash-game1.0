@@ -21,18 +21,19 @@ function draw(grid){
 function update(){
  $("slotsBalance").textContent=fmt(balance)+" ₵";$("stakeValue").textContent=fmt(stake)+" ₵";
  $("freeSpins").textContent=freeSpins;
- $("spin").textContent=busy?"ВРАЩЕНИЕ…":freeSpins>0?"БЕСПЛАТНЫЕ ВРАЩЕНИЯ: "+freeSpins:"КРУТИТЬ БАРАБАНЫ";
+ $("spin").textContent=busy?"АВТОМАТИЧЕСКОЕ ВРАЩЕНИЕ…":freeSpins>0?"БЕСПЛАТНЫЕ ВРАЩЕНИЯ: "+freeSpins:"КРУТИТЬ БАРАБАНЫ";
  $("spin").disabled=busy||(!freeSpins&&stake>balance);
 }
 async function init(){
- try{const me=await accountApi("/api/me");balance=me.balanceCents;freeSpins=me.freeSpins||0;update();}
+ try{const me=await accountApi("/api/me");balance=me.balanceCents;freeSpins=me.freeSpins||0;update();if(freeSpins>0)spin();}
  catch(e){$("winMessage").textContent=e.message;$("spin").disabled=true;}
 }
 async function spinOnce(){
  const result=await accountApi("/api/games/slots/spin",{method:"POST",body:JSON.stringify({stakeCents:stake})});
- await wait(850);
  draw(result.grid);
- balance=result.balanceCents;freeSpins=result.freeSpins;
+ const cols=[...$("reels").children];
+ for(let i=0;i<cols.length;i++){await wait(430);cols[i].classList.add("stopped");}
+ balance=result.balanceCents;freeSpins=result.freeSpins;update();
  $("lastWin").textContent=(result.multiplier||0).toFixed(2)+"x";
  return result;
 }
@@ -40,28 +41,24 @@ async function spin(){
  if(busy)return;
  if(!freeSpins&&stake>balance){$("winMessage").textContent="Недостаточно виртуальных монет";return;}
  busy=true;update();$("reels").classList.add("spinning");
- let totalPayout=0,totalSpins=0,initialFreeSpins=freeSpins;
+ let totalPayout=0,totalSpins=0,awarded=0;
  try{
-  $("winMessage").textContent=initialFreeSpins>0?"Запускаем бесплатные вращения…":"Барабаны вращаются…";
+  $("winMessage").textContent=freeSpins>0?"БОНУСНАЯ СЕРИЯ · СМОТРИТЕ НА БАРАБАНЫ":"Барабаны вращаются…";
   let result=await spinOnce();
   totalPayout+=Number(result.payoutCents||0);totalSpins++;
-  let awarded=Number(result.awardedFreeSpins||0);
-  // All earned free spins and scatter retriggers run automatically; every payout
-  // is already credited atomically by the server before the next spin begins.
+  awarded+=Number(result.awardedFreeSpins||0);
   while(freeSpins>0){
-   $("winMessage").textContent="БОНУС · вращение "+(totalSpins+1)+" · накоплено "+fmt(totalPayout)+" ₵";
-   update();
-   await wait(650);
+   $("winMessage").textContent="БЕСПЛАТНОЕ ВРАЩЕНИЕ "+(totalSpins+1)+" · "+freeSpins+" ОСТАЛОСЬ";
+   $("reels").classList.add("spinning");
+   await wait(450);
    result=await spinOnce();
    totalPayout+=Number(result.payoutCents||0);totalSpins++;
    awarded+=Number(result.awardedFreeSpins||0);
   }
-  const lines=result.wins?.length?result.wins.map(w=>w.line).join(", "):"";
-  let message=totalPayout>0?"ОБЩИЙ ВЫИГРЫШ "+fmt(totalPayout)+" ₵":"Бонусная серия завершена без выигрыша";
-  if(lines)message+=" · линии "+lines;
-  if(totalSpins>1)message+=" · вращений: "+totalSpins;
-  if(awarded>0)message+=" · бонусных вращений получено: "+awarded;
-  $("winMessage").textContent=message;
+  $("reels").classList.remove("spinning");
+  $("winMessage").textContent=totalPayout>0?"ОБЩИЙ ВЫИГРЫШ СЕРИИ: "+fmt(totalPayout)+" ₵":"Бонусная серия завершена без выигрыша";
+  if(totalSpins>1)$("winMessage").textContent+=" · вращений: "+totalSpins;
+  if(awarded>0)$("winMessage").textContent+=" · бонусных вращений: "+awarded;
   $("winMessage").classList.toggle("has-win",totalPayout>0);
   $("winMessage").classList.toggle("big-win",totalPayout>0);
  }catch(e){$("winMessage").textContent=e.message;}
