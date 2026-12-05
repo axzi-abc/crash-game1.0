@@ -29,3 +29,11 @@
 .roulette-rules{color:#8e88a5;font-size:9px;line-height:1.7;margin-top:15px}
 @media(max-width:760px){.roulette-layout{grid-template-columns:1fr;gap:12px}.roulette-stage{min-height:0;padding:43px 10px 20px}.wheel-scene{width:min(340px,80vw)}.roulette-panel{width:100%;padding:17px}.roulette-result{font-size:15px}}
 @media(max-width:360px){.wheel-scene{width:76vw}.wheel-numbers span{font-size:9px}.roulette-stage{padding-top:38px}}
+
+/* Violet game skin — no green action controls */
+.roulette-stage,.roulette-panel{background:linear-gradient(145deg,#211936,#100e1d);border-color:#4c3b6d}
+.roulette-stage:before{background:radial-gradient(ellipse at 50% 45%,#8c63d633,transparent 58%)}
+.roulette-choices .green-choice{background:linear-gradient(145deg,#392653,#21182f);border-color:#8c6ac1;color:#e5d6ff}
+.roulette-choices button.selected{outline-color:#c7adff;box-shadow:0 0 18px #9b7be844}
+.roulette-panel .roll-button{background:linear-gradient(110deg,#7252b6,#a889e8);color:#fff;border:1px solid #c2a8ff55;box-shadow:0 8px 26px #8e6bd744}
+.roulette-panel .roll-button:hover:not(:disabled){background:linear-gradient(110deg,#8463cb,#b99aff)}
