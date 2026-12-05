@@ -4,6 +4,17 @@ const symbols={corgi:"🐶",husky:"🐕",golden:"🦮",shiba:"🐕",bulldog:"�
 let stake=1000,balance=0,freeSpins=0,busy=false;
 const fmt=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const money=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
+function showBonusWin(totalPayout,totalSpins){
+ const box=$("winMessage");box.replaceChildren();box.classList.add("bonus-result");
+ const label=document.createElement("span");label.className="bonus-result-label";label.textContent="БОНУСНАЯ СЕРИЯ ЗАВЕРШЕНА";
+ const amount=document.createElement("strong");amount.className="bonus-result-amount";amount.textContent="0,00 ₵";
+ const detail=document.createElement("small");detail.className="bonus-result-detail";detail.textContent=`ИТОГО ЗА ${totalSpins} ВРАЩЕНИЙ`;
+ box.append(label,amount,detail);
+ const target=Number(totalPayout||0),duration=2400,start=performance.now();
+ const tick=now=>{const p=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-p,4);amount.textContent=money(Math.round(target*ease))+" ₵";if(p<1)requestAnimationFrame(tick);else{amount.textContent=money(target)+" ₵";box.classList.add("bonus-result-complete");}};
+ if(target>0)requestAnimationFrame(tick);else{amount.textContent="0,00 ₵";box.classList.add("bonus-result-complete");}
+}
 function draw(grid){
  const root=$("reels");root.replaceChildren();
  for(let reel=0;reel<5;reel++){
@@ -32,7 +43,9 @@ async function spinOnce(){
  const result=await accountApi("/api/games/slots/spin",{method:"POST",body:JSON.stringify({stakeCents:stake})});
  draw(result.grid);
  const cols=[...$("reels").children];
- for(let i=0;i<cols.length;i++){await wait(430);cols[i].classList.add("stopped");}
+ for(let i=0;i<cols.length;i++){await wait(620);cols[i].classList.add("stopped");}
+ // Keep the complete result visible before the next automatic spin.
+ await wait(1250);
  balance=result.balanceCents;freeSpins=result.freeSpins;update();
  $("lastWin").textContent=(result.multiplier||0).toFixed(2)+"x";
  return result;
@@ -56,11 +69,14 @@ async function spin(){
    awarded+=Number(result.awardedFreeSpins||0);
   }
   $("reels").classList.remove("spinning");
-  $("winMessage").textContent=totalPayout>0?"ОБЩИЙ ВЫИГРЫШ СЕРИИ: "+fmt(totalPayout)+" ₵":"Бонусная серия завершена без выигрыша";
-  if(totalSpins>1)$("winMessage").textContent+=" · вращений: "+totalSpins;
-  if(awarded>0)$("winMessage").textContent+=" · бонусных вращений: "+awarded;
-  $("winMessage").classList.toggle("has-win",totalPayout>0);
-  $("winMessage").classList.toggle("big-win",totalPayout>0);
+  if(totalSpins>1){
+   if(totalPayout>0)showBonusWin(totalPayout,totalSpins);
+   else{$("winMessage").textContent="Бонусная серия завершена без выигрыша";$ ("winMessage").classList.remove("bonus-result");}
+  }else{
+   $("winMessage").textContent=totalPayout>0?"ВЫИГРЫШ: "+fmt(totalPayout)+" ₵":"Попробуйте ещё раз";
+   $("winMessage").classList.toggle("has-win",totalPayout>0);
+   $("winMessage").classList.toggle("big-win",totalPayout>0);
+  }
  }catch(e){$("winMessage").textContent=e.message;}
  finally{$("reels").classList.remove("spinning");busy=false;update();}
 }
