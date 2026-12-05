@@ -84,3 +84,5 @@
 .arena.is-crashed .multiplier-display span{color:#ffd0fa}
 .arena.is-crashed .scene-vignette{background:linear-gradient(90deg,rgba(9,5,24,.04),rgba(9,5,24,.16)),linear-gradient(0deg,rgba(8,6,24,.4),transparent 35%);}
 @media(max-width:680px){.chart-wrap{height:clamp(310px,88vw,430px);min-height:310px}.multiplier-display{top:22px;right:18px;font-size:clamp(46px,13vw,66px)}}
+
+.crash-scene-image.asset-missing{display:none!important}.chart-wrap{background:radial-gradient(ellipse at 30% 25%,#8d4eaa 0%,transparent 42%),linear-gradient(155deg,#21153b 0%,#6b3e78 45%,#202e4c 72%,#10182d 100%);}
