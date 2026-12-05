@@ -1,4 +1,4 @@
-const CACHE="arcade-offline-v11";
+const CACHE="arcade-offline-v12";
 const CORE=["./","./index.html","./crash.html","./dice.html","./roulette.html","./plinko.html","./roulette.css","./plinko.css","./js/roulette.js","./js/plinko.js","./hub.css","./design-system.css","./dice.css","./styles.css","./manifest.webmanifest","./js/app.js","./js/engine.js","./js/math.js","./js/ui.js","./js/dice.js","./js/telegram.js","./js/game-account.js","./assets/icon.svg"];
 self.addEventListener("install",event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(CORE);await self.skipWaiting();})()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim();})()));
