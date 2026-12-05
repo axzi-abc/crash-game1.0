@@ -1,4 +1,4 @@
-const CACHE="arcade-offline-v41";
+const CACHE="arcade-offline-v42";
 const CORE=["./","./index.html","./crash.html","./dice.html","./roulette.html","./plinko.html","./account.html","./account.css","./js/account.js","./admin.html","./admin.css","./js/admin.js","./slots.html","./slots.css","./js/slots.js","./roulette.css","./plinko.css","./js/roulette.js","./js/plinko.js","./hub.css","./design-system.css","./arcade-premium.css","./crash-premium.css","./dice.css","./styles.css","./manifest.webmanifest","./js/app.js","./js/engine.js","./js/math.js","./js/ui.js","./js/dice.js","./js/telegram.js","./js/game-account.js","./assets/icon.svg","./assets/crash-snowboarder-active.webp","./assets/crash-snowboarder-fallen.webp"];
 self.addEventListener("install",event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(CORE);await self.skipWaiting();})()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim();})()));
