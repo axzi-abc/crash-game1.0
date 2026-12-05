@@ -59,3 +59,9 @@
 .reel-col.rolling i{transition:none!important}
 @keyframes dogReelRoll{0%{transform:translateY(-16px)}50%{transform:translateY(16px)}100%{transform:translateY(-16px)}}
 .reel-col.stopped{animation:none!important;filter:none!important;transform:none!important}
+
+/* Persistent bonus-series total, visible beside the multiplier while free spins run. */
+.bonus-live{display:flex;flex-direction:column;align-items:center;gap:4px;margin:9px auto 0;padding:8px 12px;width:fit-content;max-width:100%;border:1px solid #c9a5ff66;border-radius:10px;background:linear-gradient(135deg,#38264e,#1b1429);box-shadow:0 0 18px #a77bdb22}
+.bonus-live[hidden]{display:none}
+.bonus-live span{font:800 8px ui-monospace,monospace;letter-spacing:1.2px;color:#cbb6ed}
+.bonus-live strong{font:900 19px ui-monospace,monospace;color:#ffe7a9;text-shadow:0 0 12px #d4a9ff66}
