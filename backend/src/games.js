@@ -247,7 +247,8 @@ export async function playSlots(telegramId, input) {
     if (!isFreeSpin && stake % SLOT_LINES.length !== 0) fail(400, "Ставка должна делиться на 5 линий без остатка.");
     if (!isFreeSpin && stake > Number(user.balance_cents)) fail(409, "Недостаточно виртуальных монет.");
     const grid = Array.from({ length: 3 }, () => Array.from({ length: 5 }, weightedSlotSymbol));
-    const perLine = isFreeSpin ? 0 : stake / SLOT_LINES.length;
+    const freeSpinStake = Number(user.slots_free_spin_bet_cents || 1000);
+    const perLine = (isFreeSpin ? freeSpinStake : stake) / SLOT_LINES.length;
     const wins = [];
     let payout = 0;
     for (let lineIndex = 0; lineIndex < SLOT_LINES.length; lineIndex++) {
@@ -272,8 +273,8 @@ export async function playSlots(telegramId, input) {
     const awardedFreeSpins = scatterCount >= 3 ? 10 : 0;
     const freeAfter = Math.min(50, Math.max(0, freeBefore - (isFreeSpin ? 1 : 0)) + awardedFreeSpins);
     const updated = await client.query(
-      "UPDATE users SET balance_cents = balance_cents - $2 + $3, slots_free_spins = $4 WHERE telegram_id = $1 RETURNING balance_cents, slots_free_spins",
-      [String(telegramId), stake, payout, freeAfter]
+      "UPDATE users SET balance_cents = balance_cents - $2 + $3, slots_free_spins = $4, slots_free_spin_bet_cents = $5 WHERE telegram_id = $1 RETURNING balance_cents, slots_free_spins",
+      [String(telegramId), stake, payout, freeAfter, awardedFreeSpins > 0 ? (isFreeSpin ? freeSpinStake : stake) : (freeAfter > 0 ? freeSpinStake : 1000)]
     );
     await client.query(
       "INSERT INTO game_history (telegram_id, game, stake_cents, payout_cents, multiplier, outcome) VALUES ($1, 'slots', $2, $3, $4, $5)",
