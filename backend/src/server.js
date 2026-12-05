@@ -4,7 +4,7 @@ import helmet from "helmet";
 import { pool, initializeDatabase } from "./db.js";
 import { verifyTelegramInitData } from "./telegram-auth.js";
 import { startBot, stopBot } from "./bot.js";
-import { playDice, placeCrashBet, getCrashState, cashOutCrash, playRoulette, playPlinko } from "./games.js";
+import { playDice, placeCrashBet, getCrashState, cashOutCrash, playRoulette, playPlinko, playSlots } from "./games.js";
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
@@ -76,7 +76,7 @@ async function ensureUser(user) {
        username = EXCLUDED.username,
        first_name = EXCLUDED.first_name,
        last_seen_at = NOW()
-     RETURNING telegram_id, username, first_name, balance_cents, created_at`,
+     RETURNING telegram_id, username, first_name, balance_cents, cash_balance_cents, slots_free_spins, created_at`,
     [String(user.id), user.username || null, user.first_name || ""]
   );
   return result.rows[0];
@@ -87,7 +87,7 @@ app.get("/health", (_req, res) => res.json({ ok: true, service: "arcade-api" }))
 app.post("/api/auth/telegram", telegramUser, async (req, res, next) => {
   try {
     const user = await ensureUser(req.telegramUser);
-    res.json({ user: { id: String(user.telegram_id), username: user.username, firstName: user.first_name, balanceCents: Number(user.balance_cents) } });
+    res.json({ user: { id: String(user.telegram_id), username: user.username, firstName: user.first_name, balanceCents: Number(user.balance_cents), cashBalanceCents: Number(user.cash_balance_cents), freeSpins: Number(user.slots_free_spins || 0), isAdmin: String(req.telegramUser.id) === String(process.env.ADMIN_TELEGRAM_ID) } });
   } catch (error) { next(error); }
 });
 
@@ -128,6 +128,7 @@ app.post("/api/games/crash/cashout", telegramUser, async (req, res, next) => {
 
 app.post("/api/games/roulette/play", telegramUser, async (req,res,next) => { try { res.json(await playRoulette(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
 app.post("/api/games/plinko/play", telegramUser, async (req,res,next) => { try { res.json(await playPlinko(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
+app.post("/api/games/slots/spin", telegramUser, async (req,res,next) => { try { res.json(await playSlots(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
 
 app.get("/api/history", telegramUser, async (req, res, next) => {
   try {
@@ -160,16 +161,80 @@ app.get("/api/leaderboard", async (_req, res, next) => {
   } catch (error) { next(error); }
 });
 
-app.get("/api/admin/overview", telegramUser, async (req, res, next) => {
+
+function requireAdmin(req, res, next) {
   if (!process.env.ADMIN_TELEGRAM_ID || String(req.telegramUser.id) !== String(process.env.ADMIN_TELEGRAM_ID)) {
     return res.status(403).json({ error: "Admin access required" });
   }
+  next();
+}
+app.get("/api/admin/overview", telegramUser, requireAdmin, async (_req, res, next) => {
   try {
-    const [users, games] = await Promise.all([
+    const [users, games, ledger] = await Promise.all([
       pool.query("SELECT COUNT(*)::int AS total FROM users"),
-      pool.query("SELECT COUNT(*)::int AS total FROM game_history")
+      pool.query("SELECT COUNT(*)::int AS total FROM game_history"),
+      pool.query("SELECT COUNT(*)::int AS total FROM balance_ledger")
     ]);
-    res.json({ users: users.rows[0].total, games: games.rows[0].total });
+    res.json({ users: users.rows[0].total, games: games.rows[0].total, ledgerEntries: ledger.rows[0].total });
+  } catch (error) { next(error); }
+});
+app.get("/api/admin/users", telegramUser, requireAdmin, async (req, res, next) => {
+  try {
+    const query = String(req.query.q || "").trim().slice(0, 80);
+    const result = await pool.query(
+      `SELECT telegram_id, username, first_name, balance_cents, cash_balance_cents, slots_free_spins, created_at, last_seen_at
+       FROM users
+       WHERE ($1 = '' OR telegram_id::text = $1 OR COALESCE(username,'') ILIKE '%' || $1 || '%' OR first_name ILIKE '%' || $1 || '%')
+       ORDER BY last_seen_at DESC LIMIT 50`,
+      [query]
+    );
+    res.json({ items: result.rows.map(row => ({
+      telegramId: String(row.telegram_id), username: row.username, firstName: row.first_name,
+      virtualBalanceCents: Number(row.balance_cents), cashBalanceCents: Number(row.cash_balance_cents),
+      freeSpins: Number(row.slots_free_spins || 0), createdAt: row.created_at, lastSeenAt: row.last_seen_at
+    })) });
+  } catch (error) { next(error); }
+});
+app.post("/api/admin/balances/adjust", telegramUser, requireAdmin, async (req, res, next) => {
+  const telegramId = String(req.body?.telegramId || "").trim();
+  const wallet = String(req.body?.wallet || "");
+  const amountCents = Number(req.body?.amountCents);
+  const reason = String(req.body?.reason || "").trim().slice(0, 240);
+  if (!/^\\d{5,20}$/.test(telegramId) || !["virtual","cash"].includes(wallet) ||
+      !Number.isSafeInteger(amountCents) || amountCents === 0 || Math.abs(amountCents) > 1000000000 ||
+      !reason) return res.status(400).json({ error: "Проверьте ID, тип баланса, сумму и причину операции." });
+  const column = wallet === "virtual" ? "balance_cents" : "cash_balance_cents";
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const locked = await client.query(`SELECT ${column} FROM users WHERE telegram_id = $1 FOR UPDATE`, [telegramId]);
+    if (!locked.rowCount) { const error = new Error("Пользователь не найден."); error.status = 404; throw error; }
+    const before = Number(locked.rows[0][column]);
+    const after = before + amountCents;
+    if (!Number.isSafeInteger(after) || after < 0) { const error = new Error("Недостаточно средств для списания."); error.status = 409; throw error; }
+    const updated = await client.query(`UPDATE users SET ${column} = $2 WHERE telegram_id = $1 RETURNING ${column}`, [telegramId, after]);
+    await client.query(
+      "INSERT INTO balance_ledger (telegram_id, admin_telegram_id, wallet, amount_cents, balance_after_cents, reason) VALUES ($1,$2,$3,$4,$5,$6)",
+      [telegramId, String(req.telegramUser.id), wallet, amountCents, after, reason]
+    );
+    await client.query("COMMIT");
+    res.json({ ok: true, telegramId, wallet, balanceCents: Number(updated.rows[0][column]), amountCents });
+  } catch (error) {
+    await client.query("ROLLBACK").catch(() => {});
+    next(error);
+  } finally { client.release(); }
+});
+app.get("/api/admin/ledger", telegramUser, requireAdmin, async (req, res, next) => {
+  try {
+    const result = await pool.query(
+      `SELECT id, telegram_id, wallet, amount_cents, balance_after_cents, reason, created_at
+       FROM balance_ledger ORDER BY created_at DESC LIMIT 100`
+    );
+    res.json({ items: result.rows.map(row => ({
+      id: row.id, telegramId: String(row.telegram_id), wallet: row.wallet,
+      amountCents: Number(row.amount_cents), balanceAfterCents: Number(row.balance_after_cents),
+      reason: row.reason, createdAt: row.created_at
+    })) });
   } catch (error) { next(error); }
 });
 
