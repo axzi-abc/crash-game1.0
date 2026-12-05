@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id);
 const symbols={corgi:"🐶",husky:"🐕",golden:"🦮",shiba:"🐕",bulldog:"🐩",wild:"👑",scatter:"🎁"};
 let stake=1000,balance=0,freeSpins=0,busy=false;
 const fmt=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 function draw(grid){
  const root=$("reels");root.replaceChildren();
  for(let reel=0;reel<5;reel++){
@@ -20,33 +21,49 @@ function draw(grid){
 function update(){
  $("slotsBalance").textContent=fmt(balance)+" ₵";$("stakeValue").textContent=fmt(stake)+" ₵";
  $("freeSpins").textContent=freeSpins;
- $("spin").textContent=busy?"ВРАЩЕНИЕ…":freeSpins>0?"БЕСПЛАТНОЕ ВРАЩЕНИЕ":"КРУТИТЬ БАРАБАНЫ";
+ $("spin").textContent=busy?"ВРАЩЕНИЕ…":freeSpins>0?"БЕСПЛАТНЫЕ ВРАЩЕНИЯ: "+freeSpins:"КРУТИТЬ БАРАБАНЫ";
  $("spin").disabled=busy||(!freeSpins&&stake>balance);
 }
 async function init(){
  try{const me=await accountApi("/api/me");balance=me.balanceCents;freeSpins=me.freeSpins||0;update();}
  catch(e){$("winMessage").textContent=e.message;$("spin").disabled=true;}
 }
+async function spinOnce(){
+ const result=await accountApi("/api/games/slots/spin",{method:"POST",body:JSON.stringify({stakeCents:stake})});
+ await wait(850);
+ draw(result.grid);
+ balance=result.balanceCents;freeSpins=result.freeSpins;
+ $("lastWin").textContent=(result.multiplier||0).toFixed(2)+"x";
+ return result;
+}
 async function spin(){
  if(busy)return;
  if(!freeSpins&&stake>balance){$("winMessage").textContent="Недостаточно виртуальных монет";return;}
- busy=true;update();$("winMessage").textContent="Барабаны вращаются…";$("reels").classList.add("spinning");
+ busy=true;update();$("reels").classList.add("spinning");
+ let totalPayout=0,totalSpins=0,initialFreeSpins=freeSpins;
  try{
-  const result=await accountApi("/api/games/slots/spin",{method:"POST",body:JSON.stringify({stakeCents:stake})});
-  await new Promise(resolve=>setTimeout(resolve,1050));draw(result.grid);
-  balance=result.balanceCents;freeSpins=result.freeSpins;
-  $("lastWin").textContent=(result.multiplier||0).toFixed(2)+"x";
-  const lines=result.wins.length?result.wins.map(w=>w.line).join(", "):"";
-  let message=result.payoutCents>=result.stakeCents && result.payoutCents>0
-   ?"ВЫИГРЫШ "+fmt(result.payoutCents)+" ₵ · линии "+lines
-   :result.payoutCents>0
-    ?"Частичный возврат "+fmt(result.payoutCents)+" ₵ · линии "+lines
-    :"Комбинация не сыграла";
-  if(result.awardedFreeSpins)message+=" · +"+result.awardedFreeSpins+" FREE SPINS";
-  if(result.isFreeSpin)message="Бесплатное вращение · "+message;
+  $("winMessage").textContent=initialFreeSpins>0?"Запускаем бесплатные вращения…":"Барабаны вращаются…";
+  let result=await spinOnce();
+  totalPayout+=Number(result.payoutCents||0);totalSpins++;
+  let awarded=Number(result.awardedFreeSpins||0);
+  // All earned free spins and scatter retriggers run automatically; every payout
+  // is already credited atomically by the server before the next spin begins.
+  while(freeSpins>0){
+   $("winMessage").textContent="БОНУС · вращение "+(totalSpins+1)+" · накоплено "+fmt(totalPayout)+" ₵";
+   update();
+   await wait(650);
+   result=await spinOnce();
+   totalPayout+=Number(result.payoutCents||0);totalSpins++;
+   awarded+=Number(result.awardedFreeSpins||0);
+  }
+  const lines=result.wins?.length?result.wins.map(w=>w.line).join(", "):"";
+  let message=totalPayout>0?"ОБЩИЙ ВЫИГРЫШ "+fmt(totalPayout)+" ₵":"Бонусная серия завершена без выигрыша";
+  if(lines)message+=" · линии "+lines;
+  if(totalSpins>1)message+=" · вращений: "+totalSpins;
+  if(awarded>0)message+=" · бонусных вращений получено: "+awarded;
   $("winMessage").textContent=message;
-  $("winMessage").classList.toggle("has-win",result.payoutCents>0);
-  $("winMessage").classList.toggle("big-win",result.payoutCents>=result.stakeCents && result.payoutCents>0);
+  $("winMessage").classList.toggle("has-win",totalPayout>0);
+  $("winMessage").classList.toggle("big-win",totalPayout>0);
  }catch(e){$("winMessage").textContent=e.message;}
  finally{$("reels").classList.remove("spinning");busy=false;update();}
 }
