@@ -2,51 +2,13 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090d18"><meta name="description" content="Crash — игра с виртуальными монетами.">
-<title>CRASH — поймай множитель</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=12"><link rel="stylesheet" href="./design-system.css?v=12">
+<title>CRASH — поймай множитель</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=13"><link rel="stylesheet" href="./design-system.css?v=13">
 </head><body><div class="app-shell">
 <header class="topbar"><a class="brand" href="./"><span class="brand-icon">↗</span><span>ARCADE<span class="brand-dot">.</span></span></a><div class="top-actions"><a class="back-link" href="./">← ВСЕ ИГРЫ</a><span class="demo-tag"><i></i> DEMO MODE</span><button class="sound-btn" id="soundToggle" aria-label="Звук">♫</button></div></header>
 <main><section class="game-layout"><div class="game-column">
 <div class="balance-row"><div><span class="muted-label">ВАШ БАЛАНС</span><strong class="balance-value" id="balance">1 000.00 <small>₵</small></strong></div><button class="reset-link" id="resetBalance">↻ Обновить</button></div>
 <section class="arena" aria-live="polite"><div class="arena-top"><span class="round-id" id="roundId">РАУНД #001</span><span class="status-pill" id="statusPill"><i></i> ПОДГОТОВКА</span></div>
-<div class="chart-wrap"><svg class="chart" viewBox="0 0 760 330" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rideGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c8"/><stop offset=".48" stop-color="#c8a96e"/><stop offset="1" stop-color="#76552d"/></linearGradient><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#35e6a1" stop-opacity=".24"/><stop offset="1" stop-color="#35e6a1" stop-opacity="0"/></linearGradient><linearGradient id="line" x1="0" x2="1"><stop stop-color="#32d99a"/><stop offset="1" stop-color="#b5ffe0"/></linearGradient></defs><path class="grid-lines" d="M0 65H760M0 130H760M0 195H760M0 260H760M152 0V330M304 0V330M456 0V330M608 0V330"/><path id="chartArea" class="chart-area" d="M0 300 L760 300 L760 330 L0 330Z"/><path id="chartPath" class="chart-path" d="M0 300 L760 300"/><circle id="chartDot" cx="0" cy="300" r="5"/></svg><svg class="ride-layer" viewBox="0 0 760 330" preserveAspectRatio="none" aria-hidden="true">
-<defs>
- <linearGradient id="liftMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8e6bf"/><stop offset=".45" stop-color="#b58a54"/><stop offset="1" stop-color="#49344c"/></linearGradient>
- <linearGradient id="jacket" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0fa"/><stop offset=".5" stop-color="#c5a4ec"/><stop offset="1" stop-color="#7254b4"/></linearGradient>
- <linearGradient id="pants" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4c416e"/><stop offset="1" stop-color="#171a32"/></linearGradient>
- <linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffdf9a"/><stop offset=".5" stop-color="#a66cd2"/><stop offset="1" stop-color="#39285e"/></linearGradient>
-</defs>
-
-<g id="rideVehicle" transform="translate(80 300)"><g class="ride-occupant"><path class="lift-cable" d="M-120 -108Q-4 -135 120 -108"/>
- <ellipse class="ride-shadow" cx="4" cy="24" rx="66" ry="12"/>
- <path class="lift-hanger" d="M-4 -105V-52M-4 -105h28v13"/>
- <path class="lift-chair-back" d="M-45 -63Q-45 -79 -29 -79H35Q49 -79 49 -63V-22H-45Z"/>
- <path class="lift-chair-seat" d="M-51 -25Q-51 -32 -43 -32H48Q57 -32 57 -24V-15H-51Z"/>
- <path class="lift-chair-leg" d="M-39 -15L-47 8M44 -15L53 8"/><path class="lift-chair-bar" d="M-57 8H64"/>
- <path class="lift-chair-cushion" d="M-42 -71H38V-34H-42Z"/>
- <path class="rider-hair-back" d="M-22 -105Q-42 -126 -26 -146Q-9 -162 14 -148Q29 -137 17 -113L-2 -98Z"/>
- <path class="rider-face" d="M-19 -128Q-17 -151 5 -151Q26 -148 24 -125L16 -108Q4 -97 -10 -109Z"/>
- <path class="rider-hair" d="M-23 -130Q-29 -153 -7 -163Q17 -168 27 -145L20 -132Q7 -144 -7 -137L-18 -119Z"/>
- <path class="rider-helmet" d="M-27 -140Q-22 -169 7 -170Q36 -166 35 -140L26 -132Q5 -149 -20 -132Z"/>
- <path class="rider-goggle" d="M-21 -140Q2 -150 28 -138L24 -128Q2 -133 -18 -128Z"/><path class="rider-goggle-glass" d="M-14 -138L19 -137L16 -131L-12 -132Z"/>
- <path class="rider-neck" d="M-6 -109L-4 -96L12 -94L12 -111Z"/>
- <path class="rider-jacket" d="M-20 -105Q-4 -119 16 -105L36 -78L19 -47L-34 -50L-42 -79Z"/>
- <path class="rider-jacket-seam" d="M-9 -103L2 -77L17 -102M-28 -77L-14 -57L17 -57"/>
- <path class="rider-arm" d="M-25 -99L-48 -72L-32 -61L-8 -86M24 -98L45 -75L32 -61L10 -82"/>
- <circle class="rider-glove" cx="-31" cy="-59" r="8"/><circle class="rider-glove" cx="31" cy="-59" r="8"/>
- <path class="rider-pants" d="M-30 -53Q-5 -43 21 -51L30 -20L8 -8L-11 -24L-28 -8L-48 -18Z"/>
- <path class="rider-leg" d="M-14 -24L-37 0L-25 9L-1 -8L9 -21M10 -20L28 1L43 -4L29 -30"/>
- <path class="rider-boot" d="M-39 -2L-25 2L-20 15L-48 17Q-55 10 -39 -2M34 -3L47 -8L61 1L55 15L28 12Z"/>
- <path class="rider-board" d="M-65 17Q-73 7 -60 3L60 -12Q76 -13 76 -2Q75 8 62 12L-53 28Q-62 29 -65 17Z"/>
- <path class="board-edge" d="M-60 17L65 -5M-24 13L-16 5M15 7L24 -1"/><path class="board-art" d="M-13 13L-2 0L8 10L18 -2L29 6"/>
- <path class="ride-spark" d="M-71 5l-15 -8m18 19l-15 5M67 -13l13 -9"/>
-</g></g>
-<g id="buriedRider" class="buried-rider">
- <ellipse class="snow-mound" cx="620" cy="294" rx="95" ry="37"/>
- <path class="buried-pants" d="M600 277Q590 253 604 242L620 237L636 246Q644 260 633 281Z"/>
- <path class="buried-leg" d="M606 253Q580 230 568 207L581 197Q607 218 626 246Z"/><path class="buried-leg" d="M630 251Q650 226 660 202L674 210Q667 240 644 266Z"/>
- <path class="buried-boot" d="M565 204L574 192L588 198L584 214L574 220Z M658 205L668 194L681 201L677 218L663 220Z"/>
- <path class="buried-snow-splash" d="M552 283q-20 -16 -37 -5m147 3q28 -20 47 -8m-99 -31q-15 -14 -29 -11"/>
-</g></svg><div class="multiplier-display" id="multiplier">1.00<span>x</span></div><div class="arena-message" id="arenaMessage">СЛЕДУЮЩИЙ РАУНД СКОРО</div></div>
+<div class="chart-wrap"><img id="riderActiveImage" class="crash-scene-image is-visible" src="./assets/crash-snowboarder-active.webp" alt="Сноубордистка на кресельном подъёмнике" fetchpriority="high"><img id="riderCrashImage" class="crash-scene-image" src="./assets/crash-snowboarder-fallen.webp" alt="Сноубордистка после падения в снег" loading="eager"><div class="scene-vignette" aria-hidden="true"></div><div class="multiplier-display" id="multiplier">1.00<span>x</span></div><div class="arena-message" id="arenaMessage">СЛЕДУЮЩИЙ РАУНД СКОРО</div></div>
 <div class="countdown-wrap"><div class="countdown-meta"><span id="countdownText">Новый раунд через 7.0 сек</span><span id="countdownValue">7.0</span></div><div class="countdown-track"><div id="countdownBar"></div></div></div></section>
 <section class="history-panel"><div class="panel-heading"><span>ПОСЛЕДНИЕ РАУНДЫ</span><span class="history-note">История множителей</span></div><div class="history-list" id="history"><span class="history-empty">Пока нет завершённых раундов</span></div></section>
 </div><aside class="bet-panel"><div class="panel-title"><span>ВАША СТАВКА</span><span class="virtual-label">ВИРТУАЛЬНЫЕ ₵</span></div>
@@ -56,4 +18,4 @@
 <div class="cashout-box"><span>МОЖНО ЗАБРАТЬ СЕЙЧАС</span><strong id="cashoutAmount">—</strong><small id="cashoutHint">Сделайте ставку до начала раунда</small></div>
 <div class="rules-note"><span class="info-icon">i</span><p>Раунд заканчивается на случайном множителе. Заберите выплату до краша — иначе ставка сгорает. Игра использует только виртуальные монеты.</p></div></aside></section></main>
 <footer><span>CRASH <b>·</b> виртуальная игра</span><span>House edge: 3% <b>·</b> результат каждого раунда случаен</span></footer>
-</div><script src="https://telegram.org/js/telegram-web-app.js"></script><script type="module" src="./js/app.js?v=12"></script></body></html>
+</div><script src="https://telegram.org/js/telegram-web-app.js"></script><script type="module" src="./js/app.js?v=13"></script></body></html>
