@@ -43,3 +43,11 @@
 .roulette-choices .green-choice{background:linear-gradient(145deg,#392653,#21182f);border-color:#8c6ac1;color:#e5d6ff}
 .roulette-choices button.selected{outline-color:#c7adff;box-shadow:0 0 18px #9b7be844}
 .roulette-panel .roll-button{background:linear-gradient(110deg,#7252b6,#a889e8);color:#fff;border:1px solid #c2a8ff55;box-shadow:0 8px 26px #8e6bd744}
+.roulette-auto-control{margin-top:15px;padding:12px;border:1px solid #574273;border-radius:12px;background:linear-gradient(145deg,#241a37,#151020)}
+.roulette-auto-head{display:flex;justify-content:space-between;align-items:center;color:#bba9d5;font:9px var(--mono);letter-spacing:1px}
+.roulette-auto-head strong{color:#e2d2ff;font-size:11px;letter-spacing:0}
+.roulette-auto-head strong b{font-size:15px;color:#ffe1a3}
+.roulette-auto-control input[type=range]{width:100%;margin:13px 0 8px;accent-color:#b995ed;cursor:pointer}
+.roulette-auto-button{width:100%;height:40px;border:1px solid #8b6db5;border-radius:10px;background:linear-gradient(110deg,#35244e,#241a38);color:#e4d4ff;font-size:11px;font-weight:800;letter-spacing:1px}
+.roulette-auto-button.active{border-color:#e4c17c;background:linear-gradient(110deg,#72522c,#49321f);color:#ffe8b7;box-shadow:0 0 18px #e0b96a33}
+.roulette-auto-button:disabled{opacity:.45}
