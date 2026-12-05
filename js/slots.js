@@ -5,13 +5,25 @@ let stake=1000,balance=0,freeSpins=0,busy=false,autoRunning=false,autoRemaining=
 const fmt=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const money=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
+const symbolIds=Object.keys(symbols);
+function randomSymbol(){return symbolIds[Math.floor(Math.random()*symbolIds.length)];}
+function renderColumn(col,grid,reel){
+ col.replaceChildren();
+ for(let row=0;row<3;row++){
+  const id=grid[row][reel],cell=document.createElement("i");
+  cell.textContent=symbols[id]||"🐾";
+  if(id==="wild")cell.classList.add("wild");
+  if(id==="scatter")cell.classList.add("scatter");
+  col.append(cell);
+ }
+}
 function showBonusWin(totalPayout,totalSpins){
  const box=$("winMessage");box.replaceChildren();box.classList.add("bonus-result");
  const label=document.createElement("span");label.className="bonus-result-label";label.textContent="БОНУСНАЯ СЕРИЯ ЗАВЕРШЕНА";
  const amount=document.createElement("strong");amount.className="bonus-result-amount";amount.textContent="0,00 ₵";
  const detail=document.createElement("small");detail.className="bonus-result-detail";detail.textContent=`ИТОГО ЗА ${totalSpins} ВРАЩЕНИЙ`;
  box.append(label,amount,detail);
- const target=Number(totalPayout||0),duration=3800,start=performance.now();
+ const target=Number(totalPayout||0),duration=1500,start=performance.now();
  const tick=now=>{const p=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-p,4);amount.textContent=money(Math.round(target*ease))+" ₵";if(p<1)requestAnimationFrame(tick);else{amount.textContent=money(target)+" ₵";box.classList.add("bonus-result-complete");}};
  if(target>0)requestAnimationFrame(tick);else{amount.textContent="0,00 ₵";box.classList.add("bonus-result-complete");}
 }
@@ -42,11 +54,30 @@ async function init(){
  catch(e){$("winMessage").textContent=e.message;$("spin").disabled=true;}
 }
 async function spinOnce(){
- const result=await accountApi("/api/games/slots/spin",{method:"POST",body:JSON.stringify({stakeCents:stake})});
- draw(result.grid);
- const cols=[...$("reels").children];
- for(let i=0;i<cols.length;i++){await wait(420);cols[i].classList.add("stopped");}
- // Keep the complete result visible before the next automatic spin.
+ const root=$("reels");
+ const initial=Array.from({length:3},()=>Array.from({length:5},()=>randomSymbol()));
+ draw(initial);
+ root.classList.add("spinning");
+ const cols=[...root.children];
+ const timers=cols.map((col,reel)=>setInterval(()=>{
+  const randomCol=Array.from({length:3},()=>randomSymbol());
+  renderColumn(col,randomCol.map((id)=>[id]),0);
+ },65));
+ let result;
+ try{
+  result=await accountApi("/api/games/slots/spin",{method:"POST",body:JSON.stringify({stakeCents:stake})});
+  for(let reel=0;reel<cols.length;reel++){
+   await wait(170);
+   clearInterval(timers[reel]);
+   const finalColumn=Array.from({length:3},(_,row)=>[result.grid[row][reel]]);
+   renderColumn(cols[reel],finalColumn,0);
+   cols[reel].classList.add("stopped");
+  }
+ }catch(error){
+  timers.forEach(clearInterval);
+  throw error;
+ }
+ // Keep the completed combination visible for the existing hold duration.
  await wait(2400);
  balance=result.balanceCents;freeSpins=result.freeSpins;update();
  return result;
