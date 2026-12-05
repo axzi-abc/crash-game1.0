@@ -24,3 +24,9 @@
 .bonus-row div{background:linear-gradient(145deg,#2b2040,#171124);border-color:#564071}
 .paytable>div span{background:linear-gradient(145deg,#302344,#171122);border-color:#5b4677}
 @media(prefers-reduced-motion:reduce){.reels.spinning .reel-col{animation:none}}
+
+.payout-table{display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:5px;margin-top:12px;padding:10px;border:1px solid #493765;border-radius:12px;background:#100d1c;text-align:center;font:9px ui-monospace,monospace}
+.payout-table>*{padding:7px 2px;border-radius:6px;background:#21182f;color:#cbb9e7}
+.payout-table>*:nth-child(-n+5){background:#34264a;color:#e5d7ff;font-weight:700}
+.payout-table>b{font-size:17px}
+@media(max-width:360px){.payout-table{font-size:8px;gap:3px}.payout-table>*{padding:6px 1px}}
