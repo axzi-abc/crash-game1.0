@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0918"><title>Личный кабинет — ARCADE</title>
+<link rel="stylesheet" href="./design-system.css?v=16"><link rel="stylesheet" href="./account.css?v=16">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head><body>
+<div class="account-shell">
+<header class="account-top"><a class="account-back" href="./">‹</a><div><b>ARCADE</b><span>ЛИЧНЫЙ КАБИНЕТ</span></div><span class="account-crown">♛</span></header>
+<main>
+<section class="profile-card"><div class="profile-kicker">PLAYER PROFILE</div><div class="profile-identity"><div class="profile-avatar" id="profileAvatar">A</div><div><h1 id="profileName">Игрок ARCADE</h1><p id="profileUsername">Аккаунт Telegram</p></div></div>
+<div class="profile-balance"><span>ТЕКУЩИЙ БАЛАНС</span><strong id="accountBalance">— ₵</strong><button id="refreshAccount">↻ Обновить баланс</button></div>
+</section>
+<section class="history-section"><div class="history-heading"><div><span class="section-kicker">YOUR ACTIVITY</span><h2>История игр</h2></div><span id="historyCount">—</span></div>
+<div class="history-filters" role="group" aria-label="Фильтр истории"><button class="active" data-filter="all">Все</button><button data-filter="crash">Crash</button><button data-filter="roulette">Рулетка</button><button data-filter="dice">Кубик</button><button data-filter="plinko">Плинко</button></div>
+<div class="history-list" id="historyList"><div class="history-empty">Загружаем историю…</div></div>
+<button class="history-more" id="loadMore" hidden>Загрузить ещё</button>
+</section>
+</main><nav class="account-bottom"><a href="./">⌂ <span>Главная</span></a><a href="./#games">♧ <span>Игры</span></a><a class="active" href="./account.html">♙ <span>Профиль</span></a></nav>
+</div><script type="module" src="./js/account.js?v=16"></script><script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=16",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));</script>
+</body></html>
