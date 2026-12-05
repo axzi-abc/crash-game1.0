@@ -34,7 +34,7 @@ function update(){
  $("freeSpins").textContent=freeSpins;
  $("spin").textContent=busy?"АВТОМАТИЧЕСКОЕ ВРАЩЕНИЕ…":freeSpins>0?"БЕСПЛАТНЫЕ ВРАЩЕНИЯ: "+freeSpins:"КРУТИТЬ БАРАБАНЫ";
  $("spin").disabled=busy||autoRunning||(!freeSpins&&stake>balance);
- const ab=$("autoSpin");if(ab){ab.textContent=autoRunning?"ОСТАНОВИТЬ · "+autoRemaining:"АВТОСТАВКА";ab.classList.toggle("active",autoRunning);ab.disabled=!autoRunning&&stake>balance;}
+ const ab=$("autoSpin");if(ab){ab.textContent=autoRunning?"ОСТАНОВИТЬ · "+autoRemaining:"АВТОСТАВКА";ab.classList.toggle("active",autoRunning);ab.disabled=!autoRunning&&!freeSpins&&stake>balance;}
  if($("autoCountValue"))$("autoCountValue").textContent=$("autoCount").value;
 }
 async function init(){
@@ -84,7 +84,7 @@ async function spin(){
 }
 async function runAuto(){
  if(autoRunning){autoRunning=false;update();return;}
- if(busy||stake>balance){$("winMessage").textContent="Недостаточно виртуальных монет";return;}
+ if(busy||(!freeSpins&&stake>balance)){$("winMessage").textContent="Недостаточно виртуальных монет";return;}
  autoRunning=true;autoRemaining=Number($("autoCount").value)||10;update();
  while(autoRunning&&autoRemaining>0){
   if(!freeSpins&&stake>balance){$("winMessage").textContent="Автоставка остановлена: недостаточно монет";break;}
