@@ -55,7 +55,7 @@
 .auto-button:disabled{opacity:.45}
 
 /* Fast, deliberately unreadable rolling state: symbols cycle rapidly until server result reveal. */
-.reel-col.rolling{animation:dogReelRoll .105s linear infinite!important;filter:blur(3px) brightness(1.2)}
+.reel-col.rolling{animation:dogReelRoll .055s linear infinite!important;filter:blur(3px) brightness(1.2)}
 .reel-col.rolling i{transition:none!important}
 @keyframes dogReelRoll{0%{transform:translateY(-16px)}50%{transform:translateY(16px)}100%{transform:translateY(-16px)}}
 .reel-col.stopped{animation:none!important;filter:none!important;transform:none!important}
