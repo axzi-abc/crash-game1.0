@@ -37,10 +37,16 @@ async function spin(){
   balance=result.balanceCents;freeSpins=result.freeSpins;
   $("lastWin").textContent=(result.multiplier||0).toFixed(2)+"x";
   const lines=result.wins.length?result.wins.map(w=>w.line).join(", "):"";
-  let message=result.payoutCents>0?"Выигрыш "+fmt(result.payoutCents)+" ₵ · линии "+lines:"Комбинация не сыграла";
+  let message=result.payoutCents>=result.stakeCents && result.payoutCents>0
+   ?"ВЫИГРЫШ "+fmt(result.payoutCents)+" ₵ · линии "+lines
+   :result.payoutCents>0
+    ?"Частичный возврат "+fmt(result.payoutCents)+" ₵ · линии "+lines
+    :"Комбинация не сыграла";
   if(result.awardedFreeSpins)message+=" · +"+result.awardedFreeSpins+" FREE SPINS";
   if(result.isFreeSpin)message="Бесплатное вращение · "+message;
   $("winMessage").textContent=message;
+  $("winMessage").classList.toggle("has-win",result.payoutCents>0);
+  $("winMessage").classList.toggle("big-win",result.payoutCents>=result.stakeCents && result.payoutCents>0);
  }catch(e){$("winMessage").textContent=e.message;}
  finally{$("reels").classList.remove("spinning");busy=false;update();}
 }
