@@ -1,0 +1,89 @@
+/* CRASH: Alpine premium experience */
+:root{--crash-ice:#c9e8ff;--crash-lilac:#d8b8ff;--crash-gold:#e9c78e}
+body:has(.arena){background:radial-gradient(ellipse at 48% -18%,#43315f 0,transparent 48%),radial-gradient(ellipse at 100% 45%,#202c50 0,transparent 42%),#090713}
+.game-layout{grid-template-columns:minmax(0,1fr) 326px;gap:22px;padding-top:22px}
+.balance-row{margin:0 0 14px;padding:13px 17px;height:auto;min-height:68px;border:1px solid #55436f;border-radius:17px;background:linear-gradient(112deg,#241a38ed,#151124eF);box-shadow:0 12px 30px #0004,inset 0 1px #ffffff12}
+.balance-value{font-size:24px;letter-spacing:-.7px}
+.reset-link{padding:9px 12px;border:1px solid #695482;border-radius:10px;background:#302342;color:#d9c9ee}
+.reset-link:hover{background:#3d2c54;color:#fff}
+.arena{position:relative;min-height:0;border:1px solid #655080!important;border-radius:22px!important;background:linear-gradient(145deg,#241a38,#110e1e)!important;box-shadow:0 24px 60px #0007,inset 0 1px #ffffff14!important}
+.arena-top{height:52px;padding:0 18px;border-bottom:1px solid #ffffff12;background:linear-gradient(90deg,#ffffff06,transparent)}
+.round-id{color:#c2b1d9;letter-spacing:1.6px}
+.status-pill{padding:8px 12px;border-color:#745b8d;background:#2c203e;color:#eadcfb}
+.status-pill i{background:#d7b6ff;box-shadow:0 0 12px #cba4ff}
+.status-pill.running{border-color:#9c80c9;color:#f1e4ff;background:#493363}
+.status-pill.running i{background:#e8c98e;box-shadow:0 0 12px #e8c98e}
+.status-pill.crashed{border-color:#a45170;color:#ffc1d1;background:#3a1c30}
+.status-pill.crashed i{background:#ff6b8a;box-shadow:0 0 12px #ff6b8a}
+.chart-wrap{position:relative;aspect-ratio:1.58/1;height:auto;min-height:0;max-height:490px;isolation:isolate;overflow:hidden;border-radius:0 0 21px 21px;background:linear-gradient(140deg,#4c3b66,#15172c)}
+.chart-wrap:before{display:block!important;content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:1;background:linear-gradient(90deg,#100b1b66 0%,transparent 34%,#100b1b12 60%,#100b1b55 100%),linear-gradient(0deg,#0b0919c9 0%,transparent 28%,transparent 72%,#110b1e44 100%)}
+.chart-wrap:after{display:block!important;content:"";position:absolute;z-index:2;inset:12px;border:1px solid #ffffff20;border-radius:12px;pointer-events:none;opacity:1;clip-path:none;background:linear-gradient(135deg,#ffffff0c,transparent 28%,transparent 72%,#d9b8ff0b)}
+.crash-scene-image{z-index:0;object-fit:cover;object-position:center 45%;transform:scale(1.015);transition:opacity .5s ease,filter .5s ease}
+#riderActiveImage{object-position:center 44%;animation:crashSceneDrift 13s ease-in-out infinite alternate}
+#riderCrashImage{object-position:center 55%;filter:saturate(.88) contrast(1.04)}
+@keyframes crashSceneDrift{from{transform:scale(1.015) translate3d(-.3%,0,0)}to{transform:scale(1.075) translate3d(.7%,-.4%,0)}}
+.scene-vignette{z-index:2;background:linear-gradient(90deg,#09071355 0%,transparent 36%,transparent 60%,#09071366 100%),linear-gradient(0deg,#090713bb 0%,transparent 25%,transparent 75%,#09071355 100%)}
+.multiplier-display{top:22px;right:23px;z-index:4;padding:9px 15px 11px;border:1px solid #f1d8ff55;border-radius:15px;background:linear-gradient(145deg,#21142fbf,#120d20a8);box-shadow:0 12px 34px #09071366,inset 0 1px #ffffff2c;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:clamp(48px,7vw,76px);letter-spacing:-4px;color:#fff;text-shadow:0 0 22px #dca9ff99}
+.multiplier-display span{color:#e8c9ff}
+.arena.is-crashed .multiplier-display{border-color:#ff8aa866;background:#2a1025c9;color:#ffe4ec;text-shadow:0 0 25px #ff568e}
+.arena-message{left:18px;right:18px;bottom:22px;z-index:4;width:max-content;max-width:calc(100% - 36px);margin:auto;padding:9px 13px;border:1px solid #ffffff2a;border-radius:999px;background:#100b1dbd;color:#f0e5ff;font:600 9px var(--mono);letter-spacing:1.3px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.countdown-wrap{position:relative;padding:14px 18px 17px;background:linear-gradient(180deg,#171124,#130f20)}
+.countdown-meta{color:#b6a7ca}
+.countdown-meta span:last-child{color:#e6c995;font-weight:700}
+.countdown-track{height:6px;border:1px solid #ffffff18;background:#342747}
+.countdown-track div{background:linear-gradient(90deg,#8b68c7,#d6b7ff 60%,#f0d39d);box-shadow:0 0 15px #b58be777}
+.countdown-track.active div{box-shadow:0 0 16px #c7a2ff99}
+.history-panel{padding:17px 18px;border:1px solid #4d3b68;border-radius:17px;background:linear-gradient(135deg,#1c162b,#100d1c);box-shadow:0 14px 32px #0004}
+.history-chip{border-color:#745a94;background:#302344;color:#e3d2ff}
+.history-chip.low{border-color:#78405a;background:#3a2032;color:#ffadc3}
+.bet-panel{margin-top:82px;padding:22px;border:1px solid #665080!important;border-radius:22px!important;background:linear-gradient(155deg,#261b3b,#130f20 72%)!important;box-shadow:0 24px 55px #0007,inset 0 1px #ffffff12!important}
+.panel-title{color:#d8c8ed}
+.virtual-label{padding:6px 8px;border:1px solid #725a8e;border-radius:7px;background:#302341;color:#e2c9ff}
+.bet-control{margin-top:23px}
+.bet-control label{color:#c4b5d8}
+.amount-box{height:58px;border-color:#70588f;border-radius:13px;background:#100c1b}
+.amount-box button{background:#2c203f;color:#f0e4ff}
+.amount-box button:hover{background:#44315e}
+.amount-box>span{color:#e8c994}
+.quick-bets button{height:34px;border-color:#4b3965;background:#211831;color:#cbbbe0}
+.quick-bets button:last-child{border-color:#9271c8;color:#e6d5ff}
+.bet-summary{padding:15px 0;border-color:#ffffff18}
+.bet-summary span{color:#aa9bbd}
+.bet-summary strong{color:#f2e8ff}
+.bet-summary div:last-child strong{color:#e8c994}
+.play-button{height:66px;border-radius:14px!important;background:linear-gradient(110deg,#e5c58d,#b98d55)!important;border:1px solid #f7dfb0!important;color:#24182b!important;box-shadow:0 10px 28px #d3a66b35,inset 0 1px #fff8!important;letter-spacing:1px}
+.play-button:not(:disabled):hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 14px 34px #d3a66b55!important}
+.play-button.cashout{background:linear-gradient(110deg,#a98be5,#d0baff)!important;border-color:#e3d4ff!important;color:#211532!important;box-shadow:0 10px 30px #a98be555!important}
+.play-button:disabled{opacity:.52}
+.cashout-box{padding:16px;border:1px solid #806346;border-radius:13px;background:linear-gradient(145deg,#302319,#1d1720)}
+.cashout-box>span{color:#d8b989}
+.cashout-box strong{color:#f0d19a;font-size:27px}
+.cashout-box small{color:#bba58c}
+.rules-note{padding-top:2px}
+.rules-note p{color:#a99bb9;font-size:10px}
+.info-icon{border-color:#806c9a;color:#d4c3e9}
+footer{border-color:#ffffff14;color:#8e819f}
+footer b{color:#d9bc8b}
+@media(max-width:850px){.game-layout{grid-template-columns:minmax(0,1fr) 300px;gap:14px}.bet-panel{padding:17px}}
+@media(max-width:680px){
+ .app-shell{width:calc(100% - 22px)}
+ .topbar{height:62px}
+ .game-layout{gap:13px;padding-top:14px}
+ .balance-row{min-height:62px;margin-bottom:0;padding:11px 13px}
+ .balance-value{font-size:21px}
+ .arena{border-radius:18px!important}
+ .arena-top{height:46px;padding:0 13px}
+ .chart-wrap{aspect-ratio:1.12/1;max-height:none;border-radius:0 0 17px 17px}
+ .crash-scene-image{object-fit:cover}
+ #riderActiveImage{object-position:center 44%}
+ #riderCrashImage{object-position:center 55%}
+ .multiplier-display{top:15px;right:15px;padding:7px 11px 8px;font-size:clamp(43px,12vw,61px);border-radius:12px}
+ .arena-message{bottom:15px;font-size:8px;letter-spacing:1px}
+ .countdown-wrap{padding:12px 13px 15px}
+ .bet-panel{margin-top:0;width:100%;padding:17px;border-radius:18px!important}
+ .history-panel{padding:15px}
+ .game-column{display:contents}
+ footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){.chart-wrap{aspect-ratio:1/1}.multiplier-display{top:12px;right:12px}.arena-message{bottom:12px}.bet-panel{padding:14px}}
+@media(prefers-reduced-motion:reduce){#riderActiveImage{animation:none}}
