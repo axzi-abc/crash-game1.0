@@ -10,7 +10,7 @@
   --arcade-gold:#c6a86a;
   --arcade-gold-bright:#e1c98e;
   --arcade-gold-dim:#806a3e;
-  --arcade-win:#70c9a0;
+  --arcade-win:#b99aff;
   --arcade-loss:#d97878;
   --arcade-radius:16px;
   --arcade-shadow:0 18px 48px #0006;
@@ -19,7 +19,7 @@
   --line:var(--arcade-line);
   --text:var(--arcade-text);
   --muted:var(--arcade-muted);
-  --green:var(--arcade-gold);
+  --green:#b99aff;
   --red:var(--arcade-loss);
 }
 html{background:var(--arcade-bg);-webkit-font-smoothing:antialiased}
@@ -78,3 +78,22 @@ h1 span{color:var(--arcade-gold-bright)}
 .dice-art{background:radial-gradient(ellipse at center,#3a3020,#111114 68%)}
 .dice-cube{border-color:#c6a86a88;background:linear-gradient(145deg,#f1dfb7,#c6a86a);box-shadow:0 15px 50px #c6a86a35}
 .dice-cube i{background:#493719}
+
+/* Unified ARCADE violet interface */
+:root{--arcade-violet:#9b7be8;--arcade-violet-bright:#c7adff;--arcade-violet-deep:#33234f;--arcade-win:#b99aff;--green:#b99aff}
+.dice-stage,.dice-panel,.roulette-stage,.roulette-panel,.plinko-stage,.plinko-panel{background:linear-gradient(145deg,#211936,#100e1d)!important;border-color:#4c3b6d!important}
+.dice-stage:before{background-image:linear-gradient(#b99aff0b 1px,transparent 1px),linear-gradient(90deg,#b99aff0b 1px,transparent 1px)}
+.dice-result{border-color:#9b7be8!important;background:linear-gradient(145deg,#e7dcff,#9874d9)!important;color:#24163e!important;box-shadow:0 18px 55px #9b7be844!important}
+.dice-result.win{box-shadow:0 0 0 7px #9b7be822,0 0 60px #9b7be866!important}
+.dice-result.lose{border-color:#b45c79!important;background:linear-gradient(145deg,#f0c9d8,#a84f70)!important;color:#3d162b!important}
+.dice-history span{background:#302448!important;color:#d4c0ff!important}.dice-history span.lose{background:#422334!important;color:#eaa0bd!important}
+.dice-panel input[type=range]{accent-color:#ad8cf0!important}
+.dice-stat .green,.chance-row strong{color:#c7adff!important}
+.dice-panel .roll-button,.roulette-panel .roll-button,.plinko-panel .roll-button{background:linear-gradient(110deg,#7252b6,#a889e8)!important;color:#fff!important;box-shadow:0 8px 26px #8e6bd744!important;border:1px solid #c2a8ff55!important}
+.dice-panel .roll-button:hover:not(:disabled),.roulette-panel .roll-button:hover:not(:disabled),.plinko-panel .roll-button:hover:not(:disabled){background:linear-gradient(110deg,#8463cb,#b99aff)!important}
+.roulette-choices .green-choice{background:linear-gradient(145deg,#392653,#21182f)!important;border-color:#8c6ac1!important;color:#e5d6ff!important}
+.roulette-choices button.selected{outline-color:#c7adff!important;box-shadow:0 0 18px #9b7be844!important}
+.plinko-slots span.hit{border-color:#d6c3ff!important;background:linear-gradient(135deg,#d9c8ff,#9670d5)!important;color:#211535!important;box-shadow:0 0 22px #a987ee88!important}
+.plinko-ball{border-color:#f0e9ff!important;background:radial-gradient(circle at 30% 25%,#fff,#d5c2ff 45%,#7652b8)!important;box-shadow:0 0 18px #b99aff,0 0 34px #9b7be866!important}
+.peg-row i{background:radial-gradient(circle at 30% 25%,#f3eaff,#a889e8 65%)!important;box-shadow:0 0 9px #a889e888!important}
+.risk-choices button.selected{border-color:#b99aff!important;color:#e8dcff!important;background:#382852!important;box-shadow:0 0 15px #a987ee33!important}
