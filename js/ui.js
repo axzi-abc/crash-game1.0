@@ -11,7 +11,6 @@ export class GameUI{
   engine.addEventListener("error",e=>{el("playButtonSub").textContent=e.detail.message;});
   this.bind();this.render("init",engine.snapshot());
  }
-
  initSceneAtmosphere(){
   const scene=el("crashScene");
   if(!scene||scene.querySelector(".snow-canvas"))return;
@@ -32,7 +31,6 @@ export class GameUI{
   draw(0);if(!reduced)raf=requestAnimationFrame(draw);
   this.sceneAnimationCleanup=()=>cancelAnimationFrame(raf);
  }
-
  bind(){
   el("minusBet").addEventListener("click",()=>this.changeBet(-1000));
   el("plusBet").addEventListener("click",()=>this.changeBet(1000));
@@ -101,9 +99,27 @@ export class GameUI{
   if(type==="crash"||type==="init"||type==="balance-reset")this.renderHistory(s.history||[]);
  }
  drawCurve(multiplier,busted){
-  // The scene is photographic; only the server multiplier changes during a round.
+  const canvas=el("crashCurve"),scene=el("crashScene");if(!canvas||!scene)return;
+  const ctx=canvas.getContext("2d");if(!ctx)return;
+  const box=scene.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),w=box.width,h=box.height;
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  // Keep the familiar Crash curve: exponential rise tied to the live multiplier.
+  const progress=Math.max(.035,Math.min(1,Math.log(Math.max(1,multiplier))/Math.log(8)));
+  const endX=w*(.12+.78*progress),endY=h*(.84-.68*progress),startX=w*.08,startY=h*.88;
+  ctx.save();ctx.beginPath();ctx.moveTo(startX,startY);ctx.bezierCurveTo(w*.38,startY,w*.42,endY+h*.12,endX,endY);
+  ctx.lineWidth=4;ctx.lineCap="round";ctx.lineJoin="round";ctx.shadowColor=busted?"#ff6b9b":"#ffcf91";ctx.shadowBlur=15;ctx.strokeStyle=busted?"#ff789d":"#ffe0a6";ctx.stroke();
+  ctx.lineTo(endX,h);ctx.lineTo(startX,h);ctx.closePath();const fill=ctx.createLinearGradient(0,endY,0,h);fill.addColorStop(0,busted?"#ff729b55":"#ffd58c48");fill.addColorStop(1,"#b999ff00");ctx.fillStyle=fill;ctx.fill();ctx.restore();
+  // Small stylized snowboarder at the leading end of the line.
+  ctx.save();ctx.translate(endX,endY);ctx.rotate(-.27);ctx.lineCap="round";ctx.lineJoin="round";
+  ctx.strokeStyle="#24172e";ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(-14,19);ctx.lineTo(13,20);ctx.stroke();
+  ctx.strokeStyle="#f3d9d3";ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(0,5);ctx.lineTo(-7,15);ctx.moveTo(1,7);ctx.lineTo(11,14);ctx.stroke();
+  ctx.fillStyle="#ff75ad";ctx.beginPath();ctx.ellipse(0,2,7,10,-.3,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#f3c6b8";ctx.beginPath();ctx.arc(2,-11,6,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#d995d8";ctx.beginPath();ctx.arc(1,-13,7,Math.PI,Math.PI*2);ctx.fill();
+  // Hair strands stream behind the rider and flutter subtly with time.
+  const wind=Math.sin(performance.now()/210)*2.1;ctx.strokeStyle="#f5c2a8";ctx.lineWidth=1.5;for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(-3,-8+i*2);ctx.quadraticCurveTo(-11-wind,-7+i*3,-15-wind,-2+i*4);ctx.stroke();}
+  ctx.restore();
  }
-
  renderHistory(history){
   const host=el("history");host.innerHTML="";
   if(!history.length){host.innerHTML='<span class="history-empty">Пока нет завершённых раундов</span>';return;}

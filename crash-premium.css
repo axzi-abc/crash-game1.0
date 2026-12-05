@@ -16,11 +16,13 @@ body:has(.arena){background:radial-gradient(ellipse at 48% -18%,#43315f 0,transp
 .status-pill.crashed{border-color:#a45170;color:#ffc1d1;background:#3a1c30}
 .status-pill.crashed i{background:#ff6b8a;box-shadow:0 0 12px #ff6b8a}
 .chart-wrap{position:relative;aspect-ratio:1.58/1;height:auto;min-height:0;max-height:490px;isolation:isolate;overflow:hidden;border-radius:0 0 21px 21px;background:linear-gradient(140deg,#4c3b66,#15172c)}
+#crashScene{background-image:linear-gradient(90deg,#120c2866,transparent 58%),url('./assets/alpine-sunset-background.png');background-size:cover;background-position:center;background-repeat:no-repeat}
+#crashScene #riderActiveImage,#crashScene #riderCrashImage{display:none!important}
+.crash-curve{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
 .chart-wrap:before{display:block!important;content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:1;background:linear-gradient(90deg,#100b1b66 0%,transparent 34%,#100b1b12 60%,#100b1b55 100%),linear-gradient(0deg,#0b0919c9 0%,transparent 28%,transparent 72%,#110b1e44 100%)}
 .chart-wrap:after{display:block!important;content:"";position:absolute;z-index:2;inset:12px;border:1px solid #ffffff20;border-radius:12px;pointer-events:none;opacity:1;clip-path:none;background:linear-gradient(135deg,#ffffff0c,transparent 28%,transparent 72%,#d9b8ff0b)}
 .crash-scene-image{z-index:0;object-fit:cover;object-position:center 45%;transform:scale(1.015);transition:opacity .5s ease,filter .5s ease}
 #riderActiveImage{object-position:center 44%;animation:crashSceneDrift 13s ease-in-out infinite alternate}
-
 @keyframes crashSceneDrift{from{transform:scale(1.015) translate3d(-.3%,0,0)}to{transform:scale(1.075) translate3d(.7%,-.4%,0)}}
 .scene-vignette{z-index:2;background:linear-gradient(90deg,#09071355 0%,transparent 36%,transparent 60%,#09071366 100%),linear-gradient(0deg,#090713bb 0%,transparent 25%,transparent 75%,#09071355 100%)}
 .multiplier-display{top:22px;right:23px;z-index:4;padding:9px 15px 11px;border:1px solid #f1d8ff55;border-radius:15px;background:linear-gradient(145deg,#21142fbf,#120d20a8);box-shadow:0 12px 34px #09071366,inset 0 1px #ffffff2c;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:clamp(48px,7vw,76px);letter-spacing:-4px;color:#fff;text-shadow:0 0 22px #dca9ff99}
@@ -87,7 +89,6 @@ footer b{color:#d9bc8b}
 }
 @media(max-width:380px){.chart-wrap{aspect-ratio:1/1}.multiplier-display{top:12px;right:12px}.arena-message{bottom:12px}.bet-panel{padding:14px}}
 @media(prefers-reduced-motion:reduce){#riderActiveImage{animation:none}}
-
 /* Motion layer: native-resolution canvas over the original photograph */
 .chart-wrap .snow-canvas{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
 .chart-wrap .scene-vignette{z-index:3}
@@ -101,8 +102,6 @@ footer b{color:#d9bc8b}
  .bet-panel>.bet-control{margin-top:19px}
 }
 @media(prefers-reduced-motion:reduce){.crash-scene-image{animation:none!important}}
-
-
 /* Restore the dedicated post-crash photograph and prevent tile lettering overlays */
 #riderActiveImage{z-index:0}
 #riderCrashImage{z-index:1;object-position:center 55%;filter:saturate(1.04) contrast(1.03)}
@@ -119,8 +118,6 @@ footer b{color:#d9bc8b}
  #riderActiveImage{object-position:34% 43%}
  #riderCrashImage{object-position:50% 56%}
 }
-
-
 /* CRASH photo framing: preserve the rider and avoid over-zooming on mobile */
 #crashScene .crash-scene-image {
   width: 100%;
