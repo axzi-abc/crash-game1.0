@@ -17,7 +17,8 @@ body:has(.arena){background:radial-gradient(ellipse at 48% -18%,#43315f 0,transp
 .status-pill.crashed i{background:#ff6b8a;box-shadow:0 0 12px #ff6b8a}
 .chart-wrap{position:relative;aspect-ratio:1.58/1;height:auto;min-height:0;max-height:490px;isolation:isolate;overflow:hidden;border-radius:0 0 21px 21px;background:linear-gradient(140deg,#4c3b66,#15172c)}
 #crashScene{background-image:linear-gradient(90deg,#120c2866,transparent 58%),url('./assets/alpine-sunset-background.png');background-size:cover;background-position:center;background-repeat:no-repeat}
-#crashScene #riderActiveImage,#crashScene #riderCrashImage{display:none!important}
+#crashScene #riderActiveImage{display:block!important;z-index:4;inset:auto auto auto auto;left:var(--rider-x,50%);top:var(--rider-y,50%);width:clamp(124px,25%,250px);height:72%;object-fit:contain;object-position:center bottom;transform:translate(-50%,-55%);filter:drop-shadow(0 10px 20px #160c3188);animation:none!important;transition:left .08s linear,top .08s linear}
+#crashScene #riderCrashImage{display:none!important}
 .crash-curve{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
 .chart-wrap:before{display:block!important;content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:1;background:linear-gradient(90deg,#100b1b66 0%,transparent 34%,#100b1b12 60%,#100b1b55 100%),linear-gradient(0deg,#0b0919c9 0%,transparent 28%,transparent 72%,#110b1e44 100%)}
 .chart-wrap:after{display:block!important;content:"";position:absolute;z-index:2;inset:12px;border:1px solid #ffffff20;border-radius:12px;pointer-events:none;opacity:1;clip-path:none;background:linear-gradient(135deg,#ffffff0c,transparent 28%,transparent 72%,#d9b8ff0b)}
