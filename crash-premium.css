@@ -20,7 +20,7 @@ body:has(.arena){background:radial-gradient(ellipse at 48% -18%,#43315f 0,transp
 .chart-wrap:after{display:block!important;content:"";position:absolute;z-index:2;inset:12px;border:1px solid #ffffff20;border-radius:12px;pointer-events:none;opacity:1;clip-path:none;background:linear-gradient(135deg,#ffffff0c,transparent 28%,transparent 72%,#d9b8ff0b)}
 .crash-scene-image{z-index:0;object-fit:cover;object-position:center 45%;transform:scale(1.015);transition:opacity .5s ease,filter .5s ease}
 #riderActiveImage{object-position:center 44%;animation:crashSceneDrift 13s ease-in-out infinite alternate}
-#riderCrashImage{object-position:center 55%;filter:saturate(.88) contrast(1.04)}
+
 @keyframes crashSceneDrift{from{transform:scale(1.015) translate3d(-.3%,0,0)}to{transform:scale(1.075) translate3d(.7%,-.4%,0)}}
 .scene-vignette{z-index:2;background:linear-gradient(90deg,#09071355 0%,transparent 36%,transparent 60%,#09071366 100%),linear-gradient(0deg,#090713bb 0%,transparent 25%,transparent 75%,#09071355 100%)}
 .multiplier-display{top:22px;right:23px;z-index:4;padding:9px 15px 11px;border:1px solid #f1d8ff55;border-radius:15px;background:linear-gradient(145deg,#21142fbf,#120d20a8);box-shadow:0 12px 34px #09071366,inset 0 1px #ffffff2c;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:clamp(48px,7vw,76px);letter-spacing:-4px;color:#fff;text-shadow:0 0 22px #dca9ff99}
