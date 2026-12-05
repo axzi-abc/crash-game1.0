@@ -24,7 +24,7 @@ async function transaction(telegramId, work) {
   try {
     await client.query("BEGIN");
     const result = await client.query(
-      "SELECT telegram_id, balance_cents FROM users WHERE telegram_id = $1 FOR UPDATE",
+      "SELECT * FROM users WHERE telegram_id = $1 FOR UPDATE",
       [String(telegramId)]
     );
     if (!result.rowCount) fail(404, "Аккаунт не найден. Перезапустите Mini App.");
@@ -220,4 +220,70 @@ export async function playPlinko(telegramId,input) {
   await client.query("INSERT INTO game_history (telegram_id,game,stake_cents,payout_cents,multiplier,outcome) VALUES ($1,'plinko',$2,$3,$4,$5)",[String(telegramId),stake,payout,multiplier,win?"win":"loss"]);
   return {path,slot,risk,multiplier,win,stakeCents:stake,payoutCents:payout,balanceCents:Number(updated.rows[0].balance_cents)};
  });
+}
+
+
+const SLOT_SYMBOLS = [
+  { id: "corgi", weight: 20, pay: [0,0,2,5,12] },
+  { id: "husky", weight: 18, pay: [0,0,2.5,6,15] },
+  { id: "golden", weight: 16, pay: [0,0,3,7,18] },
+  { id: "shiba", weight: 15, pay: [0,0,3,8,20] },
+  { id: "bulldog", weight: 13, pay: [0,0,4,10,25] },
+  { id: "wild", weight: 4, pay: [0,0,5,15,40] },
+  { id: "scatter", weight: 5, pay: [0,0,0,0,0] }
+];
+const SLOT_LINES = [[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2]];
+function weightedSlotSymbol() {
+  const total = SLOT_SYMBOLS.reduce((sum, item) => sum + item.weight, 0);
+  let roll = randomInt(0, total);
+  for (const item of SLOT_SYMBOLS) { roll -= item.weight; if (roll < 0) return item.id; }
+  return "corgi";
+}
+export async function playSlots(telegramId, input) {
+  return transaction(telegramId, async (client, user) => {
+    const freeBefore = Number(user.slots_free_spins || 0);
+    const isFreeSpin = freeBefore > 0;
+    const stake = isFreeSpin ? 0 : validateStake(input.stakeCents);
+    if (!isFreeSpin && stake % SLOT_LINES.length !== 0) fail(400, "Ставка должна делиться на 5 линий без остатка.");
+    if (!isFreeSpin && stake > Number(user.balance_cents)) fail(409, "Недостаточно виртуальных монет.");
+    const grid = Array.from({ length: 3 }, () => Array.from({ length: 5 }, weightedSlotSymbol));
+    const perLine = isFreeSpin ? 0 : stake / SLOT_LINES.length;
+    const wins = [];
+    let payout = 0;
+    for (let lineIndex = 0; lineIndex < SLOT_LINES.length; lineIndex++) {
+      const line = SLOT_LINES[lineIndex];
+      const symbols = line.map((row, reel) => grid[row][reel]);
+      const firstNonWild = symbols.find(symbol => symbol !== "wild" && symbol !== "scatter");
+      if (!firstNonWild) continue;
+      let count = 0;
+      for (const symbol of symbols) {
+        if (symbol === firstNonWild || symbol === "wild") count++;
+        else break;
+      }
+      if (count < 3) continue;
+      const definition = SLOT_SYMBOLS.find(item => item.id === firstNonWild);
+      const lineMultiplier = definition.pay[count - 1];
+      if (!lineMultiplier) continue;
+      const linePayout = Math.floor(perLine * lineMultiplier);
+      payout += linePayout;
+      wins.push({ line: lineIndex + 1, symbol: firstNonWild, count, multiplier: lineMultiplier, payoutCents: linePayout });
+    }
+    const scatterCount = grid.flat().filter(symbol => symbol === "scatter").length;
+    const awardedFreeSpins = scatterCount >= 3 ? 10 : 0;
+    const freeAfter = Math.min(50, Math.max(0, freeBefore - (isFreeSpin ? 1 : 0)) + awardedFreeSpins);
+    const updated = await client.query(
+      "UPDATE users SET balance_cents = balance_cents - $2 + $3, slots_free_spins = $4 WHERE telegram_id = $1 RETURNING balance_cents, slots_free_spins",
+      [String(telegramId), stake, payout, freeAfter]
+    );
+    await client.query(
+      "INSERT INTO game_history (telegram_id, game, stake_cents, payout_cents, multiplier, outcome) VALUES ($1, 'slots', $2, $3, $4, $5)",
+      [String(telegramId), stake, payout, stake > 0 ? payout / stake : null, payout > 0 ? "win" : "loss"]
+    );
+    return {
+      grid, wins, scatterCount, awardedFreeSpins, freeSpins: Number(updated.rows[0].slots_free_spins),
+      isFreeSpin, stakeCents: stake, payoutCents: payout,
+      multiplier: stake > 0 ? payout / stake : 0,
+      balanceCents: Number(updated.rows[0].balance_cents)
+    };
+  });
 }
