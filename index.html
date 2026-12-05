@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#090a18"><meta name="description" content="ARCADE — игровое пространство.">
 <title>ARCADE — Game Lounge</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./design-system.css?v=15"><link rel="stylesheet" href="./hub.css?v=15">
+<link rel="stylesheet" href="./design-system.css?v=16"><link rel="stylesheet" href="./hub.css?v=16">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -13,7 +13,7 @@
 <header class="hub-header">
  <button class="menu-trigger" id="menuOpen" aria-label="Открыть меню"><span></span><span></span><span></span></button>
  <a class="hub-brand" href="./"><span class="brand-mark">♛</span><span>ARCADE<span class="brand-dot">.</span></span></a>
- <div class="header-balance"><span>₵</span><strong id="headerBalance">—</strong><a href="#account" aria-label="Баланс">+</a></div>
+ <div class="header-balance"><span>₵</span><strong id="headerBalance">—</strong><a href="./account.html" aria-label="Баланс">+</a></div>
 </header>
 <main class="hub-main">
  <section class="hero-panel">
@@ -38,7 +38,7 @@
  <section class="club-strip" id="club"><span class="club-emblem">♕</span><div><b>ARCADE CLUB</b><p>Бонусы, рейтинг и история игр</p></div><span class="club-arrow">→</span></section>
  <div class="hub-footnote" id="virtual-note"><span>₵</span> Игра использует виртуальные монеты.</div>
 </main>
-<nav class="bottom-nav"><a class="active" href="./"><span>⌂</span>Главная</a><a href="#games"><span>♧</span>Игры</a><a href="#club"><span>♙</span>Бонусы</a><a href="#account"><span>♙</span>Профиль</a></nav>
+<nav class="bottom-nav"><a class="active" href="./"><span>⌂</span>Главная</a><a href="#games"><span>♧</span>Игры</a><a href="#club"><span>♙</span>Бонусы</a><a href="./account.html"><span>♙</span>Профиль</a></nav>
 <footer class="hub-footer"><span>ARCADE <b>·</b> GAME LOUNGE</span><span>PLAY RESPONSIBLY</span></footer>
 </div>
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -50,13 +50,13 @@
   <div class="drawer-label">ИГРЫ</div>
   <a href="./crash.html">🚀 <span>Crash</span><b>›</b></a><a href="./roulette.html">◉ <span>Рулетка</span><b>›</b></a><a href="./dice.html">⚄ <span>Кубик</span><b>›</b></a><a href="./plinko.html">✣ <span>Плинко</span><b>›</b></a><a class="muted-link" href="#games">▦ <span>Слоты · скоро</span></a><a class="muted-link" href="#games">▣ <span>Кейсы · скоро</span></a>
   <div class="drawer-label">АККАУНТ</div>
-  <a href="#club">♧ <span>Бонусы</span></a><a href="#account">♙ <span>Личный кабинет</span></a>
+  <a href="#club">♧ <span>Бонусы</span></a><a href="./account.html">♙ <span>Личный кабинет</span></a>
  </nav>
  <div class="drawer-foot">ARCADE · VIRTUAL PLAY</div>
 </aside>
 <script>
 (()=>{const drawer=document.getElementById("sideDrawer"),back=document.getElementById("drawerBackdrop");const open=()=>{drawer.classList.add("open");back.classList.add("show");drawer.setAttribute("aria-hidden","false");document.body.classList.add("drawer-open")};const close=()=>{drawer.classList.remove("open");back.classList.remove("show");drawer.setAttribute("aria-hidden","true");document.body.classList.remove("drawer-open")};document.getElementById("menuOpen").addEventListener("click",open);document.getElementById("menuClose").addEventListener("click",close);back.addEventListener("click",close);document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});document.querySelectorAll(".drawer-links a").forEach(a=>a.addEventListener("click",close));const update=()=>{const source=document.querySelector(".account-balance strong");if(source){document.getElementById("headerBalance").textContent=source.textContent.replace("₵","").trim();document.getElementById("drawerBalance").textContent=source.textContent}};new MutationObserver(update).observe(document.querySelector(".hub-main"),{childList:true,subtree:true,characterData:true});setTimeout(update,800);})();
-if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=15",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=16",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}
 </script>
-<script type="module" src="./js/telegram.js?v=15"></script>
+<script type="module" src="./js/telegram.js?v=16"></script>
 </body></html>
