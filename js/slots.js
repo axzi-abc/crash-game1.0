@@ -100,6 +100,21 @@ async function spinOnce(payoutBefore=0){
    if(reel===cols.length-1){
     cancelAnimationFrame(frame);
     $("lastWin").textContent=targetMultiplier.toFixed(2)+"x";
+    const accumulated=Number(payoutBefore||0)+Number(result.payoutCents||0);
+    const bonusActive=Boolean(result.isFreeSpin||result.freeSpins>0||Number(result.awardedFreeSpins||0)>0||payoutBefore>0);
+    const winBox=$("winMessage");
+    winBox.classList.remove("bonus-result","big-win");
+    winBox.classList.toggle("has-win",accumulated>0);
+    if(bonusActive){
+     updateBonusLive(accumulated,true);
+     winBox.textContent="ВЫИГРЫШ СЕРИИ: "+fmt(accumulated)+" ₵";
+    }else{
+     winBox.textContent=accumulated>0?"ВЫИГРЫШ: "+fmt(accumulated)+" ₵":"ПОПРОБУЙТЕ ЕЩЁ РАЗ";
+    }
+    // Server balance is credited on the final bonus spin; reflect it on the same stop frame.
+    balance=result.balanceCents;
+    freeSpins=result.freeSpins;
+    update();
    }
   }
  }catch(error){
@@ -108,7 +123,6 @@ async function spinOnce(payoutBefore=0){
   throw error;
  }
  await wait(700);
- balance=result.balanceCents;freeSpins=result.freeSpins;update();
  return result;
 }
 async function spin(){
