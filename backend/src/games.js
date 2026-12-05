@@ -79,10 +79,7 @@ export async function playDice(telegramId, input) {
     return {
       roll, win, stakeCents: stake, payoutCents: payout,
       multiplier: win ? multiplier : 0,
-      balanceCents: Number(updated.rows[0].balance_cents),
-      pendingPayoutCents: bonusFinished ? 0 : pendingAfter,
-      bonusFinished,
-      creditedPayoutCents: balanceCredit
+      balanceCents: Number(updated.rows[0].balance_cents)
     };
   });
 }
