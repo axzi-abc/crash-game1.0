@@ -7,14 +7,13 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const money=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const symbolIds=Object.keys(symbols);
 function randomSymbol(){return symbolIds[Math.floor(Math.random()*symbolIds.length)];}
-function renderColumn(col,grid,reel){
- col.replaceChildren();
+function renderColumn(col,ids){
+ const cells=[...col.children];
  for(let row=0;row<3;row++){
-  const id=grid[row][reel],cell=document.createElement("i");
+  const id=ids[row],cell=cells[row];
   cell.textContent=symbols[id]||"🐾";
-  if(id==="wild")cell.classList.add("wild");
-  if(id==="scatter")cell.classList.add("scatter");
-  col.append(cell);
+  cell.classList.toggle("wild",id==="wild");
+  cell.classList.toggle("scatter",id==="scatter");
  }
 }
 function showBonusWin(totalPayout,totalSpins){
@@ -55,30 +54,39 @@ async function init(){
 }
 async function spinOnce(){
  const root=$("reels");
- const initial=Array.from({length:3},()=>Array.from({length:5},()=>randomSymbol()));
- draw(initial);
- root.classList.add("spinning");
+ // The client shows only rapidly changing decoy symbols until the server result is ready.
  const cols=[...root.children];
- const timers=cols.map((col,reel)=>setInterval(()=>{
-  const randomCol=Array.from({length:3},()=>randomSymbol());
-  renderColumn(col,randomCol.map((id)=>[id]),0);
- },65));
+ const timers=cols.map(col=>{
+  col.classList.remove("stopped");
+  col.classList.add("rolling");
+  return setInterval(()=>{
+   const cells=[...col.children];
+   for(const cell of cells){
+    const id=randomSymbol();
+    cell.textContent=symbols[id]||"🐾";
+    cell.classList.toggle("wild",id==="wild");
+    cell.classList.toggle("scatter",id==="scatter");
+   }
+  },45);
+ });
  let result;
  try{
   result=await accountApi("/api/games/slots/spin",{method:"POST",body:JSON.stringify({stakeCents:stake})});
+  // Reveal the actual server-generated result quickly, one reel after another.
   for(let reel=0;reel<cols.length;reel++){
-   await wait(170);
+   await wait(95);
    clearInterval(timers[reel]);
-   const finalColumn=Array.from({length:3},(_,row)=>[result.grid[row][reel]]);
-   renderColumn(cols[reel],finalColumn,0);
+   renderColumn(cols[reel],Array.from({length:3},(_,row)=>result.grid[row][reel]));
+   cols[reel].classList.remove("rolling");
    cols[reel].classList.add("stopped");
   }
  }catch(error){
   timers.forEach(clearInterval);
+  cols.forEach(col=>col.classList.remove("rolling"));
   throw error;
  }
- // Keep the completed combination visible for the existing hold duration.
- await wait(2400);
+ // Short result hold: 0.7 seconds, then continue the bonus/autospin flow.
+ await wait(700);
  balance=result.balanceCents;freeSpins=result.freeSpins;update();
  return result;
 }
