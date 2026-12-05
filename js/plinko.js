@@ -16,7 +16,7 @@ async function animatePath(path){
  ball.getAnimations().forEach(a=>a.cancel());ball.style.opacity="1";ball.style.left=center+"px";ball.style.top="7px";
  const frames=[{left:center+"px",top:"7px",offset:0}];let rights=0;
  path.forEach((direction,index)=>{rights+=direction;frames.push({left:(center+(rights-(index+1)/2)*step)+"px",top:(42+index*35)+"px",offset:(index+1)/path.length});});
- const animation=ball.animate(frames,{duration:4800,easing:"cubic-bezier(.18,.72,.24,1)",fill:"forwards"});
+ const animation=ball.animate(frames,{duration:6000,easing:"cubic-bezier(.18,.72,.24,1)",fill:"forwards"});
  await animation.finished;
  const finalX=center+(rights-4)*step;ball.style.left=finalX+"px";ball.style.top=(42+7*35)+"px";ball.style.opacity="0";animation.cancel();
 }
