@@ -22,7 +22,6 @@ function showHistory(){
  });
 }
 async function refresh(){
- $("resetBalance").disabled=true;
  try{
   const data=await loadServerBalance();
   if(data===null)throw new Error("Откройте игру через Telegram-бота.");
@@ -34,7 +33,7 @@ async function refresh(){
   }catch{}
   $("diceMessage").textContent="Баланс обновлён с сервера.";
  }catch(error){$("diceMessage").textContent=error.message;}
- finally{$("resetBalance").disabled=false;}
+
 }
 async function roll(){
  if(!balanceReady||rolling||bet()*100>balance||balance<1000)return;
@@ -63,6 +62,5 @@ $("minusBet").addEventListener("click",()=>{$("betInput").value=Math.max(10,bet(
 $("plusBet").addEventListener("click",()=>{$("betInput").value=Math.min(Math.floor(balance/100),bet()+10);render();});
 document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{$("betInput").value=Math.max(10,Math.min(Math.floor(balance/100),bet()+Number(b.dataset.add)));render();}));
 $("maxBet").addEventListener("click",()=>{$("betInput").value=Math.floor(balance/100);render();});
-$("resetBalance").addEventListener("click",refresh);
 render();
 refresh();
