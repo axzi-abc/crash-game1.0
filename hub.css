@@ -191,3 +191,73 @@ body.drawer-open{overflow:hidden}
 @keyframes plinkoDrop{0%,100%{transform:translate(0,0)}45%{transform:translate(14px,32px)}70%{transform:translate(28px,56px)}}
 @media(min-width:700px){.hub-shell{width:min(760px,calc(100% - 36px))}.hero-panel{min-height:290px}.hero-copy{padding:35px 30px}.hero-character{width:48%}.game-art{height:145px}.card-copy{padding:14px}.bottom-nav{display:none}.hub-shell{padding-bottom:30px}}
 @media(max-width:360px){.hub-shell{padding-left:11px;padding-right:11px}.hero-copy{padding:21px 14px}.hero-panel h1{font-size:26px}.game-cards{gap:8px}.game-art{height:105px}.card-copy{padding:10px}.header-balance{gap:5px;padding-left:8px}}
+
+/* Reference-matched ARCADE lobby: static artwork, compact tiles, mobile-first */
+.hub-shell{width:min(520px,100%);padding:0 14px 96px}
+.hub-header{height:66px;display:grid;grid-template-columns:42px 1fr auto;gap:10px;position:sticky;top:0;z-index:30;background:#090a18f2;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
+.hub-brand{justify-self:center;gap:8px;font-size:15px;letter-spacing:1px}
+.header-balance{font-size:11px;padding:4px 5px 4px 10px}
+.hub-main{padding:14px 0 24px}
+.hero-panel{height:232px;min-height:232px;border:1px solid #574080;border-radius:20px;background:linear-gradient(90deg,#1b1742 0%,#3b286e 48%,#72449a 100%);box-shadow:0 14px 34px #0006}
+.hero-panel:before{z-index:1;background:linear-gradient(90deg,#15112feF 0%,#211744d9 43%,#24143b22 78%,transparent 100%)}
+.hero-copy{padding:20px 16px;max-width:65%;z-index:3}
+.hero-panel h1{font-size:clamp(25px,7vw,31px);line-height:1.08;letter-spacing:-1.35px;margin:0 0 11px;font-weight:800}
+.hero-panel h1 em{color:inherit}
+.hero-panel p{font-size:9px;line-height:1.65;color:#eee5ff;max-width:160px}
+.hero-cta{margin-top:15px;padding:10px 13px;gap:15px;border-radius:9px;background:linear-gradient(120deg,#ffe3a3,#f1ad50);color:#24152b;font-size:10px;box-shadow:0 6px 18px #ffbd5b44}
+.hero-character{right:0;bottom:0;width:59%;height:100%;display:block;z-index:2;overflow:hidden}
+.hero-character img{display:block;width:100%;height:100%;object-fit:cover;object-position:48% 39%;filter:saturate(1.05);mask-image:linear-gradient(90deg,transparent 0%,#000 19%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 19%)}
+.hero-caption,.hero-kicker,.hero-glow,.hero-mountain,.hero-snow{display:none}
+.lobby-section{padding-top:23px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;margin:0 5px 12px}
+.section-heading h2{margin:0;font-size:21px;letter-spacing:-.6px}
+.all-games{color:#c5b9df;text-decoration:none;font-size:9px}
+.all-games span{margin-left:5px;font-size:14px}
+.game-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.game-card{position:relative;display:block;height:91px;min-width:0;overflow:hidden;border:1px solid #554078;border-radius:14px;background:#1a1734;box-shadow:0 5px 16px #0004}
+.game-card:active{transform:scale(.985)}
+.game-art{position:absolute;inset:0;height:auto;margin:0;border:0;border-radius:0}
+.card-copy{position:absolute;z-index:2;left:11px;right:9px;bottom:8px;padding:0;pointer-events:none}
+.card-copy h3{margin:0;color:#fff;font-size:12px;line-height:1.2;font-weight:800;letter-spacing:0}
+.card-copy p{margin:3px 0 0;min-height:0;color:#d0c4e6;font-size:8px;line-height:1.2}
+.card-status,.art-tag,.art-arrow{display:none}
+.crash-card .game-art{background:radial-gradient(ellipse at 82% 72%,#ee9bcf 0,transparent 32%),linear-gradient(140deg,#382078,#171a4c 78%)}
+.roulette-card .game-art{background:radial-gradient(circle at 78% 52%,#b84d63 0,transparent 35%),linear-gradient(135deg,#371c4a,#17172d)}
+.dice-card .game-art{background:radial-gradient(circle at 78% 55%,#9b80e8 0,transparent 37%),linear-gradient(135deg,#39216f,#18183d)}
+.plinko-card .game-art{background:radial-gradient(circle at 78% 52%,#ec77d4 0,transparent 37%),linear-gradient(135deg,#572477,#23164d)}
+.slots-card .game-art{background:radial-gradient(circle at 78% 50%,#f47fba 0,transparent 34%),linear-gradient(135deg,#3b205f,#1a183e)}
+.cases-card .game-art{background:radial-gradient(circle at 78% 50%,#ffc36c 0,transparent 35%),linear-gradient(135deg,#563018,#21152b)}
+.tile-rocket,.tile-wheel,.tile-dice,.tile-balls,.slots-art span,.cases-art span{position:absolute;right:12px;top:50%;transform:translateY(-56%);font-size:39px;line-height:1;filter:drop-shadow(0 5px 7px #08051c)}
+.tile-rocket{font-size:42px;transform:translateY(-52%) rotate(-12deg)}
+.tile-wheel{width:63px;height:63px;display:grid;place-items:center;border:5px solid #d5a56a;border-radius:50%;font-size:39px;color:#ffe0a0;background:repeating-conic-gradient(#9b253e 0 9.73deg,#171725 9.73deg 19.46deg);box-shadow:0 0 0 3px #55334a}
+.tile-dice{font-size:34px;color:#f4eaff;letter-spacing:-13px;right:19px;text-shadow:0 5px 12px #08051c}
+.tile-balls{font-size:22px;letter-spacing:2px;color:#ffb1e6;text-shadow:0 0 10px #ff8ad9}
+.slots-art span{font-size:34px;font-weight:900;font-style:italic;letter-spacing:-3px;color:#ffdb8d;text-shadow:2px 3px 0 #9c2f59,0 0 14px #ff8ac2}
+.cases-art span{font-size:48px;color:#ffd17d;text-shadow:0 5px 0 #99582d,0 0 14px #ffb95e}
+.coming-soon{opacity:.83}
+.coming-soon:after{content:"СКОРО";position:absolute;top:7px;right:8px;padding:3px 5px;border:1px solid #ffffff40;border-radius:5px;background:#090a1880;color:#eee2ff;font:6px var(--mono);letter-spacing:1px}
+.club-strip{margin-top:14px;padding:12px;border-radius:13px}
+.hub-footnote{font-size:8px}
+.bottom-nav{height:62px;width:min(490px,calc(100% - 22px));bottom:max(7px,env(safe-area-inset-bottom))}
+.drawer-balance{padding:10px 12px;margin:15px 0}
+.drawer-links{gap:3px}
+.drawer-links a{min-height:40px;font-size:12px}
+.drawer-links .muted-link{opacity:.55}
+#account{scroll-margin-top:82px}
+.account-panel{margin-top:18px}
+@media(min-width:700px){
+ .hub-shell{width:min(520px,100%);padding-bottom:30px}
+ .hero-panel{height:250px;min-height:250px}
+ .game-art{height:auto}
+ .game-card{height:104px}
+ .bottom-nav{display:none}
+}
+@media(max-width:360px){
+ .hub-shell{padding-left:11px;padding-right:11px}
+ .hero-panel{height:218px;min-height:218px}
+ .hero-copy{padding:17px 13px}
+ .hero-panel h1{font-size:25px}
+ .game-card{height:86px}
+ .tile-wheel{width:55px;height:55px}
+}
+@media(prefers-reduced-motion:reduce){.game-card,.hero-cta{transition:none!important}}
