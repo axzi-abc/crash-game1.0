@@ -87,3 +87,17 @@ footer b{color:#d9bc8b}
 }
 @media(max-width:380px){.chart-wrap{aspect-ratio:1/1}.multiplier-display{top:12px;right:12px}.arena-message{bottom:12px}.bet-panel{padding:14px}}
 @media(prefers-reduced-motion:reduce){#riderActiveImage{animation:none}}
+
+/* Motion layer: native-resolution canvas over the original photograph */
+.chart-wrap .snow-canvas{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
+.chart-wrap .scene-vignette{z-index:3}
+.chart-wrap .multiplier-display{z-index:4}
+.chart-wrap .arena-message{z-index:5}
+.bet-panel>.play-button{display:block;margin:20px 0 0;order:initial}
+.bet-panel>.bet-control{margin-top:19px}
+.bet-panel>.bet-summary{margin-top:18px}
+@media(max-width:680px){
+ .bet-panel>.play-button{margin-top:18px;height:60px}
+ .bet-panel>.bet-control{margin-top:19px}
+}
+@media(prefers-reduced-motion:reduce){.crash-scene-image{animation:none!important}}
