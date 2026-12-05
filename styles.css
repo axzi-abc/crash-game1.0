@@ -67,3 +67,20 @@
 .chart-wrap:after{content:"";position:absolute;z-index:0;left:0;right:0;bottom:0;height:20%;background:linear-gradient(180deg,#e5e9f4aa,#aabbd7 45%,#5a6c8c);clip-path:polygon(0 42%,15% 28%,28% 50%,42% 23%,58% 47%,72% 20%,87% 45%,100% 25%,100% 100%,0 100%);opacity:.5}
 .chart{z-index:1}.ride-layer{z-index:2}.multiplier-display{z-index:3}
 .arena.is-crashed .chart-wrap{filter:saturate(.72)}
+
+
+/* CRASH snowboard photo scene — premium winter skin */
+.chart-wrap{height:clamp(320px,58vw,470px);min-height:320px;display:block;isolation:isolate;background:#17112b;}
+.chart-wrap:before,.chart-wrap:after{display:none!important;content:none!important}
+.chart{display:none!important}
+.crash-scene-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center 42%;opacity:0;transform:scale(1.035);transition:opacity .72s cubic-bezier(.22,.7,.2,1),transform 1.35s cubic-bezier(.2,.72,.2,1);z-index:0;will-change:opacity,transform}
+.crash-scene-image.is-visible{opacity:1;transform:scale(1)}
+#riderCrashImage{object-position:center 58%;}
+.scene-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(8,7,24,.03) 0%,rgba(8,7,24,.03) 48%,rgba(8,7,24,.2) 100%),linear-gradient(0deg,rgba(7,8,22,.34),transparent 25%,transparent 72%,rgba(8,7,24,.2));}
+.multiplier-display{position:absolute;z-index:3;top:24px;right:22px;left:auto;bottom:auto;transform:none;font-size:clamp(48px,7vw,76px);letter-spacing:-4px;color:#fff4ff;text-shadow:0 0 12px #f3a5ff,0 0 34px #c34affaa;white-space:nowrap;transition:color .35s,text-shadow .35s;}
+.multiplier-display span{color:#f5c5ff;text-shadow:inherit}
+.arena-message{z-index:4;text-shadow:0 2px 12px #070714;}
+.arena.is-crashed .multiplier-display{color:#ffe8ff;text-shadow:0 0 13px #ff8af5,0 0 40px #ff3f9f;}
+.arena.is-crashed .multiplier-display span{color:#ffd0fa}
+.arena.is-crashed .scene-vignette{background:linear-gradient(90deg,rgba(9,5,24,.04),rgba(9,5,24,.16)),linear-gradient(0deg,rgba(8,6,24,.4),transparent 35%);}
+@media(max-width:680px){.chart-wrap{height:clamp(310px,88vw,430px);min-height:310px}.multiplier-display{top:22px;right:18px;font-size:clamp(46px,13vw,66px)}}
