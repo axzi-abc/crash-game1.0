@@ -39,6 +39,6 @@
 .risk-choices button.selected{border-color:#b99aff;color:#e8dcff;background:#382852;box-shadow:0 0 15px #a987ee33}
 .plinko-panel .roll-button{background:linear-gradient(110deg,#7252b6,#a889e8);color:#fff;border:1px solid #c2a8ff55;box-shadow:0 8px 26px #8e6bd744}
 
-/* Lift multiplier boxes slightly closer to the ball landing area */
-.plinko-slots{margin-top:-10px}
-@media(max-width:760px){.plinko-slots{margin-top:-9px}}
+/* Raise multiplier boxes further for a tighter landing animation */
+.plinko-slots{margin-top:-20px}
+@media(max-width:760px){.plinko-slots{margin-top:-18px}}
