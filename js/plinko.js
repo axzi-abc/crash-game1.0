@@ -28,7 +28,7 @@ async function drop(){
  finally{busy=false;render();}
 }
 document.querySelectorAll("[data-risk]").forEach(b=>b.addEventListener("click",()=>{if(busy)return;risk=b.dataset.risk;updateRisk();}));
-$("dropButton").addEventListener("click",drop);$("resetBalance").addEventListener("click",refresh);
+$("dropButton").addEventListener("click",drop);
 $("minusBet").addEventListener("click",()=>{$("betInput").value=Math.max(10,bet()-10);render();});$("plusBet").addEventListener("click",()=>{$("betInput").value=Math.min(Math.floor(balance/100),bet()+10);render();});
 document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{$("betInput").value=Math.max(10,Math.min(Math.floor(balance/100),bet()+Number(b.dataset.add)));render();}));
 $("maxBet").addEventListener("click",()=>{$("betInput").value=Math.floor(balance/100);render();});$("betInput").addEventListener("change",render);
