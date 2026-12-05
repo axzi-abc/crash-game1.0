@@ -51,7 +51,7 @@
 .buried-rider{opacity:0;transform-origin:620px 294px}.snow-mound{fill:#e9f1ff;stroke:#a8c8ed;stroke-width:2;filter:drop-shadow(0 0 9px #dceaff88)}
 .buried-pants{stroke:#d6d5f4;stroke-width:2}.buried-leg{fill:none;stroke:#272b49;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}.buried-boot{stroke:#342a4d;stroke-width:2}
 .buried-snow-splash{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:.9}
-.arena.is-crashed #rideVehicle{animation:chairliftFade .82s ease-in .25s forwards}.arena.is-crashed .ride-occupant{transform-box:fill-box;transform-origin:center;animation:riderFall .62s cubic-bezier(.2,.75,.2,1) forwards}.arena.is-crashed .buried-rider{animation:buriedReveal .45s ease-out .55s forwards}.arena.is-crashed .lift-cable{opacity:.22}
+.arena.is-crashed #rideVehicle{animation:chairliftFade .82s ease-in .25s forwards}.ride-occupant{transform-box:fill-box;transform-origin:center}.arena.is-crashed .ride-occupant{animation:riderFall .62s cubic-bezier(.2,.75,.2,1) forwards}.arena.is-crashed .buried-rider{animation:buriedReveal .45s ease-out .55s forwards}.arena.is-crashed .lift-cable{opacity:.22}
 @keyframes chairliftFade{0%,55%{opacity:1}100%{opacity:0}}@keyframes riderFall{0%{transform:translateY(0) rotate(0)}55%{transform:translate(10px,24px) rotate(22deg)}100%{transform:translate(28px,58px) rotate(42deg)}}
 @keyframes buriedReveal{from{opacity:0}to{opacity:1}}
 @media(max-width:680px){.lift-cable{stroke-width:4}.rider-helmet{stroke-width:4}.rider-goggle{stroke-width:3}}
