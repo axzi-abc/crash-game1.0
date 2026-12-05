@@ -1,63 +1,76 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090713"><meta name="description" content="ARCADE — игровое пространство.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090713">
+<meta name="description" content="ARCADE — премиальное игровое пространство.">
 <title>ARCADE — Game Lounge</title>
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./design-system.css?v=18"><link rel="stylesheet" href="./hub.css?v=26">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./lobby-redesign.css?v=1">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
- <link rel="stylesheet" href="./arcade-premium.css?v=31">
 </head>
 <body>
 <div class="hub-shell">
-<header class="hub-header">
- <button class="menu-trigger" id="menuOpen" aria-label="Открыть меню"><span></span><span></span><span></span></button>
- <a class="hub-brand" href="./"><span class="brand-mark">♛</span><span>ARCADE<span class="brand-dot">.</span></span></a>
- <div class="header-balance"><span>₵</span><strong id="headerBalance">—</strong><a href="./account.html" aria-label="Баланс">+</a></div>
-</header>
-<main class="hub-main">
- <section class="hero-panel">
-  <div class="hero-copy">
-   <h1>Игра<br>начинается<br>с атмосферы.</h1>
-   <p>Казино-игры, бонусы<br>и максимальный драйв.</p>
-   <a class="hero-cta" href="#games">Играть сейчас <span>↗</span></a>
-  </div>
-  <div class="hero-character" aria-hidden="true"><img src="./assets/crash-snowboarder-active.webp" alt=""></div>
- </section>
- <section class="lobby-section" id="games">
-  <div class="section-heading"><h2>Игры</h2><a class="all-games" href="#games">Все игры <span>→</span></a></div>
-  <div class="game-cards">
-   <a class="game-card crash-card" href="./crash.html"><div class="game-art crash-art"><span class="tile-rocket">🚀</span></div><div class="card-copy"><h3>Crash</h3><p>Множитель ×</p></div></a>
-   <a class="game-card roulette-card" href="./roulette.html"><div class="game-art roulette-art"><span class="tile-wheel">◉</span></div><div class="card-copy"><h3>Рулетка</h3><p>Классика</p></div></a>
-   <a class="game-card dice-card" href="./dice.html"><div class="game-art dice-art"><span class="tile-dice">⚄ ⚅</span></div><div class="card-copy"><h3>Кубик</h3><p>Dice</p></div></a>
-   <a class="game-card plinko-card" href="./plinko.html"><div class="game-art plinko-art"><span class="tile-balls">● ● ●</span></div><div class="card-copy"><h3>Плинко</h3><p>Падение шара</p></div></a>
-   <a class="game-card slots-card" href="./slots.html"><div class="game-art slots-art" aria-hidden="true"><span>🐶</span></div><div class="card-copy"><h3>DOG SLOTS</h3><p>Барабаны и бонусы</p></div></a>
-   <div class="game-card cases-card coming-soon" aria-label="Кейсы скоро"><div class="game-art cases-art"><span>▣</span></div><div class="card-copy"><h3>Кейсы</h3><p>Сюрпризы · скоро</p></div></div>
-  </div>
- </section>
- <section class="club-strip" id="club"><span class="club-emblem">♕</span><div><b>ARCADE CLUB</b><p>Бонусы, рейтинг и история игр</p></div><span class="club-arrow">→</span></section>
- <div class="hub-footnote" id="virtual-note"><span>₵</span> Игра использует виртуальные монеты.</div>
-</main>
-<nav class="bottom-nav"><a class="active" href="./"><span>⌂</span>Главная</a><a href="#games"><span>♧</span>Игры</a><a href="#club"><span>♙</span>Бонусы</a><a href="./account.html"><span>♙</span>Профиль</a></nav>
-<footer class="hub-footer"><span>ARCADE <b>·</b> GAME LOUNGE</span><span>PLAY RESPONSIBLY</span></footer>
+ <header class="hub-header">
+  <button class="menu-trigger" id="menuOpen" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+  <a class="hub-brand" href="./" aria-label="ARCADE — главная"><span class="brand-mark">♛</span><span>ARCADE<span class="brand-dot">.</span></span></a>
+  <a class="header-balance" href="./account.html" aria-label="Открыть профиль и баланс"><span class="balance-symbol">₵</span><strong id="headerBalance">—</strong><span class="balance-add">+</span></a>
+ </header>
+ <main class="hub-main">
+  <section class="hero-panel">
+   <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+   <div class="hero-copy">
+    <div class="hero-kicker"><i></i> THE ARCADE EXPERIENCE</div>
+    <h1>Твоя игра.<br><em>Твои правила.</em></h1>
+    <p>Выбирай игру. Лови момент.<br>Почувствуй атмосферу ARCADE.</p>
+    <a class="hero-cta" href="#games">Войти в игру <span>↗</span></a>
+   </div>
+   <div class="hero-character" aria-hidden="true"><img src="./assets/crash-snowboarder-active.webp" alt=""></div>
+   <div class="hero-index"><span>01</span><i></i><span>ARCADE LOUNGE</span></div>
+  </section>
+  <section class="lobby-section" id="games">
+   <div class="section-heading"><div><span class="section-kicker">CHOOSE YOUR GAME</span><h2>Игровой зал</h2></div><span class="game-count">05 <i>ИГР</i></span></div>
+   <div class="game-cards">
+    <a class="game-card crash-card" href="./crash.html"><div class="card-art"><span class="card-index">01 / LIVE</span><span class="art-rocket">↗</span><span class="art-orbit"></span><span class="art-caption">RIDE THE MULTIPLIER</span></div><div class="card-copy"><div><h3>CRASH</h3><p>Поймай момент до падения</p></div><span class="card-arrow">↗</span></div></a>
+    <a class="game-card roulette-card" href="./roulette.html"><div class="card-art"><span class="card-index">02 / CLASSIC</span><span class="art-wheel"><i></i></span><span class="art-caption">PLACE YOUR BET</span></div><div class="card-copy"><div><h3>РУЛЕТКА</h3><p>Классика большого азарта</p></div><span class="card-arrow">↗</span></div></a>
+    <a class="game-card dice-card" href="./dice.html"><div class="card-art"><span class="card-index">03 / CHANCE</span><span class="art-dice">⚄</span><span class="art-caption">ROLL YOUR LUCK</span></div><div class="card-copy"><div><h3>DICE</h3><p>Один бросок — один шанс</p></div><span class="card-arrow">↗</span></div></a>
+    <a class="game-card plinko-card" href="./plinko.html"><div class="card-art"><span class="card-index">04 / DROP</span><span class="art-pegs">•　•　•<br>　•　•<br>•　•　•</span><span class="art-caption">LET IT FALL</span></div><div class="card-copy"><div><h3>ПЛИНКО</h3><p>Путь шара решает всё</p></div><span class="card-arrow">↗</span></div></a>
+    <a class="game-card slots-card" href="./slots.html"><div class="card-art"><span class="card-index">05 / BONUS</span><span class="art-slots">✦<b>7</b>✦</span><span class="art-caption">SPIN FOR REWARDS</span></div><div class="card-copy"><div><h3>DOG SLOTS</h3><p>Барабаны и бонусные раунды</p></div><span class="card-arrow">↗</span></div></a>
+    <div class="game-card cases-card coming-soon" aria-label="Кейсы скоро"><div class="card-art"><span class="card-index">COMING SOON</span><span class="art-case">◇</span><span class="art-caption">SOMETHING NEW</span></div><div class="card-copy"><div><h3>КЕЙСЫ</h3><p>Новые возможности скоро</p></div><span class="card-arrow">✦</span></div></div>
+   </div>
+  </section>
+  <a class="club-strip" id="club" href="./account.html"><span class="club-emblem">♕</span><span class="club-copy"><b>ARCADE CLUB</b><small>Твой профиль, история и рейтинг</small></span><span class="club-arrow">↗</span></a>
+  <div class="hub-footnote"><span>₵</span> В ARCADE используются виртуальные монеты.</div>
+ </main>
+ <nav class="bottom-nav" aria-label="Основная навигация"><a class="active" href="./"><span>⌂</span>Главная</a><a href="#games"><span>✣</span>Игры</a><a href="#club"><span>♕</span>Клуб</a><a href="./account.html"><span>♙</span>Профиль</a></nav>
+ <footer class="hub-footer"><span>ARCADE <b>·</b> GAME LOUNGE</span><span>PLAY RESPONSIBLY</span></footer>
 </div>
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <aside class="side-drawer" id="sideDrawer" aria-hidden="true">
  <div class="drawer-head"><a class="hub-brand" href="./"><span class="brand-mark">♛</span><span>ARCADE<span class="brand-dot">.</span></span></a><button id="menuClose" aria-label="Закрыть меню">×</button></div>
- <div class="drawer-balance"><span>ВАШ БАЛАНС</span><strong id="drawerBalance">— ₵</strong></div>
+ <div class="drawer-balance"><span>ВАШ БАЛАНС</span><strong id="drawerBalance">— ₵</strong><small>ВИРТУАЛЬНЫЕ МОНЕТЫ</small></div>
  <nav class="drawer-links">
-  <a class="selected" href="./">⌂ <span>Главная</span></a>
-  <div class="drawer-label">ИГРЫ</div>
-  <a href="./crash.html">🚀 <span>Crash</span><b>›</b></a><a href="./roulette.html">◉ <span>Рулетка</span><b>›</b></a><a href="./dice.html">⚄ <span>Кубик</span><b>›</b></a><a href="./plinko.html">✣ <span>Плинко</span><b>›</b></a><a href="./slots.html">🐾 <span>DOG SLOTS</span><b>›</b></a><a class="muted-link" href="#games">▣ <span>Кейсы · скоро</span></a>
-  <div class="drawer-label">АККАУНТ</div><a id="adminMenuLink" href="./admin.html" hidden>♛ <span>Админ-панель</span><b>›</b></a>
-  <a href="#club">♧ <span>Бонусы</span></a><a href="./account.html">♙ <span>Личный кабинет</span></a>
+  <a class="selected" href="./"><span class="drawer-icon">⌂</span><span>Главная</span></a>
+  <div class="drawer-label">ИГРОВОЙ ЗАЛ</div>
+  <a href="./crash.html"><span class="drawer-icon">↗</span><span>Crash</span><b>›</b></a>
+  <a href="./roulette.html"><span class="drawer-icon">◉</span><span>Рулетка</span><b>›</b></a>
+  <a href="./dice.html"><span class="drawer-icon">⚄</span><span>Dice</span><b>›</b></a>
+  <a href="./plinko.html"><span class="drawer-icon">✣</span><span>Плинко</span><b>›</b></a>
+  <a href="./slots.html"><span class="drawer-icon">✦</span><span>DOG SLOTS</span><b>›</b></a>
+  <div class="drawer-label">АККАУНТ</div>
+  <a id="adminMenuLink" href="./admin.html" hidden><span class="drawer-icon">♛</span><span>Админ-панель</span><b>›</b></a>
+  <a href="./account.html"><span class="drawer-icon">♙</span><span>Личный кабинет</span><b>›</b></a>
  </nav>
  <div class="drawer-foot">ARCADE · VIRTUAL PLAY</div>
 </aside>
 <script>
-(()=>{const drawer=document.getElementById("sideDrawer"),back=document.getElementById("drawerBackdrop");const open=()=>{drawer.classList.add("open");back.classList.add("show");drawer.setAttribute("aria-hidden","false");document.body.classList.add("drawer-open")};const close=()=>{drawer.classList.remove("open");back.classList.remove("show");drawer.setAttribute("aria-hidden","true");document.body.classList.remove("drawer-open")};document.getElementById("menuOpen").addEventListener("click",open);document.getElementById("menuClose").addEventListener("click",close);back.addEventListener("click",close);document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});document.querySelectorAll(".drawer-links a").forEach(a=>a.addEventListener("click",close));const update=()=>{const source=document.querySelector(".account-balance strong");if(source){document.getElementById("headerBalance").textContent=source.textContent.replace("₵","").trim();document.getElementById("drawerBalance").textContent=source.textContent}};new MutationObserver(update).observe(document.querySelector(".hub-main"),{childList:true,subtree:true,characterData:true});setTimeout(update,800);})();
-if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=31",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}
+(()=>{const drawer=document.getElementById("sideDrawer"),back=document.getElementById("drawerBackdrop");const open=()=>{drawer.classList.add("open");back.classList.add("show");drawer.setAttribute("aria-hidden","false");document.body.classList.add("drawer-open")};const close=()=>{drawer.classList.remove("open");back.classList.remove("show");drawer.setAttribute("aria-hidden","true");document.body.classList.remove("drawer-open")};document.getElementById("menuOpen").addEventListener("click",open);document.getElementById("menuClose").addEventListener("click",close);back.addEventListener("click",close);document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});document.querySelectorAll(".drawer-links a").forEach(a=>a.addEventListener("click",close));const update=()=>{const source=document.querySelector(".account-balance strong");if(source){document.getElementById("headerBalance").textContent=source.textContent.replace("₵","").trim();document.getElementById("drawerBalance").textContent=source.textContent}};const observerTarget=document.querySelector(".hub-main");if(observerTarget)new MutationObserver(update).observe(observerTarget,{childList:true,subtree:true,characterData:true});setTimeout(update,800);})();
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=49",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}
 </script>
 <script type="module" src="./js/telegram.js?v=18"></script>
 </body></html>
