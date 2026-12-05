@@ -32,6 +32,6 @@ async function refresh(){
 }
 document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));renderHistory();}));
 $("refreshAccount").addEventListener("click",refresh);
-$("loadMore").addEventListener("click",()=>{limit=Math.min(50,limit+20);loadHistory(true);});
+$("loadMore").addEventListener("click",()=>{limit=Math.min(50,limit+20);loadHistory(false);});
 if(!window.Telegram?.WebApp?.initData){$("historyList").textContent="Открой личный кабинет через Telegram, чтобы загрузить профиль и историю."; $("accountBalance").textContent="— ₵";}
 else{window.Telegram.WebApp.ready();window.Telegram.WebApp.expand();refresh();}
