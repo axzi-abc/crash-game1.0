@@ -208,3 +208,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .game-card .card-copy p{font-size:10px}
  .slots-card .game-art>span{font-size:58px}
 }
+
+/* Lobby icon alignment fix — v25 */
+.game-cards{align-items:stretch;grid-auto-rows:1fr}
+.game-card{min-width:0;display:flex;flex-direction:column;align-self:stretch}
+.game-card .game-art{position:relative;display:grid;place-items:center;flex:0 0 auto;width:auto;min-width:0;box-sizing:border-box}
+.game-card .game-art>span{display:block;position:relative;inset:auto;z-index:1;line-height:1;transform:none}
+.crash-card .game-art .tile-rocket{position:absolute;inset:auto;left:50%;top:50%;right:auto;transform:translate(-50%,-50%) rotate(-18deg);font-size:clamp(54px,8vw,78px)}
+.roulette-card .game-art .tile-wheel{display:grid;place-items:center;position:relative;inset:auto;margin:auto;flex:none}
+.dice-card .game-art .tile-dice{display:block;position:relative;inset:auto;transform:rotate(-9deg);text-align:center;white-space:nowrap}
+.plinko-card .game-art .tile-balls{display:block;position:relative;inset:auto;transform:none;letter-spacing:clamp(5px,1vw,12px);text-align:center;white-space:nowrap}
+.slots-card .game-art>span{display:grid;place-items:center;position:absolute;inset:0;font-size:clamp(58px,9vw,86px)}
+.game-card .card-copy{flex:1 0 auto;min-width:0}
+@media(max-width:720px){.game-card .game-art{height:148px}.crash-card .game-art .tile-rocket{font-size:54px}.roulette-card .game-art .tile-wheel{width:88px;height:88px}.dice-card .game-art .tile-dice{font-size:39px}.plinko-card .game-art .tile-balls{font-size:27px}}
