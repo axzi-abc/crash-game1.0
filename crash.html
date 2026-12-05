@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090713"><meta name="description" content="Crash — игра с виртуальными монетами.">
 <title>CRASH — поймай множитель</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./design-system.css?v=18"><link rel="stylesheet" href="./styles.css?v=18">
- <link rel="stylesheet" href="./arcade-premium.css?v=18"><link rel="stylesheet" href="./crash-premium.css?v=2">
+ <link rel="stylesheet" href="./arcade-premium.css?v=25"><link rel="stylesheet" href="./crash-premium.css?v=3">
 </head><body><div class="app-shell">
 <header class="topbar"><a class="brand" href="./"><span class="brand-icon">↗</span><span>ARCADE<span class="brand-dot">.</span></span></a><div class="top-actions"><a class="back-link" href="./">← ВСЕ ИГРЫ</a><span class="demo-tag"><i></i> DEMO MODE</span><button class="sound-btn" id="soundToggle" aria-label="Звук">♫</button></div></header>
 <main><section class="game-layout"><div class="game-column">
@@ -15,7 +15,6 @@
 </div><aside class="bet-panel"><div class="panel-title"><span>ВАША СТАВКА</span><span class="virtual-label">ВИРТУАЛЬНЫЕ ₵</span></div>
 <button class="play-button" id="playButton" disabled><span id="playButtonTitle">ОЖИДАНИЕ РАУНДА</span><small id="playButtonSub">Можно войти во время перерыва</small></button><div class="bet-control"><label for="betInput">Размер ставки</label><div class="amount-box"><button id="minusBet" aria-label="Уменьшить ставку">−</button><input id="betInput" type="number" min="10" step="10" value="100" inputmode="numeric"><span>₵</span><button id="plusBet" aria-label="Увеличить ставку">+</button></div><div class="quick-bets"><button data-add="-100">−100</button><button data-add="-10">−10</button><button data-add="10">+10</button><button data-add="100">+100</button><button id="maxBet">MAX</button></div></div>
 <div class="bet-summary"><div><span>Ставка</span><strong id="betSummary">100.00 ₵</strong></div><div><span>Возможная выплата</span><strong id="potentialWin">100.00 ₵</strong></div></div>
-<button class="play-button" id="playButton" disabled><span id="playButtonTitle">ОЖИДАНИЕ РАУНДА</span><small id="playButtonSub">Можно войти во время перерыва</small></button>
 <div class="cashout-box"><span>МОЖНО ЗАБРАТЬ СЕЙЧАС</span><strong id="cashoutAmount">—</strong><small id="cashoutHint">Сделайте ставку до начала раунда</small></div>
 <div class="rules-note"><span class="info-icon">i</span><p>Раунд заканчивается на случайном множителе. Заберите выплату до краша — иначе ставка сгорает. Игра использует только виртуальные монеты.</p></div></aside></section></main>
 <footer><span>CRASH <b>·</b> виртуальная игра</span><span>House edge: 3% <b>·</b> результат каждого раунда случаен</span></footer>
