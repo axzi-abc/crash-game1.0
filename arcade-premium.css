@@ -324,3 +324,109 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .hub-main .game-cards>.game-card .tile-rocket{font-size:47px}
   .hub-main .game-cards>.game-card .tile-wheel{width:62px;height:62px}
 }
+
+
+/* v27 — definitive lobby card layout */
+.hub-main #games .game-cards{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;
+ grid-auto-rows:minmax(0,1fr)!important;
+ align-items:stretch!important;
+ gap:12px!important;
+ width:100%!important;
+}
+.hub-main #games .game-cards>.game-card{
+ box-sizing:border-box!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ justify-content:flex-start!important;
+ position:relative!important;
+ float:none!important;
+ width:auto!important;
+ min-width:0!important;
+ max-width:none!important;
+ min-height:164px!important;
+ height:auto!important;
+ margin:0!important;
+ padding:8px!important;
+ overflow:hidden!important;
+}
+.hub-main #games .game-cards>.game-card>.game-art{
+ box-sizing:border-box!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ position:relative!important;
+ inset:auto!important;
+ flex:0 0 106px!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:106px!important;
+ height:106px!important;
+ margin:0!important;
+ padding:0!important;
+ overflow:hidden!important;
+}
+.hub-main #games .game-cards>.game-card>.card-copy{
+ box-sizing:border-box!important;
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:center!important;
+ position:relative!important;
+ inset:auto!important;
+ flex:1 1 auto!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:40px!important;
+ margin:0!important;
+ padding:9px 3px 2px!important;
+ text-align:left!important;
+}
+.hub-main #games .game-cards>.game-card>.card-copy h3,
+.hub-main #games .game-cards>.game-card>.card-copy p{
+ display:block!important;
+ position:static!important;
+ width:100%!important;
+ max-width:100%!important;
+ margin:0!important;
+ overflow:hidden!important;
+ text-overflow:ellipsis!important;
+ white-space:nowrap!important;
+ line-height:1.35!important;
+}
+.hub-main #games .game-cards>.game-card>.card-copy p{margin-top:3px!important}
+.hub-main #games .game-cards>.game-card .game-art>span{
+ position:relative!important;
+ inset:auto!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ flex:none!important;
+ max-width:100%!important;
+ max-height:100%!important;
+ transform:none!important;
+}
+.hub-main #games .game-cards>.crash-card .game-art .tile-rocket{
+ position:absolute!important;
+ left:50%!important;top:50%!important;
+ transform:translate(-50%,-50%) rotate(-14deg)!important;
+ font-size:54px!important;
+}
+.hub-main #games .game-cards>.roulette-card .game-art .tile-wheel{width:68px!important;height:68px!important}
+.hub-main #games .game-cards>.dice-card .game-art .tile-dice{font-size:38px!important;letter-spacing:-8px!important}
+.hub-main #games .game-cards>.plinko-card .game-art .tile-balls{font-size:25px!important;letter-spacing:3px!important}
+.hub-main #games .game-cards>.slots-card .game-art>span,
+.hub-main #games .game-cards>.cases-card .game-art>span{font-size:48px!important}
+@media(min-width:760px){
+ .hub-main #games .game-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+ .hub-main #games .game-cards>.game-card{min-height:188px!important}
+ .hub-main #games .game-cards>.game-card>.game-art{flex-basis:124px!important;height:124px!important;min-height:124px!important}
+}
+@media(max-width:360px){
+ .hub-main #games .game-cards{gap:8px!important}
+ .hub-main #games .game-cards>.game-card{min-height:150px!important;padding:6px!important}
+ .hub-main #games .game-cards>.game-card>.game-art{flex-basis:94px!important;height:94px!important;min-height:94px!important}
+ .hub-main #games .game-cards>.game-card>.card-copy h3{font-size:11px!important}
+}
