@@ -82,7 +82,7 @@ export class GameUI{
   el("chartPath").style.stroke=busted?"#ff5d78":"";el("chartDot").style.stroke=busted?"#ff5d78":"";
   el("chartArea").style.opacity=busted?".08":"1";
   const ride=el("rideVehicle");
-  if(ride){const controlX=x*.45,controlY=300-(300-y)*.18;const angle=Math.atan2(2*(y-controlY),2*(x-controlX))*180/Math.PI;ride.setAttribute("transform",`translate(${x} ${y}) rotate(${angle}) scale(1.75)`);}
+  if(ride){const controlX=x*.45,controlY=300-(300-y)*.18;const angle=Math.atan2(2*(y-controlY),2*(x-controlX))*180/Math.PI;ride.setAttribute("transform",`translate(${x} ${y}) rotate(${angle*.18}) scale(1.05)`);}
  }
  renderHistory(history){
   const host=el("history");host.innerHTML="";
