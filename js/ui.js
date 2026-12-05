@@ -5,6 +5,7 @@ export class GameUI{
  constructor(engine){
   this.engine=engine;this.betInput=el("betInput");
   el("riderActiveImage")?.addEventListener("error",()=>el("riderActiveImage")?.classList.add("asset-missing"),{once:true});
+  el("riderCrashImage")?.addEventListener("error",()=>{el("riderCrashImage")?.classList.add("asset-missing");el("riderActiveImage")?.classList.add("is-visible");},{once:true});
   this.initSceneAtmosphere();
   ["countdown","tick","start","crash","bet","cashout","balance-reset","balance","pending"].forEach(t=>engine.addEventListener(t,e=>this.render(t,e.detail)));
   engine.addEventListener("error",e=>{el("playButtonSub").textContent=e.detail.message;});
@@ -52,7 +53,8 @@ export class GameUI{
   el("roundId").textContent="РАУНД #"+String(s.round).padStart(3,"0");
   const running=s.phase===Phase.RUNNING,crashed=s.phase===Phase.CRASHED,bet=s.bet,pill=el("statusPill");
   el("crashScene")?.closest(".arena")?.classList.toggle("is-crashed",crashed);
-  el("riderActiveImage")?.classList.add("is-visible");
+  el("riderActiveImage")?.classList.toggle("is-visible",!crashed);
+  el("riderCrashImage")?.classList.toggle("is-visible",crashed);
   pill.className="status-pill"+(running?" running":crashed?" crashed":"");
   pill.innerHTML='<i></i> '+(running?"РАУНД ИДЁТ":crashed?"КРАШ":"ПОДГОТОВКА");
   el("multiplier").innerHTML=(s.multiplier||1).toFixed(2)+'<span>x</span>';
