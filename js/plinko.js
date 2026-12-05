@@ -6,13 +6,13 @@ const bet=()=>Math.max(10,Math.floor(Number($("betInput").value)||10));
 function render(){$("balance").innerHTML=fmt(balance)+' <small>₵</small>';$("betInput").max=Math.floor(balance/100);$("dropButton").disabled=!ready||busy||balance<1000||bet()*100>balance;}
 function buildBoard(){
  const pegs=$("plinkoPegs");pegs.replaceChildren();
- for(let row=0;row<8;row++){const line=document.createElement("div");line.className="peg-row";line.dataset.row=String(row);line.style.gap="calc(100% / 9)";for(let n=0;n<row+1;n++)line.append(document.createElement("i"));pegs.append(line);}
+ for(let row=0;row<8;row++){const line=document.createElement("div");line.className="peg-row";line.dataset.row=String(row);line.style.gap=(($("plinkoBoard").clientWidth+4)/9)+"px";for(let n=0;n<row+1;n++)line.append(document.createElement("i"));pegs.append(line);}
  $("plinkoSlots").replaceChildren();tables[risk].forEach(v=>{const s=document.createElement("span");s.textContent=v+"x";$("plinkoSlots").append(s);});
 }
 function updateRisk(){$("riskPreview").textContent=tables[risk].map(x=>x+"x").join(" · ");document.querySelectorAll("[data-risk]").forEach(b=>b.classList.toggle("selected",b.dataset.risk===risk));$("plinkoSlots").querySelectorAll("span").forEach((s,i)=>s.textContent=tables[risk][i]+"x");}
 async function refresh(){try{const b=await loadServerBalance();if(b===null)throw new Error("Откройте игру через Telegram-бота.");balance=b;ready=true;render();$("plinkoResult").textContent="БАЛАНС СИНХРОНИЗИРОВАН";}catch(e){$("plinkoResult").textContent=e.message;}}
 async function animatePath(path){
- const board=$("plinkoBoard"),ball=$("plinkoBall"),width=board.clientWidth,height=board.clientHeight,step=width/9,center=width/2;
+ const board=$("plinkoBoard"),ball=$("plinkoBall"),width=board.clientWidth,height=board.clientHeight,step=(width+4)/9,center=width/2;
  ball.getAnimations().forEach(a=>a.cancel());ball.style.opacity="1";ball.style.left=center+"px";ball.style.top="7px";
  const frames=[{left:center+"px",top:"7px",offset:0}];let rights=0;
  path.forEach((direction,index)=>{rights+=direction;frames.push({left:(center+(rights-(index+1)/2)*step)+"px",top:(42+index*35)+"px",offset:(index+1)/path.length});});
