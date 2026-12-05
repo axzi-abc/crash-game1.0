@@ -201,7 +201,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .plinko-card .game-art{background:radial-gradient(ellipse at 50% 90%,#8c68c955,transparent 60%),linear-gradient(145deg,#29203d,#100d1d)}
 .slots-card .game-art{background:radial-gradient(ellipse at 50% 55%,#a17bd866,transparent 55%),linear-gradient(145deg,#302047,#100d1d)}
 .slots-card .game-art>span{display:grid;place-items:center;position:absolute;inset:0;font-size:clamp(64px,9vw,86px);filter:drop-shadow(0 12px 18px #000b)}
-.slots-card .game-art>span:after{content:"DOG CLUB";position:absolute;bottom:14px;font:700 9px ui-monospace,monospace;letter-spacing:3px;color:#e5d6ff;text-shadow:0 2px 8px #000}
+.slots-card .game-art>span:after{content:none!important;display:none!important}
 @media(max-width:720px){
  .game-card .game-art{height:148px}
  .game-card .card-copy h3{font-size:14px}
@@ -429,4 +429,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .hub-main #games .game-cards>.game-card{min-height:150px!important;padding:6px!important}
  .hub-main #games .game-cards>.game-card>.game-art{flex-basis:94px!important;height:94px!important;min-height:94px!important}
  .hub-main #games .game-cards>.game-card>.card-copy h3{font-size:11px!important}
+}
+
+
+/* DOG SLOTS: restore the original dog mark; never overlay DOG CLUB lettering */
+.hub-main #games .game-cards>.slots-card .game-art>span{
+  font-size:clamp(64px,9vw,86px)!important;
+  color:inherit!important;
+  letter-spacing:normal!important;
+  text-shadow:none!important;
+  filter:drop-shadow(0 10px 14px #0009)!important;
+}
+.hub-main #games .game-cards>.slots-card .game-art>span::before,
+.hub-main #games .game-cards>.slots-card .game-art>span::after{
+  content:none!important;display:none!important;
 }
