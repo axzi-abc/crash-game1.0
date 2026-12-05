@@ -79,7 +79,10 @@ export async function playDice(telegramId, input) {
     return {
       roll, win, stakeCents: stake, payoutCents: payout,
       multiplier: win ? multiplier : 0,
-      balanceCents: Number(updated.rows[0].balance_cents)
+      balanceCents: Number(updated.rows[0].balance_cents),
+      pendingPayoutCents: bonusFinished ? 0 : pendingAfter,
+      bonusFinished,
+      creditedPayoutCents: balanceCredit
     };
   });
 }
@@ -274,9 +277,13 @@ export async function playSlots(telegramId, input) {
     const scatterCount = grid.flat().filter(symbol => symbol === "scatter").length;
     const awardedFreeSpins = scatterCount >= 3 ? 10 : 0;
     const freeAfter = Math.min(50, Math.max(0, freeBefore - (isFreeSpin ? 1 : 0)) + awardedFreeSpins);
+    const pendingBefore = Number(user.slots_pending_payout_cents || 0);
+    const pendingAfter = isFreeSpin || awardedFreeSpins > 0 ? pendingBefore + payout : 0;
+    const bonusFinished = isFreeSpin && freeAfter === 0;
+    const balanceCredit = bonusFinished ? pendingAfter : (isFreeSpin || awardedFreeSpins > 0 ? 0 : payout);
     const updated = await client.query(
-      "UPDATE users SET balance_cents = balance_cents - $2 + $3, slots_free_spins = $4, slots_free_spin_bet_cents = $5 WHERE telegram_id = $1 RETURNING balance_cents, slots_free_spins",
-      [String(telegramId), stake, payout, freeAfter, awardedFreeSpins > 0 ? (isFreeSpin ? freeSpinStake : stake) : (freeAfter > 0 ? freeSpinStake : 1000)]
+      "UPDATE users SET balance_cents = balance_cents - $2 + $3, slots_free_spins = $4, slots_free_spin_bet_cents = $5, slots_pending_payout_cents = $6 WHERE telegram_id = $1 RETURNING balance_cents, slots_free_spins",
+      [String(telegramId), stake, balanceCredit, freeAfter, awardedFreeSpins > 0 ? (isFreeSpin ? freeSpinStake : stake) : (freeAfter > 0 ? freeSpinStake : 1000), bonusFinished ? 0 : pendingAfter]
     );
     await client.query(
       "INSERT INTO game_history (telegram_id, game, stake_cents, payout_cents, multiplier, outcome) VALUES ($1, 'slots', $2, $3, $4, $5)",
