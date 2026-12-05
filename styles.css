@@ -34,3 +34,24 @@
 .arena.is-crashed #rideVehicle{animation:rideImpact .55s ease-out}
 @keyframes rideSpark{50%{opacity:.35;transform:translateX(-4px)}}
 @keyframes rideImpact{0%{filter:brightness(1)}30%{filter:brightness(2)}100%{filter:grayscale(.7);opacity:.65}}
+
+/* Snowboard chairlift scene */
+.ride-layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.lift-cable{fill:none;stroke:#d9d4e6;stroke-width:3;opacity:.72;filter:drop-shadow(0 2px 3px #000)}
+.lift-hanger,.lift-chair-leg,.lift-chair-bar{fill:none;stroke:url(#liftMetal);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.lift-chair-back{fill:#25203a;stroke:#d4b77c;stroke-width:2}.lift-chair-seat{fill:#4a365c;stroke:#e8c78b;stroke-width:2}.lift-chair-cushion{fill:#8a6caa;stroke:#e6c58e;stroke-width:1.5}
+.ride-shadow{fill:#0009;filter:blur(4px)}
+.rider-hair-back,.rider-hair{fill:#d99a72;stroke:#744b6c;stroke-width:1}.rider-face{fill:#f4cbbd;stroke:#b77c85;stroke-width:1}
+.rider-helmet{fill:#2b2546;stroke:#f2d5a0;stroke-width:3}.rider-goggle{fill:#9d83cb;stroke:#ffe2ae;stroke-width:2}.rider-goggle-glass{fill:#d9eaff;opacity:.9}.rider-neck{fill:#edb9ad}
+.rider-jacket{fill:url(#jacket);stroke:#f6e8ff;stroke-width:1.6}.rider-jacket-seam{fill:none;stroke:#fff1ff;stroke-width:1.8;opacity:.8}
+.rider-arm{fill:none;stroke:url(#jacket);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}.rider-glove{fill:#f4d18c;stroke:#3d2c50;stroke-width:1.5}
+.rider-pants,.buried-pants{fill:url(#pants);stroke:#9f8fc2;stroke-width:1.4}.rider-leg{fill:none;stroke:#292742;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.rider-boot,.buried-boot{fill:#f2d6a0;stroke:#44304c;stroke-width:2}.rider-board{fill:url(#board);stroke:#f8dfaa;stroke-width:2}.board-edge,.board-art{fill:none;stroke:#fff0c8;stroke-width:2;stroke-linecap:round}
+.ride-spark{fill:none;stroke:#ffe1a0;stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 0 5px #ffe1a0)}
+.buried-rider{opacity:0;transform-origin:620px 294px}.snow-mound{fill:#e9f1ff;stroke:#a8c8ed;stroke-width:2;filter:drop-shadow(0 0 9px #dceaff88)}
+.buried-pants{stroke:#d6d5f4;stroke-width:2}.buried-leg{fill:none;stroke:#272b49;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}.buried-boot{stroke:#342a4d;stroke-width:2}
+.buried-snow-splash{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:.9}
+.arena.is-crashed #rideVehicle{animation:chairliftFall .72s cubic-bezier(.2,.8,.25,1) forwards}.arena.is-crashed .buried-rider{animation:buriedReveal .45s ease-out .55s forwards}.arena.is-crashed .lift-cable{opacity:.22}
+@keyframes chairliftFall{0%{opacity:1}55%{transform:translate(0 25px) rotate(24deg);opacity:1}100%{transform:translate(18px 125px) rotate(55deg);opacity:0}}
+@keyframes buriedReveal{from{opacity:0;transform:translateY(-18px) scale(.8)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:680px){.lift-cable{stroke-width:4}.rider-helmet{stroke-width:4}.rider-goggle{stroke-width:3}}
