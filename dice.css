@@ -13,3 +13,12 @@
 .dice-result.rolling{animation:diceTumble 1.15s cubic-bezier(.2,.7,.25,1) both}
 .dice-result.win{box-shadow:0 0 0 7px #35e6a11c,0 0 65px #35e6a177}.dice-result.lose{box-shadow:0 0 0 7px #ff82961c,0 0 55px #ff829655}
 @keyframes diceTumble{0%{transform:translateY(-65px) rotateX(0) rotateY(0) rotateZ(-8deg) scale(.8)}18%{transform:translateY(12px) rotateX(190deg) rotateY(130deg) rotateZ(18deg) scale(1.08)}38%{transform:translateY(-27px) rotateX(390deg) rotateY(290deg) rotateZ(-16deg)}58%{transform:translateY(7px) rotateX(560deg) rotateY(470deg) rotateZ(10deg)}76%{transform:translateY(-7px) rotateX(700deg) rotateY(620deg) rotateZ(-5deg)}100%{transform:translateY(0) rotateX(720deg) rotateY(720deg) rotateZ(-7deg) scale(1)}}
+
+/* Violet game skin */
+.dice-stage{background:radial-gradient(ellipse at 50% 55%,#38285a 0,#171329 58%,#100e1d 100%)}
+.dice-result{border-color:#9b7be8;background:linear-gradient(145deg,#e7dcff,#9874d9);color:#24163e;box-shadow:0 18px 55px #9b7be844}
+.dice-result.win{box-shadow:0 0 0 7px #9b7be822,0 0 60px #9b7be866}
+.dice-history span{background:#302448;color:#d4c0ff}
+.dice-panel .roll-button{background:linear-gradient(110deg,#7252b6,#a889e8);color:#fff;border:1px solid #c2a8ff55;box-shadow:0 8px 26px #8e6bd744}
+.dice-panel .roll-button:hover:not(:disabled){background:linear-gradient(110deg,#8463cb,#b99aff)}
+.dice-stat .green,.chance-row strong{color:#c7adff}
