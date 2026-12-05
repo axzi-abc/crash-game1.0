@@ -221,3 +221,106 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .slots-card .game-art>span{display:grid;place-items:center;position:absolute;inset:0;font-size:clamp(58px,9vw,86px)}
 .game-card .card-copy{flex:1 0 auto;min-width:0}
 @media(max-width:720px){.game-card .game-art{height:148px}.crash-card .game-art .tile-rocket{font-size:54px}.roulette-card .game-art .tile-wheel{width:88px;height:88px}.dice-card .game-art .tile-dice{font-size:39px}.plinko-card .game-art .tile-balls{font-size:27px}}
+
+
+/* Lobby card geometry correction v26: override legacy 91px absolute-art layout */
+.hub-main .game-cards{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  grid-auto-rows:auto;
+  gap:12px;
+}
+.hub-main .game-cards>.game-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  height:auto;
+  min-height:158px;
+  min-width:0;
+  overflow:hidden;
+  isolation:isolate;
+}
+.hub-main .game-cards>.game-card>.game-art{
+  position:relative;
+  inset:auto;
+  display:grid;
+  place-items:center;
+  flex:0 0 104px;
+  width:auto;
+  height:104px;
+  min-height:104px;
+  margin:7px 7px 0;
+  overflow:hidden;
+  border:1px solid #ffffff18;
+  border-radius:11px;
+}
+.hub-main .game-cards>.game-card>.card-copy{
+  position:relative;
+  inset:auto;
+  z-index:2;
+  display:block;
+  flex:1 0 auto;
+  min-width:0;
+  padding:10px 11px 11px;
+  pointer-events:none;
+}
+.hub-main .game-cards>.game-card .card-copy h3{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:clamp(11px,3.2vw,14px);
+  line-height:1.25;
+}
+.hub-main .game-cards>.game-card .card-copy p{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  margin-top:4px;
+  font-size:9px;
+  line-height:1.25;
+}
+.hub-main .game-cards>.game-card .game-art>span{
+  z-index:2;
+  line-height:1;
+}
+.hub-main .game-cards>.game-card .tile-rocket{
+  left:50%;right:auto;top:50%;
+  transform:translate(-50%,-50%) rotate(-14deg);
+  font-size:54px;
+}
+.hub-main .game-cards>.game-card .tile-wheel{
+  position:relative;inset:auto;
+  width:72px;height:72px;flex:none;
+  transform:none;
+}
+.hub-main .game-cards>.game-card .tile-dice{
+  position:relative;inset:auto;
+  transform:rotate(-9deg);
+  font-size:38px;letter-spacing:-9px;
+}
+.hub-main .game-cards>.game-card .tile-balls{
+  position:relative;inset:auto;
+  transform:none;
+  font-size:27px;letter-spacing:5px;
+}
+.hub-main .game-cards>.game-card.slots-card .game-art>span{
+  position:absolute;inset:0;
+  display:grid;place-items:center;
+  font-size:54px;
+}
+.hub-main .game-cards>.game-card.cases-card .game-art>span{
+  position:relative;inset:auto;
+  font-size:45px;
+}
+@media(min-width:700px){
+  .hub-main .game-cards>.game-card{min-height:176px}
+  .hub-main .game-cards>.game-card>.game-art{flex-basis:116px;height:116px;min-height:116px}
+}
+@media(max-width:370px){
+  .hub-main .game-cards{gap:8px}
+  .hub-main .game-cards>.game-card{min-height:146px}
+  .hub-main .game-cards>.game-card>.game-art{flex-basis:94px;height:94px;min-height:94px}
+  .hub-main .game-cards>.game-card .tile-rocket{font-size:47px}
+  .hub-main .game-cards>.game-card .tile-wheel{width:62px;height:62px}
+}
