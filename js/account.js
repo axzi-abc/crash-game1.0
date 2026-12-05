@@ -1,7 +1,7 @@
 import {accountApi,loadServerBalance} from "./game-account.js";
 const $=id=>document.getElementById(id);
 const fmt=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
-const names={crash:"CRASH",roulette:"РУЛЕТКА",dice:"КУБИК",plinko:"ПЛИНКО"};
+const names={crash:"CRASH",roulette:"РУЛЕТКА",dice:"КУБИК",plinko:"ПЛИНКО",slots:"DOG SLOTS"};
 let allItems=[],limit=20,filter="all",busy=false;
 function renderHistory(){
  const list=$("historyList"),items=filter==="all"?allItems:allItems.filter(x=>x.game===filter);
@@ -26,7 +26,7 @@ async function loadHistory(reset=false){
 }
 async function refresh(){
  $("refreshAccount").disabled=true;
- try{const user=await accountApi("/api/me");$("accountBalance").textContent=fmt(user.balanceCents)+" ₵";$("profileName").textContent=user.firstName||user.username||"Игрок ARCADE";$("profileUsername").textContent=user.username?"@"+user.username:"Telegram ID · "+user.id;$("profileAvatar").textContent=(user.firstName||user.username||"A").trim().charAt(0).toUpperCase();await loadHistory(true);}
+ try{const user=await accountApi("/api/me");$("accountBalance").textContent=fmt(user.balanceCents)+" ₵";$("cashBalance").textContent=fmt(user.cashBalanceCents)+" ₽";const adminLink=$("adminBottomLink");if(adminLink)adminLink.hidden=!user.isAdmin;$("profileName").textContent=user.firstName||user.username||"Игрок ARCADE";$("profileUsername").textContent=user.username?"@"+user.username:"Telegram ID · "+user.id;$("profileAvatar").textContent=(user.firstName||user.username||"A").trim().charAt(0).toUpperCase();await loadHistory(true);}
  catch(e){$("accountBalance").textContent="Нет соединения";$("historyList").textContent=e.message;}
  finally{$("refreshAccount").disabled=false;}
 }
