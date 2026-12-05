@@ -4,7 +4,7 @@ const money=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:
 async function syncBalance(){
  const header=document.getElementById("headerBalance"),drawer=document.getElementById("drawerBalance");
  if(!tg?.initData){if(header)header.textContent="—";if(drawer)drawer.textContent="— ₵";return;}
- try{const response=await fetch(API_BASE+"/api/me",{headers:{"X-Telegram-Init-Data":tg.initData}});const data=await response.json();if(!response.ok)throw new Error(data.error||"API error");const value=money(data.balanceCents);if(header)header.textContent=value;if(drawer)drawer.textContent=value+" ₵";document.querySelectorAll("[data-current-balance]").forEach(el=>el.textContent=value+" ₵");}
+ try{const response=await fetch(API_BASE+"/api/me",{headers:{"X-Telegram-Init-Data":tg.initData}});const data=await response.json();if(!response.ok)throw new Error(data.error||"API error");const value=money(data.balanceCents);const adminLink=document.getElementById("adminMenuLink");if(adminLink)adminLink.hidden=!data.isAdmin;if(header)header.textContent=value;if(drawer)drawer.textContent=value+" ₵";document.querySelectorAll("[data-current-balance]").forEach(el=>el.textContent=value+" ₵");}
  catch(error){if(header)header.textContent="—";if(drawer)drawer.textContent="— ₵";console.warn("ARCADE balance sync:",error.message);}
 }
 if(tg?.initData){tg.ready();tg.expand();}
