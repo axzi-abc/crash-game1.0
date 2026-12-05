@@ -20,3 +20,13 @@
 .plinko-panel .roll-button{width:100%;height:56px;margin-top:18px;border:0;border-radius:12px;background:linear-gradient(105deg,#ffe09a,#f3aa51);color:#2c1a28;font-weight:900;letter-spacing:.7px;box-shadow:0 8px 24px #f2a94c33}
 .plinko-panel .roll-button:disabled{opacity:.5}.plinko-rules{color:#8e88a5;font-size:9px;line-height:1.7;margin-top:15px}
 @media(max-width:760px){.plinko-layout{grid-template-columns:1fr;gap:12px}.plinko-stage{min-height:0;padding:17px 9px 20px}.plinko-board{height:330px}.plinko-panel{width:100%;padding:17px}.plinko-slots{gap:3px}.plinko-slots span{font-size:7px;padding:8px 0}}
+
+/* Violet game skin */
+.plinko-stage,.plinko-panel{background:linear-gradient(145deg,#211936,#100e1d);border-color:#4c3b6d}
+.plinko-stage:before{background:radial-gradient(ellipse at 50% 40%,#8c63d633,transparent 65%)}
+.plinko-ball{border-color:#f0e9ff;background:radial-gradient(circle at 30% 25%,#fff,#d5c2ff 45%,#7652b8);box-shadow:0 0 18px #b99aff,0 0 34px #9b7be866}
+.peg-row i{background:radial-gradient(circle at 30% 25%,#f3eaff,#a889e8 65%);box-shadow:0 0 9px #a889e888}
+.plinko-slots span.hit{border-color:#d6c3ff;background:linear-gradient(135deg,#d9c8ff,#9670d5);color:#211535;box-shadow:0 0 22px #a987ee88}
+.risk-choices button.selected{border-color:#b99aff;color:#e8dcff;background:#382852;box-shadow:0 0 15px #a987ee33}
+.plinko-panel .roll-button{background:linear-gradient(110deg,#7252b6,#a889e8);color:#fff;border:1px solid #c2a8ff55;box-shadow:0 8px 26px #8e6bd744}
+.plinko-panel .roll-button:hover:not(:disabled){background:linear-gradient(110deg,#8463cb,#b99aff)}
