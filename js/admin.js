@@ -23,7 +23,7 @@ async function searchUsers(q){
    const card=el("div","user-card"),title=el("div");
    title.append(el("b","",u.firstName||u.username||"Игрок"),el("small","","@"+(u.username||"—")+" · ID "+u.telegramId));
    const pills=el("div","wallet-pills");
-   pills.append(el("span","","VIRTUAL "+fmt(u.virtualBalanceCents)+" ₵"),el("span","","CASH "+fmt(u.cashBalanceCents)+" ₽"));
+   pills.append(el("span","","VIRTUAL "+fmt(u.virtualBalanceCents)+" ₵"),el("span","","CASH "+fmt(u.cashBalanceCents)+" CASH"));
    const choose=el("button","","Выбрать");choose.type="button";choose.addEventListener("click",()=>{$("targetId").value=u.telegramId;$("wallet").focus();});
    card.append(title,pills,choose);root.append(card);
   });
@@ -36,7 +36,7 @@ async function loadLedger(){
   if(!data.items.length){root.append(el("div","empty","Операций пока нет"));return;}
   data.items.forEach(item=>{
    const row=el("div","ledger-item"),left=el("div");
-   const amount=el("b",item.amountCents>0?"":"loss",(item.amountCents>0?"+":"−")+fmt(Math.abs(item.amountCents))+(item.wallet==="virtual"?" ₵":" ₽"));
+   const amount=el("b",item.amountCents>0?"":"loss",(item.amountCents>0?"+":"−")+fmt(Math.abs(item.amountCents))+(item.wallet==="virtual"?" ₵":" CASH"));
    left.append(amount,el("small","",item.wallet.toUpperCase()+" · ID "+item.telegramId+" · "+item.reason));
    row.append(left,el("small","",new Date(item.createdAt).toLocaleString("ru-RU")));root.append(row);
   });
