@@ -101,3 +101,21 @@ footer b{color:#d9bc8b}
  .bet-panel>.bet-control{margin-top:19px}
 }
 @media(prefers-reduced-motion:reduce){.crash-scene-image{animation:none!important}}
+
+
+/* Restore the dedicated post-crash photograph and prevent tile lettering overlays */
+#riderActiveImage{z-index:0}
+#riderCrashImage{z-index:1;object-position:center 55%;filter:saturate(1.04) contrast(1.03)}
+.chart-wrap:before{z-index:2}
+.chart-wrap:after{z-index:3}
+.chart-wrap .snow-canvas{z-index:3}
+.chart-wrap .scene-vignette{z-index:4}
+.chart-wrap .multiplier-display{z-index:5}
+.chart-wrap .arena-message{z-index:6}
+.slots-card .slots-art span{font-size:0!important;font-style:normal!important;letter-spacing:0!important}
+.slots-card .slots-art span::before{content:"🐕";font-size:48px;line-height:1}
+.slots-card .slots-art::before,.slots-card .slots-art::after{content:none!important;display:none!important}
+@media(max-width:680px){
+ #riderActiveImage{object-position:34% 43%}
+ #riderCrashImage{object-position:50% 56%}
+}
