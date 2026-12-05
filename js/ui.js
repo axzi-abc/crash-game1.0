@@ -11,6 +11,7 @@ export class GameUI{
   engine.addEventListener("error",e=>{el("playButtonSub").textContent=e.detail.message;});
   this.bind();this.render("init",engine.snapshot());
  }
+
  initSceneAtmosphere(){
   const scene=el("crashScene");
   if(!scene||scene.querySelector(".snow-canvas"))return;
@@ -31,6 +32,7 @@ export class GameUI{
   draw(0);if(!reduced)raf=requestAnimationFrame(draw);
   this.sceneAnimationCleanup=()=>cancelAnimationFrame(raf);
  }
+
  bind(){
   el("minusBet").addEventListener("click",()=>this.changeBet(-1000));
   el("plusBet").addEventListener("click",()=>this.changeBet(1000));
@@ -120,6 +122,7 @@ export class GameUI{
   const wind=Math.sin(performance.now()/210)*2.1;ctx.strokeStyle="#f5c2a8";ctx.lineWidth=1.5;for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(-3,-8+i*2);ctx.quadraticCurveTo(-11-wind,-7+i*3,-15-wind,-2+i*4);ctx.stroke();}
   ctx.restore();
  }
+
  renderHistory(history){
   const host=el("history");host.innerHTML="";
   if(!history.length){host.innerHTML='<span class="history-empty">Пока нет завершённых раундов</span>';return;}
