@@ -27,7 +27,9 @@ export class GameUI{
   el("balance").innerHTML=formatCoins(s.balance)+' <small>₵</small>';
   el("roundId").textContent="РАУНД #"+String(s.round).padStart(3,"0");
   const running=s.phase===Phase.RUNNING,crashed=s.phase===Phase.CRASHED,bet=s.bet,pill=el("statusPill");
-  el("rideVehicle")?.closest(".arena")?.classList.toggle("is-crashed",crashed);
+  el("crashScene")?.closest(".arena")?.classList.toggle("is-crashed",crashed);
+  el("riderActiveImage")?.classList.toggle("is-visible",!crashed);
+  el("riderCrashImage")?.classList.toggle("is-visible",crashed);
   pill.className="status-pill"+(running?" running":crashed?" crashed":"");
   pill.innerHTML='<i></i> '+(running?"РАУНД ИДЁТ":crashed?"КРАШ":"ПОДГОТОВКА");
   el("multiplier").innerHTML=(s.multiplier||1).toFixed(2)+'<span>x</span>';
@@ -75,15 +77,9 @@ export class GameUI{
   if(type==="crash"||type==="init"||type==="balance-reset")this.renderHistory(s.history||[]);
  }
  drawCurve(multiplier,busted){
-  const t=Math.min(1,Math.log(Math.max(1,multiplier))/Math.log(20)),x=80+t*680,y=300-Math.min(250,t*250);
-  const curve="M0 300 Q"+(x*.45)+" "+(300-(300-y)*.18)+" "+x+" "+y;
-  el("chartPath").setAttribute("d",curve);el("chartArea").setAttribute("d",curve+" L"+x+" 330 L0 330Z");
-  el("chartDot").setAttribute("cx",x);el("chartDot").setAttribute("cy",y);
-  el("chartPath").style.stroke=busted?"#ff5d78":"";el("chartDot").style.stroke=busted?"#ff5d78":"";
-  el("chartArea").style.opacity=busted?".08":"1";
-  const ride=el("rideVehicle");
-  const rideY=300-(300-y)*.48;if(ride){const controlX=x*.45,controlY=300-(300-y)*.18;const angle=Math.atan2(2*(y-controlY),2*(x-controlX))*180/Math.PI;ride.setAttribute("transform",`translate(${x} ${rideY}) rotate(${angle*.12}) scale(1.05)`);}const buried=el("buriedRider");if(buried)buried.setAttribute("transform",`translate(${x-620} 0)`);
+  // The scene is photographic; only the server multiplier changes during a round.
  }
+
  renderHistory(history){
   const host=el("history");host.innerHTML="";
   if(!history.length){host.innerHTML='<span class="history-empty">Пока нет завершённых раундов</span>';return;}
