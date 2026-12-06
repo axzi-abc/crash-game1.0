@@ -6,7 +6,7 @@ export function hasTelegramAccount() {
 }
 
 export async function accountApi(path, options = {}) {
-  if (!telegram?.initData) throw new Error("Откройте игру через Telegram-бота.");
+  if (!telegram?.initData) throw new Error("Не удалось подтвердить игровую сессию.");
   const response = await fetch(API_BASE + path, {
     ...options,
     headers: {
