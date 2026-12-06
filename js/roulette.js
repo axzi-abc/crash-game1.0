@@ -9,26 +9,31 @@ function buildWheel(){
  const wheel=$("rouletteWheel"),numbers=$("rouletteWheel").querySelector(".wheel-numbers"),step=360/order.length;
  const stops=order.map((n,i)=>{const c=n===0?"#08734f":red.has(n)?"#a82b43":"#171923";return c+" "+(i*step)+"deg "+((i+1)*step)+"deg";});
  wheel.style.background="conic-gradient(from "+(-step/2)+"deg,"+stops.join(",")+")";
- numbers.replaceChildren();
+ numbers.replaceChildren();\n const glow=document.createElement("div");glow.className="wheel-winning-sector";glow.setAttribute("aria-hidden","true");wheel.querySelector(".wheel-winning-sector")?.remove();wheel.append(glow);
  order.forEach((n,i)=>{const span=document.createElement("span");span.textContent=n;const a=i*step;const radius=wheel.clientWidth*.405;span.style.transform="rotate("+a+"deg) translateY(-"+radius+"px) rotate("+(-a)+"deg)";span.style.color=n===0?"#e9fff2":"#fff4dc";numbers.append(span);});
 }
 function render(){$("balance").innerHTML=fmt(balance)+' <small>₵</small>';$("betInput").max=Math.floor(balance/100);$("spinButton").disabled=!ready||busy||autoRunning||balance<1000||bet()*100>balance;const a=$("autoRoulette");if(a){a.textContent=autoRunning?"ОСТАНОВИТЬ · "+autoRemaining:"АВТОСТАВКА";a.classList.toggle("active",autoRunning);a.disabled=!autoRunning&&(!ready||bet()*100>balance);}if($("autoRouletteCountValue"))$("autoRouletteCountValue").textContent=$("autoRouletteCount").value;}
 async function refresh(){try{const b=await loadServerBalance();if(b===null)throw new Error("Откройте игру через Telegram-бота.");balance=b;ready=true;render();$("rouletteMessage").textContent="Баланс синхронизирован.";}catch(e){$("rouletteMessage").textContent=e.message;}}
 async function spin(){
  if(!ready||busy||bet()*100>balance)return false;
- busy=true;render();$("rouletteResult").textContent="КОЛЕСО ВРАЩАЕТСЯ";$("rouletteMessage").textContent="Определяем результат…";
+ busy=true;render();$("rouletteWheel").classList.remove("win-red","win-black","win-green");$("rouletteWheel").querySelector(".wheel-winning-sector")?.classList.remove("visible");$("rouletteResult").classList.remove("win-red","win-black","win-green");$("rouletteResult").textContent="КОЛЕСО ВРАЩАЕТСЯ";$("rouletteMessage").textContent="Определяем результат…";
  try{
   const [r]=await Promise.all([playRouletteOnServer(bet()*100,choice),new Promise(resolve=>setTimeout(resolve,80))]);
   const index=order.indexOf(r.pocket),step=360/order.length;
   const target=currentRotation+360*7+((360-(index*step+currentRotation%360))%360);
   const wheel=$("rouletteWheel"),animation=wheel.animate([
-   {transform:"rotate("+currentRotation+"deg)",offset:0,easing:"cubic-bezier(.55,0,.85,.25)"},
-   {transform:"rotate("+(currentRotation+360*2)+"deg)",offset:.2,easing:"linear"},
-   {transform:"rotate("+(currentRotation+360*5)+"deg)",offset:.72,easing:"cubic-bezier(.08,.72,.08,1)"},
+   {transform:"rotate("+currentRotation+"deg)",offset:0,easing:"cubic-bezier(.42,0,.72,.16)"},
+   {transform:"rotate("+(currentRotation+360*1.6)+"deg)",offset:.22,easing:"cubic-bezier(.18,.62,.22,1)"},
    {transform:"rotate("+target+"deg)",offset:1}
-  ],{duration:6800,fill:"forwards"});
+  ],{duration:8600,fill:"forwards"});
   await animation.finished;currentRotation=target;wheel.style.transform="rotate("+currentRotation+"deg)";animation.cancel();
   balance=r.balanceCents;
+  const winColor=r.color==="red"?"red":r.color==="black"?"black":"green";
+  const glow=wheel.querySelector(".wheel-winning-sector");
+  const sectorStart=index*step-step/2;
+  const tint=winColor==="red"?"255,49,91":winColor==="black"?"190,202,230":"44,244,158";
+  glow.style.background="conic-gradient(from "+sectorStart+"deg,rgba("+tint+",0) 0deg,rgba("+tint+",.12) 2deg,rgba("+tint+",.72) "+(step*.34)+"deg,rgba("+tint+",.28) "+(step*.82)+"deg,rgba("+tint+",0) "+step+"deg)";
+  glow.classList.add("visible");wheel.classList.add("win-"+winColor);$("rouletteResult").classList.add("win-"+winColor);
   $("rouletteResult").textContent=r.pocket+" · "+(r.color==="red"?"КРАСНОЕ":r.color==="black"?"ЧЁРНОЕ":"ZERO");
   $("rouletteMessage").textContent=r.win?"ПОБЕДА · ВЫПЛАТА "+fmt(r.payoutCents)+" ₵":"СТАВКА НЕ СЫГРАЛА · "+fmt(r.stakeCents)+" ₵";
   await new Promise(resolve=>setTimeout(resolve,1500));
