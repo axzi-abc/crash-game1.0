@@ -420,3 +420,143 @@
   .roulette-stage:before,.roulette-stage:after{animation:none!important}
   .roulette-ambient:before,.roulette-ambient:after,.roulette-ambient i{animation:none!important}
 }
+
+
+/* Roulette visual pass v26 — crafted casino table + warm metal betting controls */
+.roulette-stage{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  border:1px solid rgba(190,157,101,.62)!important;
+  border-radius:24px!important;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(75,125,83,.42) 0%,rgba(35,76,51,.24) 38%,transparent 68%),
+    radial-gradient(ellipse at 50% 115%,rgba(5,12,8,.78),transparent 58%),
+    linear-gradient(135deg,#182c20 0%,#102219 28%,#0b1711 68%,#17271c 100%)!important;
+  box-shadow:
+    0 28px 76px rgba(0,0,0,.62),
+    inset 0 1px rgba(255,239,202,.15),
+    inset 0 0 0 5px rgba(7,15,10,.42),
+    inset 0 0 0 6px rgba(183,148,91,.18),
+    inset 0 -35px 70px rgba(0,0,0,.28)!important;
+}
+.roulette-stage:before{
+  content:""!important;position:absolute!important;inset:10px!important;z-index:-1!important;
+  border:1px solid rgba(210,181,125,.18)!important;border-radius:17px!important;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(117,160,103,.17),transparent 55%),
+    repeating-linear-gradient(45deg,rgba(225,211,172,.026) 0 1px,transparent 1px 7px),
+    repeating-linear-gradient(-45deg,rgba(225,211,172,.018) 0 1px,transparent 1px 7px),
+    linear-gradient(120deg,rgba(255,255,255,.025),transparent 32%,rgba(0,0,0,.10) 72%,rgba(255,255,255,.018))!important;
+  background-size:100% 100%,14px 14px,14px 14px,100% 100%!important;
+  animation:roulette-tablecloth-shift 24s ease-in-out infinite alternate!important;
+  pointer-events:none!important;
+}
+.roulette-stage:after{
+  content:""!important;position:absolute!important;inset:17px!important;z-index:-1!important;
+  border:1px solid rgba(218,190,137,.10)!important;border-radius:12px!important;
+  background:
+    radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(0,0,0,.16) 100%),
+    repeating-linear-gradient(90deg,transparent 0 58px,rgba(223,198,150,.035) 59px,transparent 60px 116px)!important;
+  pointer-events:none!important;
+  animation:roulette-table-sheen 19s ease-in-out infinite alternate!important;
+}
+@keyframes roulette-tablecloth-shift{
+  from{background-position:0 0,0 0,0 0,0 0;filter:brightness(.91)}
+  to{background-position:0 0,14px 7px,-14px 7px,0 0;filter:brightness(1.07)}
+}
+@keyframes roulette-table-sheen{
+  from{opacity:.42;transform:translateX(-.5%)}
+  to{opacity:.82;transform:translateX(.5%)}
+}
+.stage-kicker{color:#d8c49b!important;text-shadow:0 1px 8px #0009!important}
+.roulette-stage .wheel-scene{z-index:1!important}
+.roulette-stage .roulette-result,.roulette-stage .roulette-message{z-index:1!important}
+.wheel-scene{
+  filter:drop-shadow(0 28px 32px rgba(0,0,0,.82)) drop-shadow(0 0 25px rgba(113,153,100,.13))!important;
+}
+.wheel-scene:before{
+  content:""!important;position:absolute!important;inset:2.5%!important;border:1px solid rgba(220,190,128,.22)!important;
+  border-radius:50%!important;pointer-events:none!important;
+  box-shadow:0 0 0 7px rgba(4,13,8,.30),0 0 0 8px rgba(194,157,94,.12),0 0 30px rgba(168,139,83,.10)!important;
+}
+.roulette-panel{
+  position:relative!important;overflow:hidden!important;isolation:isolate!important;
+  border:1px solid rgba(185,151,95,.42)!important;border-radius:20px!important;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(103,125,77,.14),transparent 45%),
+    linear-gradient(135deg,rgba(27,39,29,.98),rgba(12,19,14,.98) 62%,rgba(20,27,20,.98))!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.48),inset 0 1px rgba(255,236,195,.09),inset 0 0 0 4px rgba(0,0,0,.10)!important;
+}
+.roulette-panel:before{
+  content:"";position:absolute;inset:7px;z-index:-1;border:1px solid rgba(199,169,112,.11);
+  border-radius:13px;pointer-events:none;
+}
+.roulette-panel .panel-title{color:#e4d3ad!important}
+.roulette-panel .virtual-label{color:#bda16b!important}
+.roulette-panel label{color:#c9c2ad!important}
+.roulette-panel .amount-box{
+  height:58px!important;border:1px solid rgba(185,153,98,.48)!important;border-radius:12px!important;
+  background:linear-gradient(180deg,#0b1510,#101d14)!important;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.035),0 4px 12px rgba(0,0,0,.16)!important;
+}
+.roulette-panel .amount-box:focus-within{
+  border-color:rgba(215,183,123,.78)!important;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.48),0 0 0 2px rgba(194,158,96,.12),0 0 18px rgba(194,158,96,.10)!important;
+}
+.roulette-panel .amount-box button{
+  width:46px!important;background:linear-gradient(180deg,#263a2a,#18281d)!important;
+  color:#e4d3ad!important;border-right:1px solid rgba(188,157,101,.18)!important;
+  font-size:21px!important;transition:background .18s,color .18s!important;
+}
+.roulette-panel .amount-box button:last-child{border-right:0!important;border-left:1px solid rgba(188,157,101,.18)!important}
+.roulette-panel .amount-box button:hover{background:linear-gradient(180deg,#344b35,#223627)!important;color:#fff0ca!important}
+.roulette-panel .amount-box input{color:#fff1d2!important;font-weight:700!important;letter-spacing:.5px}
+.roulette-panel .amount-box>span{color:#d1b477!important;font-weight:700!important}
+.roulette-panel .quick-bets{gap:7px!important}
+.roulette-panel .quick-bets button{
+  height:34px!important;border:1px solid rgba(174,151,107,.24)!important;border-radius:8px!important;
+  background:linear-gradient(180deg,#1d3022,#142219)!important;color:#c7c2ae!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.045)!important;transition:transform .16s,border-color .16s,background .16s!important;
+}
+.roulette-panel .quick-bets button:hover{transform:translateY(-1px);border-color:rgba(208,177,116,.58)!important;background:linear-gradient(180deg,#2b402d,#1b2c20)!important}
+.roulette-panel .quick-bets button:last-child{
+  color:#e6c88e!important;border-color:rgba(196,158,91,.48)!important;
+  background:linear-gradient(180deg,#3b3020,#282216)!important;
+}
+.roulette-choices{gap:10px!important}
+.roulette-choices button{filter:saturate(.88)!important}
+.roulette-choices .red-choice{background:linear-gradient(145deg,#702d3b,#291a1c)!important;border-color:rgba(180,91,92,.62)!important}
+.roulette-choices .black-choice{background:linear-gradient(145deg,#30342f,#111713)!important;border-color:rgba(139,148,128,.48)!important}
+.roulette-choices .green-choice{background:linear-gradient(145deg,#1b6041,#102a1e)!important;border-color:rgba(87,158,111,.58)!important}
+.roulette-choices button.selected{
+  outline:2px solid #d5b77e!important;outline-offset:3px!important;filter:brightness(1.13) saturate(1)!important;
+  box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 20px rgba(194,160,99,.16),inset 0 1px rgba(255,255,255,.13)!important;
+}
+.roulette-launchbar>.roll-button{
+  border:1px solid rgba(226,198,142,.68)!important;
+  background:linear-gradient(115deg,#4c4028 0%,#a7834a 48%,#59472b 100%)!important;
+  color:#fff3d6!important;box-shadow:0 12px 30px rgba(111,83,42,.27),inset 0 1px rgba(255,255,255,.25)!important;
+}
+.roulette-launchbar>.roll-button:hover:not(:disabled){background:linear-gradient(115deg,#625132,#bd995b 48%,#6a5432)!important;box-shadow:0 16px 36px rgba(139,105,53,.34)!important}
+.roulette-launchbar .roulette-auto-control{
+  border-color:rgba(174,151,107,.35)!important;
+  background:linear-gradient(120deg,rgba(28,43,31,.97),rgba(12,19,14,.97))!important;
+}
+.roulette-launchbar .roulette-auto-head,.roulette-launchbar .roulette-auto-head strong{color:#d5c9ad!important}
+.roulette-launchbar .roulette-auto-head strong b{color:#e7c98e!important}
+.roulette-launchbar .roulette-auto-control input[type=range]{accent-color:#c4a66e!important}
+.roulette-launchbar .roulette-auto-button{
+  border-color:rgba(178,151,99,.58)!important;background:linear-gradient(110deg,#283b2b,#17271c)!important;color:#e6d5b0!important;
+}
+.roulette-balance{border-color:rgba(190,160,103,.28)!important;background:rgba(19,29,21,.58)!important}
+.roulette-balance .balance-value{color:#f1e7d2!important}
+@media(max-width:760px){
+  .roulette-stage{border-radius:19px!important;padding:40px 10px 22px!important}
+  .roulette-stage:before{inset:7px!important}
+  .roulette-stage:after{inset:13px!important}
+  .roulette-panel{padding:16px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .roulette-stage:before,.roulette-stage:after{animation:none!important}
+}
