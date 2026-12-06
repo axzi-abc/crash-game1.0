@@ -6,27 +6,40 @@ const red=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
 const fmt=n=>(n/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const bet=()=>Math.max(10,Math.floor(Number($("betInput").value)||10));
 function buildWheel(){
- const wheel=$("rouletteWheel"),numbers=$("rouletteWheel").querySelector(".wheel-numbers"),step=360/order.length;
- const stops=order.map((n,i)=>{const c=n===0?"#08734f":red.has(n)?"#a82b43":"#171923";return c+" "+(i*step)+"deg "+((i+1)*step)+"deg";});
+ const wheel=$("rouletteWheel"),numbers=wheel.querySelector(".wheel-numbers"),step=360/order.length;
+ const stops=order.map((n,i)=>{
+  const c=n===0?"#075b40":red.has(n)?(i%2?"#8e243c":"#a32a45"):(i%2?"#0c1019":"#171923");
+  return c+" "+(i*step)+"deg "+((i+1)*step)+"deg";
+ });
  wheel.style.background="conic-gradient(from "+(-step/2)+"deg,"+stops.join(",")+")";
- numbers.replaceChildren();\n const glow=document.createElement("div");glow.className="wheel-winning-sector";glow.setAttribute("aria-hidden","true");wheel.querySelector(".wheel-winning-sector")?.remove();wheel.append(glow);
- order.forEach((n,i)=>{const span=document.createElement("span");span.textContent=n;const a=i*step;const radius=wheel.clientWidth*.405;span.style.transform="rotate("+a+"deg) translateY(-"+radius+"px) rotate("+(-a)+"deg)";span.style.color=n===0?"#e9fff2":"#fff4dc";numbers.append(span);});
+ numbers.replaceChildren();
+ let dividers=wheel.querySelector(".wheel-dividers");
+ if(!dividers){dividers=document.createElement("div");dividers.className="wheel-dividers";dividers.setAttribute("aria-hidden","true");wheel.append(dividers);}
+ let glow=wheel.querySelector(".wheel-winning-sector");
+ if(!glow){glow=document.createElement("div");glow.className="wheel-winning-sector";glow.setAttribute("aria-hidden","true");wheel.append(glow);}
+ order.forEach((n,i)=>{
+  const span=document.createElement("span");span.textContent=n;
+  const a=i*step,radius=wheel.clientWidth*.405;
+  span.style.transform="rotate("+a+"deg) translateY(-"+radius+"px) rotate("+(-a)+"deg)";
+  span.style.color=n===0?"#e9fff2":"#fff1d2";
+  numbers.append(span);
+ });
 }
 function render(){$("balance").innerHTML=fmt(balance)+' <small>₵</small>';$("betInput").max=Math.floor(balance/100);$("spinButton").disabled=!ready||busy||autoRunning||balance<1000||bet()*100>balance;const a=$("autoRoulette");if(a){a.textContent=autoRunning?"ОСТАНОВИТЬ · "+autoRemaining:"АВТОСТАВКА";a.classList.toggle("active",autoRunning);a.disabled=!autoRunning&&(!ready||bet()*100>balance);}if($("autoRouletteCountValue"))$("autoRouletteCountValue").textContent=$("autoRouletteCount").value;}
 async function refresh(){try{const b=await loadServerBalance();if(b===null)throw new Error("Откройте игру через Telegram-бота.");balance=b;ready=true;render();$("rouletteMessage").textContent="Баланс синхронизирован.";}catch(e){$("rouletteMessage").textContent=e.message;}}
 async function spin(){
  if(!ready||busy||bet()*100>balance)return false;
- busy=true;render();$("rouletteWheel").classList.remove("win-red","win-black","win-green");$("rouletteWheel").querySelector(".wheel-winning-sector")?.classList.remove("visible");$("rouletteResult").classList.remove("win-red","win-black","win-green");$("rouletteResult").textContent="КОЛЕСО ВРАЩАЕТСЯ";$("rouletteMessage").textContent="Определяем результат…";
+ busy=true;render();$("rouletteWheel").classList.remove("win-red","win-black","win-green");$("rouletteWheel").classList.add("is-spinning");$("rouletteWheel").querySelector(".wheel-winning-sector")?.classList.remove("visible");$("rouletteResult").classList.remove("win-red","win-black","win-green");$("rouletteResult").textContent="КОЛЕСО ВРАЩАЕТСЯ";$("rouletteMessage").textContent="Определяем результат…";
  try{
   const [r]=await Promise.all([playRouletteOnServer(bet()*100,choice),new Promise(resolve=>setTimeout(resolve,80))]);
-  const index=order.indexOf(r.pocket),step=360/order.length;
+  const index=Math.max(0,order.indexOf(Number(r.pocket))),step=360/order.length;
   const target=currentRotation+360*7+((360-(index*step+currentRotation%360))%360);
   const wheel=$("rouletteWheel"),animation=wheel.animate([
    {transform:"rotate("+currentRotation+"deg)",offset:0,easing:"cubic-bezier(.42,0,.72,.16)"},
    {transform:"rotate("+(currentRotation+360*1.6)+"deg)",offset:.22,easing:"cubic-bezier(.18,.62,.22,1)"},
    {transform:"rotate("+target+"deg)",offset:1}
   ],{duration:8600,fill:"forwards"});
-  await animation.finished;currentRotation=target;wheel.style.transform="rotate("+currentRotation+"deg)";animation.cancel();
+  await animation.finished;wheel.classList.remove("is-spinning");currentRotation=target;wheel.style.transform="rotate("+currentRotation+"deg)";animation.cancel();
   balance=r.balanceCents;
   const winColor=r.color==="red"?"red":r.color==="black"?"black":"green";
   const glow=wheel.querySelector(".wheel-winning-sector");
@@ -39,7 +52,7 @@ async function spin(){
   await new Promise(resolve=>setTimeout(resolve,1500));
   return true;
  }catch(e){$("rouletteMessage").textContent=e.message;await refresh();return false;}
- finally{busy=false;render();}
+ finally{$("rouletteWheel").classList.remove("is-spinning");busy=false;render();}
 }
 async function runAutoRoulette(){
  if(autoRunning){autoRunning=false;render();return;}
