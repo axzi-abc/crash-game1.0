@@ -44,8 +44,11 @@ async function spin(){
   const winColor=r.color==="red"?"red":r.color==="black"?"black":"green";
   const glow=wheel.querySelector(".wheel-winning-sector");
   const sectorStart=index*step-step/2;
-  const tint=winColor==="red"?"255,49,91":winColor==="black"?"190,202,230":"44,244,158";
-  glow.style.background="conic-gradient(from "+sectorStart+"deg,rgba("+tint+",0) 0deg,rgba("+tint+",.12) 2deg,rgba("+tint+",.72) "+(step*.34)+"deg,rgba("+tint+",.28) "+(step*.82)+"deg,rgba("+tint+",0) "+step+"deg)";
+  const tint=winColor==="red"?"255,49,91":winColor==="black"?"7,9,15":"44,244,158";
+  const peak=winColor==="black"?.34:.62;
+  glow.style.background="conic-gradient(from "+sectorStart+"deg,rgba("+tint+",0) 0deg,rgba("+tint+","+(peak*.28)+") 2deg,rgba("+tint+","+peak+") "+(step*.34)+"deg,rgba("+tint+","+(peak*.55)+") "+(step*.82)+"deg,rgba("+tint+",0) "+step+"deg)";
+  glow.style.mixBlendMode=winColor==="black"?"multiply":"screen";
+  glow.classList.toggle("sector-black",winColor==="black");
   glow.classList.add("visible");wheel.classList.add("win-"+winColor);$("rouletteResult").classList.add("win-"+winColor);
   $("rouletteResult").textContent=r.pocket+" · "+(r.color==="red"?"КРАСНОЕ":r.color==="black"?"ЧЁРНОЕ":"ZERO");
   $("rouletteMessage").textContent=r.win?"ПОБЕДА · ВЫПЛАТА "+fmt(r.payoutCents)+" ₵":"СТАВКА НЕ СЫГРАЛА · "+fmt(r.stakeCents)+" ₵";
