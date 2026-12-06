@@ -185,3 +185,51 @@
 @media(prefers-reduced-motion:reduce){
   .dice-page *{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* Реакция обсидиановой арены на бросок */
+.dice-impact-wave{
+  position:absolute;left:50%;top:68%;width:min(72%,390px);height:112px;
+  transform:translate(-50%,-50%) perspective(420px) rotateX(58deg);
+  z-index:1;pointer-events:none;opacity:0;
+}
+.dice-impact-wave i{
+  position:absolute;inset:12%;border:1px solid rgba(193,158,255,.9);border-radius:50%;
+  box-shadow:0 0 12px rgba(159,119,226,.5),inset 0 0 10px rgba(159,119,226,.2);
+  opacity:0;transform:scale(.48);
+}
+.dice-impact-wave i+ i{inset:25%;border-color:rgba(222,207,255,.8)}
+.dice-stage.dice-charging:after{
+  opacity:1;filter:brightness(1.38);
+  box-shadow:0 0 0 10px rgba(154,116,216,.07),0 0 0 25px rgba(154,116,216,.045),
+    0 0 34px rgba(151,111,218,.22),0 22px 50px rgba(0,0,0,.48),
+    inset 0 1px 18px rgba(220,198,255,.2);
+  transition:filter .35s ease,box-shadow .35s ease,opacity .35s ease;
+}
+.dice-stage.dice-charging:before{filter:brightness(1.22);transition:filter .4s ease}
+.dice-stage.dice-rolling:after{
+  opacity:1;filter:brightness(1.55);
+  box-shadow:0 0 0 11px rgba(154,116,216,.09),0 0 0 28px rgba(154,116,216,.055),
+    0 0 46px rgba(151,111,218,.32),0 22px 50px rgba(0,0,0,.48),
+    inset 0 1px 22px rgba(220,198,255,.24);
+}
+.dice-stage.dice-rolling:before{filter:brightness(1.35)}
+.dice-stage.dice-impact .dice-impact-wave{opacity:1}
+.dice-stage.dice-impact .dice-impact-wave i{animation:dice-arena-ripple .9s cubic-bezier(.12,.62,.22,1) forwards}
+.dice-stage.dice-impact .dice-impact-wave i+ i{animation-delay:.1s}
+.dice-stage.dice-impact:after{animation:dice-arena-hit .65s ease-out}
+@keyframes dice-arena-ripple{
+  0%{opacity:0;transform:scale(.48)}
+  18%{opacity:.95}
+  100%{opacity:0;transform:scale(1.55)}
+}
+@keyframes dice-arena-hit{
+  0%,100%{filter:brightness(1)}
+  24%{filter:brightness(1.8)}
+  100%{filter:brightness(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  .dice-stage.dice-impact .dice-impact-wave i,
+  .dice-stage.dice-impact:after{animation:none!important}
+  .dice-stage.dice-impact .dice-impact-wave{opacity:.25}
+}
