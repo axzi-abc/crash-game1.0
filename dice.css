@@ -724,3 +724,45 @@
  .dice-stage .face-top{transform:rotateX(90deg) translateZ(53px)!important}
  .dice-stage .face-bottom{transform:rotateX(-90deg) translateZ(53px)!important}
 }
+
+
+/* DICE v17 — integrated solid edge and vertex geometry; closes every cube seam */
+.dice-stage .dice-cube{isolation:isolate;transform-style:preserve-3d!important}
+.dice-stage .dice-solid-edges{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none;z-index:3}
+.dice-stage .dice-solid-edges i{
+ position:absolute;display:block;
+ background:linear-gradient(145deg,#465362 0%,#26323f 28%,#111923 76%,#080e16 100%);
+ border:1px solid #596777;
+ box-shadow:inset 1px 1px 1px #d1dce51c,inset -2px -2px 3px #02060dcc,0 0 3px #050a10;
+ backface-visibility:hidden;
+}
+.dice-stage .dice-solid-edges .edge-x{width:108px;height:13px;left:0;top:47.5px;border-radius:6px}
+.dice-stage .dice-solid-edges .edge-y{width:13px;height:108px;left:47.5px;top:0;border-radius:6px}
+.dice-stage .dice-solid-edges .edge-z{width:108px;height:13px;left:0;top:47.5px;border-radius:6px}
+.dice-stage .dice-solid-edges .epn{transform:translate3d(0,-50px,-50px)}
+.dice-stage .dice-solid-edges .enn{transform:translate3d(0,-50px,50px)}
+.dice-stage .dice-solid-edges .epp{transform:translate3d(0,50px,-50px)}
+.dice-stage .dice-solid-edges .enp{transform:translate3d(0,50px,50px)}
+.dice-stage .dice-solid-edges .edge-y.epn{transform:translate3d(-50px,0,-50px)}
+.dice-stage .dice-solid-edges .edge-y.enn{transform:translate3d(-50px,0,50px)}
+.dice-stage .dice-solid-edges .edge-y.epp{transform:translate3d(50px,0,-50px)}
+.dice-stage .dice-solid-edges .edge-y.enp{transform:translate3d(50px,0,50px)}
+.dice-stage .dice-solid-edges .edge-z.epn{transform:translate3d(-50px,-50px,0) rotateY(90deg)}
+.dice-stage .dice-solid-edges .edge-z.enn{transform:translate3d(-50px,50px,0) rotateY(90deg)}
+.dice-stage .dice-solid-edges .edge-z.epp{transform:translate3d(50px,-50px,0) rotateY(90deg)}
+.dice-stage .dice-solid-edges .edge-z.enp{transform:translate3d(50px,50px,0) rotateY(90deg)}
+.dice-stage .dice-solid-edges .vertex{
+ position:absolute;left:48px;top:48px;width:12px;height:12px;border-radius:50%;
+ background:radial-gradient(circle at 30% 25%,#647180 0%,#303b48 38%,#101720 82%);
+ border:1px solid #718092;box-shadow:inset 1px 1px 2px #dce5ed38,0 1px 3px #000d;
+}
+.dice-stage .dice-solid-edges .vnnn{transform:translate3d(-50px,-50px,-50px)}
+.dice-stage .dice-solid-edges .vnnp{transform:translate3d(-50px,-50px,50px)}
+.dice-stage .dice-solid-edges .vnpn{transform:translate3d(-50px,50px,-50px)}
+.dice-stage .dice-solid-edges .vnpp{transform:translate3d(-50px,50px,50px)}
+.dice-stage .dice-solid-edges .vpnn{transform:translate3d(50px,-50px,-50px)}
+.dice-stage .dice-solid-edges .vpnp{transform:translate3d(50px,-50px,50px)}
+.dice-stage .dice-solid-edges .vppn{transform:translate3d(50px,50px,-50px)}
+.dice-stage .dice-solid-edges .vppp{transform:translate3d(50px,50px,50px)}
+.dice-stage .dice-face{z-index:1}
+.dice-stage .dice-pips{z-index:4}
