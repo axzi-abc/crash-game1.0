@@ -691,3 +691,36 @@
 @media(max-width:760px){
  .dice-stage .dice-face{border-radius:0!important}
 }
+
+
+/* DICE v16 — overlapping solid graphite panels to physically cover corner seams */
+.dice-stage .dice-cube{
+  width:108px!important;height:108px!important;
+  background:#101720!important;
+  transform-style:preserve-3d!important;
+}
+.dice-stage .dice-face{
+  left:-1px!important;top:-1px!important;
+  width:110px!important;height:110px!important;
+  box-sizing:border-box!important;
+  border:1px solid #465362!important;
+  border-radius:0!important;
+  background:linear-gradient(145deg,#202a35 0%,#151d27 52%,#0d141d 100%)!important;
+  box-shadow:inset 1px 1px 1px #aab8c51c,inset -1px -1px 2px #03070dcc!important;
+  backface-visibility:hidden!important;
+}
+.dice-stage .face-front{transform:rotateY(0deg) translateZ(55px)!important}
+.dice-stage .face-back{transform:rotateY(180deg) translateZ(55px)!important}
+.dice-stage .face-right{transform:rotateY(90deg) translateZ(55px)!important}
+.dice-stage .face-left{transform:rotateY(-90deg) translateZ(55px)!important}
+.dice-stage .face-top{transform:rotateX(90deg) translateZ(55px)!important}
+.dice-stage .face-bottom{transform:rotateX(-90deg) translateZ(55px)!important}
+@media(max-width:760px){
+ .dice-stage .dice-face{left:-1px!important;top:-1px!important;width:106px!important;height:106px!important}
+ .dice-stage .face-front{transform:rotateY(0deg) translateZ(53px)!important}
+ .dice-stage .face-back{transform:rotateY(180deg) translateZ(53px)!important}
+ .dice-stage .face-right{transform:rotateY(90deg) translateZ(53px)!important}
+ .dice-stage .face-left{transform:rotateY(-90deg) translateZ(53px)!important}
+ .dice-stage .face-top{transform:rotateX(90deg) translateZ(53px)!important}
+ .dice-stage .face-bottom{transform:rotateX(-90deg) translateZ(53px)!important}
+}
