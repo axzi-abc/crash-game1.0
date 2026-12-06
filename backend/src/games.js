@@ -300,11 +300,12 @@ export async function playSlots(telegramId, input) {
 // FRUIT SLOTS uses an isolated economy state and deliberately lower return profile.
 // Weights sum to 100; 2% scatter probability makes 3+ scatters in 15 cells rare.
 const FRUIT_SLOT_SYMBOLS = [
-  { id: "apple", weight: 24, pay: [0.05, 0.7, 1.8, 4, 9] },
-  { id: "lemon", weight: 22, pay: [0.05, 0.8, 2, 4.5, 10] },
-  { id: "grapes", weight: 18, pay: [0.05, 0.9, 2.2, 5, 11] },
-  { id: "cherries", weight: 15, pay: [0.05, 1, 2.5, 5.5, 12] },
-  { id: "watermelon", weight: 12, pay: [0.05, 1.1, 2.8, 6, 13] },
+  { id: "apple", weight: 21, pay: [0.05, 0.7, 1.8, 4, 9] },
+  { id: "lemon", weight: 19, pay: [0.05, 0.8, 2, 4.5, 10] },
+  { id: "grapes", weight: 16, pay: [0.05, 0.9, 2.2, 5, 11] },
+  { id: "cherries", weight: 14, pay: [0.05, 1, 2.5, 5.5, 12] },
+  { id: "watermelon", weight: 11, pay: [0.05, 1.1, 2.8, 6, 13] },
+  { id: "pineapple", weight: 10, pay: [0.05, 1.15, 3, 6.5, 14] },
   { id: "wild", weight: 7, pay: [0, 0, 1.8, 5, 12] },
   { id: "scatter", weight: 2, pay: [0, 0, 0, 0, 0] }
 ];
