@@ -560,3 +560,43 @@
 @media(prefers-reduced-motion:reduce){
   .roulette-stage:before,.roulette-stage:after{animation:none!important}
 }
+
+
+/* Roulette v27 — winning pocket light spreads outward, then gently shimmers */
+.roulette-wheel-live .wheel-winning-sector{
+  clip-path:circle(0% at 50% 50%)!important;
+  -webkit-clip-path:circle(0% at 50% 50%)!important;
+  transform:scale(.94)!important;
+  transform-origin:50% 50%!important;
+}
+.roulette-wheel-live .wheel-winning-sector.visible{
+  animation:
+    roulette-sector-spread 1.35s cubic-bezier(.16,.72,.24,1) forwards,
+    roulette-sector-shimmer 2.9s ease-in-out 1.35s infinite!important;
+}
+.roulette-wheel-live .wheel-winning-sector.sector-black.visible{
+  animation:
+    roulette-sector-spread 1.45s cubic-bezier(.16,.72,.24,1) forwards,
+    roulette-black-shimmer 3.2s ease-in-out 1.45s infinite!important;
+}
+@keyframes roulette-sector-spread{
+  0%{clip-path:circle(0% at 50% 50%);-webkit-clip-path:circle(0% at 50% 50%);opacity:0;transform:scale(.94);filter:blur(7px)}
+  38%{opacity:.5;filter:blur(3px)}
+  100%{clip-path:circle(100% at 50% 50%);-webkit-clip-path:circle(100% at 50% 50%);opacity:.72;transform:scale(1);filter:blur(.35px)}
+}
+@keyframes roulette-sector-shimmer{
+  0%,100%{opacity:.54;filter:brightness(.92) saturate(.92) drop-shadow(0 0 7px currentColor)}
+  24%{opacity:.72;filter:brightness(1.08) saturate(1.04) drop-shadow(0 0 13px currentColor)}
+  49%{opacity:.60;filter:brightness(.97) saturate(.96) drop-shadow(0 0 9px currentColor)}
+  73%{opacity:.78;filter:brightness(1.12) saturate(1.06) drop-shadow(0 0 15px currentColor)}
+}
+@keyframes roulette-black-shimmer{
+  0%,100%{opacity:.36;filter:brightness(.88) drop-shadow(0 0 5px rgba(8,10,14,.34))}
+  27%{opacity:.49;filter:brightness(1.02) drop-shadow(0 0 9px rgba(8,10,14,.48))}
+  53%{opacity:.40;filter:brightness(.94) drop-shadow(0 0 6px rgba(8,10,14,.38))}
+  78%{opacity:.53;filter:brightness(1.05) drop-shadow(0 0 10px rgba(8,10,14,.5))}
+}
+@media(prefers-reduced-motion:reduce){
+  .roulette-wheel-live .wheel-winning-sector.visible,
+  .roulette-wheel-live .wheel-winning-sector.sector-black.visible{animation:none!important;clip-path:circle(100% at 50% 50%)!important;-webkit-clip-path:circle(100% at 50% 50%)!important;opacity:.62!important;transform:none!important}
+}
