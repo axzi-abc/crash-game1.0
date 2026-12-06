@@ -58,15 +58,14 @@ async function settleCrashLoss(client, telegramId, game) {
 
 export async function playDice(telegramId, input) {
   const stake = validateStake(input.stakeCents);
-  const chance = Number(input.chancePercent);
-  if (!Number.isInteger(chance) || chance < 10 || chance > 90) fail(400, "Вероятность должна быть от 10 до 90%.");
+  const PAYOUT_MULTIPLIERS = { 4: 1.25, 5: 1.5, 6: 1.75 };
   return transaction(telegramId, async (client, user) => {
     const currentBalance = Number(user.balance_cents);
     if (stake > currentBalance) fail(409, "Недостаточно средств.");
-    const roll = randomInt(1, 101);
-    const win = roll <= chance;
-    const multiplier = (1 - EDGE) / (chance / 100);
-    const payout = win ? Math.floor(stake * Math.floor(multiplier * 100) / 100) : 0;
+    const roll = randomInt(1, 7);
+    const multiplier = PAYOUT_MULTIPLIERS[roll] || 0;
+    const win = multiplier > 0;
+    const payout = win ? Math.floor(stake * Math.round(multiplier * 100) / 100) : 0;
     const updated = await client.query(
       "UPDATE users SET balance_cents = balance_cents - $2 + $3 WHERE telegram_id = $1 RETURNING balance_cents",
       [String(telegramId), stake, payout]
@@ -74,11 +73,10 @@ export async function playDice(telegramId, input) {
     await client.query(
       `INSERT INTO game_history (telegram_id, game, stake_cents, payout_cents, multiplier, outcome)
        VALUES ($1, 'dice', $2, $3, $4, $5)`,
-      [String(telegramId), stake, payout, win ? multiplier : 0, win ? "win" : "loss"]
+      [String(telegramId), stake, payout, multiplier, win ? "win" : "loss"]
     );
     return {
-      roll, win, stakeCents: stake, payoutCents: payout,
-      multiplier: win ? multiplier : 0,
+      roll, win, stakeCents: stake, payoutCents: payout, multiplier,
       balanceCents: Number(updated.rows[0].balance_cents)
     };
   });

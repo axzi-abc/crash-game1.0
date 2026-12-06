@@ -251,3 +251,16 @@
 @media(prefers-reduced-motion:reduce){
  .dice-result.rolling .dice-cube{animation:none!important}
 }
+
+
+/* DICE v4 — fixed paytable and a single deterministic animation timeline */
+.dice-payouts{margin:18px 0 4px;padding:12px 13px;border:1px solid #574071;border-radius:12px;background:#1a1428}
+.dice-payouts .dice-stat{margin:9px 0}
+.dice-payouts .dice-stat:last-child{margin-bottom:2px}
+.dice-payouts .dice-stat strong{color:#d8c5ff}
+.dice-payouts .dice-stat:first-child strong{color:#f0a8c1}
+.dice-result.rolling .dice-cube{animation:none!important}
+.dice-visual.rolling .dice-shadow{animation:none!important}
+.dice-stage .dice-cube{transform-origin:50% 50% 0!important;backface-visibility:visible!important}
+.dice-stage .dice-face{backface-visibility:hidden!important}
+.dice-rules{font-size:10px;line-height:1.55}
