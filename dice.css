@@ -287,3 +287,29 @@
 }
 .dice-panel>.roll-button:active:not(:disabled){transform:translateY(0) scale(.99)}
 .dice-panel>.panel-title{margin-top:0}
+
+
+/* DICE v7 — force the roll button to render before every betting control */
+.dice-panel{
+ display:flex!important;
+ flex-direction:column!important;
+}
+.dice-panel>#rollButton{
+ order:0!important;
+ flex:0 0 auto!important;
+ width:100%!important;
+ margin:0 0 22px!important;
+}
+.dice-panel>.panel-title,
+.dice-panel>label,
+.dice-panel>.amount-box,
+.dice-panel>.quick-bets,
+.dice-panel>.dice-payouts,
+.dice-panel>.dice-rules{
+ order:1!important;
+}
+.dice-panel>label{order:2!important}
+.dice-panel>.amount-box{order:3!important}
+.dice-panel>.quick-bets{order:4!important}
+.dice-panel>.dice-payouts{order:5!important}
+.dice-panel>.dice-rules{order:6!important}
