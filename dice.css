@@ -235,74 +235,50 @@
 }
 
 
-/* DICE — мягкая кинетика арены и шлейфы движения */
-.dice-stage:after{
-  transition:filter 1.15s cubic-bezier(.22,.7,.25,1),box-shadow 1.15s cubic-bezier(.22,.7,.25,1),opacity 1.15s ease;
-}
-.dice-stage:before{
-  transition:filter 1.4s cubic-bezier(.22,.7,.25,1),opacity 1.4s ease;
-}
-.dice-stage.dice-charging:after{
-  filter:brightness(1.13);
-  box-shadow:0 0 0 9px rgba(154,116,216,.045),0 0 0 23px rgba(154,116,216,.025),
-    0 0 30px rgba(151,111,218,.15),0 22px 50px rgba(0,0,0,.48),
-    inset 0 1px 15px rgba(220,198,255,.13);
-}
-.dice-stage.dice-charging:before{filter:brightness(1.08)}
-.dice-stage.dice-rolling:after{
-  filter:brightness(1.24);
-  box-shadow:0 0 0 10px rgba(154,116,216,.055),0 0 0 25px rgba(154,116,216,.035),
-    0 0 38px rgba(151,111,218,.21),0 22px 50px rgba(0,0,0,.48),
-    inset 0 1px 18px rgba(220,198,255,.16);
-}
-.dice-stage.dice-rolling:before{filter:brightness(1.12)}
-.dice-stage.dice-impact:after{animation:dice-arena-settle 1.5s cubic-bezier(.2,.65,.25,1)}
-.dice-impact-wave{transition:opacity .45s ease}
-.dice-stage.dice-impact .dice-impact-wave i{
-  animation:dice-arena-ripple 1.45s cubic-bezier(.16,.62,.22,1) forwards;
-}
-.dice-stage.dice-impact .dice-impact-wave i+i{animation-delay:.22s}
-@keyframes dice-arena-ripple{
-  0%{opacity:0;transform:scale(.62)}
-  16%{opacity:.48}
-  100%{opacity:0;transform:scale(1.48)}
-}
-@keyframes dice-arena-settle{
-  0%{filter:brightness(1)}
-  24%{filter:brightness(1.28)}
-  100%{filter:brightness(1)}
-}
+/* DICE — объёмные волны, остающиеся за вращением кубика */
 .dice-motion-trails{
-  position:absolute;z-index:0;left:50%;top:51%;width:84%;height:72%;
+  position:absolute;z-index:0;left:50%;top:52%;width:92%;height:78%;
   transform:translate(-50%,-50%);pointer-events:none;opacity:0;
-  perspective:500px;transition:opacity .8s ease;
+  perspective:560px;filter:drop-shadow(0 0 10px rgba(151,119,213,.12));
+  transition:opacity .55s ease;
 }
 .dice-motion-trails i{
-  position:absolute;left:50%;top:50%;width:72%;height:38%;
-  border:1px solid rgba(187,157,239,.0);border-radius:50%;
-  transform:translate(-50%,-50%) rotate(-18deg) scale(.72);
-  box-shadow:0 0 12px rgba(155,119,218,0);
+  position:absolute;left:50%;top:50%;width:64%;height:30%;
+  border:1px solid rgba(194,168,242,0);border-radius:50%;
+  transform:translate(-50%,-50%) rotate(-24deg) scale(.56);
   opacity:0;
 }
-.dice-motion-trails i:nth-child(2){width:82%;height:46%;transform:translate(-50%,-50%) rotate(18deg) scale(.78)}
-.dice-motion-trails i:nth-child(3){width:62%;height:54%;transform:translate(-50%,-50%) rotate(52deg) scale(.7)}
+.dice-motion-trails i:nth-child(2){
+  width:78%;height:42%;transform:translate(-50%,-50%) rotate(18deg) scale(.62);
+}
+.dice-motion-trails i:nth-child(3){
+  width:54%;height:58%;transform:translate(-50%,-50%) rotate(58deg) scale(.5);
+}
 .dice-stage.dice-rolling .dice-motion-trails{opacity:1}
 .dice-stage.dice-rolling .dice-motion-trails i{
-  animation:dice-trail-sweep 1.65s cubic-bezier(.2,.55,.3,1) infinite;
+  animation:dice-follow-wave 1.15s cubic-bezier(.18,.58,.24,1) infinite;
 }
-.dice-stage.dice-rolling .dice-motion-trails i:nth-child(2){animation-delay:-.55s}
-.dice-stage.dice-rolling .dice-motion-trails i:nth-child(3){animation-delay:-1.1s}
-@keyframes dice-trail-sweep{
-  0%{opacity:0;transform:translate(-50%,-50%) rotate(-18deg) scale(.72);border-color:rgba(187,157,239,0);box-shadow:0 0 8px rgba(155,119,218,0)}
-  22%{opacity:.42;border-color:rgba(187,157,239,.22);box-shadow:0 0 12px rgba(155,119,218,.12)}
-  72%{opacity:.18;border-color:rgba(187,157,239,.09)}
-  100%{opacity:0;transform:translate(-50%,-50%) rotate(14deg) scale(1.12);border-color:rgba(187,157,239,0);box-shadow:0 0 18px rgba(155,119,218,0)}
+.dice-stage.dice-rolling .dice-motion-trails i:nth-child(2){
+  animation-name:dice-follow-wave-two;animation-delay:-.38s;
 }
-.dice-stage.dice-rolling .dice-motion-trails i:nth-child(2){animation-name:dice-trail-sweep-two}
-@keyframes dice-trail-sweep-two{
-  0%{opacity:0;transform:translate(-50%,-50%) rotate(18deg) scale(.76);border-color:rgba(187,157,239,0)}
-  25%{opacity:.32;border-color:rgba(187,157,239,.17)}
-  100%{opacity:0;transform:translate(-50%,-50%) rotate(-12deg) scale(1.14);border-color:rgba(187,157,239,0)}
+.dice-stage.dice-rolling .dice-motion-trails i:nth-child(3){
+  animation-name:dice-follow-wave-three;animation-delay:-.76s;
+}
+@keyframes dice-follow-wave{
+  0%{opacity:0;transform:translate(-50%,-50%) translate(-13px,8px) rotate(-24deg) scale(.48);border-color:rgba(194,168,242,0);box-shadow:0 0 0 rgba(151,119,213,0)}
+  24%{opacity:.42;border-color:rgba(194,168,242,.3);box-shadow:0 0 14px rgba(151,119,213,.16),inset 0 0 10px rgba(151,119,213,.07)}
+  72%{opacity:.2;border-color:rgba(194,168,242,.13)}
+  100%{opacity:0;transform:translate(-50%,-50%) translate(15px,-9px) rotate(-7deg) scale(1.24);border-color:rgba(194,168,242,0);box-shadow:0 0 22px rgba(151,119,213,0)}
+}
+@keyframes dice-follow-wave-two{
+  0%{opacity:0;transform:translate(-50%,-50%) translate(12px,10px) rotate(18deg) scale(.52);border-color:rgba(194,168,242,0)}
+  25%{opacity:.32;border-color:rgba(194,168,242,.24);box-shadow:0 0 16px rgba(151,119,213,.13)}
+  100%{opacity:0;transform:translate(-50%,-50%) translate(-15px,-8px) rotate(-13deg) scale(1.2);border-color:rgba(194,168,242,0);box-shadow:0 0 20px rgba(151,119,213,0)}
+}
+@keyframes dice-follow-wave-three{
+  0%{opacity:0;transform:translate(-50%,-50%) translate(-8px,-12px) rotate(58deg) scale(.48);border-color:rgba(194,168,242,0)}
+  28%{opacity:.26;border-color:rgba(194,168,242,.2);box-shadow:0 0 13px rgba(151,119,213,.12)}
+  100%{opacity:0;transform:translate(-50%,-50%) translate(10px,13px) rotate(73deg) scale(1.3);border-color:rgba(194,168,242,0);box-shadow:0 0 19px rgba(151,119,213,0)}
 }
 .dice-visual canvas{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){
@@ -310,25 +286,4 @@
 }
 
 
-/* Свайп по кубику и кольцевые импульсы, повторяющие траекторию пальца */
-.dice-visual{touch-action:none;cursor:grab}
-.dice-visual.is-swiping{cursor:grabbing}
-.dice-swipe-layer{
-  position:absolute;inset:0;z-index:0;overflow:visible;pointer-events:none;
-}
-.dice-swipe-ring{
-  position:absolute;width:18px;height:12px;margin:-6px 0 0 -9px;
-  border:1px solid rgba(202,177,255,.72);border-radius:50%;
-  transform:rotate(var(--wave-angle,0deg)) scale(.35);
-  box-shadow:0 0 9px rgba(163,126,226,.28),inset 0 0 5px rgba(194,164,255,.16);
-  opacity:0;animation:dice-swipe-ring-expand .72s cubic-bezier(.16,.62,.24,1) forwards;
-}
-@keyframes dice-swipe-ring-expand{
-  0%{opacity:0;transform:rotate(var(--wave-angle,0deg)) scale(.35)}
-  18%{opacity:.62}
-  100%{opacity:0;transform:rotate(var(--wave-angle,0deg)) scale(3.2)}
-}
-.dice-stage.dice-swipe-roll .dice-motion-trails{opacity:0!important}
-@media(prefers-reduced-motion:reduce){
-  .dice-swipe-ring{animation-duration:.25s}
-}
+
