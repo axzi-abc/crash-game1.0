@@ -600,3 +600,106 @@
   .roulette-wheel-live .wheel-winning-sector.visible,
   .roulette-wheel-live .wheel-winning-sector.sector-black.visible{animation:none!important;clip-path:circle(100% at 50% 50%)!important;-webkit-clip-path:circle(100% at 50% 50%)!important;opacity:.62!important;transform:none!important}
 }
+
+
+/* Roulette v28 — return to the premium violet palette */
+.roulette-stage{
+  border-color:rgba(151,119,205,.56)!important;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(119,82,173,.34) 0%,rgba(65,43,99,.20) 40%,transparent 69%),
+    radial-gradient(ellipse at 50% 115%,rgba(4,3,12,.82),transparent 58%),
+    linear-gradient(135deg,#251b38 0%,#191329 34%,#100d1c 72%,#211832 100%)!important;
+  box-shadow:0 28px 76px rgba(0,0,0,.62),inset 0 1px rgba(236,220,255,.14),inset 0 0 0 5px rgba(8,5,16,.42),inset 0 0 0 6px rgba(153,119,205,.16),inset 0 -35px 70px rgba(0,0,0,.28)!important;
+}
+.roulette-stage:before{
+  border-color:rgba(190,164,230,.20)!important;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(158,123,211,.16),transparent 55%),
+    repeating-linear-gradient(45deg,rgba(220,205,246,.026) 0 1px,transparent 1px 7px),
+    repeating-linear-gradient(-45deg,rgba(220,205,246,.018) 0 1px,transparent 1px 7px),
+    linear-gradient(120deg,rgba(255,255,255,.025),transparent 32%,rgba(0,0,0,.10) 72%,rgba(255,255,255,.018))!important;
+}
+.roulette-stage:after{
+  border-color:rgba(195,170,235,.13)!important;
+  background:
+    radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(0,0,0,.16) 100%),
+    repeating-linear-gradient(90deg,transparent 0 58px,rgba(194,166,232,.045) 59px,transparent 60px 116px)!important;
+}
+.stage-kicker{color:#d8c8f2!important}
+.wheel-scene{
+  filter:drop-shadow(0 28px 32px rgba(0,0,0,.82)) drop-shadow(0 0 28px rgba(153,112,211,.20))!important;
+}
+.wheel-scene:before{
+  border-color:rgba(183,151,226,.30)!important;
+  box-shadow:0 0 0 7px rgba(12,8,21,.34),0 0 0 8px rgba(167,132,215,.18),0 0 30px rgba(161,124,213,.16)!important;
+}
+.roulette-panel{
+  border-color:rgba(139,108,190,.48)!important;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(129,91,178,.18),transparent 45%),
+    linear-gradient(135deg,rgba(35,26,53,.98),rgba(17,13,29,.98) 62%,rgba(27,20,42,.98))!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.48),inset 0 1px rgba(236,220,255,.09),inset 0 0 0 4px rgba(0,0,0,.10)!important;
+}
+.roulette-panel:before{border-color:rgba(177,148,220,.15)!important}
+.roulette-panel .panel-title{color:#e8dcfa!important}
+.roulette-panel .virtual-label{color:#b99bdd!important}
+.roulette-panel label{color:#c9bddc!important}
+.roulette-panel .amount-box{
+  border-color:rgba(143,111,190,.55)!important;
+  background:linear-gradient(180deg,#100c1b,#1a1328)!important;
+}
+.roulette-panel .amount-box:focus-within{
+  border-color:rgba(190,157,235,.82)!important;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.48),0 0 0 2px rgba(166,126,218,.17),0 0 20px rgba(153,112,211,.16)!important;
+}
+.roulette-panel .amount-box button{
+  background:linear-gradient(180deg,#39284f,#241a36)!important;
+  color:#e4d3fa!important;border-color:rgba(173,143,218,.22)!important;
+}
+.roulette-panel .amount-box button:hover{background:linear-gradient(180deg,#50376c,#302044)!important;color:#fff!important}
+.roulette-panel .amount-box input{color:#f1e7ff!important}
+.roulette-panel .amount-box>span{color:#c5a6ed!important}
+.roulette-panel .quick-bets button{
+  border-color:rgba(151,123,190,.30)!important;
+  background:linear-gradient(180deg,#302341,#20172e)!important;color:#d0c4e1!important;
+}
+.roulette-panel .quick-bets button:hover{
+  border-color:rgba(190,157,235,.62)!important;
+  background:linear-gradient(180deg,#44305d,#2a1e3d)!important;
+}
+.roulette-panel .quick-bets button:last-child{
+  color:#e5d0ff!important;border-color:rgba(172,137,221,.55)!important;
+  background:linear-gradient(180deg,#493264,#302044)!important;
+}
+.roulette-choices button.selected{
+  outline-color:#c8a9f3!important;
+  box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 22px rgba(162,123,216,.24),inset 0 1px rgba(255,255,255,.13)!important;
+}
+.roulette-launchbar>.roll-button{
+  border-color:rgba(202,177,241,.62)!important;
+  background:linear-gradient(115deg,#56377f 0%,#9169c5 48%,#62428e 100%)!important;
+  color:#fff!important;
+  box-shadow:0 12px 30px rgba(115,78,165,.32),inset 0 1px rgba(255,255,255,.25)!important;
+}
+.roulette-launchbar>.roll-button:hover:not(:disabled){
+  background:linear-gradient(115deg,#684690,#a17bd3 48%,#7652a2)!important;
+  box-shadow:0 16px 38px rgba(139,100,193,.40)!important;
+}
+.roulette-launchbar .roulette-auto-control{
+  border-color:rgba(145,114,190,.42)!important;
+  background:linear-gradient(120deg,rgba(37,27,56,.98),rgba(17,13,29,.98))!important;
+}
+.roulette-launchbar .roulette-auto-head,.roulette-launchbar .roulette-auto-head strong{color:#d4c5e8!important}
+.roulette-launchbar .roulette-auto-head strong b{color:#e1c8ff!important}
+.roulette-launchbar .roulette-auto-control input[type=range]{accent-color:#b995ed!important}
+.roulette-launchbar .roulette-auto-button{
+  border-color:rgba(157,124,203,.62)!important;
+  background:linear-gradient(110deg,#3b2954,#261a39)!important;color:#e8d9fa!important;
+}
+.roulette-launchbar .roulette-auto-button.active{
+  border-color:#c9a7f0!important;
+  background:linear-gradient(110deg,#68458d,#432b62)!important;
+  color:#fff!important;box-shadow:0 0 18px rgba(170,130,220,.25)!important;
+}
+.roulette-balance{border-color:rgba(164,132,210,.28)!important;background:rgba(28,20,43,.62)!important}
+.roulette-balance .balance-value{color:#f0e8fb!important}
