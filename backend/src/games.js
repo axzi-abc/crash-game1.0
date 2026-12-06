@@ -65,7 +65,7 @@ export async function playDice(telegramId, input) {
     const roll = randomInt(1, 7);
     const multiplier = PAYOUT_MULTIPLIERS[roll] || 0;
     const win = multiplier > 0;
-    const payout = win ? Math.floor(stake * Math.round(multiplier * 100) / 100) : 0;
+    const payout = win ? Math.round(stake * multiplier) : 0;
     const updated = await client.query(
       "UPDATE users SET balance_cents = balance_cents - $2 + $3 WHERE telegram_id = $1 RETURNING balance_cents",
       [String(telegramId), stake, payout]
@@ -76,7 +76,7 @@ export async function playDice(telegramId, input) {
       [String(telegramId), stake, payout, multiplier, win ? "win" : "loss"]
     );
     return {
-      roll, win, stakeCents: stake, payoutCents: payout, multiplier,
+      roll, win, stakeCents: stake, payoutCents: payout, creditedPayoutCents: payout, multiplier,
       balanceCents: Number(updated.rows[0].balance_cents)
     };
   });

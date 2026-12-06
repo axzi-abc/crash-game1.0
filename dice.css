@@ -264,3 +264,7 @@
 .dice-stage .dice-cube{transform-origin:50% 50% 0!important;backface-visibility:visible!important}
 .dice-stage .dice-face{backface-visibility:hidden!important}
 .dice-rules{font-size:10px;line-height:1.55}
+
+
+/* DICE v5 — remove the legacy recent-roll strip and retain only the clear payout table */
+.dice-history{display:none!important}
