@@ -269,7 +269,7 @@ export function createDie(canvas) {
     gl.uniformMatrix4fv(SU.uVP, false, vp);
     gl.uniform3f(SU.uPos, 0, -1.22, 0);
     gl.uniform1f(SU.uSize, 1.35 + hop * 0.5);
-    gl.uniform1f(SU.uStr, Math.max(0, 0.62 - hop * 0.55));
+    gl.uniform1f(SU.uStr, Math.max(0, 0.78 - hop * 0.7));
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
     gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);

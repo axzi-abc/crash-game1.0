@@ -7,7 +7,7 @@ const bet = () => Math.max(10, Math.min(Math.floor(Number($("betInput").value) |
 const reduceMotion = () => Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches);
 
 // 3D-кубик: если WebGL2 недоступен, игра работает так же — результат показывается числом
-import("./dice3d.js?v=1")
+import("./dice3d.js?v=2")
   .then(m => { die = m.createDie($("diceCanvas")); stage?.classList.add("is3d"); })
   .catch(error => { console.warn("DICE 3D:", error?.message || error); stage?.classList.add("flat"); });
 

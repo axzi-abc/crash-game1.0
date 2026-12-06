@@ -7,6 +7,7 @@
 
 .dice-stage{min-height:460px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 24px;position:relative;overflow:hidden;isolation:isolate}
 .dice-stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#c9b4ff0b 1px,transparent 1px),linear-gradient(90deg,#c9b4ff0b 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 82%,transparent);pointer-events:none;z-index:-1}
+.dice-stage:after{content:"";position:absolute;width:320px;height:210px;left:50%;top:42%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#9b78e83a,transparent 70%);filter:blur(14px);pointer-events:none;z-index:-1}
 .dice-caption{position:absolute;top:20px;left:20px;color:#cbb6ff;font:10px var(--mono);letter-spacing:1.5px;z-index:2}
 
 .dice-visual{position:relative;z-index:1;width:min(100%,340px);height:290px}
