@@ -54,3 +54,6 @@
 .dice-result.win .dice-cube{filter:drop-shadow(0 20px 28px #9b7be877)}.dice-result.lose .dice-cube{filter:drop-shadow(0 20px 28px #ff829655)}
 @media(max-width:760px){.dice-result{width:150px;height:150px}.dice-cube{--die-size:100px}}
 @media(prefers-reduced-motion:reduce){.dice-result.rolling .dice-cube{animation:none}}
+
+/* Keep the wrapper still; only the 3D cube rotates. */
+.dice-result.rolling{animation:none;transform:none}
