@@ -20,8 +20,13 @@ async function spin(){
  try{
   const [r]=await Promise.all([playRouletteOnServer(bet()*100,choice),new Promise(resolve=>setTimeout(resolve,80))]);
   const index=order.indexOf(r.pocket),step=360/order.length;
-  const target=currentRotation+360*6+((360-(index*step+currentRotation%360))%360);
-  const wheel=$("rouletteWheel"),animation=wheel.animate([{transform:"rotate("+currentRotation+"deg)"},{transform:"rotate("+target+"deg)"}],{duration:5200,easing:"cubic-bezier(.08,.72,.08,1)",fill:"forwards"});
+  const target=currentRotation+360*7+((360-(index*step+currentRotation%360))%360);
+  const wheel=$("rouletteWheel"),animation=wheel.animate([
+   {transform:"rotate("+currentRotation+"deg)",offset:0,easing:"cubic-bezier(.55,0,.85,.25)"},
+   {transform:"rotate("+(currentRotation+360*2)+"deg)",offset:.2,easing:"linear"},
+   {transform:"rotate("+(currentRotation+360*5)+"deg)",offset:.72,easing:"cubic-bezier(.08,.72,.08,1)"},
+   {transform:"rotate("+target+"deg)",offset:1}
+  ],{duration:6800,fill:"forwards"});
   await animation.finished;currentRotation=target;wheel.style.transform="rotate("+currentRotation+"deg)";animation.cancel();
   balance=r.balanceCents;
   $("rouletteResult").textContent=r.pocket+" · "+(r.color==="red"?"КРАСНОЕ":r.color==="black"?"ЧЁРНОЕ":"ZERO");
