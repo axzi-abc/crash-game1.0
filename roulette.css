@@ -111,3 +111,36 @@
 .roulette-panel .roll-button,.roulette-panel .roulette-auto-control{display:none!important}
 @media(max-width:760px){.roulette-launchbar{grid-template-columns:1fr;gap:9px;padding-top:12px}.roulette-launchbar>.roll-button{min-height:58px}.roulette-launchbar .roulette-auto-control{grid-template-columns:1fr auto}.roulette-launchbar .roulette-auto-button{width:124px}.roulette-layout{padding-top:10px}.roulette-stage{padding:42px 10px 20px}.wheel-scene{width:min(390px,83vw)}.roulette-panel{grid-template-columns:1fr;gap:10px;padding:15px}.roulette-panel .panel-title{grid-column:auto}.roulette-panel .roulette-choices{margin-top:5px}.roulette-panel .roulette-rules{grid-column:auto}}
 @media(max-width:390px){.roulette-launchbar .roulette-auto-control{grid-template-columns:1fr}.roulette-launchbar .roulette-auto-button{width:100%}.roulette-wheel-live{border-width:9px}.roulette-result{font-size:15px}}
+
+/* Revision: visible ambient layers, result-sector glow, controls directly below wheel */
+.roulette-page{isolation:isolate;overflow-x:hidden}
+.roulette-page:before{z-index:0;inset:-12%;opacity:.9;background:
+ radial-gradient(2px 2px at 9% 17%,#f0e5ff 0 1px,transparent 1.8px),
+ radial-gradient(1.5px 1.5px at 22% 64%,#d6c3ff 0 1px,transparent 1.8px),
+ radial-gradient(2px 2px at 72% 21%,#fff0c8 0 1px,transparent 1.8px),
+ radial-gradient(1.5px 1.5px at 86% 73%,#d6c3ff 0 1px,transparent 1.8px),
+ radial-gradient(1px 1px at 54% 88%,#fff 0 1px,transparent 1.8px),
+ radial-gradient(ellipse at 50% 40%,#8d63c72a,transparent 54%),
+ radial-gradient(ellipse at 18% 80%,#416aa51c,transparent 38%);
+ background-size:260px 230px,330px 310px,390px 340px,290px 360px,430px 400px,100% 100%,100% 100%;
+ animation:roulette-cosmos-drift 52s linear infinite,roulette-cosmos-glow 8s ease-in-out infinite alternate}
+.roulette-page:after{z-index:0;opacity:.24;animation:roulette-veil 24s ease-in-out infinite alternate}
+@keyframes roulette-veil{from{transform:translateX(-2%) scale(1);opacity:.12}to{transform:translateX(2%) scale(1.05);opacity:.28}}
+.roulette-page>.app-shell{position:relative;z-index:1}
+.roulette-layout{display:flex;flex-direction:column;gap:12px}
+.roulette-stage{order:0}
+.roulette-launchbar{order:1;width:100%;padding:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:0}
+.roulette-panel{order:2;width:100%}
+.roulette-launchbar>.roll-button{min-height:64px}
+.roulette-launchbar .roulette-auto-control{min-height:64px}
+.wheel-winning-sector{position:absolute;z-index:3;inset:0;border-radius:50%;pointer-events:none;opacity:0;transform:scale(.985);-webkit-mask:radial-gradient(circle,transparent 0 56%,#000 60% 88%,transparent 91%);mask:radial-gradient(circle,transparent 0 56%,#000 60% 88%,transparent 91%)}
+.wheel-winning-sector.visible{opacity:1;animation:roulette-sector-ignite .8s cubic-bezier(.16,.78,.22,1) both,roulette-sector-breathe 2.4s ease-in-out .8s infinite}
+@keyframes roulette-sector-ignite{0%{opacity:0;filter:brightness(3) blur(8px);transform:scale(.94)}55%{opacity:1;filter:brightness(1.8) blur(1px);transform:scale(1.015)}100%{opacity:1;filter:brightness(1);transform:scale(1)}}
+@keyframes roulette-sector-breathe{0%,100%{filter:brightness(1);opacity:.9}50%{filter:brightness(1.7);opacity:1}}
+.roulette-wheel-live.win-red{box-shadow:0 0 0 2px #e6c58e,0 0 0 7px #30233e,0 0 0 9px #8e6a49,0 0 0 12px #211a2d,inset 0 0 0 3px #f4d9a8,inset 0 0 30px #000b,0 0 64px #ff315b66}
+.roulette-wheel-live.win-black{box-shadow:0 0 0 2px #e6c58e,0 0 0 7px #30233e,0 0 0 9px #8e6a49,0 0 0 12px #211a2d,inset 0 0 0 3px #f4d9a8,inset 0 0 30px #000b,0 0 64px #a8b4d866}
+.roulette-wheel-live.win-green{box-shadow:0 0 0 2px #e6c58e,0 0 0 7px #30233e,0 0 0 9px #8e6a49,0 0 0 12px #211a2d,inset 0 0 0 3px #f4d9a8,inset 0 0 30px #000b,0 0 70px #39e6a066}
+.roulette-result.win-red{color:#ff718d;text-shadow:0 0 24px #ff315b99}
+.roulette-result.win-black{color:#e4e6f4;text-shadow:0 0 24px #b8c5e899}
+.roulette-result.win-green{color:#6effbd;text-shadow:0 0 26px #23e99a99}
+@media(max-width:760px){.roulette-layout{display:flex;flex-direction:column}.roulette-launchbar{grid-template-columns:1fr;gap:9px}.roulette-launchbar>.roll-button{min-height:58px}.roulette-launchbar .roulette-auto-control{min-height:0}}
