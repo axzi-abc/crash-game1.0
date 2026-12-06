@@ -10,6 +10,7 @@
 
 const BEVEL = 0.13;      // радиус фаски в долях половины ребра
 const HALF = 0.86;       // половина ребра в мировых единицах
+const DIE_SCALE = 0.82;   // компактнее кубик, не меняя размеры сцены
 const PIP_G = 0.46;      // шаг сетки пипсов
 const PIP_R = 0.15;      // радиус пипса
 const BEV_SEG = 10, FLAT_SEG = 6;
@@ -268,7 +269,7 @@ export function createDie(canvas) {
     gl.useProgram(shProg); gl.bindVertexArray(shVao);
     gl.uniformMatrix4fv(SU.uVP, false, vp);
     gl.uniform3f(SU.uPos, 0, -1.22, 0);
-    gl.uniform1f(SU.uSize, 1.35 + hop * 0.5);
+    gl.uniform1f(SU.uSize, 1.12 + hop * 0.42);
     gl.uniform1f(SU.uStr, Math.max(0, 0.78 - hop * 0.7));
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
@@ -277,7 +278,7 @@ export function createDie(canvas) {
     gl.uniformMatrix4fv(U.uVP, false, vp);
     gl.uniformMatrix3fv(U.uRot, false, qmat3(quat));
     gl.uniform3f(U.uOff, 0, hop, 0);
-    gl.uniform1f(U.uScale, HALF);
+    gl.uniform1f(U.uScale, HALF * DIE_SCALE);
     gl.uniform3f(U.uCam, eye[0], eye[1], eye[2]);
     gl.uniform1f(U.uAA, aa);
     gl.drawElements(gl.TRIANGLES, mesh.idx.length, gl.UNSIGNED_SHORT, 0);
