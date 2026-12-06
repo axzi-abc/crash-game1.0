@@ -38,10 +38,14 @@ async function refresh(){
 async function roll(){
  if(!balanceReady||rolling||bet()*100>balance||balance<1000)return;
  rolling=true;render();
- $("diceResult").className="dice-result rolling";$("diceVisual")?.classList.add("rolling");$("diceOutcome").textContent="…";void $("diceResult").offsetWidth;
+ $("diceResult").className="dice-result rolling";$("diceVisual")?.classList.add("rolling");$("diceOutcome").textContent="…";$("diceCube").style.setProperty("--face-x","0deg");$("diceCube").style.setProperty("--face-y","0deg");void $("diceResult").offsetWidth;
  $("diceMessage").textContent="Сервер рассчитывает результат…";
  try{
-  const [result]=await Promise.all([playDiceOnServer(bet()*100,chance()),new Promise(resolve=>setTimeout(resolve,1080))]);
+  const [result]=await Promise.all([playDiceOnServer(bet()*100,chance()),new Promise(resolve=>setTimeout(resolve,1340))]);
+  const face=result.roll;
+  const orientations={1:["0deg","0deg"],2:["90deg","0deg"],3:["0deg","-90deg"],4:["0deg","90deg"],5:["-90deg","0deg"],6:["0deg","180deg"]};
+  const [faceX,faceY]=orientations[face]||orientations[1];
+  $("diceCube").style.setProperty("--face-x",faceX);$("diceCube").style.setProperty("--face-y",faceY);
   balance=result.balanceCents;
   $("diceResult").className="dice-result "+(result.win?"win":"lose");
   $("diceOutcome").textContent=String(result.roll);
@@ -50,6 +54,7 @@ async function roll(){
    :"НЕ ПОВЕЗЛО · −"+fmt(result.stakeCents)+" ₵";
   history.unshift({roll:result.roll,outcome:result.win?"win":"loss"});history=history.slice(0,10);showHistory();
  }catch(error){
+  $("diceCube").style.setProperty("--face-x","0deg");$("diceCube").style.setProperty("--face-y","0deg");
   $("diceResult").className="dice-result";$("diceOutcome").textContent="—";
   $("diceMessage").textContent=error.message;
   try{const fresh=await loadServerBalance();if(fresh!==null)balance=fresh;}catch{}
