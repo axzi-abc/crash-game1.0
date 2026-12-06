@@ -101,3 +101,34 @@
 .dice-message{margin-top:17px}
 @media(max-width:760px){.dice-stage{min-height:370px}.dice-visual{height:190px;width:190px}.dice-cube{--die:102px}.dice-result{width:116px;height:116px}.dice-outcome{margin-top:-2px}}
 @media(prefers-reduced-motion:reduce){.dice-result.rolling .dice-cube{animation:none}}
+
+
+/* DICE physical toss v3: stable resting pose, multi-axis rotation, table contact */
+.dice-stage{perspective:1200px;overflow:hidden}
+.dice-visual{transform-style:preserve-3d}
+.dice-visual:before{content:"";position:absolute;left:50%;bottom:21px;width:190px;height:58px;transform:translateX(-50%) rotateX(72deg);border-radius:50%;border:1px solid #a88bd522;background:radial-gradient(ellipse,#a88bd51c 0%,#8c6bc00b 48%,transparent 72%);pointer-events:none}
+.dice-cube{transform:rotateX(-12deg) rotateY(-22deg) rotateZ(-5deg);transform-origin:50% 50%}
+.dice-result.rolling .dice-cube{animation:dicePhysicalToss 1.85s cubic-bezier(.18,.72,.22,1) both}
+.dice-visual.rolling .dice-shadow{animation:diceShadowToss 1.85s ease-out both}
+@keyframes dicePhysicalToss{
+  0%{transform:translate3d(-5px,-48px,0) rotateX(-12deg) rotateY(-22deg) rotateZ(-5deg) scale(.9)}
+  10%{transform:translate3d(-22px,8px,0) rotateX(105deg) rotateY(112deg) rotateZ(48deg) scale(1.05)}
+  24%{transform:translate3d(-36px,-29px,0) rotateX(275deg) rotateY(250deg) rotateZ(112deg) scale(1.02)}
+  39%{transform:translate3d(-12px,5px,0) rotateX(465deg) rotateY(405deg) rotateZ(185deg) scale(1.06)}
+  53%{transform:translate3d(18px,-18px,0) rotateX(590deg) rotateY(535deg) rotateZ(252deg) scale(1.02)}
+  67%{transform:translate3d(28px,3px,0) rotateX(690deg) rotateY(665deg) rotateZ(310deg) scale(1.04)}
+  79%{transform:translate3d(12px,-7px,0) rotateX(715deg) rotateY(700deg) rotateZ(350deg) scale(1.01)}
+  90%{transform:translate3d(2px,2px,0) rotateX(708deg) rotateY(698deg) rotateZ(355deg) scale(.99)}
+  100%{transform:translate3d(0,0,0) rotateX(708deg) rotateY(698deg) rotateZ(355deg) scale(1)}
+}
+@keyframes diceShadowToss{
+  0%,100%{transform:translateX(-50%) scale(1);opacity:.72;filter:blur(13px)}
+  10%,39%,67%{transform:translateX(-50%) scale(.66);opacity:.38;filter:blur(17px)}
+  24%,53%{transform:translateX(-50%) scale(.78);opacity:.48;filter:blur(15px)}
+  79%,90%{transform:translateX(-50%) scale(.94);opacity:.64;filter:blur(14px)}
+}
+.dice-face{overflow:hidden}
+.dice-face:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,#fff8,transparent 42%,#4b356b18);pointer-events:none}
+.dice-pips i{width:14px;height:14px;box-shadow:inset 0 2px 3px #24133899,0 1px 2px #fff,0 0 0 1px #39265316}
+@media(max-width:760px){.dice-visual:before{width:160px;height:48px}}
+@media(prefers-reduced-motion:reduce){.dice-result.rolling .dice-cube,.dice-visual.rolling .dice-shadow{animation:none}}
