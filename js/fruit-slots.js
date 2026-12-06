@@ -7,6 +7,7 @@ const assets = {
   grapes: "./assets/fruits/grapes.svg",
   cherries: "./assets/fruits/cherries.svg",
   watermelon: "./assets/fruits/watermelon.svg",
+  pineapple: "./assets/fruits/pineapple.svg",
   wild: "./assets/fruits/crown.svg",
   scatter: "./assets/fruits/chest.svg"
 };
