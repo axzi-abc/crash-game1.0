@@ -45,20 +45,13 @@ async function roll(){
  $("diceOutcome").textContent="…";
  $("diceMessage").textContent="Сервер рассчитывает результат…";
  const reduceMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
- let tumbleFinished=!!reduceMotion,finishTumble;
- const tumblePromise=new Promise(resolve=>{
-  finishTumble=()=>{if(!tumbleFinished){tumbleFinished=true;resolve();}};
-  if(reduceMotion){resolve();return;}
-  cube.addEventListener("animationend",finishTumble,{once:true});
-  setTimeout(finishTumble,2250);
- });
  try{
   const result=await playDiceOnServer(bet()*100);
   const face=result.roll;
-  const orientations={1:["0deg","0deg"],2:["90deg","0deg"],3:["0deg","-90deg"],4:["0deg","90deg"],5:["-90deg","0deg"],6:["0deg","180deg"]};
+  const orientations={1:[0,0],2:[90,0],3:[0,-90],4:[0,90],5:[-90,0],6:[0,180]};
   const [faceX,faceY]=orientations[face]||orientations[1];
-  cube.style.setProperty("--face-x",faceX);
-  cube.style.setProperty("--face-y",faceY);
+  cube.style.setProperty("--face-x",faceX+"deg");
+  cube.style.setProperty("--face-y",faceY+"deg");
   if(!reduceMotion){
    const spin=cube.animate([
     {transform:"translate3d(-5px,-38px,0) rotateX(-24deg) rotateY(-30deg) rotateZ(-8deg)"},
@@ -76,10 +69,10 @@ async function roll(){
    ],{duration:2400,easing:"ease-in-out",fill:"forwards"});
    try{await spin.finished;}catch{}
    shadowSpin?.cancel();
-   cube.style.transform=`rotateX(${faceX}) rotateY(${faceY})`;
+   cube.style.transform=`rotateX(${faceX}deg) rotateY(${faceY}deg)`;
    spin.cancel();
   }else{
-   cube.style.transform=`rotateX(${faceX}) rotateY(${faceY})`;
+   cube.style.transform=`rotateX(${faceX}deg) rotateY(${faceY}deg)`;
   }
   balance=result.balanceCents;
   resultEl.className="dice-result "+(result.win?"win":"lose");
