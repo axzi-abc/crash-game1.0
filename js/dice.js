@@ -39,8 +39,13 @@ async function roll() {
   $("diceMessage").textContent = "Сервер рассчитывает результат…";
   try {
     const result = await playDiceOnServer(bet() * 100);
-    // кубик катится из текущего положения и останавливается на грани с результатом сервера
+    // Свет арены усиливается на время вращения, затем расходится волна при остановке.
+    stage?.classList.remove("dice-charging");
+    stage?.classList.add("dice-rolling");
     if (die) await die.roll(result.roll, reduceMotion() ? 500 : 1900, reduceMotion());
+    stage?.classList.remove("dice-rolling");
+    stage?.classList.add("dice-impact");
+    window.setTimeout(() => stage?.classList.remove("dice-impact"), reduceMotion() ? 250 : 1050);
     balance = result.balanceCents;
     $("diceOutcome").className = "dice-outcome " + (result.win ? "win" : "lose");
     $("diceOutcome").textContent = String(result.roll);
@@ -48,11 +53,13 @@ async function roll() {
       ? "ВЫПЛАТА " + result.multiplier.toFixed(2) + "× · ЧИСТАЯ ПРИБЫЛЬ +" + fmt(result.payoutCents - result.stakeCents) + " ₵"
       : "НЕ ПОВЕЗЛО · −" + fmt(result.stakeCents) + " ₵";
   } catch (error) {
+    clearDiceEffects();
     $("diceOutcome").className = "dice-outcome";
     $("diceOutcome").textContent = "—";
     $("diceMessage").textContent = error.message;
     try { const fresh = await loadServerBalance(); if (fresh !== null) balance = fresh; } catch {}
   } finally {
+    stage?.classList.remove("dice-charging", "dice-rolling");
     rolling = false; render();
   }
 }
