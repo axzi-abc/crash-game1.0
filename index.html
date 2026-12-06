@@ -40,7 +40,7 @@
     <a class="game-card roulette-card" href="./roulette.html"><div class="card-art"><span class="card-index">02 / CLASSIC</span><span class="art-wheel"><i></i></span><span class="art-caption">PLACE YOUR BET</span></div><div class="card-copy"><div><h3>РУЛЕТКА</h3><p>Классика большого азарта</p></div><span class="card-arrow">↗</span></div></a>
     <a class="game-card dice-card" href="./dice.html"><div class="card-art"><span class="card-index">03 / CHANCE</span><span class="art-dice">⚄</span><span class="art-caption">ROLL YOUR LUCK</span></div><div class="card-copy"><div><h3>DICE</h3><p>Один бросок — один шанс</p></div><span class="card-arrow">↗</span></div></a>
     <a class="game-card plinko-card" href="./plinko.html"><div class="card-art"><span class="card-index">04 / DROP</span><span class="art-pegs">•　•　•<br>　•　•<br>•　•　•</span><span class="art-caption">LET IT FALL</span></div><div class="card-copy"><div><h3>ПЛИНКО</h3><p>Путь шара решает всё</p></div><span class="card-arrow">↗</span></div></a>
-    <a class="game-card slots-card" href="./slots.html"><div class="card-art"><span class="card-index">05 / BONUS</span><span class="art-slots">✦<b>7</b>✦</span><span class="art-caption">SPIN FOR REWARDS</span></div><div class="card-copy"><div><h3>DOG SLOTS</h3><p>Барабаны и бонусные раунды</p></div><span class="card-arrow">↗</span></div></a>
+    <a class="game-card slots-card" href="./slots.html"><div class="card-art"><span class="card-index">05 / BONUS</span><span class="art-slots">✦<b>7</b>✦</span><span class="art-caption">SPIN FOR REWARDS</span></div><div class="card-copy"><div><h3>SLOTS</h3><p>DOG SLOTS и FRUIT SLOTS</p></div><span class="card-arrow">↗</span></div></a>
     <div class="game-card cases-card coming-soon" aria-label="Кейсы скоро"><div class="card-art"><span class="card-index">COMING SOON</span><span class="art-case">◇</span><span class="art-caption">SOMETHING NEW</span></div><div class="card-copy"><div><h3>КЕЙСЫ</h3><p>Новые возможности скоро</p></div><span class="card-arrow">✦</span></div></div>
    </div>
   </section>
@@ -61,7 +61,7 @@
   <a href="./roulette.html"><span class="drawer-icon">◉</span><span>Рулетка</span><b>›</b></a>
   <a href="./dice.html"><span class="drawer-icon">⚄</span><span>Dice</span><b>›</b></a>
   <a href="./plinko.html"><span class="drawer-icon">✣</span><span>Плинко</span><b>›</b></a>
-  <a href="./slots.html"><span class="drawer-icon">✦</span><span>DOG SLOTS</span><b>›</b></a>
+  <a href="./slots.html"><span class="drawer-icon">✦</span><span>SLOTS</span><b>›</b></a>
   <div class="drawer-label">АККАУНТ</div>
   <a id="adminMenuLink" href="./admin.html" hidden><span class="drawer-icon">♛</span><span>Админ-панель</span><b>›</b></a>
   <a href="./account.html"><span class="drawer-icon">♙</span><span>Личный кабинет</span><b>›</b></a>
@@ -70,7 +70,7 @@
 </aside>
 <script>
 (()=>{const drawer=document.getElementById("sideDrawer"),back=document.getElementById("drawerBackdrop");const open=()=>{drawer.classList.add("open");back.classList.add("show");drawer.setAttribute("aria-hidden","false");document.body.classList.add("drawer-open")};const close=()=>{drawer.classList.remove("open");back.classList.remove("show");drawer.setAttribute("aria-hidden","true");document.body.classList.remove("drawer-open")};document.getElementById("menuOpen").addEventListener("click",open);document.getElementById("menuClose").addEventListener("click",close);back.addEventListener("click",close);document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});document.querySelectorAll(".drawer-links a").forEach(a=>a.addEventListener("click",close));const update=()=>{const source=document.querySelector(".account-balance strong");if(source){document.getElementById("headerBalance").textContent=source.textContent.replace("₵","").trim();document.getElementById("drawerBalance").textContent=source.textContent}};const observerTarget=document.querySelector(".hub-main");if(observerTarget)new MutationObserver(update).observe(observerTarget,{childList:true,subtree:true,characterData:true});setTimeout(update,800);})();
-if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=49",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=81",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}
 </script>
 <script type="module" src="./js/telegram.js?v=18"></script>
 </body></html>
