@@ -16,8 +16,13 @@ body:has(.arena){background:radial-gradient(ellipse at 48% -18%,#43315f 0,transp
 .status-pill.crashed{border-color:#a45170;color:#ffc1d1;background:#3a1c30}
 .status-pill.crashed i{background:#ff6b8a;box-shadow:0 0 12px #ff6b8a}
 .chart-wrap{position:relative;aspect-ratio:1.58/1;height:auto;min-height:0;max-height:490px;isolation:isolate;overflow:hidden;border-radius:0 0 21px 21px;background:linear-gradient(140deg,#4c3b66,#15172c)}
-#crashScene{background-image:linear-gradient(90deg,#120c2866,transparent 58%),url('./assets/alpine-sunset-background.png');background-size:cover;background-position:center;background-repeat:no-repeat}
-#crashScene #riderActiveImage{display:block!important;z-index:4;inset:auto auto auto auto;left:var(--rider-x,50%);top:var(--rider-y,50%);width:clamp(124px,25%,250px);height:72%;object-fit:contain;object-position:center bottom;transform:translate(-50%,-55%);filter:drop-shadow(0 10px 20px #160c3188);animation:none!important;transition:left .08s linear,top .08s linear}
+#crashScene{background:#211b43}
+.crash-landscape{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#242047}
+.crash-landscape span{position:absolute;inset:0;background-image:url('./assets/alpine-round-panorama.png');background-size:auto 100%;background-position-y:center;background-repeat:no-repeat;will-change:background-position,opacity;transition:opacity .08s linear}
+.crash-landscape .landscape-normal{background-position-x:var(--pan-normal-position,0%);opacity:var(--pan-normal-opacity,1)}
+.crash-landscape .landscape-mirror{background-position-x:var(--pan-mirror-position,0%);opacity:var(--pan-mirror-opacity,0);transform:scaleX(-1)}
+#crashScene #riderActiveImage{display:block!important;z-index:4;inset:auto auto auto auto;left:78%;top:47%;width:clamp(180px,36%,370px);height:auto;max-height:88%;object-fit:contain;object-position:center;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 20px #160c3188);animation:riderHover 1.65s ease-in-out infinite!important;transition:none}
+@keyframes riderHover{0%,100%{margin-top:-5.6px}50%{margin-top:5.6px}}
 #crashScene #riderCrashImage{display:none!important}
 .crash-curve{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
 .chart-wrap:before{display:block!important;content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:1;background:linear-gradient(90deg,#100b1b66 0%,transparent 34%,#100b1b12 60%,#100b1b55 100%),linear-gradient(0deg,#0b0919c9 0%,transparent 28%,transparent 72%,#110b1e44 100%)}
@@ -90,7 +95,7 @@ footer b{color:#d9bc8b}
  footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 }
 @media(max-width:380px){.chart-wrap{aspect-ratio:1/1}.multiplier-display{top:12px;right:12px}.arena-message{bottom:12px}.bet-panel{padding:14px}}
-@media(prefers-reduced-motion:reduce){#riderActiveImage{animation:none}}
+@media(prefers-reduced-motion:reduce){#riderActiveImage{animation:none!important}}
 
 /* Motion layer: native-resolution canvas over the original photograph */
 .chart-wrap .snow-canvas{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
@@ -137,8 +142,11 @@ footer b{color:#d9bc8b}
 }
 #crashScene #riderActiveImage {
   object-position: 31% 43%;
-  animation: crashPhotoDriftV5 18s ease-in-out infinite alternate;
+  animation: riderHover 1.65s ease-in-out infinite!important;
 }
+#crashScene #riderChestLayer{position:absolute;z-index:5;left:78%;top:47%;width:clamp(180px,36%,370px);height:auto;max-height:88%;object-fit:contain;object-position:center;transform:translate(-50%,-50%);transform-origin:48% 46%;clip-path:ellipse(17% 12% at 48% 46%);filter:drop-shadow(0 1px 1px #fff3);pointer-events:none;animation:riderHover 1.65s ease-in-out infinite,chestMicroBob 1.65s ease-in-out infinite}
+.arena.is-crashed #crashScene #riderChestLayer{display:none!important}
+@keyframes chestMicroBob{0%,100%{transform:translate(-50%,-50%) translateY(-.15px) scaleY(.999)}50%{transform:translate(-50%,-50%) translateY(.15px) scaleY(1.003)}}
 #crashScene #riderCrashImage {
   object-position: 50% 58%;
   animation: none;
@@ -152,3 +160,26 @@ footer b{color:#d9bc8b}
   #crashScene #riderActiveImage { object-position: 30% 43%; }
   #crashScene #riderCrashImage { object-position: 50% 58%; }
 }
+@media(prefers-reduced-motion:reduce){#crashScene #riderChestLayer{animation:none!important;transform:translate(-50%,-50%)}}
+
+/* Crash sequence: snapped hanger, falling lift, snow impact, then the supplied crash photo */
+#crashScene #crashFallScene{position:absolute;inset:0;z-index:5;display:none;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center center;pointer-events:none}
+#crashScene.falling #riderActiveImage{animation:crashLiftFall 1.25s cubic-bezier(.44,.02,.94,.52) .12s both!important;transform-origin:50% 50%;filter:drop-shadow(0 10px 24px #100a1d99)}
+#crashScene.falling #riderCrashImage,#crashScene.falling #crashFallScene{display:none!important}
+#crashScene.fall-complete #riderActiveImage,#crashScene.fall-complete #riderChestLayer,#crashScene.fall-complete #riderCrashImage{display:none!important}
+#crashScene.fall-complete #crashFallScene{display:block;animation:crashPhotoPop .55s cubic-bezier(.18,.7,.25,1) both}
+#crashScene.fall-complete .crash-effects{display:none}
+#crashScene .crash-effects{position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none}
+#crashScene .crash-burst{position:absolute;width:1px;height:1px}
+#crashScene .crash-burst i{position:absolute;left:0;top:0;display:block;opacity:0;border-radius:3px}
+#crashScene .cable-burst{left:73%;top:24.5%}
+#crashScene .cable-burst i{width:3px;height:9px;background:linear-gradient(180deg,#fff8d8,#ffad55 60%,#ff648a);box-shadow:0 0 7px #ffcf82}
+#crashScene.falling .cable-burst i{animation:cableSpark .58s cubic-bezier(.15,.7,.25,1) both}
+#crashScene .cable-burst i:nth-child(2n){animation-delay:.035s}
+#crashScene .snow-burst{left:82%;top:84%}
+#crashScene .snow-burst i{width:7px;height:7px;border-radius:50%;background:#e8f5ff;box-shadow:0 0 9px #cdeaff}
+#crashScene.falling .snow-burst i{animation:snowImpact .65s cubic-bezier(.12,.72,.25,1) .65s both}
+@keyframes crashLiftFall{0%{transform:translate(-50%,-50%) translate3d(0,0,0) rotate(0) scale(1);opacity:1}9%{transform:translate(-50%,-50%) translate3d(-5px,-10px,0) rotate(-5deg) scale(1.015);opacity:1}16%{transform:translate(-50%,-50%) translate3d(5px,-1px,0) rotate(4deg) scale(1);opacity:1}48%{transform:translate(-50%,-50%) translate3d(42px,145px,0) rotate(19deg) scale(.94);opacity:1}78%{transform:translate(-50%,-50%) translate3d(95px,395px,0) rotate(42deg) scale(.84);opacity:.92}100%{transform:translate(-50%,-50%) translate3d(130px,660px,0) rotate(68deg) scale(.72);opacity:0}}
+@keyframes crashPhotoPop{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+@keyframes cableSpark{0%{opacity:0;transform:translate(0,0) scale(.25) rotate(0)}18%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.12) rotate(155deg)}}
+@keyframes snowImpact{0%{opacity:0;transform:translate(0,0) scale(.3)}15%{opacity:.95}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.12)}}
