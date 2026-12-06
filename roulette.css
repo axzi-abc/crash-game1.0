@@ -79,3 +79,35 @@
   .roulette-page .top-actions{gap:5px}
   .roulette-balance{padding:6px}
 }
+
+/* Premium roulette rebuild */
+.roulette-page{position:relative;isolation:isolate;min-height:100vh;background:radial-gradient(ellipse at 50% 34%,rgba(108,70,163,.16),transparent 43%),radial-gradient(ellipse at 12% 78%,rgba(53,92,139,.10),transparent 34%),#090812}
+.roulette-page:before{content:"";position:fixed;inset:-22%;z-index:-1;pointer-events:none;opacity:.72;background:radial-gradient(2px 2px at 12% 18%,#e6d9ff99 45%,transparent 100%),radial-gradient(1px 1px at 28% 72%,#d7c6ffbb 45%,transparent 100%),radial-gradient(2px 2px at 76% 24%,#fff0d488 45%,transparent 100%),radial-gradient(1px 1px at 88% 68%,#d4c4ffbb 45%,transparent 100%),radial-gradient(1px 1px at 58% 88%,#fff 45%,transparent 100%),radial-gradient(ellipse at 50% 50%,rgba(105,73,158,.15),transparent 58%);background-size:310px 290px,370px 340px,430px 390px,280px 360px,510px 470px,100% 100%;animation:roulette-cosmos-drift 38s linear infinite,roulette-cosmos-glow 7s ease-in-out infinite alternate}
+.roulette-page:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;background:repeating-linear-gradient(115deg,transparent 0 70px,rgba(187,157,255,.07) 71px,transparent 72px 145px);mask-image:radial-gradient(ellipse at center,#000,transparent 78%)}
+@keyframes roulette-cosmos-drift{to{transform:translate3d(4%,2%,0) rotate(5deg)}}
+@keyframes roulette-cosmos-glow{from{opacity:.42;filter:blur(0)}to{opacity:.88;filter:blur(1px)}}
+.roulette-launchbar{display:grid;grid-template-columns:minmax(190px,.9fr) minmax(260px,1.1fr);gap:12px;align-items:stretch;padding:18px 0 4px}
+.roulette-launchbar>.roll-button{min-height:76px;border:1px solid #dcc2ff52;border-radius:15px;background:linear-gradient(115deg,#7250b5,#a987e8 58%,#7455b7);color:#fff;font-size:14px;font-weight:900;letter-spacing:1.3px;box-shadow:0 10px 32px #8f6bd744,inset 0 1px #ffffff35;transition:filter .2s,transform .2s,box-shadow .2s}
+.roulette-launchbar>.roll-button:hover:not(:disabled){filter:brightness(1.13);transform:translateY(-1px);box-shadow:0 14px 36px #9a75e866,inset 0 1px #ffffff45}
+.roulette-launchbar>.roll-button:disabled{opacity:.42}
+.roulette-launchbar .roulette-auto-control{margin:0;padding:10px 14px;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;border-color:#584476;background:linear-gradient(120deg,#261c3aF0,#13101fF0);box-shadow:0 8px 26px #0004}
+.roulette-launchbar .roulette-auto-head{grid-column:1/-1}
+.roulette-launchbar .roulette-auto-control input[type=range]{margin:8px 0;width:100%}
+.roulette-launchbar .roulette-auto-button{width:148px;height:38px}
+.roulette-layout{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px 0 28px}
+.roulette-stage{min-height:0;padding:36px 14px 24px;border-color:#5a477c;background:linear-gradient(145deg,#1d1730F0,#0c0c18F5);box-shadow:0 24px 70px #0007,inset 0 1px #ffffff0b}
+.roulette-stage:before{background:radial-gradient(ellipse at 50% 46%,#a17be52b,transparent 54%),radial-gradient(ellipse at 50% 100%,#4c3b7922,transparent 45%)}
+.wheel-scene{width:min(440px,82vw);filter:drop-shadow(0 24px 30px #000b) drop-shadow(0 0 28px #9670d522)}
+.roulette-wheel-live{border:11px solid #73533f;background-color:#171321;box-shadow:0 0 0 2px #e6c58e,0 0 0 7px #30233e,0 0 0 9px #8e6a49,0 0 0 12px #211a2d,inset 0 0 0 3px #f4d9a8,inset 0 0 30px #000b,0 0 55px #b58aff26}
+.roulette-wheel-live:before{inset:7px;border:2px solid #f1d8a4;box-shadow:0 0 0 3px #4c342b,0 0 0 5px #d4ae77,inset 0 0 12px #fff3}
+.roulette-wheel-live:after{inset:17px;border:1px solid #ffe6b899;background:repeating-conic-gradient(from 0deg,rgba(255,230,184,.42) 0deg .45deg,transparent .45deg 9.73deg);-webkit-mask:radial-gradient(circle,transparent 0 77%,#000 78% 100%);mask:radial-gradient(circle,transparent 0 77%,#000 78% 100%)}
+.wheel-numbers span{font-size:11px;font-weight:800;text-shadow:0 1px 2px #000,0 0 5px #000}
+.wheel-center{inset:35.5%;border:5px solid #e8c48a;background:radial-gradient(circle at 32% 24%,#fff0c9 0,#d8ad70 28%,#805638 62%,#21151e 100%);color:#291a22;box-shadow:0 0 0 3px #3a2932,0 0 0 5px #d5b17b,0 8px 22px #000b,inset 0 0 18px #fff6}
+.wheel-center span{font-size:7px;letter-spacing:1.4px}.wheel-center b{font-size:clamp(25px,6vw,38px);text-shadow:0 1px #fff7}
+.wheel-pointer{top:-5px;border-left-width:15px;border-right-width:15px;border-top-width:33px;border-top-color:#f5d49a;filter:drop-shadow(0 2px 2px #000) drop-shadow(0 0 8px #f1d39b88)}
+.roulette-result{margin-top:16px;font-size:18px;text-shadow:0 0 24px #c19aff88}.roulette-message{font-size:11px}
+.roulette-panel{display:grid;grid-template-columns:1fr 1.15fr 1.25fr;gap:12px;align-items:center;padding:17px 19px;border-color:#51406c;background:linear-gradient(135deg,#1d1730,#100e1d);box-shadow:0 14px 40px #0005}
+.roulette-panel .panel-title{grid-column:1/-1;margin-bottom:-2px}.roulette-panel label{margin:0 0 7px}.roulette-panel .amount-box{margin:0}.roulette-panel .quick-bets{margin-top:7px}.roulette-panel .roulette-choices{margin:0}.roulette-panel .roulette-rules{grid-column:1/-1;margin:0}
+.roulette-panel .roll-button,.roulette-panel .roulette-auto-control{display:none!important}
+@media(max-width:760px){.roulette-launchbar{grid-template-columns:1fr;gap:9px;padding-top:12px}.roulette-launchbar>.roll-button{min-height:58px}.roulette-launchbar .roulette-auto-control{grid-template-columns:1fr auto}.roulette-launchbar .roulette-auto-button{width:124px}.roulette-layout{padding-top:10px}.roulette-stage{padding:42px 10px 20px}.wheel-scene{width:min(390px,83vw)}.roulette-panel{grid-template-columns:1fr;gap:10px;padding:15px}.roulette-panel .panel-title{grid-column:auto}.roulette-panel .roulette-choices{margin-top:5px}.roulette-panel .roulette-rules{grid-column:auto}}
+@media(max-width:390px){.roulette-launchbar .roulette-auto-control{grid-template-columns:1fr}.roulette-launchbar .roulette-auto-button{width:100%}.roulette-wheel-live{border-width:9px}.roulette-result{font-size:15px}}
