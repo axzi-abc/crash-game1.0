@@ -506,3 +506,46 @@
     0 0 0 1px #aab4c018,
     0 10px 24px #020409aa!important;
 }
+
+
+/* DICE v12 — remove stacked bevels and face seams; keep one clean graphite shell */
+.dice-stage .dice-cube{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+.dice-stage .dice-face{
+  left:0!important;top:0!important;
+  width:108px!important;height:108px!important;
+  border:0!important;
+  border-radius:9px!important;
+  background:linear-gradient(145deg,#505965 0%,#3e4752 42%,#303944 100%)!important;
+  box-shadow:none!important;
+  outline:0!important;
+  overflow:hidden!important;
+}
+.dice-stage .dice-face:before,
+.dice-stage .dice-face:after{
+  content:none!important;
+  display:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  background:none!important;
+}
+.dice-stage .face-front{transform:rotateY(0deg) translateZ(54px)!important}
+.dice-stage .face-back{transform:rotateY(180deg) translateZ(54px)!important}
+.dice-stage .face-right{transform:rotateY(90deg) translateZ(54px)!important}
+.dice-stage .face-left{transform:rotateY(-90deg) translateZ(54px)!important}
+.dice-stage .face-top{transform:rotateX(90deg) translateZ(54px)!important}
+.dice-stage .face-bottom{transform:rotateX(-90deg) translateZ(54px)!important}
+@media(max-width:760px){
+ .dice-stage .dice-face{width:104px!important;height:104px!important}
+ .dice-stage .face-front{transform:rotateY(0deg) translateZ(52px)!important}
+ .dice-stage .face-back{transform:rotateY(180deg) translateZ(52px)!important}
+ .dice-stage .face-right{transform:rotateY(90deg) translateZ(52px)!important}
+ .dice-stage .face-left{transform:rotateY(-90deg) translateZ(52px)!important}
+ .dice-stage .face-top{transform:rotateX(90deg) translateZ(52px)!important}
+ .dice-stage .face-bottom{transform:rotateX(-90deg) translateZ(52px)!important}
+}
