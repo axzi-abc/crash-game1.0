@@ -308,3 +308,27 @@
 @media(prefers-reduced-motion:reduce){
   .dice-motion-trails,.dice-stage.dice-rolling .dice-motion-trails i{animation:none!important;transition:none!important;opacity:0!important}
 }
+
+
+/* Свайп по кубику и кольцевые импульсы, повторяющие траекторию пальца */
+.dice-visual{touch-action:none;cursor:grab}
+.dice-visual.is-swiping{cursor:grabbing}
+.dice-swipe-layer{
+  position:absolute;inset:0;z-index:0;overflow:visible;pointer-events:none;
+}
+.dice-swipe-ring{
+  position:absolute;width:18px;height:12px;margin:-6px 0 0 -9px;
+  border:1px solid rgba(202,177,255,.72);border-radius:50%;
+  transform:rotate(var(--wave-angle,0deg)) scale(.35);
+  box-shadow:0 0 9px rgba(163,126,226,.28),inset 0 0 5px rgba(194,164,255,.16);
+  opacity:0;animation:dice-swipe-ring-expand .72s cubic-bezier(.16,.62,.24,1) forwards;
+}
+@keyframes dice-swipe-ring-expand{
+  0%{opacity:0;transform:rotate(var(--wave-angle,0deg)) scale(.35)}
+  18%{opacity:.62}
+  100%{opacity:0;transform:rotate(var(--wave-angle,0deg)) scale(3.2)}
+}
+.dice-stage.dice-swipe-roll .dice-motion-trails{opacity:0!important}
+@media(prefers-reduced-motion:reduce){
+  .dice-swipe-ring{animation-duration:.25s}
+}
