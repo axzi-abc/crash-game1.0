@@ -38,19 +38,19 @@ async function refresh(){
 async function roll(){
  if(!balanceReady||rolling||bet()*100>balance||balance<1000)return;
  rolling=true;render();
- $("diceResult").className="dice-result rolling";$("diceResult").textContent="…";
+ $("diceResult").className="dice-result rolling";$("diceResult").querySelector(".dice-value").textContent="·";void $("diceResult").offsetWidth;
  $("diceMessage").textContent="Сервер рассчитывает результат…";
  try{
   const [result]=await Promise.all([playDiceOnServer(bet()*100,chance()),new Promise(resolve=>setTimeout(resolve,1150))]);
   balance=result.balanceCents;
   $("diceResult").className="dice-result "+(result.win?"win":"lose");
-  $("diceResult").textContent=String(result.roll);
+  $("diceResult").querySelector(".dice-value").textContent=String(result.roll);
   $("diceMessage").textContent=result.win
    ?"ПОБЕДА · +"+fmt(result.payoutCents-result.stakeCents)+" ₵"
    :"НЕ ПОВЕЗЛО · −"+fmt(result.stakeCents)+" ₵";
   history.unshift({roll:result.roll,outcome:result.win?"win":"loss"});history=history.slice(0,10);showHistory();
  }catch(error){
-  $("diceResult").className="dice-result";$("diceResult").textContent="—";
+  $("diceResult").className="dice-result";$("diceResult").querySelector(".dice-value").textContent="—";
   $("diceMessage").textContent=error.message;
   try{const fresh=await loadServerBalance();if(fresh!==null)balance=fresh;}catch{}
  }finally{rolling=false;render();}
