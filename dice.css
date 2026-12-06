@@ -1,4 +1,4 @@
-/* DICE — спокойная минималистичная сцена. Игровая логика и WebGL-кубик не затрагиваются. */
+/* DICE — космическая туманность и обсидиановая арена. Кубик и логика не затрагиваются. */
 .dice-page{
   background:
     radial-gradient(ellipse at 50% 4%,rgba(105,78,157,.15),transparent 42%),
@@ -25,21 +25,45 @@
   min-height:490px;display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:30px 24px;position:relative;overflow:hidden;isolation:isolate;
   border:1px solid rgba(190,169,235,.13);border-radius:18px;
-  background:linear-gradient(145deg,rgba(24,23,34,.96),rgba(15,16,23,.98) 72%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 20px 55px rgba(0,0,0,.2)
+  background:
+    radial-gradient(ellipse at 18% 22%,rgba(104,67,160,.22),transparent 34%),
+    radial-gradient(ellipse at 82% 32%,rgba(65,49,111,.2),transparent 37%),
+    radial-gradient(ellipse at 50% 88%,rgba(92,62,132,.12),transparent 42%),
+    linear-gradient(145deg,#101018 0%,#090a11 54%,#11101a 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 20px 55px rgba(0,0,0,.28)
 }
 .dice-stage:before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 47%,rgba(137,111,190,.10),transparent 48%),
-             linear-gradient(180deg,rgba(255,255,255,.018),transparent 34%)
+  background:
+    radial-gradient(2px 2px at 14% 21%,rgba(218,199,255,.55),transparent 100%),
+    radial-gradient(1.5px 1.5px at 78% 17%,rgba(205,183,255,.48),transparent 100%),
+    radial-gradient(1px 1px at 87% 57%,rgba(218,199,255,.42),transparent 100%),
+    radial-gradient(1.5px 1.5px at 25% 72%,rgba(205,183,255,.35),transparent 100%),
+    radial-gradient(ellipse at 50% 47%,rgba(137,111,190,.12),transparent 48%),
+    linear-gradient(180deg,rgba(255,255,255,.025),transparent 38%);
+  opacity:.92;animation:dice-nebula-drift 24s ease-in-out infinite alternate
 }
 .dice-stage:after{
-  content:"";position:absolute;width:310px;height:180px;left:50%;top:51%;transform:translate(-50%,-50%);
-  background:radial-gradient(ellipse,rgba(164,145,204,.12),rgba(105,91,137,.035) 42%,transparent 72%);
-  filter:blur(22px);pointer-events:none;z-index:-1
+  content:"";position:absolute;width:min(78%,430px);height:118px;left:50%;top:68%;
+  transform:translate(-50%,-50%) perspective(420px) rotateX(58deg);
+  border:1px solid rgba(172,139,225,.2);border-radius:50%;
+  background:
+    radial-gradient(ellipse at 50% 44%,rgba(126,91,173,.22),rgba(41,32,58,.28) 48%,rgba(9,9,15,.88) 73%),
+    linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 38%);
+  box-shadow:0 0 0 9px rgba(137,103,188,.035),0 0 0 22px rgba(137,103,188,.025),
+    0 22px 50px rgba(0,0,0,.48),inset 0 1px 12px rgba(210,190,255,.1);
+  pointer-events:none;z-index:0;animation:dice-arena-breathe 7s ease-in-out infinite
 }
 .dice-caption{position:absolute;top:20px;left:21px;color:#9785b8;font:9px var(--mono);letter-spacing:1.55px;z-index:2}
 .dice-visual{position:relative;z-index:1;width:min(100%,360px);height:310px}
+@keyframes dice-nebula-drift{
+  0%{transform:translate3d(-.5%,0,0) scale(1)}
+  100%{transform:translate3d(.7%,-.5%,0) scale(1.025)}
+}
+@keyframes dice-arena-breathe{
+  0%,100%{opacity:.82;filter:brightness(.92)}
+  50%{opacity:1;filter:brightness(1.12)}
+}
 .dice-visual canvas{display:block;width:100%;height:100%}
 .dice-outcome{
   z-index:2;min-width:76px;margin-top:0;padding:7px 15px;border:1px solid rgba(183,157,226,.25);
