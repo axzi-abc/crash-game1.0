@@ -94,7 +94,7 @@ app.post("/api/auth/telegram", telegramUser, async (req, res, next) => {
 app.get("/api/me", telegramUser, async (req, res, next) => {
   try {
     const user = await ensureUser(req.telegramUser);
-    res.json({ id: String(user.telegram_id), username: user.username, firstName: user.first_name, balanceCents: Number(user.balance_cents), cashBalanceCents: Number(user.cash_balance_cents), freeSpins: Number(user.slots_free_spins || 0), isAdmin: String(req.telegramUser.id) === String(process.env.ADMIN_TELEGRAM_ID) });
+    res.json({ id: String(user.telegram_id), username: user.username, firstName: user.first_name, balanceCents: Number(user.balance_cents), cashBalanceCents: Number(user.cash_balance_cents), freeSpins: Number(user.slots_free_spins || 0), fruitFreeSpins: Number(user.fruit_slots_free_spins || 0), isAdmin: String(req.telegramUser.id) === String(process.env.ADMIN_TELEGRAM_ID) });
   } catch (error) { next(error); }
 });
 
