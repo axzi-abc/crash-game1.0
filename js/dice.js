@@ -27,9 +27,13 @@ async function refresh() {
   } catch (error) { $("diceMessage").textContent = error.message; }
 }
 
+function clearDiceEffects() {
+  stage?.classList.remove("dice-charging", "dice-rolling", "dice-impact");
+}
+
 async function roll() {
   if (!balanceReady || rolling || bet() * 100 > balance || balance < 1000) return;
-  rolling = true; render();
+  rolling = true; clearDiceEffects(); stage?.classList.add("dice-charging"); render();
   $("diceOutcome").className = "dice-outcome";
   $("diceOutcome").textContent = "…";
   $("diceMessage").textContent = "Сервер рассчитывает результат…";
