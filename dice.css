@@ -73,3 +73,90 @@
 .dice-panel .roll-button:hover:not(:disabled){background:linear-gradient(110deg,#4d7899,#83abc5)!important}
 .dice-panel input[type=range]{accent-color:#91b3ce!important}
 .dice-panel .dice-stat .green,.dice-panel .chance-row strong{color:#c1d9ec!important}
+
+
+/* DICE — ARCADE violet finish, seamless geometry and fluid roll */
+.dice-stage{
+ background:
+   radial-gradient(ellipse at 50% 43%,#4a326f 0%,#241936 48%,#110d1d 100%)!important;
+ border-color:#634985!important;
+ box-shadow:0 20px 55px #0008,inset 0 1px #ffffff12,0 0 36px #8e68c522!important;
+}
+.dice-stage:before{
+ background-image:linear-gradient(#c9a9ff0a 1px,transparent 1px),linear-gradient(90deg,#c9a9ff0a 1px,transparent 1px)!important;
+ background-size:42px 42px!important;
+}
+.dice-stage:after{
+ background:radial-gradient(ellipse,#a77be844,transparent 70%)!important;
+}
+.dice-caption{color:#c7b4e8!important}
+.dice-visual{perspective:1200px!important}
+.dice-result{filter:drop-shadow(0 19px 16px #080510c9) drop-shadow(0 0 18px #a77be833)!important}
+.dice-cube,.dice-stage .dice-cube{
+ box-sizing:border-box!important;
+ width:108px!important;height:108px!important;
+ transform-style:preserve-3d!important;
+}
+.dice-stage .dice-face{
+ box-sizing:border-box!important;
+ width:108px!important;height:108px!important;
+ border:1px solid #e6d9ff!important;
+ border-radius:17px!important;
+ background:linear-gradient(145deg,#fffaff 0%,#eee7f8 54%,#d1c3e5 100%)!important;
+ box-shadow:inset 2px 2px 5px #fff,inset -5px -7px 12px #76618d38,0 0 0 1px #7d5ca322!important;
+ backface-visibility:hidden!important;
+}
+.dice-stage .dice-face:after{
+ background:linear-gradient(135deg,#fff9,transparent 48%,#70558b12)!important;
+}
+.dice-stage .dice-pips i{
+ width:13px!important;height:13px!important;
+ background:radial-gradient(circle at 34% 28%,#a98bd4 0%,#72539e 58%,#392653 100%)!important;
+ box-shadow:inset 0 2px 3px #24163399,0 1px 1px #fff,0 0 0 1px #35204422!important;
+}
+.dice-outcome{
+ background:linear-gradient(145deg,#302044,#1a1328)!important;
+ border-color:#8060ad88!important;color:#f4eaff!important;
+ box-shadow:0 8px 24px #08051066,0 0 20px #9b78e822!important;
+}
+.dice-message{color:#c0afd9!important}
+.dice-history span{background:#302044!important;color:#e5d7fa!important;border:1px solid #5b4278}
+.dice-history span.lose{background:#3a2034!important;color:#ff9db7!important;border-color:#78405e}
+.dice-panel{
+ background:linear-gradient(155deg,#241a36,#120e1e)!important;
+ border-color:#574071!important;
+ box-shadow:0 18px 48px #0007,inset 0 1px #ffffff0b!important;
+}
+.dice-panel .roll-button{
+ background:linear-gradient(110deg,#7252b6,#a889e8)!important;
+ border:1px solid #c8b0ff77!important;
+ border-radius:13px!important;
+ box-shadow:0 9px 26px #8e6bd744!important;
+}
+.dice-panel .roll-button:hover:not(:disabled){background:linear-gradient(110deg,#8060c4,#b99af0)!important}
+.dice-panel input[type=range]{accent-color:#b99aff!important}
+.dice-panel .dice-stat .green,.dice-panel .chance-row strong{color:#cbb6ff!important}
+.dice-result.rolling .dice-cube{
+ animation:diceTumbleArcade 1.8s cubic-bezier(.12,.72,.18,1) both!important;
+}
+.dice-visual.rolling .dice-shadow{animation:diceShadowArcade 1.8s cubic-bezier(.2,.7,.25,1) both!important}
+@keyframes diceTumbleArcade{
+  0%{transform:translate3d(-9px,-48px,0) rotateX(-24deg) rotateY(-28deg) rotateZ(-10deg)}
+  24%{transform:translate3d(18px,-18px,0) rotateX(245deg) rotateY(210deg) rotateZ(72deg)}
+  52%{transform:translate3d(25px,4px,0) rotateX(560deg) rotateY(520deg) rotateZ(174deg)}
+  76%{transform:translate3d(8px,-5px,0) rotateX(790deg) rotateY(735deg) rotateZ(270deg)}
+  100%{transform:translate3d(0,0,0) rotateX(calc(1080deg + var(--face-x))) rotateY(calc(1080deg + var(--face-y))) rotateZ(360deg)}
+}
+@keyframes diceShadowArcade{
+  0%,100%{transform:translateX(-50%) scale(1);opacity:.72}
+  24%{transform:translateX(-38%) scale(.72);opacity:.42}
+  52%{transform:translateX(-28%) scale(.78);opacity:.48}
+  76%{transform:translateX(-42%) scale(.9);opacity:.62}
+}
+@media(max-width:760px){
+ .dice-stage .dice-cube,.dice-cube{width:104px!important;height:104px!important}
+ .dice-stage .dice-face{width:104px!important;height:104px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .dice-result.rolling .dice-cube,.dice-visual.rolling .dice-shadow{animation:none!important}
+}

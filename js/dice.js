@@ -41,7 +41,7 @@ async function roll(){
  $("diceResult").className="dice-result rolling";$("diceVisual")?.classList.add("rolling");$("diceOutcome").textContent="…";$("diceCube").style.setProperty("--face-x","0deg");$("diceCube").style.setProperty("--face-y","0deg");void $("diceResult").offsetWidth;
  $("diceMessage").textContent="Сервер рассчитывает результат…";
  try{
-  const [result]=await Promise.all([playDiceOnServer(bet()*100,chance()),new Promise(resolve=>setTimeout(resolve,1340))]);
+  const [result]=await Promise.all([playDiceOnServer(bet()*100,chance()),new Promise(resolve=>setTimeout(resolve,1800))]);
   const face=result.roll;
   const orientations={1:["0deg","0deg"],2:["90deg","0deg"],3:["0deg","-90deg"],4:["0deg","90deg"],5:["-90deg","0deg"],6:["0deg","180deg"]};
   const [faceX,faceY]=orientations[face]||orientations[1];
