@@ -183,3 +183,20 @@ footer b{color:#d9bc8b}
 @keyframes crashPhotoPop{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
 @keyframes cableSpark{0%{opacity:0;transform:translate(0,0) scale(.25) rotate(0)}18%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.12) rotate(155deg)}}
 @keyframes snowImpact{0%{opacity:0;transform:translate(0,0) scale(.3)}15%{opacity:.95}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.12)}}
+
+/* Keep the rider still during preparation, then fly into the line position at round start. */
+#crashScene #riderActiveImage{animation:none!important;margin-top:0}
+#crashScene #riderChestLayer{animation:none!important;opacity:1;margin-top:0}
+.arena.is-running #crashScene #riderActiveImage{animation:riderLaunch .82s cubic-bezier(.18,.74,.24,1) both,riderHover 1.65s ease-in-out .82s infinite!important}
+.arena.is-running #crashScene #riderChestLayer{animation:chestAppear .22s ease .62s both,riderHover 1.65s ease-in-out .82s infinite,chestMicroBob 1.65s ease-in-out .82s infinite!important}
+@keyframes riderLaunch{0%{transform:translate(-50%,-50%) translate3d(-46px,30px,0) scale(.9) rotate(-5deg);opacity:0}20%{opacity:1}100%{transform:translate(-50%,-50%) translate3d(0,0,0) scale(1) rotate(0);opacity:1}}
+@keyframes chestAppear{from{opacity:0}to{opacity:1}}
+@keyframes chestMicroBob{0%,100%{transform:translate(-50%,-50%) translateY(-.65px) scaleY(1.006)}50%{transform:translate(-50%,-50%) translateY(.65px) scaleY(1.014)}}
+
+/* Fit the entire loss photo on a narrow phone screen instead of cropping it. */
+@media(max-width:680px){
+ #crashScene.fall-complete #crashFallScene{object-fit:contain;object-position:center;background:#100d19}
+ .arena.is-running #crashScene #riderChestLayer{animation:chestAppear .22s ease .62s both,riderHover 1.65s ease-in-out .82s infinite,chestMicroBobMobile 1.65s ease-in-out .82s infinite!important}
+}
+@keyframes chestMicroBobMobile{0%,100%{transform:translate(-50%,-50%) translateY(-1px) scaleY(1.006)}50%{transform:translate(-50%,-50%) translateY(1px) scaleY(1.02)}}
+@media(prefers-reduced-motion:reduce){.arena.is-running #crashScene #riderActiveImage,.arena.is-running #crashScene #riderChestLayer{animation:none!important}}
