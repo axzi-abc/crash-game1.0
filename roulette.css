@@ -301,3 +301,122 @@
   0 0 34px rgba(12,13,19,.52)!important;
 }
 .roulette-result.win-black{color:#c7c5c2!important;text-shadow:0 0 13px rgba(25,27,34,.55)!important}
+
+
+/* Roulette visual pass v25 — casino green felt + champagne brass, with motion inside the wheel stage */
+.roulette-page{
+  background:#080d0b!important;
+  background-image:
+    radial-gradient(ellipse at 50% 24%,rgba(51,91,67,.18),transparent 48%),
+    radial-gradient(ellipse at 10% 82%,rgba(133,99,51,.10),transparent 38%),
+    linear-gradient(180deg,#080d0b 0%,#0b100d 54%,#080b09 100%)!important;
+}
+.roulette-page>.roulette-ambient{
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(34,75,52,.24),transparent 60%),
+    linear-gradient(180deg,#080d0b 0%,#0b100d 54%,#080b09 100%)!important;
+}
+.roulette-ambient:before{
+  background-image:
+    radial-gradient(2px 2px at 7% 18%,rgba(255,235,192,.82) 0 1px,transparent 2px),
+    radial-gradient(1.5px 1.5px at 19% 73%,rgba(174,199,164,.78) 0 1px,transparent 2px),
+    radial-gradient(2px 2px at 38% 38%,rgba(255,255,255,.72) 0 1px,transparent 2px),
+    radial-gradient(2px 2px at 63% 14%,rgba(255,224,171,.82) 0 1px,transparent 2px),
+    radial-gradient(1.5px 1.5px at 79% 62%,rgba(171,201,174,.72) 0 1px,transparent 2px),
+    radial-gradient(2px 2px at 93% 84%,rgba(255,255,255,.7) 0 1px,transparent 2px),
+    radial-gradient(ellipse at 18% 42%,rgba(54,105,72,.25),transparent 31%),
+    radial-gradient(ellipse at 79% 35%,rgba(139,103,54,.16),transparent 34%)!important;
+}
+.roulette-ambient:after{
+  background:
+    radial-gradient(ellipse at 22% 43%,rgba(52,104,68,.25),transparent 28%),
+    radial-gradient(ellipse at 76% 34%,rgba(139,103,54,.18),transparent 31%),
+    radial-gradient(ellipse at 57% 79%,rgba(44,88,62,.17),transparent 32%)!important;
+}
+.roulette-ambient i:nth-child(1){background:#356b49!important}
+.roulette-ambient i:nth-child(2){background:#9b7843!important}
+.roulette-ambient i:nth-child(3){background:#244c38!important}
+
+/* Main roulette surround: deep billiard felt, dark walnut and restrained brass */
+.roulette-stage{
+  border-color:rgba(177,145,91,.48)!important;
+  background:
+    radial-gradient(ellipse at 50% 46%,rgba(48,102,67,.38),transparent 54%),
+    radial-gradient(ellipse at 50% 100%,rgba(24,62,43,.34),transparent 56%),
+    linear-gradient(135deg,rgba(24,43,32,.97),rgba(9,17,13,.98) 58%,rgba(19,31,24,.97))!important;
+  box-shadow:0 26px 72px rgba(0,0,0,.58),inset 0 1px rgba(255,230,184,.10),inset 0 -25px 60px rgba(0,0,0,.22)!important;
+}
+.roulette-stage:before{
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(94,147,94,.20),transparent 49%),
+    radial-gradient(ellipse at 14% 82%,rgba(183,145,82,.10),transparent 34%),
+    radial-gradient(ellipse at 88% 18%,rgba(72,119,82,.16),transparent 36%),
+    repeating-radial-gradient(ellipse at 50% 50%,rgba(210,190,143,.035) 0 1px,transparent 1px 5px)!important;
+  background-size:150% 150%,130% 130%,140% 140%,100% 100%!important;
+  animation:roulette-felt-light 18s ease-in-out infinite alternate!important;
+}
+.roulette-stage:after{
+  opacity:.30!important;
+  background:
+    repeating-linear-gradient(118deg,transparent 0 86px,rgba(220,193,137,.075) 87px,transparent 89px 172px),
+    radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(0,0,0,.34) 100%)!important;
+  animation:roulette-felt-sheen 26s ease-in-out infinite alternate!important;
+}
+@keyframes roulette-felt-light{
+  0%{background-position:0% 40%,100% 0%,0% 100%,0 0;filter:brightness(.88)}
+  100%{background-position:100% 60%,0% 100%,100% 0%,0 0;filter:brightness(1.12)}
+}
+@keyframes roulette-felt-sheen{
+  0%{transform:translateX(-1.5%) scale(1);opacity:.16}
+  100%{transform:translateX(1.5%) scale(1.035);opacity:.34}
+}
+.stage-kicker{color:#d7c49c!important}
+.wheel-scene{
+  filter:drop-shadow(0 26px 31px rgba(0,0,0,.76)) drop-shadow(0 0 32px rgba(111,157,104,.16))!important;
+}
+.wheel-scene:before{
+  border-color:rgba(223,190,126,.64)!important;
+  box-shadow:0 0 0 4px rgba(15,29,21,.92),0 0 0 5px rgba(183,145,83,.58),0 0 28px rgba(176,143,84,.18)!important;
+}
+.roulette-wheel-live{
+  box-shadow:0 0 0 2px #dfc18a,0 0 0 6px #17251b,0 0 0 8px #8d7048,0 0 0 11px #101812,inset 0 0 0 2px #f4dfb6,inset 0 0 26px rgba(0,0,0,.78),0 0 48px rgba(117,157,104,.15)!important;
+}
+.roulette-result{color:#ead6a9!important;text-shadow:0 0 18px rgba(197,159,92,.28)!important}
+.roulette-message{color:#b9c3b4!important}
+
+/* Betting controls echo the table: green-black enamel and muted brass */
+.roulette-launchbar>.roll-button{
+  border:1px solid rgba(224,195,139,.55)!important;
+  background:linear-gradient(112deg,#735a31 0%,#b18b4e 52%,#6b512c 100%)!important;
+  color:#fff5df!important;
+  box-shadow:0 12px 30px rgba(112,83,39,.25),inset 0 1px rgba(255,255,255,.24)!important;
+}
+.roulette-launchbar>.roll-button:hover:not(:disabled){box-shadow:0 17px 38px rgba(150,117,62,.34)!important}
+.roulette-launchbar .roulette-auto-control{
+  border-color:rgba(175,148,101,.34)!important;
+  background:linear-gradient(120deg,rgba(27,45,33,.96),rgba(12,19,14,.96))!important;
+}
+.roulette-launchbar .roulette-auto-head{color:#c8c0a9!important}
+.roulette-launchbar .roulette-auto-head strong{color:#eee2c5!important}
+.roulette-launchbar .roulette-auto-control input[type=range]{accent-color:#c5a36a!important}
+.roulette-launchbar .roulette-auto-button{
+  border-color:#8f7950!important;
+  background:linear-gradient(110deg,#253b2b,#142319)!important;
+  color:#e7d8b7!important;
+}
+.roulette-panel{
+  border-color:rgba(174,145,94,.32)!important;
+  background:linear-gradient(135deg,rgba(24,39,29,.96),rgba(10,17,13,.96))!important;
+  box-shadow:0 16px 42px rgba(0,0,0,.42),inset 0 1px rgba(236,215,174,.055)!important;
+}
+.roulette-panel label{color:#c8c2ad!important}
+.roulette-panel .roulette-rules{color:#929d8e!important}
+.roulette-choices button{border-color:rgba(190,166,121,.28)!important}
+.roulette-choices button.selected{outline-color:#d6b77d!important;box-shadow:0 0 22px rgba(205,174,113,.18)!important}
+.roulette-page .topbar{border-color:rgba(191,160,103,.17)!important}
+.roulette-balance{border-color:rgba(190,160,103,.24)!important}
+.roulette-balance .balance-value{color:#f1e7d2!important}
+@media(prefers-reduced-motion:reduce){
+  .roulette-stage:before,.roulette-stage:after{animation:none!important}
+  .roulette-ambient:before,.roulette-ambient:after,.roulette-ambient i{animation:none!important}
+}
