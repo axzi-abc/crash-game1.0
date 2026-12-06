@@ -703,3 +703,21 @@
 }
 .roulette-balance{border-color:rgba(164,132,210,.28)!important;background:rgba(28,20,43,.62)!important}
 .roulette-balance .balance-value{color:#f0e8fb!important}
+
+
+/* Roulette v29 — unmistakable red blinking on a winning red pocket */
+.roulette-wheel-live .wheel-winning-sector.sector-red.visible{
+  animation:
+    roulette-sector-spread 1.15s cubic-bezier(.16,.72,.24,1) forwards,
+    roulette-red-flash .82s steps(2,end) 1.15s infinite!important;
+}
+@keyframes roulette-red-flash{
+  0%,100%{
+    opacity:.18!important;
+    filter:brightness(.9) saturate(1.25) drop-shadow(0 0 5px rgba(255,24,66,.85))!important;
+  }
+  50%{
+    opacity:1!important;
+    filter:brightness(2.15) saturate(1.8) drop-shadow(0 0 13px #ff174d) drop-shadow(0 0 27px rgba(255,25,72,.95))!important;
+  }
+}
