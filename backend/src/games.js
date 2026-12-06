@@ -295,3 +295,83 @@ export async function playSlots(telegramId, input) {
     };
   });
 }
+
+
+// FRUIT SLOTS uses an isolated economy state and deliberately lower return profile.
+// Weights sum to 100; 2% scatter probability makes 3+ scatters in 15 cells rare.
+const FRUIT_SLOT_SYMBOLS = [
+  { id: "apple", weight: 24, pay: [0.05, 0.7, 1.8, 4, 9] },
+  { id: "lemon", weight: 22, pay: [0.05, 0.8, 2, 4.5, 10] },
+  { id: "grapes", weight: 18, pay: [0.05, 0.9, 2.2, 5, 11] },
+  { id: "cherries", weight: 15, pay: [0.05, 1, 2.5, 5.5, 12] },
+  { id: "watermelon", weight: 12, pay: [0.05, 1.1, 2.8, 6, 13] },
+  { id: "wild", weight: 7, pay: [0, 0, 1.8, 5, 12] },
+  { id: "scatter", weight: 2, pay: [0, 0, 0, 0, 0] }
+];
+const FRUIT_SLOT_LINES = [[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2]];
+function weightedFruitSlotSymbol() {
+  let roll = randomInt(0, 100);
+  for (const item of FRUIT_SLOT_SYMBOLS) {
+    roll -= item.weight;
+    if (roll < 0) return item.id;
+  }
+  return "apple";
+}
+export async function playFruitSlots(telegramId, input) {
+  return transaction(telegramId, async (client, user) => {
+    const freeBefore = Number(user.fruit_slots_free_spins || 0);
+    const isFreeSpin = freeBefore > 0;
+    const stake = isFreeSpin ? 0 : validateStake(input.stakeCents);
+    if (!isFreeSpin && stake % FRUIT_SLOT_LINES.length !== 0) fail(400, "Ставка должна делиться на 5 линий без остатка.");
+    if (!isFreeSpin && stake > Number(user.balance_cents)) fail(409, "Недостаточно виртуальных монет.");
+
+    const grid = Array.from({ length: 3 }, () => Array.from({ length: 5 }, weightedFruitSlotSymbol));
+    const spinStake = isFreeSpin ? Number(user.fruit_slots_free_spin_bet_cents || 1000) : stake;
+    const perLine = spinStake / FRUIT_SLOT_LINES.length;
+    const wins = [];
+    let payout = 0;
+    for (let lineIndex = 0; lineIndex < FRUIT_SLOT_LINES.length; lineIndex++) {
+      const line = FRUIT_SLOT_LINES[lineIndex];
+      const symbols = line.map((row, reel) => grid[row][reel]);
+      const firstSymbol = symbols.find(symbol => symbol !== "wild" && symbol !== "scatter");
+      if (!firstSymbol) continue;
+      let count = 0;
+      for (const symbol of symbols) {
+        if (symbol === firstSymbol || symbol === "wild") count++;
+        else break;
+      }
+      if (count < 2) continue;
+      const definition = FRUIT_SLOT_SYMBOLS.find(item => item.id === firstSymbol);
+      const multiplier = definition.pay[count - 1];
+      if (!multiplier) continue;
+      const linePayout = Math.floor(perLine * multiplier);
+      payout += linePayout;
+      wins.push({ line: lineIndex + 1, symbol: firstSymbol, count, multiplier, payoutCents: linePayout });
+    }
+
+    const scatterCount = grid.flat().filter(symbol => symbol === "scatter").length;
+    // The bonus is awarded only on paid spins; it cannot retrigger during its 5-spin series.
+    const awardedFreeSpins = !isFreeSpin && scatterCount >= 3 ? 5 : 0;
+    const freeAfter = Math.max(0, freeBefore - (isFreeSpin ? 1 : 0)) + awardedFreeSpins;
+    const pendingBefore = Number(user.fruit_slots_pending_payout_cents || 0);
+    const pendingAfter = isFreeSpin || awardedFreeSpins > 0 ? pendingBefore + payout : 0;
+    const bonusFinished = isFreeSpin && freeAfter === 0;
+    const balanceCredit = bonusFinished ? pendingAfter : (isFreeSpin || awardedFreeSpins > 0 ? 0 : payout);
+    const updated = await client.query(
+      "UPDATE users SET balance_cents = balance_cents - $2 + $3, fruit_slots_free_spins = $4, fruit_slots_free_spin_bet_cents = $5, fruit_slots_pending_payout_cents = $6 WHERE telegram_id = $1 RETURNING balance_cents, fruit_slots_free_spins",
+      [String(telegramId), stake, balanceCredit, freeAfter, awardedFreeSpins > 0 ? stake : (freeAfter > 0 ? spinStake : 1000), bonusFinished ? 0 : pendingAfter]
+    );
+    await client.query(
+      "INSERT INTO game_history (telegram_id, game, stake_cents, payout_cents, multiplier, outcome) VALUES ($1, 'fruit_slots', $2, $3, $4, $5)",
+      [String(telegramId), stake, payout, stake > 0 ? payout / stake : null, payout > 0 ? "win" : "loss"]
+    );
+    return {
+      grid, wins, scatterCount, awardedFreeSpins, freeSpins: Number(updated.rows[0].fruit_slots_free_spins),
+      isFreeSpin, stakeCents: stake, payoutCents: payout,
+      multiplier: spinStake > 0 ? payout / spinStake : 0,
+      balanceCents: Number(updated.rows[0].balance_cents),
+      pendingPayoutCents: bonusFinished ? 0 : pendingAfter,
+      bonusFinished, creditedPayoutCents: balanceCredit
+    };
+  });
+}
