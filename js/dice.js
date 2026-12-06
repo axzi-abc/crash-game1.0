@@ -45,7 +45,7 @@ async function roll(){
   const face=result.roll;
   const orientations={1:["0deg","0deg"],2:["90deg","0deg"],3:["0deg","-90deg"],4:["0deg","90deg"],5:["-90deg","0deg"],6:["0deg","180deg"]};
   const [faceX,faceY]=orientations[face]||orientations[1];
-  $("diceCube").style.setProperty("--face-x",faceX);$("diceCube").style.setProperty("--face-y",faceY);
+  $("diceCube").style.setProperty("--face-x",faceX);$("diceCube").style.setProperty("--face-y",faceY);$("diceCube").style.transform=`rotateX(${faceX}) rotateY(${faceY})`;
   balance=result.balanceCents;
   $("diceResult").className="dice-result "+(result.win?"win":"lose");
   $("diceOutcome").textContent=String(result.roll);
