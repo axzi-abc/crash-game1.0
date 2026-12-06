@@ -55,3 +55,21 @@
 .dice-top .balance-value{margin:0}
 @media(max-width:760px){.dice-layout{grid-template-columns:1fr;padding-top:20px}.dice-stage{min-height:350px}.dice-visual{height:205px;width:220px}.dice-result{width:108px;height:108px}.dice-cube{width:104px;height:104px}.dice-face{width:104px;height:104px}.face-front{transform:rotateY(0deg) translateZ(52px)}.face-back{transform:rotateY(180deg) translateZ(52px)}.face-right{transform:rotateY(90deg) translateZ(52px)}.face-left{transform:rotateY(-90deg) translateZ(52px)}.face-top{transform:rotateX(90deg) translateZ(52px)}.face-bottom{transform:rotateX(-90deg) translateZ(52px)}}
 @media(prefers-reduced-motion:reduce){.dice-result.rolling .dice-cube,.dice-visual.rolling .dice-shadow{animation:none}}
+
+/* DICE cascade isolation: this file is loaded after all shared ARCADE themes */
+.dice-stage{background:radial-gradient(ellipse at 50% 43%,#26364a 0%,#172333 48%,#101927 100%)!important;border-color:#ffffff20!important;box-shadow:0 18px 48px #0007,inset 0 1px #ffffff10!important}
+.dice-stage:before{background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px)!important;background-size:44px 44px!important}
+.dice-stage:after{background:radial-gradient(ellipse,#8ca9c72a,transparent 70%)!important}
+#diceResult{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:inherit!important;filter:drop-shadow(0 16px 13px #050b14a8)!important}
+#diceResult.win,#diceResult.lose{background:transparent!important;border:0!important;box-shadow:none!important}
+.dice-stage .dice-cube{background:transparent!important;border:0!important;box-shadow:none!important;transform-style:preserve-3d!important}
+.dice-stage .dice-face{background:linear-gradient(145deg,#fffefa 0%,#f3f1e9 58%,#d9d8d0 100%)!important;border:1px solid #d8d6cf!important;border-radius:18px!important;box-shadow:inset 2px 2px 5px #fff,inset -5px -7px 12px #92958f35!important;backface-visibility:hidden!important}
+.dice-stage .dice-pips i{background:radial-gradient(circle at 34% 28%,#4c657d 0%,#253b52 55%,#142638 100%)!important;box-shadow:inset 0 2px 3px #0b1a2a99,0 1px 1px #fff,0 0 0 1px #172b3e18!important}
+.dice-stage .dice-outcome{background:#172638!important;border-color:#a9bfd044!important;color:#f4f8fc!important}
+.dice-stage .dice-history span{background:#25384b!important;color:#d6e5f1!important}
+.dice-stage .dice-history span.lose{background:#3a2830!important;color:#ff8296!important}
+.dice-panel{background:linear-gradient(155deg,#172536,#101a27)!important;border-color:#ffffff18!important;box-shadow:0 18px 45px #0006!important}
+.dice-panel .roll-button{background:linear-gradient(110deg,#3d6788,#719ab5)!important;border:1px solid #a8c9df55!important;color:#fff!important;box-shadow:0 8px 26px #3d678844!important}
+.dice-panel .roll-button:hover:not(:disabled){background:linear-gradient(110deg,#4d7899,#83abc5)!important}
+.dice-panel input[type=range]{accent-color:#91b3ce!important}
+.dice-panel .dice-stat .green,.dice-panel .chance-row strong{color:#c1d9ec!important}
