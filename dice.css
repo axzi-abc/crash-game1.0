@@ -384,3 +384,67 @@
   }
   .dice-stage .dice-face:after{border-radius:5px!important}
 }
+
+
+/* DICE v9 — premium graphite alloy, defined bevels and sealed edges */
+.dice-stage .dice-cube{
+  background:
+    linear-gradient(145deg,#59616c 0%,#303741 24%,#1d232c 58%,#11161d 100%)!important;
+  border:1px solid #89939f!important;
+  border-radius:17px!important;
+  box-shadow:
+    inset 2px 2px 5px #ffffff38,
+    inset -5px -7px 13px #05080dbb,
+    inset 0 0 0 3px #10151c,
+    0 0 0 1px #aab4c022,
+    0 10px 24px #020409bb!important;
+}
+.dice-stage .dice-face{
+  border:1px solid #8b96a3!important;
+  border-radius:9px!important;
+  background:
+    linear-gradient(145deg,#535c68 0%,#343c47 34%,#252c36 70%,#1b222b 100%)!important;
+  box-shadow:
+    inset 0 1px 0 #ffffff45,
+    inset 1px 1px 4px #ffffff20,
+    inset -2px -3px 7px #080c12a8,
+    inset 0 0 0 2px #202731,
+    0 0 0 1px #080c1280!important;
+}
+.dice-stage .dice-face:after{
+  inset:0!important;
+  border-radius:9px!important;
+  background:
+    linear-gradient(132deg,#ffffff30 0%,#ffffff0d 22%,transparent 48%,#05080d38 100%),
+    linear-gradient(0deg,#080c1226,transparent 34%)!important;
+}
+.dice-stage .dice-face:before{
+  inset:4px!important;
+  border:1px solid #aeb8c32e!important;
+  border-radius:6px!important;
+  box-shadow:
+    inset 0 1px 0 #ffffff20,
+    0 0 0 1px #080c1238!important;
+}
+.dice-stage .dice-pips i{
+  width:14px!important;height:14px!important;
+  border:1px solid #d5dce3!important;
+  background:
+    radial-gradient(circle at 32% 25%,#ffffff 0%,#dce2e8 28%,#aab4c0 65%,#737e8b 100%)!important;
+  box-shadow:
+    inset 0 2px 3px #ffffffb8,
+    inset 0 -2px 3px #59647280,
+    0 1px 2px #05080dbb,
+    0 0 0 1px #0b101780!important;
+}
+.dice-result{
+  filter:
+    drop-shadow(0 20px 19px #000d)
+    drop-shadow(0 0 13px #aab8ca20)!important;
+}
+@media(max-width:760px){
+  .dice-stage .dice-cube{border-radius:16px!important}
+  .dice-stage .dice-face{border-radius:8px!important}
+  .dice-stage .dice-face:after{border-radius:8px!important}
+  .dice-stage .dice-face:before{border-radius:5px!important}
+}
