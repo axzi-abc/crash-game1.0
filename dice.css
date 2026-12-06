@@ -478,3 +478,31 @@
     inset 0 -2px 3px #59647265,
     0 1px 2px #05080d99!important;
 }
+
+
+/* DICE v11 — eliminate the face-level outlines, not the cube silhouette */
+.dice-stage .dice-face{
+  border:1px solid #aeb8c31c!important;
+  box-shadow:none!important;
+  background:
+    linear-gradient(145deg,#505965 0%,#3b444f 38%,#303944 72%,#29323d 100%)!important;
+}
+.dice-stage .dice-face:before{
+  content:none!important;
+  display:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.dice-stage .dice-face:after{
+  inset:0!important;
+  border:0!important;
+  box-shadow:none!important;
+  background:
+    linear-gradient(135deg,#ffffff22 0%,#ffffff08 25%,transparent 54%)!important;
+}
+.dice-stage .dice-cube{
+  box-shadow:
+    inset 1px 1px 3px #ffffff28,
+    0 0 0 1px #aab4c018,
+    0 10px 24px #020409aa!important;
+}
