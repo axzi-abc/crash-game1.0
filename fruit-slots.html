@@ -1,32 +1,92 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11142a"><title>FRUIT SLOTS — ARCADE</title><link rel="stylesheet" href="./design-system.css?v=31"><link rel="stylesheet" href="./arcade-premium.css?v=31"><style>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11142a">
+<title>FRUIT SLOTS — ARCADE</title>
+<link rel="stylesheet" href="./design-system.css?v=31">
+<link rel="stylesheet" href="./arcade-premium.css?v=31">
+<style>
 :root{color-scheme:dark;--ink:#fff8e9;--muted:#c5c6db;--pink:#ff7a91;--yellow:#ffd86b;--blue:#8fdcf0}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4b3978 0,transparent 48%),radial-gradient(circle at 5% 45%,#1a4960 0,transparent 30%),#101326;color:var(--ink);font-family:Manrope,system-ui,sans-serif}.fruit-shell{width:min(540px,100%);margin:auto;padding:0 15px 34px}.fruit-head{height:68px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #ffffff20}.fruit-back{width:38px;height:38px;border-radius:13px;border:1px solid #ffffff35;background:#ffffff12;color:white;text-decoration:none;display:grid;place-items:center;font-size:26px}.fruit-brand{display:flex;flex-direction:column;gap:2px}.fruit-brand b{font-size:14px;letter-spacing:1.5px}.fruit-brand span{font-size:8px;letter-spacing:2px;color:#c5c6db}.fruit-balance{margin-left:auto;font:12px ui-monospace,monospace;color:#ffe49a}.fruit-hero{text-align:center;padding:23px 4px 16px}.fruit-kicker{font:800 9px ui-monospace,monospace;letter-spacing:2px;color:#a8e7f2}.fruit-hero h1{margin:7px 0 4px;font-size:clamp(28px,8vw,40px);font-weight:1000;letter-spacing:-1.5px;line-height:1;background:linear-gradient(180deg,#fff8c7,#ffad73 80%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #7b3d55)}.fruit-hero p{margin:8px 0 0;color:#d4d7e9;font-size:11px}.fruit-machine{position:relative;padding:14px;border:3px solid #f6c86d;border-radius:25px;background:linear-gradient(145deg,#f58b8a,#a84f8c 34%,#51428d 72%,#274f80);box-shadow:0 18px 45px #0008,inset 0 2px #fff8,inset 0 -5px #412d70}.fruit-machine:before{content:"";position:absolute;inset:5px;border:1px solid #fff8;border-radius:18px;pointer-events:none}.machine-label{display:flex;justify-content:space-between;align-items:center;font:900 9px ui-monospace,monospace;letter-spacing:1px;color:#fff8dc;text-shadow:0 2px 3px #55285b}.machine-label span:last-child{color:#ffeb9e}.fruit-reels{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:8px;margin-top:12px;border:3px solid #ffe6a3;border-radius:15px;background:linear-gradient(180deg,#fff1ce,#d9a8aa 10%,#6e528e 13%,#392d62 88%,#f2bd78);box-shadow:inset 0 0 0 2px #fff7,0 8px 20px #21133d99}.fruit-reel{display:grid;gap:5px;min-width:0}.fruit-cell{aspect-ratio:1;display:grid;place-items:center;border:1px solid #ffffff70;border-radius:10px;background:linear-gradient(145deg,#fff9e6,#d5c9e8 48%,#a7b3d8);box-shadow:inset 0 2px 4px #fff,0 3px 6px #21133d55;overflow:hidden}.fruit-cell img{width:94%;height:94%;object-fit:contain;filter:drop-shadow(0 3px 1px #583a5b55);animation:fruitIdle 3.8s ease-in-out infinite;transform-origin:50% 70%}.fruit-cell:nth-child(2) img{animation-delay:-1.1s}.fruit-cell:nth-child(3) img{animation-delay:-2.2s}@keyframes fruitIdle{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}.fruit-cell:nth-child(2){background:linear-gradient(145deg,#fffbe9,#f2d3bb 48%,#b5c5dc)}.fruit-cell:nth-child(3){background:linear-gradient(145deg,#fff8dd,#d5c9e8 48%,#9fb6d3)}.fruit-win{margin:12px 0 0;text-align:center;min-height:24px;color:#fff3c4;font-size:11px;font-weight:800;letter-spacing:.5px}.fruit-info{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}.fruit-info div{padding:10px 5px;text-align:center;border:1px solid #ffffff28;border-radius:11px;background:#1a1b37aa}.fruit-info span{display:block;color:#b9bfdc;font:8px ui-monospace,monospace;letter-spacing:.7px}.fruit-info b{display:block;margin-top:4px;color:#ffe49a;font:800 14px ui-monospace,monospace}.coming-panel{margin-top:13px;padding:17px;border:1px solid #ffffff25;border-radius:17px;background:linear-gradient(145deg,#242341,#17182d);text-align:center}.coming-stamp{display:inline-block;padding:6px 10px;border:1px solid #ffd86b88;border-radius:30px;color:#ffe49a;font:900 8px ui-monospace,monospace;letter-spacing:1.5px}.coming-panel h2{margin:10px 0 5px;font-size:17px}.coming-panel p{margin:0;color:#b9bfd5;font-size:10px;line-height:1.55}.fruit-symbols{display:flex;justify-content:center;gap:9px;margin-top:14px}.fruit-symbols span{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:#ffffff14;padding:4px}.fruit-symbols img{width:100%;height:100%;object-fit:contain}@media(min-width:480px){.fruit-cell{min-height:82px}}
-</style></head>
-<body><main class="fruit-shell"><header class="fruit-head"><a class="fruit-back" href="./slots.html" aria-label="Назад к выбору слотов">‹</a><div class="fruit-brand"><b>FRUIT SLOTS</b><span>ARCADE · CARTOON EDITION</span></div><strong class="fruit-balance">₵ —</strong></header>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4b3978 0,transparent 48%),radial-gradient(circle at 5% 45%,#1a4960 0,transparent 30%),#101326;color:var(--ink);font-family:Manrope,system-ui,sans-serif}
+.fruit-shell{width:min(540px,100%);margin:auto;padding:0 15px 34px}
+.fruit-head{height:68px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #ffffff20}
+.fruit-back{width:38px;height:38px;border-radius:13px;border:1px solid #ffffff35;background:#ffffff12;color:white;text-decoration:none;display:grid;place-items:center;font-size:26px}
+.fruit-brand{display:flex;flex-direction:column;gap:2px}.fruit-brand b{font-size:14px;letter-spacing:1.5px}.fruit-brand span{font-size:8px;letter-spacing:2px;color:#c5c6db}
+.fruit-balance{margin-left:auto;font:12px ui-monospace,monospace;color:#ffe49a}
+.fruit-hero{text-align:center;padding:23px 4px 16px}.fruit-kicker{font:800 9px ui-monospace,monospace;letter-spacing:2px;color:#a8e7f2}
+.fruit-hero h1{margin:7px 0 4px;font-size:clamp(28px,8vw,40px);font-weight:1000;letter-spacing:-1.5px;line-height:1;background:linear-gradient(180deg,#fff8c7,#ffad73 80%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #7b3d55)}
+.fruit-hero p{margin:8px 0 0;color:#d4d7e9;font-size:11px}
+.fruit-machine{position:relative;padding:14px;border:3px solid #f6c86d;border-radius:25px;background:linear-gradient(145deg,#f58b8a,#a84f8c 34%,#51428d 72%,#274f80);box-shadow:0 18px 45px #0008,inset 0 2px #fff8,inset 0 -5px #412d70;overflow:hidden}
+.fruit-machine:before{content:"";position:absolute;inset:5px;border:1px solid #fff8;border-radius:18px;pointer-events:none}
+.machine-label{display:flex;justify-content:space-between;align-items:center;font:900 9px ui-monospace,monospace;letter-spacing:1px;color:#fff8dc;text-shadow:0 2px 3px #55285b}.machine-label span:last-child{color:#ffeb9e}
+.fruit-reels{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:8px;margin-top:12px;border:3px solid #ffe6a3;border-radius:15px;background:linear-gradient(180deg,#fff1ce,#d9a8aa 10%,#6e528e 13%,#392d62 88%,#f2bd78);box-shadow:inset 0 0 0 2px #fff7,0 8px 20px #21133d99}
+.fruit-reel{display:grid;gap:5px;min-width:0;transform:translateZ(0)}
+.fruit-cell{aspect-ratio:1;display:grid;place-items:center;border:1px solid #ffffff70;border-radius:10px;background:linear-gradient(145deg,#fff9e6,#d5c9e8 48%,#a7b3d8);box-shadow:inset 0 2px 4px #fff,0 3px 6px #21133d55;overflow:hidden}
+.fruit-cell img{width:94%;height:94%;object-fit:contain;filter:drop-shadow(0 3px 1px #583a5b55);animation:fruitIdle 3.8s ease-in-out infinite;transform-origin:50% 70%}
+.fruit-cell:nth-child(2){background:linear-gradient(145deg,#fffbe9,#f2d3bb 48%,#b5c5dc)}.fruit-cell:nth-child(3){background:linear-gradient(145deg,#fff8dd,#d5c9e8 48%,#9fb6d3)}
+@keyframes fruitIdle{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+.fruit-reel.rolling{animation:fruitReelRoll .09s linear infinite;filter:blur(1.7px) brightness(1.13)}
+.fruit-reel.rolling img{animation:none}
+.fruit-reel.stopped{animation:none;filter:none}
+@keyframes fruitReelRoll{0%{transform:translateY(-12px)}50%{transform:translateY(12px)}100%{transform:translateY(-12px)}}
+.fruit-win{margin:12px 0 0;text-align:center;min-height:30px;display:grid;place-items:center;color:#fff3c4;font-size:10px;font-weight:900;letter-spacing:.5px;line-height:1.4}
+.fruit-win.fruit-has-win{color:#d8ffbc;text-shadow:0 0 12px #9be27c66}.fruit-win.fruit-big-win{color:#ffe49a;text-shadow:0 0 18px #ffcf5c99}
+.fruit-info{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+.fruit-info div{padding:10px 5px;text-align:center;border:1px solid #ffffff28;border-radius:11px;background:#1a1b37aa}
+.fruit-info span{display:block;color:#b9bfdc;font:8px ui-monospace,monospace;letter-spacing:.7px}.fruit-info b{display:block;margin-top:4px;color:#ffe49a;font:800 14px ui-monospace,monospace}
+.fruit-controls,.fruit-glossary{margin-top:13px;padding:15px;border:1px solid #ffffff28;border-radius:17px;background:linear-gradient(145deg,#242341,#17182d);box-shadow:0 14px 34px #0004}
+.fruit-stake-head{display:flex;justify-content:space-between;color:#c7c9df;font:9px ui-monospace,monospace;letter-spacing:1px}.fruit-stake-head b{color:#ffe49a}
+.fruit-stake-control{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;margin-top:12px}
+.fruit-stake-control button,.fruit-quick button{border:1px solid #ffffff35;border-radius:10px;background:#ffffff12;color:#fff;font-weight:800}
+.fruit-stake-control button{height:44px;font-size:22px}.fruit-stake-control strong{display:grid;place-items:center;border:1px solid #ffffff35;border-radius:10px;background:#101326;font:800 15px ui-monospace,monospace}
+.fruit-quick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}.fruit-quick button{padding:9px 2px;font-size:10px;color:#e5d9ef}.fruit-quick button:last-child{color:#ffe49a;border-color:#f6c86d88}
+.fruit-spin{width:100%;height:54px;margin-top:14px;border:1px solid #fff2bd;border-radius:13px;background:linear-gradient(110deg,#ed8a72,#e3b94f 55%,#f4d77e);color:#39213d;font-weight:1000;font-size:13px;letter-spacing:.7px;box-shadow:0 9px 25px #e6a75d55}
+.fruit-spin:disabled,.fruit-stake-control button:disabled,.fruit-quick button:disabled{opacity:.45}
+.fruit-hint{margin:10px 0 0;color:#b9bfd5;font-size:9px;line-height:1.55}
+.fruit-glossary h2{margin:0 0 10px;color:#ffe49a;font:900 10px ui-monospace,monospace;letter-spacing:1.4px}
+.fruit-glossary p{margin:7px 0;color:#c7c9df;font-size:9px;line-height:1.5}.fruit-glossary b{color:#fff1c2}
+@media(min-width:480px){.fruit-cell{min-height:82px}}
+@media(prefers-reduced-motion:reduce){.fruit-cell img,.fruit-reel.rolling{animation:none}}
+</style>
+</head>
+<body>
+<main class="fruit-shell">
+<header class="fruit-head">
+<a class="fruit-back" href="./slots.html" aria-label="Назад к выбору слотов">‹</a>
+<div class="fruit-brand"><b>FRUIT SLOTS</b><span>ARCADE · CARTOON EDITION</span></div>
+<strong class="fruit-balance" id="fruitBalance">— ₵</strong>
+</header>
 <section class="fruit-hero"><div class="fruit-kicker">COLORFUL SPIN · HAPPY WINS</div><h1>FRUIT SLOTS</h1><p>Мультяшные фрукты, сочные цвета и яркие комбинации</p></section>
-<section class="fruit-machine"><div class="machine-label"><span>★ FRUIT PARTY ★</span><span>5 REELS · 3 ROWS</span></div>
-<div class="fruit-reels" aria-label="Демонстрация символов фруктового автомата">
-<div class="fruit-reel">
-<div class="fruit-cell"><img src="./assets/fruits/apple.svg" alt="apple"></div>
-<div class="fruit-cell"><img src="./assets/fruits/lemon.svg" alt="lemon"></div>
-<div class="fruit-cell"><img src="./assets/fruits/grapes.svg" alt="grapes"></div></div>
-<div class="fruit-reel">
-<div class="fruit-cell"><img src="./assets/fruits/cherries.svg" alt="cherries"></div>
-<div class="fruit-cell"><img src="./assets/fruits/apple.svg" alt="apple"></div>
-<div class="fruit-cell"><img src="./assets/fruits/pineapple.svg" alt="pineapple"></div></div>
-<div class="fruit-reel">
-<div class="fruit-cell"><img src="./assets/fruits/watermelon.svg" alt="watermelon"></div>
-<div class="fruit-cell"><img src="./assets/fruits/lemon.svg" alt="lemon"></div>
-<div class="fruit-cell"><img src="./assets/fruits/grapes.svg" alt="grapes"></div></div>
-<div class="fruit-reel">
-<div class="fruit-cell"><img src="./assets/fruits/cherries.svg" alt="cherries"></div>
-<div class="fruit-cell"><img src="./assets/fruits/pineapple.svg" alt="pineapple"></div>
-<div class="fruit-cell"><img src="./assets/fruits/crown.svg" alt="apple"></div></div>
-<div class="fruit-reel">
-<div class="fruit-cell"><img src="./assets/fruits/watermelon.svg" alt="watermelon"></div>
-<div class="fruit-cell"><img src="./assets/fruits/chest.svg" alt="lemon"></div>
-<div class="fruit-cell"><img src="./assets/fruits/grapes.svg" alt="grapes"></div></div>
-</div><div class="fruit-win">СОБИРАЙ СОЧНЫЕ КОМБИНАЦИИ!</div><div class="fruit-info"><div><span>БАРАБАНЫ</span><b>5 × 3</b></div><div><span>СИМВОЛЫ</span><b>FRUITS</b></div><div><span>РЕЖИМ</span><b>SOON</b></div></div></section>
-<section class="coming-panel"><span class="coming-stamp">COMING SOON</span><h2>Фруктовый автомат готовится к запуску</h2><p>Сейчас собираем символы и визуальный стиль. Игровая механика, ставки и серверный расчёт будут подключены отдельно — никаких фиктивных вращений или списаний монет.</p><div class="fruit-symbols"><span><img src="./assets/fruits/cherries.svg" alt="Вишни"></span><span><img src="./assets/fruits/lemon.svg" alt="Лимон"></span><span><img src="./assets/fruits/grapes.svg" alt="Виноград"></span><span><img src="./assets/fruits/watermelon.svg" alt="Арбуз"></span><span><img src="./assets/fruits/pineapple.svg" alt="Ананас"></span><span><img src="./assets/fruits/crown.svg" alt="Wild"></span><span><img src="./assets/fruits/chest.svg" alt="Scatter"></span></div></section>
-</main><script type="module">import{accountApi}from"./js/game-account.js";accountApi("/api/me").then(me=>{const el=document.querySelector(".balance,.fruit-balance");if(el)el.textContent=(Number(me.balanceCents||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2})+" ₵";}).catch(()=>{});</script><script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=82",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));</script></body></html>
+<section class="fruit-machine">
+<div class="machine-label"><span>★ FRUIT PARTY ★</span><span>5 REELS · 5 LINES</span></div>
+<div class="fruit-reels" id="fruitReels" aria-label="Пять барабанов по три символа"></div>
+<div class="fruit-win" id="fruitMessage" aria-live="polite">СОБИРАЙ СОЧНЫЕ КОМБИНАЦИИ!</div>
+<div class="fruit-info">
+<div><span>FREE SPINS</span><b id="fruitFreeSpins">0</b></div>
+<div><span>АКТИВНЫЕ ЛИНИИ</span><b>5</b></div>
+<div><span>БОНУС</span><b>5 SPINS</b></div>
+</div>
+</section>
+<section class="fruit-controls">
+<div class="fruit-stake-head"><span>СТАВКА ЗА ВРАЩЕНИЕ</span><b>VIRTUAL ₵</b></div>
+<div class="fruit-stake-control"><button id="fruitMinus" aria-label="Уменьшить ставку">−</button><strong id="fruitStakeValue">10,00 ₵</strong><button id="fruitPlus" aria-label="Увеличить ставку">+</button></div>
+<div class="fruit-quick">
+<button data-fruit-step="-1000">−10</button><button data-fruit-step="-100">−1</button><button data-fruit-step="100">+1</button><button data-fruit-step="1000">+10</button><button id="fruitMax">MAX</button>
+</div>
+<button class="fruit-spin" id="fruitSpin">КРУТИТЬ БАРАБАНЫ</button>
+<p class="fruit-hint">Бонус запускают 3 символа SCATTER на одном поле. В бонусной серии — 5 бесплатных вращений. Барабаны останавливаются последовательно слева направо.</p>
+</section>
+<section class="fruit-glossary">
+<h2>КОРОТКО О СИМВОЛАХ</h2>
+<p><b>WILD — корона:</b> заменяет обычные фрукты в выигрышной комбинации.</p>
+<p><b>SCATTER — сундук:</b> 3 символа запускают 5 бесплатных вращений. Бонус не повторяется внутри серии.</p>
+<p><b>Линии:</b> совпадения считаются слева направо по 5 фиксированным линиям.</p>
+<p><b>Выплата:</b> множитель применяется к ставке одной линии. Все результаты рассчитываются сервером.</p>
+</section>
+</main>
+<script type="module" src="./js/fruit-slots.js?v=1"></script>
+<script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=83",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));</script>
+</body></html>
