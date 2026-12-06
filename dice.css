@@ -160,3 +160,63 @@
 @media(prefers-reduced-motion:reduce){
  .dice-result.rolling .dice-cube,.dice-visual.rolling .dice-shadow{animation:none!important}
 }
+
+
+/* DICE v2 — match the actual ARCADE violet tokens; close all cube edge seams */
+.dice-stage{
+ background:
+  radial-gradient(ellipse at 50% 43%,#3a285f 0%,#211632 49%,#100c1b 100%)!important;
+ border-color:#493667!important;
+}
+.dice-stage:before{
+ background-image:linear-gradient(#c9b4ff0b 1px,transparent 1px),linear-gradient(90deg,#c9b4ff0b 1px,transparent 1px)!important;
+}
+.dice-stage:after{
+ background:radial-gradient(ellipse,#9b78e833,transparent 70%)!important;
+}
+.dice-panel{
+ background:linear-gradient(145deg,#201831,#110e1e)!important;
+ border-color:#473566!important;
+}
+.dice-caption{color:#cbb6ff!important}
+.dice-outcome{
+ background:linear-gradient(145deg,#241a39,#120e20)!important;
+ border-color:#6b5293!important;
+ color:#f6f1ff!important;
+}
+.dice-message{color:#b5a4d5!important}
+.dice-history span{background:#2c2241!important;color:#d5c4ff!important;border-color:#473566!important}
+.dice-history span.lose{background:#392238!important;color:#f2b4c8!important;border-color:#70405e!important}
+.dice-panel .roll-button{
+ background:linear-gradient(110deg,#7252b6,#a889e8)!important;
+ border-color:#c8b0ff77!important;
+ box-shadow:0 9px 26px #8e6bd744!important;
+}
+.dice-panel input[type=range]{accent-color:#a98bea!important}
+.dice-panel .dice-stat .green,.dice-panel .chance-row strong{color:#cbb6ff!important}
+
+/* The face planes intentionally overlap by 1px: rounded face corners can no longer expose dark gaps. */
+.dice-cube,.dice-stage .dice-cube{width:108px!important;height:108px!important}
+.dice-stage .dice-face{
+ left:-1px!important;top:-1px!important;right:auto!important;bottom:auto!important;
+ width:110px!important;height:110px!important;
+ border-radius:13px!important;
+ background:linear-gradient(145deg,#fffaff 0%,#eee7f8 54%,#d1c3e5 100%)!important;
+ border:1px solid #e6d9ff!important;
+}
+.dice-stage .face-front{transform:rotateY(0deg) translateZ(54px)!important}
+.dice-stage .face-back{transform:rotateY(180deg) translateZ(54px)!important}
+.dice-stage .face-right{transform:rotateY(90deg) translateZ(54px)!important}
+.dice-stage .face-left{transform:rotateY(-90deg) translateZ(54px)!important}
+.dice-stage .face-top{transform:rotateX(90deg) translateZ(54px)!important}
+.dice-stage .face-bottom{transform:rotateX(-90deg) translateZ(54px)!important}
+@media(max-width:760px){
+ .dice-cube,.dice-stage .dice-cube{width:104px!important;height:104px!important}
+ .dice-stage .dice-face{width:106px!important;height:106px!important}
+ .dice-stage .face-front{transform:rotateY(0deg) translateZ(52px)!important}
+ .dice-stage .face-back{transform:rotateY(180deg) translateZ(52px)!important}
+ .dice-stage .face-right{transform:rotateY(90deg) translateZ(52px)!important}
+ .dice-stage .face-left{transform:rotateY(-90deg) translateZ(52px)!important}
+ .dice-stage .face-top{transform:rotateX(90deg) translateZ(52px)!important}
+ .dice-stage .face-bottom{transform:rotateX(-90deg) translateZ(52px)!important}
+}
