@@ -220,3 +220,34 @@
  .dice-stage .face-top{transform:rotateX(90deg) translateZ(52px)!important}
  .dice-stage .face-bottom{transform:rotateX(-90deg) translateZ(52px)!important}
 }
+
+
+/* DICE v3 — solid core behind the face planes + stable server-synced landing */
+.dice-stage .dice-cube{
+ background:linear-gradient(145deg,#fffefa 0%,#eee7f5 58%,#cbbddd 100%)!important;
+ border:1px solid #e6d9ff!important;
+ border-radius:17px!important;
+ box-shadow:inset 2px 2px 6px #fff,inset -5px -7px 12px #76618d55,0 0 0 1px #8f72b522!important;
+ transform-origin:50% 50% 0!important;
+}
+.dice-stage .dice-face{
+ border-radius:9px!important;
+}
+.dice-result.rolling .dice-cube{
+ animation:diceTumbleArcade 2s cubic-bezier(.12,.72,.18,1) both!important;
+}
+@keyframes diceTumbleArcade{
+  0%{transform:translate3d(-8px,-44px,0) rotateX(-20deg) rotateY(-26deg) rotateZ(-8deg)}
+  22%{transform:translate3d(15px,-16px,0) rotateX(250deg) rotateY(230deg) rotateZ(76deg)}
+  48%{transform:translate3d(24px,3px,0) rotateX(540deg) rotateY(520deg) rotateZ(166deg)}
+  72%{transform:translate3d(9px,-4px,0) rotateX(790deg) rotateY(760deg) rotateZ(258deg)}
+  100%{transform:translate3d(0,0,0) rotateX(calc(1080deg + var(--face-x))) rotateY(calc(1080deg + var(--face-y))) rotateZ(360deg)}
+}
+.dice-result.rolling .dice-cube{backface-visibility:visible}
+@media(max-width:760px){
+ .dice-stage .dice-cube{border-radius:16px!important}
+ .dice-stage .dice-face{border-radius:8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .dice-result.rolling .dice-cube{animation:none!important}
+}

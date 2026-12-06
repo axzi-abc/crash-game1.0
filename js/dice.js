@@ -38,27 +38,65 @@ async function refresh(){
 async function roll(){
  if(!balanceReady||rolling||bet()*100>balance||balance<1000)return;
  rolling=true;render();
- $("diceResult").className="dice-result rolling";$("diceVisual")?.classList.add("rolling");$("diceOutcome").textContent="…";$("diceCube").style.setProperty("--face-x","0deg");$("diceCube").style.setProperty("--face-y","0deg");void $("diceResult").offsetWidth;
+ const resultEl=$("diceResult"),visual=$("diceVisual"),cube=$("diceCube");
+ resultEl.className="dice-result";
+ visual?.classList.remove("rolling");
+ cube.style.transform="";
+ cube.style.setProperty("--face-x","0deg");
+ cube.style.setProperty("--face-y","0deg");
+ void cube.offsetWidth;
+ resultEl.classList.add("rolling");
+ visual?.classList.add("rolling");
+ $("diceOutcome").textContent="…";
  $("diceMessage").textContent="Сервер рассчитывает результат…";
+ const reduceMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+ let tumbleFinished=!!reduceMotion,finishTumble;
+ const tumblePromise=new Promise(resolve=>{
+  finishTumble=()=>{if(!tumbleFinished){tumbleFinished=true;resolve();}};
+  if(reduceMotion){resolve();return;}
+  cube.addEventListener("animationend",finishTumble,{once:true});
+  setTimeout(finishTumble,2250);
+ });
  try{
-  const [result]=await Promise.all([playDiceOnServer(bet()*100,chance()),new Promise(resolve=>setTimeout(resolve,1800))]);
+  const result=await playDiceOnServer(bet()*100,chance());
   const face=result.roll;
   const orientations={1:["0deg","0deg"],2:["90deg","0deg"],3:["0deg","-90deg"],4:["0deg","90deg"],5:["-90deg","0deg"],6:["0deg","180deg"]};
   const [faceX,faceY]=orientations[face]||orientations[1];
-  $("diceCube").style.setProperty("--face-x",faceX);$("diceCube").style.setProperty("--face-y",faceY);$("diceCube").style.transform=`rotateX(${faceX}) rotateY(${faceY})`;
+  cube.style.setProperty("--face-x",faceX);
+  cube.style.setProperty("--face-y",faceY);
+
+  if(!reduceMotion&&tumbleFinished){
+   // If the server was slower than the tumble, add a short controlled landing
+   // instead of snapping to the result after the first animation has ended.
+   const current=getComputedStyle(cube).transform;
+   const landing=cube.animate(
+    [{transform:current},{transform:`rotateX(calc(360deg + ${faceX})) rotateY(calc(360deg + ${faceY})) rotateZ(0deg)`}],
+    {duration:460,easing:"cubic-bezier(.18,.72,.22,1)",fill:"forwards"}
+   );
+   try{await landing.finished;}catch{}
+   cube.style.transform=`rotateX(${faceX}) rotateY(${faceY})`;
+   landing.cancel();
+  }else{
+   await tumblePromise;
+   cube.style.transform=`rotateX(${faceX}) rotateY(${faceY})`;
+  }
+
   balance=result.balanceCents;
-  $("diceResult").className="dice-result "+(result.win?"win":"lose");
+  resultEl.className="dice-result "+(result.win?"win":"lose");
   $("diceOutcome").textContent=String(result.roll);
   $("diceMessage").textContent=result.win
    ?"ПОБЕДА · +"+fmt(result.payoutCents-result.stakeCents)+" ₵"
    :"НЕ ПОВЕЗЛО · −"+fmt(result.stakeCents)+" ₵";
   history.unshift({roll:result.roll,outcome:result.win?"win":"loss"});history=history.slice(0,10);showHistory();
  }catch(error){
-  $("diceCube").style.setProperty("--face-x","0deg");$("diceCube").style.setProperty("--face-y","0deg");
-  $("diceResult").className="dice-result";$("diceOutcome").textContent="—";
+  cube.style.setProperty("--face-x","0deg");cube.style.setProperty("--face-y","0deg");
+  resultEl.className="dice-result";$("diceOutcome").textContent="—";
   $("diceMessage").textContent=error.message;
   try{const fresh=await loadServerBalance();if(fresh!==null)balance=fresh;}catch{}
- }finally{$("diceVisual")?.classList.remove("rolling");rolling=false;render();}
+ }finally{
+  visual?.classList.remove("rolling");
+  rolling=false;render();
+ }
 }
 $("rollButton").addEventListener("click",roll);
 $("chance").addEventListener("input",render);
