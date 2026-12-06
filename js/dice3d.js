@@ -296,7 +296,7 @@ export function createDie(canvas) {
   const tilt = qmul(qaxis([1, 0, 0], 0.38), qaxis([0, 1, 0], -0.3));
   let busy = false;
 
-  function roll(value, ms = 1900, calm = false, gesture = null) {
+  function roll(value, ms = 1900, calm = false) {
     if (busy) return Promise.resolve();
     const face = FACES.find(f => f.v === value) || FACES[0];
     busy = true;
@@ -314,12 +314,7 @@ export function createDie(canvas) {
     let axis = [delta[0], delta[1], delta[2]];
     if (Math.hypot(...axis) < 1e-6) axis = [Math.random() - 0.5, 1, Math.random() - 0.5];
     axis = norm3(axis);
-    // Дополнительные полные обороты вокруг оси, заданной свайпом.
-    // Два полных оборота сохраняют точную конечную ориентацию нужной грани.
-    const swipeAxis = gesture
-      ? norm3([gesture.y * 0.9, -gesture.x * 0.9, 0.42])
-      : null;
-    const swipeTurns = gesture && !calm ? 2 : 0;
+    // Несколько полных оборотов вокруг естественной оси вращения.
     const turns = calm ? 0 : 3 + Math.floor(Math.random() * 2);
     const total = 2 * half + Math.PI * 2 * turns;
     const hopH = calm ? 0 : 0.55;
@@ -329,10 +324,7 @@ export function createDie(canvas) {
       const tick = now => {
         const t = clamp((now - t0) / ms, 0, 1);
         const progress = easeOut(t);
-        const baseRotation = qmul(qaxis(axis, total * progress), qStart);
-        quat = swipeAxis
-          ? qnorm(qmul(qaxis(swipeAxis, Math.PI * 2 * swipeTurns * progress), baseRotation))
-          : qnorm(baseRotation);
+        quat = qnorm(qmul(qaxis(axis, total * progress), qStart));
         let y = 0;
         if (t < 0.5) { const u = t / 0.5; y = hopH * 4 * u * (1 - u); }
         else if (t < 0.78) { const u = (t - 0.5) / 0.28; y = hopH * 0.22 * 4 * u * (1 - u); }
