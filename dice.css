@@ -659,3 +659,35 @@
  .dice-stage .face-top{transform:rotateX(90deg) translateZ(52px)!important}
  .dice-stage .face-bottom{transform:rotateX(-90deg) translateZ(52px)!important}
 }
+
+
+/* DICE v15 — close vertex gaps with square, flush faces; deep uniform graphite */
+.dice-stage .dice-cube{
+  background:#151c27!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:0 13px 28px #000e!important;
+  transform-style:preserve-3d!important;
+}
+.dice-stage .dice-face{
+  border-radius:0!important;
+  background:#151c27!important;
+  border:1px solid #536174!important;
+  box-shadow:
+    inset 1px 1px 0 #9eafc126,
+    inset -1px -1px 0 #050a12a8!important;
+  overflow:hidden!important;
+  backface-visibility:hidden!important;
+}
+.dice-stage .dice-face:before{content:none!important;display:none!important}
+.dice-stage .dice-face:after{
+  content:none!important;display:none!important;
+}
+.dice-stage .dice-pips i{
+  background:#dce4ef!important;
+  border:1px solid #f1f5fa!important;
+  box-shadow:inset 0 1px 2px #fff,0 1px 3px #03070dcc!important;
+}
+@media(max-width:760px){
+ .dice-stage .dice-face{border-radius:0!important}
+}
