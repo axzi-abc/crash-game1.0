@@ -1,5 +1,13 @@
 import { accountApi } from "./game-account.js";
 
+async function refreshBalance() {
+  const me = await accountApi("/api/me");
+  balance = Number(me.balanceCents || 0);
+  freeSpins = Number(me.fruitFreeSpins || 0);
+  update();
+  return me;
+}
+
 const $ = id => document.getElementById(id);
 const assets = {
   apple: "./assets/fruits/apple.svg",
@@ -114,6 +122,12 @@ async function spinOnce() {
 
 async function spin() {
   if (busy) return;
+  try {
+    await refreshBalance();
+  } catch (error) {
+    $("fruitMessage").textContent = error.message || "Не удалось обновить баланс";
+    return;
+  }
   if (!freeSpins && stake > balance) {
     $("fruitMessage").textContent = "Недостаточно виртуальных монет";
     return;
@@ -164,10 +178,7 @@ async function spin() {
 
 async function init() {
   try {
-    const me = await accountApi("/api/me");
-    balance = Number(me.balanceCents || 0);
-    freeSpins = Number(me.fruitFreeSpins || 0);
-    update();
+    await refreshBalance();
     if (freeSpins > 0) spin();
   } catch (error) {
     $("fruitMessage").textContent = error.message || "Не удалось загрузить аккаунт";
@@ -188,6 +199,9 @@ $("fruitMax").addEventListener("click", () => {
   stake = Math.max(1000, Math.floor(balance / 1000) * 1000);
   update();
 });
+
+window.addEventListener("focus", () => { if (!busy) refreshBalance().catch(() => {}); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !busy) refreshBalance().catch(() => {}); });
 
 renderGrid([
   ["apple", "cherries", "watermelon", "cherries", "watermelon"],
