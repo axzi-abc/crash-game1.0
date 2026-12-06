@@ -29,8 +29,8 @@ export async function loadServerBalance() {
 }
 
 export const refreshAccount = () => accountApi("/api/me");
-export const playDiceOnServer = (stakeCents, chancePercent) =>
-  accountApi("/api/games/dice/play", { method: "POST", body: JSON.stringify({ stakeCents, chancePercent }) });
+export const playDiceOnServer = (stakeCents) =>
+  accountApi("/api/games/dice/play", { method: "POST", body: JSON.stringify({ stakeCents }) });
 export const placeCrashBetOnServer = (stakeCents, startsInMs) =>
   accountApi("/api/games/crash/bet", { method: "POST", body: JSON.stringify({ stakeCents, startsInMs }) });
 export const getCrashStateFromServer = () => accountApi("/api/games/crash/status");
