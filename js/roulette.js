@@ -48,7 +48,7 @@ async function spin(){
   const peak=winColor==="black"?.34:.62;
   glow.style.background="conic-gradient(from "+sectorStart+"deg,rgba("+tint+",0) 0deg,rgba("+tint+","+(peak*.28)+") 2deg,rgba("+tint+","+peak+") "+(step*.34)+"deg,rgba("+tint+","+(peak*.55)+") "+(step*.82)+"deg,rgba("+tint+",0) "+step+"deg)";
   glow.style.mixBlendMode=winColor==="black"?"multiply":"screen";
-  glow.classList.toggle("sector-black",winColor==="black");
+  glow.classList.toggle("sector-black",winColor==="black");glow.classList.toggle("sector-red",winColor==="red");
   glow.classList.add("visible");wheel.classList.add("win-"+winColor);$("rouletteResult").classList.add("win-"+winColor);
   $("rouletteResult").textContent=r.pocket+" · "+(r.color==="red"?"КРАСНОЕ":r.color==="black"?"ЧЁРНОЕ":"ZERO");
   $("rouletteMessage").textContent=r.win?"ПОБЕДА · ВЫПЛАТА "+fmt(r.payoutCents)+" ₵":"СТАВКА НЕ СЫГРАЛА · "+fmt(r.stakeCents)+" ₵";
