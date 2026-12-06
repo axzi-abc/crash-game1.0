@@ -44,13 +44,13 @@ async function roll(){
   cube.style.setProperty("--face-y",faceY+"deg");
   if(!reduceMotion){
    const spin=cube.animate([
-    {transform:"translate3d(-7px,-42px,0) rotateX(-18deg) rotateY(-22deg) rotateZ(-6deg)",offset:0},
-    {transform:"translate3d(10px,-25px,0) rotateX(230deg) rotateY(250deg) rotateZ(78deg)",offset:.22},
-    {transform:"translate3d(24px,1px,0) rotateX(520deg) rotateY(545deg) rotateZ(170deg)",offset:.48},
-    {transform:"translate3d(15px,-9px,0) rotateX(790deg) rotateY(815deg) rotateZ(265deg)",offset:.72},
-    {transform:"translate3d(5px,-2px,0) rotateX(1010deg) rotateY(1030deg) rotateZ(335deg)",offset:.88},
-    {transform:`translate3d(0,0,0) rotateX(${1080+faceX}deg) rotateY(${1080+faceY}deg) rotateZ(360deg)`,offset:1}
-   ],{duration:2850,easing:"cubic-bezier(.22,.72,.18,1)",fill:"forwards"});
+    {transform:"translate3d(-4px,-30px,0) rotateX(-10deg) rotateY(-12deg) rotateZ(-3deg)",offset:0},
+    {transform:"translate3d(7px,-24px,0) rotateX(95deg) rotateY(105deg) rotateZ(28deg)",offset:.24},
+    {transform:"translate3d(13px,-5px,0) rotateX(235deg) rotateY(250deg) rotateZ(78deg)",offset:.52},
+    {transform:"translate3d(8px,-7px,0) rotateX(365deg) rotateY(380deg) rotateZ(118deg)",offset:.76},
+    {transform:"translate3d(3px,-2px,0) rotateX(475deg) rotateY(490deg) rotateZ(151deg)",offset:.91},
+    {transform:`translate3d(0,0,0) rotateX(${540+faceX}deg) rotateY(${540+faceY}deg) rotateZ(180deg)`,offset:1}
+   ],{duration:4800,easing:"cubic-bezier(.12,.68,.16,1)",fill:"forwards"});
    const shadow=$("diceVisual")?.querySelector(".dice-shadow");
    const shadowSpin=shadow?.animate([
     {transform:"translateX(-50%) scale(1)",opacity:.68,offset:0},
@@ -58,7 +58,7 @@ async function roll(){
     {transform:"translateX(-24%) scale(.68)",opacity:.36,offset:.5},
     {transform:"translateX(-38%) scale(.84)",opacity:.52,offset:.76},
     {transform:"translateX(-50%) scale(1)",opacity:.68,offset:1}
-   ],{duration:2850,easing:"cubic-bezier(.22,.72,.18,1)",fill:"forwards"});
+   ],{duration:4800,easing:"cubic-bezier(.22,.72,.18,1)",fill:"forwards"});
    try{await spin.finished;}catch{}
    shadowSpin?.cancel();
    cube.style.transform=`rotateX(${faceX}deg) rotateY(${faceY}deg)`;
