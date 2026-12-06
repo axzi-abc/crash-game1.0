@@ -1,4 +1,4 @@
-/* DICE — космическая туманность и обсидиановая арена. Кубик и логика не затрагиваются. */
+/* DICE — туманность, обсидиановая арена и мерцающее звёздное поле. */
 .dice-page{
   background:
     radial-gradient(ellipse at 50% 4%,rgba(105,78,157,.15),transparent 42%),
@@ -53,6 +53,58 @@
   box-shadow:0 0 0 9px rgba(137,103,188,.035),0 0 0 22px rgba(137,103,188,.025),
     0 22px 50px rgba(0,0,0,.48),inset 0 1px 12px rgba(210,190,255,.1);
   pointer-events:none;z-index:0;animation:dice-arena-breathe 7s ease-in-out infinite
+}
+
+/* Мерцающие звёзды: отдельные циклы свечения и затухания */
+.dice-stars{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.dice-stars i{
+  position:absolute;left:var(--sx);top:var(--sy);width:var(--ss);height:var(--ss);
+  border-radius:50%;background:#e5d7ff;opacity:0;
+  box-shadow:0 0 4px 1px rgba(197,167,255,.55),0 0 11px 2px rgba(151,111,218,.35);
+  animation:dice-star-twinkle var(--sd) ease-in-out var(--delay) infinite
+}
+.dice-stars i:nth-child(1){--sx:7%;--sy:13%;--ss:2px;--sd:4.2s;--delay:-1s}
+.dice-stars i:nth-child(2){--sx:18%;--sy:31%;--ss:1.5px;--sd:5.7s;--delay:-3s}
+.dice-stars i:nth-child(3){--sx:29%;--sy:12%;--ss:2px;--sd:3.8s;--delay:-2s}
+.dice-stars i:nth-child(4){--sx:41%;--sy:22%;--ss:1px;--sd:6.1s;--delay:-4s}
+.dice-stars i:nth-child(5){--sx:54%;--sy:10%;--ss:2px;--sd:4.9s;--delay:-2.5s}
+.dice-stars i:nth-child(6){--sx:67%;--sy:25%;--ss:1.5px;--sd:5.3s;--delay:-.8s}
+.dice-stars i:nth-child(7){--sx:81%;--sy:12%;--ss:2px;--sd:4.4s;--delay:-3.2s}
+.dice-stars i:nth-child(8){--sx:93%;--sy:29%;--ss:1px;--sd:6.4s;--delay:-1.7s}
+.dice-stars i:nth-child(9){--sx:11%;--sy:47%;--ss:1px;--sd:5.1s;--delay:-2.2s}
+.dice-stars i:nth-child(10){--sx:23%;--sy:59%;--ss:2px;--sd:4.6s;--delay:-3.8s}
+.dice-stars i:nth-child(11){--sx:36%;--sy:43%;--ss:1.5px;--sd:6.2s;--delay:-1.4s}
+.dice-stars i:nth-child(12){--sx:48%;--sy:55%;--ss:1px;--sd:4.1s;--delay:-2.7s}
+.dice-stars i:nth-child(13){--sx:61%;--sy:44%;--ss:2px;--sd:5.8s;--delay:-4.3s}
+.dice-stars i:nth-child(14){--sx:73%;--sy:57%;--ss:1px;--sd:4.7s;--delay:-1.1s}
+.dice-stars i:nth-child(15){--sx:87%;--sy:48%;--ss:1.5px;--sd:5.4s;--delay:-3.5s}
+.dice-stars i:nth-child(16){--sx:96%;--sy:68%;--ss:2px;--sd:4.3s;--delay:-2s}
+.dice-stars i:nth-child(17){--sx:5%;--sy:76%;--ss:1.5px;--sd:5.9s;--delay:-4.1s}
+.dice-stars i:nth-child(18){--sx:17%;--sy:88%;--ss:1px;--sd:4.5s;--delay:-1.8s}
+.dice-stars i:nth-child(19){--sx:31%;--sy:79%;--ss:2px;--sd:6.3s;--delay:-3.1s}
+.dice-stars i:nth-child(20){--sx:44%;--sy:91%;--ss:1px;--sd:4s;--delay:-.6s}
+.dice-stars i:nth-child(21){--sx:57%;--sy:82%;--ss:1.5px;--sd:5.2s;--delay:-2.9s}
+.dice-stars i:nth-child(22){--sx:70%;--sy:91%;--ss:2px;--sd:4.8s;--delay:-4.5s}
+.dice-stars i:nth-child(23){--sx:83%;--sy:78%;--ss:1px;--sd:6s;--delay:-1.3s}
+.dice-stars i:nth-child(24){--sx:94%;--sy:91%;--ss:1.5px;--sd:4.4s;--delay:-3.7s}
+.dice-stars i:nth-child(25){--sx:13%;--sy:23%;--ss:1px;--sd:7s;--delay:-5s}
+.dice-stars i:nth-child(26){--sx:34%;--sy:29%;--ss:1px;--sd:5.5s;--delay:-.9s}
+.dice-stars i:nth-child(27){--sx:64%;--sy:16%;--ss:1px;--sd:6.7s;--delay:-3.4s}
+.dice-stars i:nth-child(28){--sx:90%;--sy:38%;--ss:1px;--sd:5.6s;--delay:-2.4s}
+.dice-stars i:nth-child(29){--sx:8%;--sy:61%;--ss:1px;--sd:6.5s;--delay:-4.7s}
+.dice-stars i:nth-child(30){--sx:27%;--sy:69%;--ss:1px;--sd:5.2s;--delay:-1.6s}
+.dice-stars i:nth-child(31){--sx:53%;--sy:69%;--ss:1px;--sd:7.2s;--delay:-3.9s}
+.dice-stars i:nth-child(32){--sx:77%;--sy:72%;--ss:1px;--sd:5.9s;--delay:-.5s}
+.dice-stars i:nth-child(33){--sx:39%;--sy:6%;--ss:1px;--sd:6.8s;--delay:-2.1s}
+.dice-stars i:nth-child(34){--sx:59%;--sy:34%;--ss:1px;--sd:4.6s;--delay:-4.2s}
+.dice-stars i:nth-child(35){--sx:76%;--sy:39%;--ss:1px;--sd:6.1s;--delay:-1.9s}
+.dice-stars i:nth-child(36){--sx:46%;--sy:75%;--ss:1px;--sd:5.4s;--delay:-3.3s}
+@keyframes dice-star-twinkle{
+  0%,100%{opacity:0;transform:scale(.35)}
+  18%{opacity:.15;transform:scale(.65)}
+  38%{opacity:1;transform:scale(1.35)}
+  58%{opacity:.22;transform:scale(.7)}
+  76%{opacity:.85;transform:scale(1.1)}
 }
 .dice-caption{position:absolute;top:20px;left:21px;color:#9785b8;font:9px var(--mono);letter-spacing:1.55px;z-index:2}
 .dice-visual{position:relative;z-index:1;width:min(100%,360px);height:310px}
