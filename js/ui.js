@@ -2,22 +2,147 @@ import {Phase} from "./engine.js";
 import {formatCoins,payoutCents} from "./math.js";
 const el=id=>document.getElementById(id);
 export class GameUI{
- constructor(engine){this.engine=engine;this.betInput=el("betInput");["countdown","tick","start","crash","bet","cashout","balance-reset"].forEach(t=>engine.addEventListener(t,e=>this.render(t,e.detail)));this.bind();this.render("init",engine.snapshot());}
- bind(){el("minusBet").addEventListener("click",()=>this.changeBet(-1000));el("plusBet").addEventListener("click",()=>this.changeBet(1000));el("maxBet").addEventListener("click",()=>{this.betInput.value=Math.floor(this.engine.balance/100);this.render("input",this.engine.snapshot());});document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>this.changeBet(Number(b.dataset.add)*100)));this.betInput.addEventListener("change",()=>{this.betInput.value=this.normalizedBet();this.render("input",this.engine.snapshot());});el("playButton").addEventListener("click",()=>{if(this.engine.phase===Phase.RUNNING)this.engine.cashOut();else this.engine.placeBet(this.normalizedBet()*100);});el("resetBalance").addEventListener("click",()=>{if(confirm("Сбросить баланс до 1 000 виртуальных монет?"))this.engine.resetBalance();});el("soundToggle").addEventListener("click",()=>el("soundToggle").classList.toggle("active"));}
+ constructor(engine){
+  this.engine=engine;this.betInput=el("betInput");this.crashSequenceRound=null;this.crashStartedAt=0;this.crashFallTimer=0;this.crashPhotoTimer=0;
+  el("riderActiveImage")?.addEventListener("error",()=>el("riderActiveImage")?.classList.add("asset-missing"),{once:true});
+  el("riderCrashImage")?.addEventListener("error",()=>{el("riderCrashImage")?.classList.add("asset-missing");el("riderActiveImage")?.classList.add("is-visible");},{once:true});
+  this.initSceneAtmosphere();this.animateCrashCurve();
+  ["countdown","tick","start","crash","bet","cashout","balance-reset","balance","pending"].forEach(t=>engine.addEventListener(t,e=>this.render(t,e.detail)));
+  engine.addEventListener("error",e=>{el("playButtonSub").textContent=e.detail.message;});
+  this.bind();this.render("init",engine.snapshot());
+ }
+
+ initSceneAtmosphere(){
+  const scene=el("crashScene");
+  if(!scene||scene.querySelector(".snow-canvas"))return;
+  const canvas=document.createElement("canvas");
+  canvas.className="snow-canvas";canvas.setAttribute("aria-hidden","true");
+  scene.insertBefore(canvas,scene.querySelector(".scene-vignette"));
+  const ctx=canvas.getContext("2d",{alpha:true});if(!ctx)return;
+  let width=0,height=0,raf=0,last=0;
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const flakes=Array.from({length:64},()=>({x:Math.random(),y:Math.random(),r:.45+Math.random()*1.7,v:.12+Math.random()*.42,drift:(Math.random()-.5)*.11,a:.22+Math.random()*.55,phase:Math.random()*6.28}));
+  const resize=()=>{const rect=scene.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);width=rect.width;height=rect.height;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=width+"px";canvas.style.height=height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);};
+  resize();new ResizeObserver(resize).observe(scene);
+  const draw=time=>{
+   if(!width||!height)return;const dt=Math.min(40,time-last||16)/16;last=time;ctx.clearRect(0,0,width,height);
+   for(const f of flakes){if(!reduced){f.y+=f.v*dt/height*13;f.x+=f.drift*dt/width*8+Math.sin(time*.00045+f.phase)*.0007;}if(f.y>1.03){f.y=-.03;f.x=Math.random();}if(f.x>1.02)f.x=-.02;if(f.x<-.02)f.x=1.02;ctx.beginPath();ctx.fillStyle="rgba(245,248,255,"+f.a+")";ctx.arc(f.x*width,f.y*height,f.r,0,Math.PI*2);ctx.fill();}
+   if(!reduced){const wind=Math.sin(time*.00115)*3.2;ctx.save();ctx.globalCompositeOperation="screen";ctx.lineCap="round";for(let i=0;i<5;i++){const x=width*(.585+i*.019),y=height*(.315+i*.027);ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x+wind*.22,y+height*.035,x+wind*.9+4,y+height*.09,x+wind+8,y+height*(.145+i*.009));ctx.strokeStyle="rgba(255,218,206,"+(.12+i*.018)+")";ctx.lineWidth=1+(i%2)*.45;ctx.stroke();}ctx.restore();raf=requestAnimationFrame(draw);}
+  };
+  draw(0);if(!reduced)raf=requestAnimationFrame(draw);
+  this.sceneAnimationCleanup=()=>cancelAnimationFrame(raf);
+ }
+
+ bind(){
+  el("minusBet").addEventListener("click",()=>this.changeBet(-1000));
+  el("plusBet").addEventListener("click",()=>this.changeBet(1000));
+  el("maxBet").addEventListener("click",()=>{this.betInput.value=Math.floor(this.engine.balance/100);this.render("input",this.engine.snapshot());});
+  document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>this.changeBet(Number(b.dataset.add)*100)));
+  this.betInput.addEventListener("change",()=>{this.betInput.value=this.normalizedBet();this.render("input",this.engine.snapshot());});
+  el("playButton").addEventListener("click",()=>{
+   if(this.engine.phase===Phase.RUNNING)this.engine.cashOut();
+   else this.engine.placeBet(this.normalizedBet()*100,Math.max(0,this.engine.deadline-performance.now()));
+  });
+  el("soundToggle").addEventListener("click",()=>el("soundToggle").classList.toggle("active"));
+ }
  normalizedBet(){const n=Math.floor(Number(this.betInput.value)||10);return Math.max(10,Math.min(n,Math.floor(this.engine.balance/100)));}
  changeBet(delta){const current=Math.max(10,Number(this.betInput.value)||10);this.betInput.value=Math.max(10,Math.min(current+delta/100,Math.floor(this.engine.balance/100)));this.render("input",this.engine.snapshot());}
  render(type,s){
- el("balance").innerHTML=formatCoins(s.balance)+' <small>₵</small>';el("roundId").textContent="РАУНД #"+String(s.round).padStart(3,"0");
- const running=s.phase===Phase.RUNNING,crashed=s.phase===Phase.CRASHED,bet=s.bet,pill=el("statusPill");pill.className="status-pill"+(running?" running":crashed?" crashed":"");pill.innerHTML='<i></i> '+(running?"РАУНД ИДЁТ":crashed?"КРАШ":"ПОДГОТОВКА");
- el("multiplier").innerHTML=(s.multiplier||1).toFixed(2)+'<span>x</span>';el("multiplier").classList.toggle("busted",crashed);
- const button=el("playButton"),title=el("playButtonTitle"),sub=el("playButtonSub");
- if(running){if(bet&&!bet.cashedOut){button.disabled=false;button.classList.add("cashout");title.textContent="ЗАБРАТЬ "+formatCoins(payoutCents(bet.stake,s.multiplier))+" ₵";sub.textContent="Нажмите, чтобы зафиксировать выигрыш";}else{button.disabled=true;button.classList.remove("cashout");title.textContent=bet?.cashedOut?"ВЫИГРЫШ ЗАФИКСИРОВАН":"РАУНД УЖЕ ИДЁТ";sub.textContent=bet?.cashedOut?"Ожидайте следующий раунд":"Войти можно только до старта";}
- el("cashoutAmount").textContent=bet&&!bet.cashedOut?formatCoins(payoutCents(bet.stake,s.multiplier))+" ₵":bet?.cashedOut?formatCoins(bet.payout)+" ₵":"—";el("cashoutHint").textContent=bet?.cashedOut?"Выплата зачислена на баланс":bet?"Сумма растёт вместе с множителем":"Ставки в этом раунде нет";el("arenaMessage").textContent="РАУНД В ПРОЦЕССЕ · ЗАБЕРИТЕ ВЫИГРЫШ ВОВРЕМЯ";el("countdownText").textContent="Множитель растёт";el("countdownValue").textContent="LIVE";el("countdownBar").style.width="100%";el("countdownBar").parentElement.classList.add("active");this.drawCurve(s.multiplier,false);
- }else if(crashed){button.disabled=true;button.classList.remove("cashout");title.textContent="РАУНД ЗАВЕРШЁН";sub.textContent="Следующий раунд скоро";el("cashoutAmount").textContent=bet?.cashedOut?formatCoins(bet.payout)+" ₵":"0.00 ₵";el("cashoutHint").textContent=bet?.cashedOut?"Выплата зачислена на баланс":"Ставка потеряна";el("arenaMessage").textContent=bet&&!bet.cashedOut?"ВАША СТАВКА СГОРЕЛА":"КРАШ";el("countdownText").textContent="Подготовка следующего раунда";el("countdownValue").textContent="—";el("countdownBar").style.width="0%";el("countdownBar").parentElement.classList.remove("active");this.drawCurve(s.multiplier,true);
- }else{button.disabled=!!bet||s.balance<1000;button.classList.remove("cashout");title.textContent=bet?"ВЫ УЖЕ В РАУНДЕ":s.balance<1000?"НЕДОСТАТОЧНО МОНЕТ":"УЧАСТВОВАТЬ";sub.textContent=bet?"Ставка принята · ждём старт":"Сделайте ставку до начала раунда";el("cashoutAmount").textContent=bet?formatCoins(bet.stake)+" ₵":"—";el("cashoutHint").textContent=bet?"Ставка принята":"Войдите в раунд, чтобы играть";el("arenaMessage").textContent=bet?"СТАВКА ПРИНЯТА · ПРИГОТОВЬТЕСЬ":"СЛЕДУЮЩИЙ РАУНД СКОРО";const left=Math.max(0,s.deadline-performance.now()),pct=Math.max(0,Math.min(100,(1-left/7000)*100));el("countdownText").textContent="Новый раунд через "+(left/1000).toFixed(1)+" сек";el("countdownValue").textContent=(left/1000).toFixed(1);el("countdownBar").style.width=pct+"%";el("countdownBar").parentElement.classList.add("active");this.drawCurve(1,false);}
- el("betSummary").textContent=formatCoins((Number(this.betInput.value)||10)*100)+" ₵";el("potentialWin").textContent=running&&bet&&!bet.cashedOut?formatCoins(payoutCents(bet.stake,s.multiplier))+" ₵":formatCoins((Number(this.betInput.value)||10)*100)+" ₵";this.betInput.max=Math.floor(s.balance/100);
- if(type==="crash"||type==="init"||type==="balance-reset")this.renderHistory(s.history||[]);
+  el("balance").innerHTML=formatCoins(s.balance)+' <small>₵</small>';
+  el("roundId").textContent="РАУНД #"+String(s.round).padStart(3,"0");
+  const running=s.phase===Phase.RUNNING,crashed=s.phase===Phase.CRASHED,bet=s.bet,pill=el("statusPill");
+  el("crashScene")?.closest(".arena")?.classList.toggle("is-crashed",crashed);
+  const scene=el("crashScene"),m=Math.max(1,Number(s.multiplier)||1),panCycles=Math.log(m)/Math.log(50),panLap=Math.floor(panCycles),panProgress=panCycles-panLap,mirrored=panLap%2===1;
+  if(scene&&crashed&&this.crashSequenceRound!==s.round){clearTimeout(this.crashFallTimer);clearTimeout(this.crashPhotoTimer);this.crashSequenceRound=s.round;this.crashStartedAt=performance.now();this.crashPhotoTimer=0;scene.classList.remove("fall-complete");scene.classList.remove("falling");scene.classList.add("falling");this.crashFallTimer=setTimeout(()=>{if(this.engine.phase===Phase.CRASHED&&this.crashSequenceRound===s.round){scene.classList.remove("falling");scene.classList.add("fall-complete");}},1420);}
+  if(scene&&!crashed&&this.crashSequenceRound!==null){if(s.phase===Phase.COUNTDOWN){if(!this.crashPhotoTimer)this.crashPhotoTimer=setTimeout(()=>this.clearCrashSequence(),2400);}else if(s.phase===Phase.RUNNING)this.clearCrashSequence();}
+  if(scene){let normalOpacity=mirrored?0:1,mirrorOpacity=mirrored?1:0;const blend=Math.min(1,panProgress/.06);if(panLap>0&&panProgress<.06){normalOpacity=mirrored?1-blend:blend;mirrorOpacity=mirrored?blend:1-blend;}else if(panProgress>.94){const next=Math.min(1,(panProgress-.94)/.06);normalOpacity=mirrored?next:1-next;mirrorOpacity=mirrored?1-next:next;}const normalPos=mirrored?(panProgress<.06?100:panProgress>.94?0:0):panProgress*100;const mirrorPos=mirrored?(1-panProgress)*100:(panProgress<.06?0:panProgress>.94?100:0);scene.style.setProperty("--pan-normal-position",normalPos+"%");scene.style.setProperty("--pan-mirror-position",mirrorPos+"%");scene.style.setProperty("--pan-normal-opacity",String(normalOpacity));scene.style.setProperty("--pan-mirror-opacity",String(mirrorOpacity));}
+  el("riderActiveImage")?.classList.toggle("is-visible",!crashed);
+  el("riderCrashImage")?.classList.toggle("is-visible",crashed);
+  pill.className="status-pill"+(running?" running":crashed?" crashed":"");
+  pill.innerHTML='<i></i> '+(running?"РАУНД ИДЁТ":crashed?"КРАШ":"ПОДГОТОВКА");
+  el("multiplier").innerHTML=(s.multiplier||1).toFixed(2)+'<span>x</span>';
+  el("multiplier").classList.toggle("busted",crashed);
+  const button=el("playButton"),title=el("playButtonTitle"),sub=el("playButtonSub");
+  if(running){
+   if(bet&&!bet.cashedOut){
+    button.disabled=!!s.pending;button.classList.add("cashout");
+    title.textContent=s.pending?"ОБРАБОТКА…":"ЗАБРАТЬ "+formatCoins(payoutCents(bet.stake,s.multiplier))+" ₵";
+    sub.textContent="Нажмите, чтобы зафиксировать выигрыш";
+   }else{
+    button.disabled=true;button.classList.remove("cashout");
+    title.textContent=bet?.cashedOut?"ВЫИГРЫШ ЗАФИКСИРОВАН":"РАУНД УЖЕ ИДЁТ";
+    sub.textContent=bet?.cashedOut?"Ожидайте следующий раунд":"Войти можно только до старта";
+   }
+   el("cashoutAmount").textContent=bet&&!bet.cashedOut?formatCoins(payoutCents(bet.stake,s.multiplier))+" ₵":bet?.cashedOut?formatCoins(bet.payout)+" ₵":"—";
+   el("cashoutHint").textContent=bet?.cashedOut?"Выплата зачислена на баланс":bet?"Сумма растёт вместе с множителем":"Ставки в этом раунде нет";
+   el("arenaMessage").textContent="РАУНД В ПРОЦЕССЕ · ЗАБЕРИТЕ ВЫИГРЫШ ВОВРЕМЯ";
+   el("countdownText").textContent="Множитель растёт";el("countdownValue").textContent="LIVE";
+   el("countdownBar").style.width="100%";el("countdownBar").parentElement.classList.add("active");
+   this.drawCurve(s.multiplier,false);
+  }else if(crashed){
+   button.disabled=true;button.classList.remove("cashout");title.textContent="РАУНД ЗАВЕРШЁН";sub.textContent="Следующий раунд скоро";
+   el("cashoutAmount").textContent=bet?.cashedOut?formatCoins(bet.payout)+" ₵":"0.00 ₵";
+   el("cashoutHint").textContent=bet?.cashedOut?"Выплата зачислена на баланс":"Ставка потеряна";
+   el("arenaMessage").textContent=bet&&!bet.cashedOut?"ВАША СТАВКА СГОРЕЛА":"КРАШ";
+   el("countdownText").textContent="Подготовка следующего раунда";el("countdownValue").textContent="—";
+   el("countdownBar").style.width="0%";el("countdownBar").parentElement.classList.remove("active");
+   this.drawCurve(s.multiplier,true);
+  }else{
+   button.disabled=!!bet||!!s.pending||!s.accountReady||s.balance<1000;button.classList.remove("cashout");
+   title.textContent=s.pending?"ОБРАБОТКА…":!s.accountReady?"ПОДКЛЮЧЕНИЕ…":bet?"ВЫ УЖЕ В РАУНДЕ":s.balance<1000?"НЕДОСТАТОЧНО МОНЕТ":"УЧАСТВОВАТЬ";
+   sub.textContent=bet?"Ставка принята · ждём старт":"Сделайте ставку до начала раунда";
+   el("cashoutAmount").textContent=bet?formatCoins(bet.stake)+" ₵":"—";
+   el("cashoutHint").textContent=bet?"Ставка принята":"Войдите в раунд, чтобы играть";
+   el("arenaMessage").textContent=bet?"СТАВКА ПРИНЯТА · ПРИГОТОВЬТЕСЬ":"СЛЕДУЮЩИЙ РАУНД СКОРО";
+   const left=Math.max(0,s.deadline-performance.now()),pct=Math.max(0,Math.min(100,(1-left/7000)*100));
+   el("countdownText").textContent="Новый раунд через "+(left/1000).toFixed(1)+" сек";
+   el("countdownValue").textContent=(left/1000).toFixed(1);el("countdownBar").style.width=pct+"%";
+   el("countdownBar").parentElement.classList.add("active");this.drawCurve(1,false);
+  }
+  el("betSummary").textContent=formatCoins((Number(this.betInput.value)||10)*100)+" ₵";
+  el("potentialWin").textContent=running&&bet&&!bet.cashedOut?formatCoins(payoutCents(bet.stake,s.multiplier))+" ₵":formatCoins((Number(this.betInput.value)||10)*100)+" ₵";
+  this.betInput.max=Math.floor(s.balance/100);
+  if(type==="crash"||type==="init"||type==="balance-reset")this.renderHistory(s.history||[]);
  }
- drawCurve(multiplier,busted){const t=Math.min(1,Math.log(Math.max(1,multiplier))/Math.log(20)),x=80+t*680,y=300-Math.min(250,t*250),curve="M0 300 Q"+(x*.45)+" "+(300-(300-y)*.18)+" "+x+" "+y;el("chartPath").setAttribute("d",curve);el("chartArea").setAttribute("d",curve+" L"+x+" 330 L0 330Z");el("chartDot").setAttribute("cx",x);el("chartDot").setAttribute("cy",y);el("chartPath").style.stroke=busted?"#ff5d78":"";el("chartDot").style.stroke=busted?"#ff5d78":"";el("chartArea").style.opacity=busted?".08":"1";}
- renderHistory(history){const host=el("history");host.innerHTML="";if(!history.length){host.innerHTML='<span class="history-empty">Пока нет завершённых раундов</span>';return;}history.forEach(item=>{const chip=document.createElement("span");chip.className="history-chip"+(item.multiplier<2?" low":"");chip.textContent=item.multiplier.toFixed(2)+"x";chip.title="Раунд #"+item.round;host.append(chip);});}
+ animateCrashCurve(){
+  const frame=()=>{const state=this.engine.snapshot();this.drawCurve(state.multiplier||1,state.phase===Phase.CRASHED);this.curveFrame=requestAnimationFrame(frame);};
+  this.curveFrame=requestAnimationFrame(frame);
+ }
+
+ clearCrashSequence(){
+  clearTimeout(this.crashFallTimer);clearTimeout(this.crashPhotoTimer);this.crashFallTimer=0;this.crashPhotoTimer=0;this.crashSequenceRound=null;this.crashStartedAt=0;
+  el("crashScene")?.classList.remove("falling","fall-complete");
+ }
+
+ drawCurve(multiplier,busted){
+  const canvas=el("crashCurve"),scene=el("crashScene");if(!canvas||!scene)return;
+  const ctx=canvas.getContext("2d");if(!ctx)return;
+  const box=scene.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),w=box.width,h=box.height;
+  const pixelW=Math.round(w*dpr),pixelH=Math.round(h*dpr);if(canvas.width!==pixelW||canvas.height!==pixelH){canvas.width=pixelW;canvas.height=pixelH;ctx.setTransform(dpr,0,0,dpr,0,0);}ctx.clearRect(0,0,w,h);
+  // Main cable remains fixed; its black perpendicular hanger follows the chair each frame.
+  const startX=0,startY=h*.56;
+  const rider=el("riderActiveImage"),riderBox=rider?.getBoundingClientRect(),sceneBox=scene.getBoundingClientRect();
+  // The upper rail center is left of the full PNG's visual center.
+  const chairX=riderBox?Math.max(w*.62,Math.min(w*.9,riderBox.left-sceneBox.left+riderBox.width*.39)):w*.74;
+  const chairTop=riderBox?Math.max(h*.12,Math.min(h*.72,riderBox.top-sceneBox.top+riderBox.height*.008)):h*.29;
+  const neutralTop=riderBox?sceneBox.top+h*.47-riderBox.height*.5+riderBox.height*.008:sceneBox.top+h*.29;
+  const anchorX=chairX,anchorY=neutralTop-sceneBox.top,trackAngle=-16*Math.PI/180;
+  const tangentX=Math.cos(trackAngle),tangentY=Math.sin(trackAngle),projection=(anchorX-startX)*tangentX+(anchorY-startY)*tangentY;
+  const cableEndX=startX+projection*tangentX,cableEndY=startY+projection*tangentY;
+  ctx.save();ctx.beginPath();ctx.moveTo(startX,startY);ctx.lineTo(cableEndX,cableEndY);
+  ctx.lineTo(cableEndX,h);ctx.lineTo(startX,h);ctx.closePath();const fill=ctx.createLinearGradient(0,cableEndY,0,h);fill.addColorStop(0,busted?"#ff729b55":"#ffd58c48");fill.addColorStop(1,"#b999ff00");ctx.fillStyle=fill;ctx.fill();
+  ctx.beginPath();ctx.moveTo(startX,startY);ctx.lineTo(cableEndX,cableEndY);ctx.lineWidth=4;ctx.lineCap="round";ctx.lineJoin="round";ctx.shadowColor=busted?"#ff6b9b":"#ffcf91";ctx.shadowBlur=15;ctx.strokeStyle=busted?"#ff789d":"#ffe0a6";ctx.stroke();
+  const cableDX=chairX-cableEndX,cableDY=chairTop-cableEndY,cableLength=Math.hypot(cableDX,cableDY),ux=cableDX/(cableLength||1),uy=cableDY/(cableLength||1),nx=-uy,ny=ux;
+  const drawCableSegment=(x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,length=Math.hypot(dx,dy),vx=dx/(length||1),vy=dy/(length||1),px=-vy,py=vx;ctx.save();ctx.lineCap="round";ctx.shadowBlur=0;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineWidth=6;ctx.strokeStyle="rgba(202,204,218,.32)";ctx.stroke();ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineWidth=4.2;ctx.strokeStyle="#0b0a0e";ctx.stroke();ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineWidth=1.2;ctx.strokeStyle="#34313a";ctx.stroke();for(let d=2,index=0;d<length-1;d+=3.5,index++){const x=x1+vx*d,y=y1+vy*d;ctx.beginPath();ctx.moveTo(x-px*1.65-vx*.55,y-py*1.65-vy*.55);ctx.lineTo(x+px*1.65+vx*.55,y+py*1.65+vy*.55);ctx.lineWidth=.8;ctx.strokeStyle=index%2?"#514d58":"#1a181e";ctx.stroke();}ctx.restore();};
+  const crashElapsed=busted?Math.max(0,performance.now()-(this.crashStartedAt||performance.now())):0;
+  if(busted&&crashElapsed>110){const split=.23,splitX=cableEndX+cableDX*split,splitY=cableEndY+cableDY*split,gap=Math.min(10,(crashElapsed-110)*.055),half=gap/(2*(cableLength||1));drawCableSegment(cableEndX,cableEndY,splitX-cableDX*half,splitY-cableDY*half);drawCableSegment(splitX+cableDX*half,splitY+cableDY*half,chairX,chairTop);}else drawCableSegment(cableEndX,cableEndY,chairX,chairTop);
+  ctx.shadowBlur=0;ctx.beginPath();ctx.arc(cableEndX,cableEndY,4.2,0,Math.PI*2);ctx.fillStyle="#111015";ctx.fill();ctx.lineWidth=.8;ctx.strokeStyle="#77717e";ctx.stroke();ctx.beginPath();ctx.arc(chairX,chairTop,3.2,0,Math.PI*2);ctx.fillStyle="#111015";ctx.fill();ctx.stroke();ctx.restore();
+
+ }
+
+ renderHistory(history){
+  const host=el("history");host.innerHTML="";
+  if(!history.length){host.innerHTML='<span class="history-empty">Пока нет завершённых раундов</span>';return;}
+  history.forEach(item=>{const chip=document.createElement("span");chip.className="history-chip"+(item.multiplier<2?" low":"");chip.textContent=item.multiplier.toFixed(2)+"x";chip.title="Раунд #"+item.round;host.append(chip);});
+ }
 }
