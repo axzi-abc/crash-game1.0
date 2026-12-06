@@ -268,3 +268,22 @@
 
 /* DICE v5 — remove the legacy recent-roll strip and retain only the clear payout table */
 .dice-history{display:none!important}
+
+
+/* DICE v6 — roll action leads the betting controls */
+.dice-panel>.roll-button{
+ display:block;
+ order:-1;
+ margin:0 0 22px!important;
+ height:60px;
+ position:relative;
+ overflow:hidden;
+ transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,filter .35s ease;
+}
+.dice-panel>.roll-button:hover:not(:disabled){
+ transform:translateY(-2px);
+ filter:brightness(1.08);
+ box-shadow:0 13px 32px #8e6bd766!important;
+}
+.dice-panel>.roll-button:active:not(:disabled){transform:translateY(0) scale(.99)}
+.dice-panel>.panel-title{margin-top:0}

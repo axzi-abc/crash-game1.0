@@ -44,19 +44,21 @@ async function roll(){
   cube.style.setProperty("--face-y",faceY+"deg");
   if(!reduceMotion){
    const spin=cube.animate([
-    {transform:"translate3d(-5px,-38px,0) rotateX(-24deg) rotateY(-30deg) rotateZ(-8deg)"},
-    {transform:"translate3d(13px,-18px,0) rotateX(150deg) rotateY(170deg) rotateZ(52deg)",offset:.24,easing:"ease-in"},
-    {transform:"translate3d(23px,2px,0) rotateX(390deg) rotateY(410deg) rotateZ(130deg)",offset:.52,easing:"ease-in-out"},
-    {transform:"translate3d(9px,-4px,0) rotateX(620deg) rotateY(650deg) rotateZ(210deg)",offset:.78,easing:"ease-out"},
-    {transform:`translate3d(0,0,0) rotateX(${720+faceX}deg) rotateY(${720+faceY}deg) rotateZ(360deg)`}
-   ],{duration:2400,easing:"linear",fill:"forwards"});
+    {transform:"translate3d(-7px,-42px,0) rotateX(-18deg) rotateY(-22deg) rotateZ(-6deg)",offset:0},
+    {transform:"translate3d(10px,-25px,0) rotateX(230deg) rotateY(250deg) rotateZ(78deg)",offset:.22},
+    {transform:"translate3d(24px,1px,0) rotateX(520deg) rotateY(545deg) rotateZ(170deg)",offset:.48},
+    {transform:"translate3d(15px,-9px,0) rotateX(790deg) rotateY(815deg) rotateZ(265deg)",offset:.72},
+    {transform:"translate3d(5px,-2px,0) rotateX(1010deg) rotateY(1030deg) rotateZ(335deg)",offset:.88},
+    {transform:`translate3d(0,0,0) rotateX(${1080+faceX}deg) rotateY(${1080+faceY}deg) rotateZ(360deg)`,offset:1}
+   ],{duration:2850,easing:"cubic-bezier(.22,.72,.18,1)",fill:"forwards"});
    const shadow=$("diceVisual")?.querySelector(".dice-shadow");
    const shadowSpin=shadow?.animate([
-    {transform:"translateX(-50%) scale(1)",opacity:.68},
-    {transform:"translateX(-35%) scale(.78)",opacity:.45,offset:.35},
-    {transform:"translateX(-24%) scale(.7)",opacity:.38,offset:.55},
-    {transform:"translateX(-50%) scale(1)",opacity:.68}
-   ],{duration:2400,easing:"ease-in-out",fill:"forwards"});
+    {transform:"translateX(-50%) scale(1)",opacity:.68,offset:0},
+    {transform:"translateX(-34%) scale(.76)",opacity:.43,offset:.25},
+    {transform:"translateX(-24%) scale(.68)",opacity:.36,offset:.5},
+    {transform:"translateX(-38%) scale(.84)",opacity:.52,offset:.76},
+    {transform:"translateX(-50%) scale(1)",opacity:.68,offset:1}
+   ],{duration:2850,easing:"cubic-bezier(.22,.72,.18,1)",fill:"forwards"});
    try{await spin.finished;}catch{}
    shadowSpin?.cancel();
    cube.style.transform=`rotateX(${faceX}deg) rotateY(${faceY}deg)`;
