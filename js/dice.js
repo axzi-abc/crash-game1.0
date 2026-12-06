@@ -58,7 +58,7 @@ async function roll(){
     {transform:"translate3d(13px,-18px,0) rotateX(150deg) rotateY(170deg) rotateZ(52deg)",offset:.24,easing:"ease-in"},
     {transform:"translate3d(23px,2px,0) rotateX(390deg) rotateY(410deg) rotateZ(130deg)",offset:.52,easing:"ease-in-out"},
     {transform:"translate3d(9px,-4px,0) rotateX(620deg) rotateY(650deg) rotateZ(210deg)",offset:.78,easing:"ease-out"},
-    {transform:`translate3d(0,0,0) rotateX(${720+faceX}) rotateY(${720+faceY}) rotateZ(360deg)`}
+    {transform:`translate3d(0,0,0) rotateX(${720+faceX}deg) rotateY(${720+faceY}deg) rotateZ(360deg)`}
    ],{duration:2400,easing:"linear",fill:"forwards"});
    const shadow=$("diceVisual")?.querySelector(".dice-shadow");
    const shadowSpin=shadow?.animate([
