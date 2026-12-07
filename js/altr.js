@@ -8,6 +8,7 @@ let balanceCents=0,totalExp=0,busy=false,ready=false,currentModel=0;
 function stake(){return Math.max(10,Math.min(1000000,Math.floor(Number($("altrStake").value)||10)));}
 function progress(exp){const total=Math.max(0,Math.floor(Number(exp)||0)),level=Math.min(20,Math.floor(total/70)+1);return{level,points:total>=1400?70:total%70,done:total>=1400};}
 function message(text,kind){$("altrMessage").textContent=text;$("altrMessage").className="altr-message"+(kind?" is-"+kind:"");}
+function preloadModels(){for(let i=1;i<=20;i++){const image=new Image();image.src="./assets/altr/"+String(i).padStart(2,"0")+".webp";}}
 function renderModel(){
  const p=progress(totalExp),img=$("altrModelImage");
  $("altrLevel").textContent=String(p.level).padStart(2,"0")+" / 20";
@@ -17,7 +18,13 @@ function renderModel(){
  $("altrProgressTrack").setAttribute("aria-valuenow",String(p.points));
  if(currentModel!==p.level){
   currentModel=p.level;img.classList.add("is-changing");
-  setTimeout(()=>{img.style.backgroundPosition=((p.level-1)/19*100)+"% 50%";img.setAttribute("aria-label","Полностью одетый персонаж ALTR, модель "+p.level);img.classList.remove("is-changing");},150);
+  const nextSrc="./assets/altr/"+String(p.level).padStart(2,"0")+".webp";
+  setTimeout(()=>{
+   img.onload=()=>img.classList.remove("is-changing");
+   img.onerror=()=>{img.classList.remove("is-changing");message("Не удалось загрузить фото модели "+String(p.level).padStart(2,"0")+".","error");};
+   img.src=nextSrc;
+   img.alt="Модель ALTR "+String(p.level).padStart(2,"0");
+  },150);
  }
 }
 function render(){
@@ -67,5 +74,6 @@ $("altrPlus").addEventListener("click",()=>{$("altrStake").value=String(Math.min
 $("altrStake").addEventListener("input",render);$("altrStake").addEventListener("change",render);
 document.querySelectorAll("[data-stake]").forEach(b=>b.addEventListener("click",()=>{$("altrStake").value=String(Math.min(Math.floor(balanceCents/100),Number(b.dataset.stake)));render();}));
 const tg=window.Telegram?.WebApp;if(tg?.initData){tg.ready();tg.expand();}
+preloadModels();
 refresh().then(()=>message("Выбери ставку и запусти рулетку.")).catch(e=>{ready=false;render();message(e.message||"Открой ALTR через Telegram Mini App.","error");$("altrSpinStatus").textContent="OFFLINE";});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!busy)refresh().catch(()=>{});});

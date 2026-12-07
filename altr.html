@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#f8fbff"><meta name="description" content="ALTR — демо-рулетка с виртуальными монетами и системой EXP.">
 <title>ALTR — ARCADE</title>
 <link rel="stylesheet" href="./styles.css?v=19"><link rel="stylesheet" href="./design-system.css?v=19">
-<link rel="stylesheet" href="./arcade-premium.css?v=20"><link rel="stylesheet" href="./altr.css?v=1">
+<link rel="stylesheet" href="./arcade-premium.css?v=20"><link rel="stylesheet" href="./altr.css?v=2">
 </head><body class="altr-page"><div class="altr-shell">
 <header class="altr-topbar">
 <a class="altr-back" href="./#games">← ВСЕ ИГРЫ</a><a class="altr-wordmark" href="./">ALTR<span> / ARCADE</span></a>
@@ -16,7 +16,7 @@
 <div class="altr-progress-wrap"><div class="altr-progress-copy"><span>EXPERIENCE</span><strong id="altrExpText">0 / 70 EXP</strong></div>
 <div class="altr-progress-track" id="altrProgressTrack" role="progressbar" aria-label="Прогресс до следующей модели" aria-valuemin="0" aria-valuemax="70" aria-valuenow="0"><div class="altr-progress-fill" id="altrProgressFill"></div></div></div>
 <div class="altr-model-stage"><div class="altr-orbit altr-orbit-one"></div><div class="altr-orbit altr-orbit-two"></div><div class="altr-orbit altr-orbit-three"></div><div class="altr-model-glow"></div>
-<div class="altr-model-sprite" id="altrModelImage" role="img" aria-label="Персонаж ALTR, модель 01"></div>
+<img class="altr-model-photo" id="altrModelImage" src="./assets/altr/01.webp" alt="Модель ALTR 01" draggable="false">
 <div class="altr-model-caption"><span>ALTR COLLECTION</span><strong id="altrModelName">MODEL 01</strong></div></div>
 </section>
 <section class="altr-reel-panel" aria-label="Рулетка множителей"><div class="altr-reel-head"><span>REWARD ROULETTE</span><strong id="altrSpinStatus">READY</strong></div>
@@ -30,6 +30,6 @@
 <p class="altr-message" id="altrMessage" aria-live="polite">Подключаем виртуальный игровой баланс…</p></div></section>
 <footer class="altr-footer"><span>ALTR · ARCADE</span><span>ТОЛЬКО ВИРТУАЛЬНЫЕ МОНЕТЫ · БЕЗ ВЫВОДА</span></footer>
 </main></div>
-<script src="https://telegram.org/js/telegram-web-app.js"></script><script type="module" src="./js/altr.js?v=1"></script>
-<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js?v=84",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script type="module" src="./js/altr.js?v=2"></script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js?v=85",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});</script>
 </body></html>
