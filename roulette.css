@@ -776,3 +776,84 @@
 .roulette-wheel-live .wheel-center b{color:#2b1d38!important;text-shadow:0 1px 1px #fff9!important}
 .wheel-scene{filter:drop-shadow(0 28px 32px rgba(0,0,0,.82)) drop-shadow(0 0 30px rgba(151,112,211,.23))!important}
 @media(max-width:520px){.roulette-wheel-live{border-width:10px!important}}
+
+
+/* ROULETTE — black Plinko-style interactive betting tile */
+.roulette-panel{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  padding:21px 22px 23px!important;border:1px solid #393440!important;border-radius:23px!important;
+  background:linear-gradient(145deg,#17151e 0%,#0b0a10 72%)!important;
+  box-shadow:inset 0 1px #ffffff17,inset 0 -1px #000b,0 16px 38px #0009!important;
+}
+.roulette-panel:before{
+  content:"";position:absolute;inset:7px;z-index:-1;pointer-events:none;
+  border:1px solid rgba(185,157,225,.10);border-radius:16px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(151,111,218,.09),transparent 58%);
+}
+.roulette-panel .panel-title{min-height:24px;color:#f1edf7!important;font:700 13px system-ui,sans-serif!important;letter-spacing:.45px!important}
+.roulette-panel .virtual-label{color:#aaa0ba!important;font-size:9px!important;letter-spacing:.55px}
+.roulette-panel label{color:#bbb5c5!important;font:500 13px system-ui,sans-serif!important}
+.roulette-panel .amount-box{
+  height:58px!important;overflow:hidden;border:1px solid #595363!important;border-radius:15px!important;
+  background:linear-gradient(145deg,#26232f,#111017)!important;
+  box-shadow:inset 0 1px #ffffff17,inset 0 -1px #0009,0 5px 16px #0007!important;
+  transition:border-color .18s,box-shadow .18s!important;
+}
+.roulette-panel .amount-box:focus-within{border-color:#b38ce9!important;box-shadow:inset 0 1px #ffffff17,0 0 0 2px #9e73dc33,0 0 18px #9e73dc33!important}
+.roulette-panel .amount-box button{
+  width:48px!important;background:linear-gradient(145deg,#302c39,#1c1a24)!important;
+  color:#f1edf8!important;border:0!important;font-size:25px!important;
+  transition:background .16s,filter .16s,transform .16s!important;
+}
+.roulette-panel .amount-box button:hover{background:linear-gradient(145deg,#4a3b5e,#282033)!important;filter:brightness(1.16)}
+.roulette-panel .amount-box button:active{background:#55416f!important;transform:scale(.94)}
+.roulette-panel .amount-box input{background:transparent!important;color:#f8f4ff!important;text-align:center;font:600 23px system-ui,sans-serif!important}
+.roulette-panel .amount-box>span{color:#f5f0ff!important;font-weight:600!important}
+.roulette-panel .quick-bets{gap:6px!important;margin-top:11px!important}
+.roulette-panel .quick-bets button{
+  height:39px!important;min-width:0;padding:0 3px!important;border:1px solid #393542!important;border-radius:11px!important;
+  background:linear-gradient(180deg,#24212c,#121017)!important;color:#e6e0ee!important;
+  box-shadow:inset 0 1px #ffffff12,0 3px 8px #0007!important;
+  transition:transform .16s,border-color .16s,background .16s,box-shadow .16s!important;
+}
+.roulette-panel .quick-bets button:hover{transform:translateY(-2px);border-color:#9c79c7!important;background:linear-gradient(145deg,#3b2d4d,#21182e)!important;box-shadow:0 5px 13px #0008,0 0 12px #9e73dc30!important}
+.roulette-panel .quick-bets button:active{transform:scale(.94)}
+.roulette-panel .quick-bets button:last-child{color:#f0dcff!important;border-color:#765b98!important;background:linear-gradient(145deg,#493264,#241a34)!important}
+.roulette-panel .roulette-choices{gap:8px!important}
+.roulette-panel .roulette-choices button{
+  min-height:48px!important;border-radius:13px!important;border:1px solid #494252!important;
+  box-shadow:inset 0 1px #ffffff16,0 4px 11px #0006!important;
+  transition:transform .17s,border-color .17s,filter .17s,box-shadow .17s!important;
+}
+.roulette-panel .roulette-choices button:hover{transform:translateY(-2px);filter:brightness(1.16)!important;box-shadow:inset 0 1px #ffffff22,0 7px 17px #0008!important}
+.roulette-panel .roulette-choices button:active{transform:scale(.975)}
+.roulette-panel .roulette-choices button.selected{
+  outline:2px solid #c7a6ed!important;outline-offset:2px!important;
+  filter:brightness(1.18)!important;box-shadow:0 0 0 1px #08070d,0 0 19px #9e73dc55,inset 0 1px #ffffff30!important;
+}
+.roulette-panel .red-choice{background:linear-gradient(145deg,#742b3b,#27151d)!important;border-color:#9e5266!important}
+.roulette-panel .black-choice{background:linear-gradient(145deg,#34313b,#111016)!important;border-color:#62596f!important}
+.roulette-panel .green-choice{background:linear-gradient(145deg,#286047,#10271e)!important;border-color:#4b9870!important}
+.roulette-panel .roulette-rules{color:#92899e!important}
+@media(max-width:760px){.roulette-panel{padding:18px 17px 19px!important;border-radius:21px!important}}
+/* Visible shooting-star streaks layered over the roulette star field */
+.roulette-ambient:before{
+  background-image:
+    linear-gradient(116deg,transparent 0 43%,rgba(255,255,255,0) 46%,rgba(255,255,255,.98) 49%,rgba(207,177,255,.88) 51%,transparent 58%),
+    linear-gradient(116deg,transparent 0 43%,rgba(255,255,255,0) 46%,rgba(235,219,255,.9) 49%,rgba(157,112,220,.72) 51%,transparent 58%),
+    linear-gradient(116deg,transparent 0 43%,rgba(255,255,255,0) 46%,rgba(255,235,201,.95) 49%,rgba(176,132,235,.72) 51%,transparent 58%),
+    radial-gradient(2px 2px at 8% 18%,rgba(246,229,255,.92) 45%,transparent 70%),
+    radial-gradient(1.5px 1.5px at 22% 68%,rgba(189,164,255,.94) 45%,transparent 75%),
+    radial-gradient(2px 2px at 74% 24%,rgba(255,230,184,.90) 45%,transparent 75%),
+    radial-gradient(1.5px 1.5px at 88% 78%,rgba(220,204,255,.9) 45%,transparent 75%),
+    radial-gradient(1px 1px at 54% 92%,rgba(255,255,255,.95) 45%,transparent 75%),
+    radial-gradient(1px 1px at 42% 34%,rgba(255,255,255,.8) 45%,transparent 75%)!important;
+  background-size:190px 190px,260px 260px,330px 330px,210px 220px,310px 330px,390px 370px,270px 310px,430px 410px,180px 190px!important;
+  background-position:0 0,70px 130px,140px 35px,0 0,0 0,0 0,0 0,0 0,0 0!important;
+  animation:roulette-shooting-starfall 9s linear infinite,roulette-star-glimmer 5.5s ease-in-out infinite alternate!important;
+}
+@keyframes roulette-shooting-starfall{
+  0%{background-position:0 -240px,70px -360px,140px -500px,0 0,0 0,0 0,0 0,0 0,0 0}
+  100%{background-position:180px 900px,-120px 1080px,470px 1250px,0 0,0 0,0 0,0 0,0 0,0 0}
+}
+@media(prefers-reduced-motion:reduce){.roulette-ambient:before{animation:none!important}}
