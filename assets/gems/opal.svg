@@ -1,31 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="gold coin pot wild symbol">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="black pot filled tightly with gold coins wild symbol">
 <defs>
- <linearGradient id="pot" x1="35" y1="55" x2="126" y2="145"><stop stop-color="#fff0b0"/><stop offset=".22" stop-color="#e9a92e"/><stop offset=".58" stop-color="#a85d13"/><stop offset="1" stop-color="#57270a"/></linearGradient>
- <linearGradient id="rim" x1="38" y1="55" x2="122" y2="78"><stop stop-color="#fff8d2"/><stop offset=".3" stop-color="#ffd95f"/><stop offset=".7" stop-color="#c77b18"/><stop offset="1" stop-color="#fff0a3"/></linearGradient>
- <linearGradient id="coin" x1="40" y1="18" x2="118" y2="90"><stop stop-color="#fff9c9"/><stop offset=".28" stop-color="#ffdb62"/><stop offset=".7" stop-color="#d58a16"/><stop offset="1" stop-color="#8b4a0b"/></linearGradient>
- <radialGradient id="glow"><stop stop-color="#ffd76a" stop-opacity=".55"/><stop offset="1" stop-color="#e69a20" stop-opacity="0"/></radialGradient>
+ <linearGradient id="blackPot" x1="35" y1="61" x2="125" y2="145"><stop stop-color="#45434d"/><stop offset=".22" stop-color="#17151d"/><stop offset=".62" stop-color="#08070c"/><stop offset="1" stop-color="#29232d"/></linearGradient>
+ <linearGradient id="gold" x1="35" y1="20" x2="120" y2="100"><stop stop-color="#fffbd0"/><stop offset=".22" stop-color="#ffe46c"/><stop offset=".55" stop-color="#e6a51c"/><stop offset=".82" stop-color="#ad650c"/><stop offset="1" stop-color="#75400a"/></linearGradient>
+ <linearGradient id="goldSide" x1="45" y1="28" x2="112" y2="65"><stop stop-color="#fff3a8"/><stop offset=".5" stop-color="#d58a13"/><stop offset="1" stop-color="#8b4b08"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ffc94e" stop-opacity=".35"/><stop offset="1" stop-color="#e69a20" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="3"/></filter>
 </defs>
-<ellipse cx="80" cy="143" rx="47" ry="9" fill="#e7a12d" opacity=".3"/>
-<ellipse cx="80" cy="86" rx="68" ry="66" fill="url(#glow)"/>
-<!-- coins spilling from the pot -->
-<g stroke="#fff0a7" stroke-width="2">
- <ellipse cx="50" cy="43" rx="17" ry="10" transform="rotate(-25 50 43)" fill="url(#coin)"/>
- <ellipse cx="81" cy="29" rx="18" ry="11" transform="rotate(12 81 29)" fill="url(#coin)"/>
- <ellipse cx="111" cy="43" rx="16" ry="10" transform="rotate(28 111 43)" fill="url(#coin)"/>
- <ellipse cx="68" cy="55" rx="17" ry="10" transform="rotate(18 68 55)" fill="url(#coin)"/>
+<ellipse cx="80" cy="145" rx="48" ry="8" fill="#000" opacity=".55" filter="url(#shadow)"/>
+<ellipse cx="80" cy="78" rx="72" ry="70" fill="url(#glow)"/>
+<!-- packed coin bed: overlapping discs, no visible gaps -->
+<g stroke="#8d5109" stroke-width="2">
+ <ellipse cx="47" cy="52" rx="18" ry="10" fill="url(#gold)" transform="rotate(-12 47 52)"/>
+ <ellipse cx="78" cy="43" rx="19" ry="11" fill="url(#gold)" transform="rotate(5 78 43)"/>
+ <ellipse cx="110" cy="52" rx="18" ry="10" fill="url(#gold)" transform="rotate(13 110 52)"/>
+ <ellipse cx="61" cy="65" rx="19" ry="11" fill="url(#gold)" transform="rotate(8 61 65)"/>
+ <ellipse cx="94" cy="65" rx="20" ry="11" fill="url(#gold)" transform="rotate(-8 94 65)"/>
 </g>
-<g fill="none" stroke="#fff3bd" stroke-width="2" opacity=".8">
- <path d="M43 42q7-7 14-4M74 28q8-6 15-2M105 42q7-6 13-2"/>
+<g fill="none" stroke="#fff4b1" stroke-width="2" opacity=".9">
+ <path d="M34 50q11-8 22-3M64 41q12-8 24-2M98 50q10-7 21-2M48 63q12-8 23-3M82 63q12-8 24-3"/>
 </g>
-<!-- pot body -->
-<path d="M34 67Q29 57 42 57H118Q131 57 126 70L116 119Q112 140 80 141Q48 140 44 119Z" fill="url(#pot)" stroke="#ffe5a0" stroke-width="3"/>
-<path d="M39 68Q80 82 121 68" fill="none" stroke="#fff4c3" stroke-width="4" opacity=".8"/>
-<path d="M43 78Q80 91 117 78L108 119Q104 132 80 134Q56 132 52 119Z" fill="#8a470e" opacity=".35"/>
-<!-- embossed coin mark -->
-<circle cx="80" cy="105" r="20" fill="url(#coin)" stroke="#fff0a6" stroke-width="2.5"/>
-<path d="M87 92H77Q69 92 69 100Q69 108 80 108H84Q92 108 92 116Q92 124 82 124H70M80 86V130" fill="none" stroke="#9a570c" stroke-width="4" stroke-linecap="round"/>
-<path d="M80 87V129" stroke="#fff1a7" stroke-width="1.5" opacity=".8"/>
-<path d="M47 86 53 89M107 86 113 82" stroke="#fff4c0" stroke-width="3" stroke-linecap="round"/>
-<path d="m132 28 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff" opacity=".95"/>
-<path d="m24 91 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#ffe9a0"/>
+<!-- black ceramic vessel -->
+<path d="M31 68Q25 59 39 57H121Q135 59 129 71L119 119Q114 145 80 146Q46 145 41 119Z" fill="url(#blackPot)" stroke="#d79a2b" stroke-width="3.5"/>
+<path d="M37 68Q80 80 123 68" fill="none" stroke="#f7d36b" stroke-width="5" stroke-linecap="round"/>
+<path d="M43 79Q80 91 117 79L108 119Q103 136 80 137Q57 136 52 119Z" fill="#050509" opacity=".7"/>
+<path d="M49 85Q54 123 66 132" fill="none" stroke="#77717c" stroke-width="3" opacity=".45" stroke-linecap="round"/>
+<!-- coin medallion on the front -->
+<circle cx="80" cy="108" r="19" fill="url(#gold)" stroke="#ffeaa0" stroke-width="2.5"/>
+<circle cx="80" cy="108" r="14" fill="none" stroke="#9c5b0d" stroke-width="1.5" opacity=".8"/>
+<path d="M88 96H77Q70 96 70 103Q70 109 80 109H83Q91 109 91 116Q91 123 82 123H71M80 91V127" fill="none" stroke="#8a4c09" stroke-width="3.5" stroke-linecap="round"/>
+<path d="m135 27 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff" opacity=".95"/>
+<path d="m23 91 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#ffe9a0"/>
 </svg>
