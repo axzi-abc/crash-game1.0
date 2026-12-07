@@ -1162,3 +1162,18 @@ body.plinko-page .app-shell{position:relative;z-index:1}
  filter:none!important;
 }
 .plinko-board:after{opacity:.10!important}
+
+
+/* High-refresh rendering and lightweight ball layers */
+.plinko-round-ball{
+ contain:layout style paint;
+ backface-visibility:hidden;
+ -webkit-backface-visibility:hidden;
+ transform-origin:50% 50%;
+ transition:none!important;
+}
+.peg-row i{transition:none!important}
+.plinko-board{touch-action:pan-y}
+@media(max-width:600px){
+ .plinko-round-ball{box-shadow:inset 2px 2px 4px #fff,inset -3px -4px 6px #091321,0 1px 3px #000d,0 0 5px #fff,0 0 10px #8bdcff,0 0 14px #a45cff88!important}
+}
