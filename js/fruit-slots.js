@@ -73,6 +73,7 @@ function update() {
   $("fruitAutoStart").disabled = busy || (!freeSpins && stake > balance);
   $("fruitAutoStop").disabled = !busy || !autoRunning;
   $("fruitAutoCount").disabled = busy;
+  $("fruitAutoCountValue").textContent = $("fruitAutoCount").value + " ВРАЩЕНИЙ";
   $("fruitAutoStart").textContent = autoRunning ? "АВТОСТАВКА ИДЁТ…" : "ЗАПУСТИТЬ АВТОСТАВКУ";
   $("fruitMinus").disabled = busy || stake <= 1000;
   $("fruitPlus").disabled = busy || stake >= 100000000;
@@ -222,7 +223,7 @@ async function runSpins(autoCount = null) {
     let bonusTotalCents = 0;
     while (freeSpins > 0) {
       $("fruitMessage").textContent = "БОНУС · ОСТАЛОСЬ " + freeSpins + " БЕСПЛАТНЫХ ВРАЩЕНИЙ";
-      await wait(450);
+      await wait(950);
       const bonusResult = await playAndReport(true);
       bonusTotalCents += Number(bonusResult.payoutCents || 0);
     }
@@ -242,7 +243,7 @@ async function runSpins(autoCount = null) {
         stoppedForBalance = true;
         break;
       }
-      if (paidSpinsDone > 0) await wait(350);
+      if (paidSpinsDone > 0) await wait(850);
       if (autoRunning) {
         $("fruitMessage").textContent = "АВТОСТАВКА · " + paidSpinsDone + " / " + targetPaidSpins;
       }
