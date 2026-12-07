@@ -4,7 +4,7 @@
  <linearGradient id="glow" x1="28" y1="30" x2="66" y2="88" gradientUnits="userSpaceOnUse"><stop stop-color="#fffed0" stop-opacity=".95"/><stop offset="1" stop-color="#fffed0" stop-opacity="0"/></linearGradient>
 </defs>
 <path d="M57 30 C56 42 48 53 38 64 C22 81 19 96 29 109 C39 123 57 124 72 120 C88 125 108 116 111 99 C114 83 103 69 88 58 C76 49 72 39 73 29 C68 25 62 25 57 30Z" fill="url(#pear)" stroke="#547f2d" stroke-width="5.5" stroke-linejoin="round"/>
-<g transform="translate(7 0)">
+<g transform="translate(16 0)">
 <path d="M58 31 C57 22 59 14 65 7" fill="none" stroke="#76502e" stroke-width="7" stroke-linecap="round"/>
 <path d="M65 15 C76 3 91 8 94 18 C82 26 72 24 65 19Z" fill="#76b94a" stroke="#477c37" stroke-width="3.5" stroke-linejoin="round"/>
 </g>
