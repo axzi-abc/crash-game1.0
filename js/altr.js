@@ -12,7 +12,10 @@ function toggleAuto(){if(autoEnabled){stopAuto();message("АВТОСТАВКА �
 function message(text,kind){$("altrMessage").textContent=text;$("altrMessage").className="altr-message"+(kind?" is-"+kind:"");}
 function preloadModels(){for(let i=1;i<=20;i++){const image=new Image();image.src="./assets/altr/"+String(i).padStart(2,"0")+".webp";}}
 function renderModel(){
- const p=progress(totalExp),img=$("altrModelImage"),unlocked=p.level;\n const lastUnlocked=Math.max(1,Number(localStorage.getItem("altr-last-unlocked"))||1);\n if(unlocked>lastUnlocked){selectedModel=unlocked;localStorage.setItem("altr-selected-model",String(selectedModel));message("НОВАЯ МОДЕЛЬ ОТКРЫТА · MODEL "+String(unlocked).padStart(2,"0"),"win");}\n localStorage.setItem("altr-last-unlocked",String(unlocked));
+ const p=progress(totalExp),img=$("altrModelImage"),unlocked=p.level;
+ const lastUnlocked=Math.max(1,Number(localStorage.getItem("altr-last-unlocked"))||1);
+ if(unlocked>lastUnlocked){selectedModel=unlocked;localStorage.setItem("altr-selected-model",String(selectedModel));message("НОВАЯ МОДЕЛЬ ОТКРЫТА · MODEL "+String(unlocked).padStart(2,"0"),"win");}
+ localStorage.setItem("altr-last-unlocked",String(unlocked));
  $("altrLevel").textContent=String(unlocked).padStart(2,"0")+" / 20";
  $("altrModelName").textContent=p.done?"COLLECTION COMPLETE":"MODEL "+String(selectedModel).padStart(2,"0");
  $("altrExpText").textContent=p.points+" / 70 EXP";
@@ -60,6 +63,21 @@ function animate(winner){return new Promise((resolve,reject)=>{
  anim.finished.then(()=>{track.style.transform="translate3d("+target+"px,0,0)";anim.cancel();resolve();}).catch(reject);
 });}
 async function refresh(){const s=await loadAltrState();balanceCents=Number(s.balanceCents)||0;totalExp=Number(s.totalExp)||0;ready=true;render();}
+function showWinBanner(payoutCents,multiplier){
+ const banner=$("altrWinBanner"),amount=$("altrWinAmount"),mult=$("altrWinMultiplier");
+ if(!banner||!amount||!mult)return;
+ if(winBannerTimer!==null)clearTimeout(winBannerTimer);
+ if(winCountFrame!==null)cancelAnimationFrame(winCountFrame);
+ banner.classList.remove("is-visible");
+ banner.setAttribute("aria-hidden","false");
+ amount.textContent="0,00 ₵";
+ mult.textContent=fmtMultiplier(multiplier)+"x";
+ requestAnimationFrame(()=>banner.classList.add("is-visible"));
+ const start=performance.now(),duration=850,target=Number(payoutCents)||0;
+ const tick=now=>{const t=Math.min(1,(now-start)/duration),eased=1-Math.pow(1-t,3);amount.textContent=fmtCoins(target*eased)+" ₵";if(t<1)winCountFrame=requestAnimationFrame(tick);else winCountFrame=null;};
+ winCountFrame=requestAnimationFrame(tick);
+ winBannerTimer=setTimeout(()=>{banner.classList.remove("is-visible");banner.setAttribute("aria-hidden","true");winBannerTimer=null;},1900);
+}
 async function spin(){
  if(!ready||busy)return;const amount=stake();
  if(amount*100>balanceCents){message("Недостаточно виртуальных монет для этой ставки.","error");return;}
