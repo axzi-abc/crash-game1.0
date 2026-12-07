@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="./styles.css?v=18">
   <link rel="stylesheet" href="./design-system.css?v=18">
   <link rel="stylesheet" href="./arcade-premium.css?v=18">
-  <link rel="stylesheet" href="./plinko.css?v=21">
+  <link rel="stylesheet" href="./plinko.css?v=22">
 </head>
 <body class="plinko-page">
   <div class="app-shell plinko-shell">
@@ -57,7 +57,7 @@
               </defs>
               <path class="frame-base" d="M50 2 L98.2 98 L1.8 98 Z"/>
               <path class="frame-glow" d="M50 2 L98.2 98 L1.8 98 Z"/>
-              <path class="frame-flow" d="M50 2 L98.2 98 L1.8 98 Z"/>
+              <path class="frame-flow" pathLength="100" d="M50 2 L98.2 98 L1.8 98 Z"/>
             </svg>
             <div class="plinko-pegs" id="plinkoPegs"></div>
             <div class="plinko-ball" id="plinkoBall" aria-hidden="true"></div>
@@ -69,13 +69,13 @@
         <div class="plinko-controlbar">
           <div class="plinko-risk-controls" role="group" aria-label="Уровень риска">
             <button class="risk-icon" type="button" data-risk="low" aria-label="Низкий риск" aria-pressed="false" title="Низкий риск">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.5-2.6 7.6-7 10-4.4-2.4-7-5.5-7-10V6l7-3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg>
             </button>
             <button class="risk-icon selected" type="button" data-risk="medium" aria-label="Средний риск" aria-pressed="true" title="Средний риск">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.3 2.5 5.7 13h5.1l-.5 8.5L18.3 10h-5.2l.2-7.5Z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 18a9 9 0 1 1 14.8 0"/><path d="M12 13 16.4 8.6M7 18h10"/><circle cx="12" cy="13" r="1.5"/></svg>
             </button>
             <button class="risk-icon" type="button" data-risk="high" aria-label="Высокий риск" aria-pressed="false" title="Высокий риск">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V12M10 19V5M16 19V9M22 19V2"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4.2 0 7-2.8 7-6.7 0-3.1-1.7-5.4-4.2-8.3-.1 2.1-.9 3.2-2.1 3.9C12.8 7.6 11.6 4.7 9 2c.2 4.2-1.1 5.8-3 8-1.5 1.8-2 3.3-2 5.2C4 19.1 7 22 12 22Z"/><path d="M12 19.5c-1.7 0-2.8-1.1-2.8-2.8 0-1.2.7-2.2 1.8-3.4.2 1.1.6 1.6 1.1 1.9.4-1.2.8-1.9 1.6-2.8.6 1 1.1 2 1.1 3.2 0 2.3-1.1 3.9-2.8 3.9Z"/></svg>
             </button>
           </div>
 
@@ -133,10 +133,10 @@
   </div>
 
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script type="module" src="./js/plinko.js?v=22"></script>
+  <script type="module" src="./js/plinko.js?v=23"></script>
   <script>
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=48", { updateViaCache: "none" })
+      navigator.serviceWorker.register("./sw.js?v=49", { updateViaCache: "none" })
         .then(registration => registration.update())
         .catch(() => {});
     }
