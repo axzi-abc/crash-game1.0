@@ -23,7 +23,9 @@ const symbolIds = Object.keys(assets);
 let stake = 1000;
 let balance = 0;
 let freeSpins = 0;
-let busy = false;\nlet autoRunning = false;\nlet stopAutoRequested = false;
+let busy = false;
+let autoRunning = false;
+let stopAutoRequested = false;
 
 const fmt = cents => (Number(cents || 0) / 100).toLocaleString("ru-RU", {
   minimumFractionDigits: 2,
@@ -67,7 +69,10 @@ function update() {
   $("fruitSpin").textContent = busy
     ? "БАРАБАНЫ ВРАЩАЮТСЯ…"
     : freeSpins > 0 ? "БЕСПЛАТНЫЙ СПИН · " + freeSpins : "КРУТИТЬ БАРАБАНЫ";
-  $("fruitSpin").disabled = busy || (!freeSpins && stake > balance);\n  $("fruitAutoStart").disabled = busy || (!freeSpins && stake > balance);\n  $("fruitAutoStop").disabled = !busy || !autoRunning;\n  $("fruitAutoStart").textContent = autoRunning ? "АВТОСТАВКА ИДЁТ…" : "ЗАПУСТИТЬ АВТОСТАВКУ";
+  $("fruitSpin").disabled = busy || (!freeSpins && stake > balance);
+  $("fruitAutoStart").disabled = busy || (!freeSpins && stake > balance);
+  $("fruitAutoStop").disabled = !busy || !autoRunning;
+  $("fruitAutoStart").textContent = autoRunning ? "АВТОСТАВКА ИДЁТ…" : "ЗАПУСТИТЬ АВТОСТАВКУ";
   $("fruitMinus").disabled = busy || stake <= 1000;
   $("fruitPlus").disabled = busy || stake >= 100000000;
   $("fruitMax").disabled = busy || balance < 1000;
@@ -227,7 +232,9 @@ async function init() {
   }
 }
 
-$("fruitSpin").addEventListener("click", spin);\n$("fruitAutoStart").addEventListener("click", () => runSpins(Number($("fruitAutoCount").value)));\n$("fruitAutoStop").addEventListener("click", () => { if (autoRunning) { stopAutoRequested = true; $("fruitMessage").textContent = "ОСТАНОВКА ПОСЛЕ ТЕКУЩЕГО БОНУСА…"; } });
+$("fruitSpin").addEventListener("click", spin);
+$("fruitAutoStart").addEventListener("click", () => runSpins(Number($("fruitAutoCount").value)));
+$("fruitAutoStop").addEventListener("click", () => { if (autoRunning) { stopAutoRequested = true; $("fruitMessage").textContent = "ОСТАНОВКА ПОСЛЕ ТЕКУЩЕГО БОНУСА…"; } });
 $("fruitMinus").addEventListener("click", () => { stake = Math.max(1000, stake - 1000); update(); });
 $("fruitPlus").addEventListener("click", () => { stake = Math.min(100000000, stake + 1000); update(); });
 document.querySelectorAll("[data-fruit-step]").forEach(button => {
