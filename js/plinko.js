@@ -10,6 +10,40 @@ const tables={
 };
 const riskNames={low:"НИЗКИЙ",medium:"СРЕДНИЙ",high:"ВЫСОКИЙ"};
 const fmt=n=>(n/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
+let soundEnabled=false,audioContext=null,lastImpactAt=0,lastHapticAt=0;
+function playTone(freq=520,duration=.055,type="sine",volume=.035){
+ if(!soundEnabled)return;
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+  audioContext ||= new Audio();
+  if(audioContext.state==="suspended")audioContext.resume();
+  const osc=audioContext.createOscillator(),gain=audioContext.createGain(),now=audioContext.currentTime;
+  osc.type=type;osc.frequency.setValueAtTime(freq,now);
+  osc.frequency.exponentialRampToValueAtTime(Math.max(80,freq*.72),now+duration);
+  gain.gain.setValueAtTime(volume,now);gain.gain.exponentialRampToValueAtTime(.001,now+duration);
+  osc.connect(gain);gain.connect(audioContext.destination);osc.start(now);osc.stop(now+duration);
+ }catch{}
+}
+function impactFeedback(kind="light"){
+ const now=performance.now();
+ if(now-lastHapticAt>65){
+  lastHapticAt=now;
+  try{window.Telegram?.WebApp?.HapticFeedback?.impactOccurred(kind);}catch{}
+ }
+ if(now-lastImpactAt>55){
+  lastImpactAt=now;
+  playTone(kind==="heavy"?210:kind==="medium"?330:510,kind==="heavy"?.11:.045,kind==="heavy"?"triangle":"sine",kind==="heavy"?.055:.025);
+ }
+}
+function updateSoundButton(){
+ const button=$("soundToggle");if(!button)return;
+ button.classList.toggle("is-on",soundEnabled);
+ button.setAttribute("aria-pressed",String(soundEnabled));
+ button.setAttribute("aria-label",soundEnabled?"Выключить звук":"Включить звук");
+ button.innerHTML=soundEnabled
+  ?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"/></svg><span>ЗВУК ВКЛ</span>'
+  :'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="m17 9 5 6m0-6-5 6"/></svg><span>ЗВУК ВЫКЛ</span>';
+}
 const rawBet=()=>Math.max(1,Math.floor(Number($("betInput").value)||1));
 const minTotal=()=>ballCount*10;
 const bet=()=>Math.max(minTotal(),Math.floor(rawBet()/ballCount)*ballCount);
@@ -100,7 +134,7 @@ async function animateRound(balls){
  const maxSpeed=590,gravity=1480,subDt=1/120;
  const draw=s=>{s.node.style.transform=ballPose(s.x,s.y,s.rotation,1);};
  const pulse=pin=>{
-  if(!pin)return;pin.classList.remove("is-near");void pin.offsetWidth;pin.classList.add("is-near");
+  if(!pin)return;impactFeedback("light");pin.classList.remove("is-near");void pin.offsetWidth;pin.classList.add("is-near");
   setTimeout(()=>pin.classList.remove("is-near"),260);
  };
  const targetFor=s=>{
@@ -144,7 +178,7 @@ async function animateRound(balls){
       s.vy=clamp(s.vy*.24+115,95,220);
       pulse(target.pin.node);s.row++;s.contacts++;
      }else if(!target.pin&&s.y>=target.y){
-      s.x=target.x;s.y=target.y;s.vx*=.15;s.vy=0;s.done=true;s.node.style.opacity="0";
+      s.x=target.x;s.y=target.y;s.vx*=.15;s.vy=0;s.done=true;s.node.style.opacity="0";impactFeedback("medium");
      }
     }
     // Soft, inelastic sphere-to-sphere contacts prevent overlap without injecting energy.
@@ -228,7 +262,7 @@ function showWinPopup(result){
   big:["КРУПНЫЙ ВЫИГРЫШ!","ОТЛИЧНЫЙ ЗАХОД!","СИЛЬНО!"],
   win:["ЕСТЬ ВЫИГРЫШ!","ХОРОШИЙ ЗАХОД!","В ПЛЮСЕ!"]
  };
- const choices=captions[tier],caption=choices[Math.floor(Math.random()*choices.length)];
+ const choices=captions[tier],caption=choices[Math.floor(Math.random()*choices.length)];\n impactFeedback(tier==="jackpot"||tier==="mega"?"heavy":"medium");\n if(soundEnabled){playTone(tier==="jackpot"?880:tier==="mega"?740:620,.16,"triangle",.06);setTimeout(()=>playTone(tier==="jackpot"?1175:940,.2,"sine",.045),95);}
  overlay.className="plinko-win-overlay is-"+tier;
  $("plinkoWinEyebrow").textContent=tier==="jackpot"?"ГРАНДИОЗНЫЙ РЕЗУЛЬТАТ":"РАУНД ЗАВЕРШЁН";
  $("plinkoWinTitle").textContent=caption;
@@ -243,7 +277,7 @@ function showWinPopup(result){
   winPopupTimer=setTimeout(closeWinPopup,3200);
  });
 }
-$("plinkoWinContinue").addEventListener("click",closeWinPopup);
+$("plinkoWinContinue").addEventListener("click",closeWinPopup);\n$("soundToggle").addEventListener("click",()=>{soundEnabled=!soundEnabled;updateSoundButton();if(soundEnabled){playTone(620,.07,"sine",.035);}});
 $("plinkoWinOverlay").addEventListener("click",event=>{
  if(event.target===$("plinkoWinOverlay"))closeWinPopup();
 });
@@ -339,4 +373,4 @@ window.addEventListener("resize",()=>{
  if(busy)return;
  if(Math.abs($("plinkoBoard").clientWidth-lastBoardWidth)>1){buildBoard();updateRisk();}
 });
-buildBoard();updateRisk();render();refresh();loadHistory();
+buildBoard();updateRisk();render();updateSoundButton();refresh();loadHistory();
