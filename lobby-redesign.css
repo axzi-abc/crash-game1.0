@@ -737,3 +737,7 @@ body{
 .cases-card .card-art{
   background-image:linear-gradient(180deg,#07050d1c 0%,transparent 42%,#08061125 64%,#080611a8 100%),url("./assets/cases-preview.webp")!important;
 }
+
+
+/* Hide numbered category pills on game cards */
+.game-card .card-index{display:none!important}
