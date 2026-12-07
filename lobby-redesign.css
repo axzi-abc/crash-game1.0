@@ -604,3 +604,29 @@ body{
 }
 @media(max-width:370px){.card-art{height:108px!important}}
 @media(prefers-reduced-motion:reduce){.game-card{transition:none!important}}
+
+
+/* Brand mark + new Porsche hero */
+.brand-mark{width:42px;height:42px;border-radius:13px;color:#21152f}
+.brand-mark svg{width:27px;height:27px;display:block}
+.hub-brand{gap:12px;letter-spacing:2.8px;font-weight:800}
+.hero-panel h1{font-size:clamp(39px,5.1vw,62px);letter-spacing:-2.3px;line-height:1.04}
+.hero-panel h1 em{display:inline-block;margin-top:3px}
+.hero-character{width:61%;right:0}
+.hero-character img{
+ width:100%;height:100%;object-fit:cover;object-position:67% 55%;
+ mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 100%);
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 100%);
+ filter:drop-shadow(0 16px 30px #000b);
+}
+.hero-panel:before{background:linear-gradient(90deg,#120e20 0%,#120e20 30%,#120e2080 49%,transparent 78%),linear-gradient(0deg,#09071155,transparent 35%)}
+@media(max-width:760px){
+ .brand-mark{width:36px;height:36px;border-radius:12px}
+ .brand-mark svg{width:24px;height:24px}
+ .hub-brand{gap:8px;letter-spacing:2px}
+ .hero-panel h1{font-size:clamp(24px,6.8vw,31px);letter-spacing:-1.1px;line-height:1.08}
+ .hero-copy{max-width:70%}
+ .hero-character{width:67%;right:-2%;height:100%}
+ .hero-character img{object-position:65% center;object-fit:cover}
+ .hero-panel:before{background:linear-gradient(90deg,#120e20 0%,#120e20 25%,#120e20a8 48%,transparent 82%),linear-gradient(0deg,#09071166,transparent 35%)}
+}
