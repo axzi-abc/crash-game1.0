@@ -1,35 +1,203 @@
 import {loadServerBalance,playPlinkoOnServer} from "./game-account.js";
-const $=id=>document.getElementById(id);let balance=0,risk="medium",busy=false,ready=false;
-const tables={low:[3.7,1.5,1.1,.9,.8,.9,1.1,1.5,3.7],medium:[10,2.7,1.35,.68,.38,.68,1.35,2.7,10],high:[18,4,1.4,.35,.15,.35,1.4,4,18]};
+
+const $=id=>document.getElementById(id);
+let balance=0,risk="medium",busy=false,ready=false,lastBoardWidth=0;
+
+const tables={
+  low:[3.7,1.5,1.1,.9,.8,.9,1.1,1.5,3.7],
+  medium:[10,2.7,1.35,.68,.38,.68,1.35,2.7,10],
+  high:[18,4,1.4,.35,.15,.35,1.4,4,18]
+};
+const riskNames={low:"НИЗКИЙ",medium:"СРЕДНИЙ",high:"ВЫСОКИЙ"};
 const fmt=n=>(n/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const bet=()=>Math.max(10,Math.floor(Number($("betInput").value)||10));
-function render(){$("balance").innerHTML=fmt(balance)+' <small>₵</small>';$("betInput").max=Math.floor(balance/100);$("dropButton").disabled=!ready||busy||balance<1000||bet()*100>balance;}
-function buildBoard(){
- const pegs=$("plinkoPegs");pegs.replaceChildren();
- for(let row=0;row<8;row++){const line=document.createElement("div");line.className="peg-row";line.dataset.row=String(row);line.style.gap=(($("plinkoBoard").clientWidth+4)/9)+"px";for(let n=0;n<row+1;n++)line.append(document.createElement("i"));pegs.append(line);}
- $("plinkoSlots").replaceChildren();tables[risk].forEach(v=>{const s=document.createElement("span");s.textContent=v+"x";$("plinkoSlots").append(s);});
+
+function setStatus(message){
+  const node=$("plinkoStatusText")||$("plinkoStatus");
+  if(node)node.textContent=message;
 }
-function updateRisk(){$("riskPreview").textContent=tables[risk].map(x=>x+"x").join(" · ");document.querySelectorAll("[data-risk]").forEach(b=>b.classList.toggle("selected",b.dataset.risk===risk));$("plinkoSlots").querySelectorAll("span").forEach((s,i)=>s.textContent=tables[risk][i]+"x");}
-async function refresh(){try{const b=await loadServerBalance();if(b===null)throw new Error("Откройте игру через Telegram-бота.");balance=b;ready=true;render();$("plinkoResult").textContent="БАЛАНС СИНХРОНИЗИРОВАН";}catch(e){$("plinkoResult").textContent=e.message;}}
+function render(){
+  $("balance").innerHTML=fmt(balance)+' <small>₽</small>';
+  $("betInput").max=Math.floor(balance/100);
+  $("dropButton").disabled=!ready||busy||balance<1000||bet()*100>balance;
+  document.querySelectorAll("[data-bet]").forEach(button=>{
+    button.classList.toggle("active",Number(button.dataset.bet)===bet());
+  });
+}
+function buildBoard(){
+  const board=$("plinkoBoard"),pegs=$("plinkoPegs");
+  pegs.replaceChildren();
+  const step=board.clientWidth/9;
+  for(let row=0;row<8;row++){
+    const line=document.createElement("div");
+    line.className="peg-row";
+    line.dataset.row=String(row);
+    for(let n=0;n<row+2;n++)line.append(document.createElement("i"));
+    pegs.append(line);
+    const pegSize=line.firstElementChild?.getBoundingClientRect().width||8;
+    line.style.gap=Math.max(0,step-pegSize)+"px";
+  }
+  $("plinkoSlots").replaceChildren();
+  tables[risk].forEach(value=>{
+    const slot=document.createElement("span");
+    slot.textContent=value+"x";
+    $("plinkoSlots").append(slot);
+  });
+  lastBoardWidth=board.clientWidth;
+}
+function updateRisk(){
+  $("riskPreview").textContent=tables[risk].map(value=>value+"x").join(" · ");
+  $("riskLabel").textContent=riskNames[risk];
+  document.querySelectorAll("[data-risk]").forEach(button=>{
+    const selected=button.dataset.risk===risk;
+    button.classList.toggle("selected",selected);
+    button.setAttribute("aria-pressed",String(selected));
+  });
+  $("plinkoSlots").querySelectorAll("span").forEach((slot,index)=>{
+    slot.textContent=tables[risk][index]+"x";
+  });
+}
+async function refresh(){
+  try{
+    const serverBalance=await loadServerBalance();
+    if(serverBalance===null)throw new Error("Откройте игру через Telegram-бота.");
+    balance=serverBalance;
+    ready=true;
+    render();
+    setStatus("ГОТОВ К ЗАПУСКУ");
+    $("plinkoResult").textContent="БАЛАНС СИНХРОНИЗИРОВАН";
+  }catch(error){
+    $("plinkoResult").textContent=error.message;
+    setStatus("ОЖИДАНИЕ СЕССИИ");
+  }
+}
 async function animatePath(path){
- const board=$("plinkoBoard"),ball=$("plinkoBall"),width=board.clientWidth,height=board.clientHeight,step=(width+4)/9,center=width/2;
- ball.getAnimations().forEach(a=>a.cancel());ball.style.opacity="1";ball.style.left=center+"px";ball.style.top="7px";
- const frames=[{left:center+"px",top:"7px",offset:0}];let rights=0;
- path.forEach((direction,index)=>{rights+=direction;frames.push({left:(center+(rights-(index+1)/2)*step)+"px",top:(42+index*35)+"px",offset:(index+1)/path.length});});
- const animation=ball.animate(frames,{duration:6000,easing:"cubic-bezier(.18,.72,.24,1)",fill:"forwards"});
- await animation.finished;
- const finalX=center+(rights-4)*step;ball.style.left=finalX+"px";ball.style.top=(42+7*35)+"px";ball.style.opacity="0";animation.cancel();
+  const board=$("plinkoBoard"),ball=$("plinkoBall"),pegs=$("plinkoPegs");
+  const width=board.clientWidth,height=board.clientHeight;
+  const step=width/9,center=width/2;
+  const topInset=height*.095,bottomInset=height*.175;
+  const rowGap=(height-topInset-bottomInset)/7;
+
+  ball.getAnimations().forEach(animation=>animation.cancel());
+  ball.style.opacity="1";
+  let x=center,y=height*.035,rights=0,rotation=0;
+  ball.style.left=x+"px";
+  ball.style.top=y+"px";
+
+  for(let index=0;index<path.length;index++){
+    const move=Number(path[index])===1?1:0;
+    rights+=move;
+    const targetX=center+(rights-(index+1)/2)*step;
+    const targetY=topInset+index*rowGap;
+    const middleX=(x+targetX)/2;
+    const middleY=(y+targetY)/2-Math.min(9,step*.14);
+    const spin=rotation+(move?155:-155);
+    const duration=Math.max(270,520-index*29);
+
+    const motion=ball.animate([
+      {left:x+"px",top:y+"px",transform:"translate(-50%,-50%) rotate("+rotation+"deg) scale(1)"},
+      {left:middleX+"px",top:middleY+"px",transform:"translate(-50%,-50%) rotate("+(rotation+spin)/2+"deg) scale(1.08)",offset:.72},
+      {left:targetX+"px",top:targetY+"px",transform:"translate(-50%,-50%) rotate("+spin+"deg) scale(.94)"}
+    ],{duration,easing:"cubic-bezier(.38,.02,.75,.9)",fill:"forwards"});
+    await motion.finished.catch(()=>{});
+    motion.cancel();
+
+    x=targetX;y=targetY;rotation=spin;
+    ball.style.left=x+"px";
+    ball.style.top=y+"px";
+
+    const pin=pegs.children[index]?.children[rights];
+    if(pin){
+      pin.classList.remove("is-hit");
+      void pin.offsetWidth;
+      pin.classList.add("is-hit");
+      pin.addEventListener("animationend",()=>pin.classList.remove("is-hit"),{once:true});
+    }
+  }
+
+  const slotX=center+(rights-4)*step;
+  const finishY=height-34;
+  const finish=ball.animate([
+    {left:x+"px",top:y+"px",transform:"translate(-50%,-50%) rotate("+rotation+"deg) scale(.94)"},
+    {left:slotX+"px",top:(y+(finishY-y)*.72)+"px",transform:"translate(-50%,-50%) rotate("+(rotation+240)+"deg) scale(1.02)",offset:.72},
+    {left:slotX+"px",top:finishY+"px",transform:"translate(-50%,-50%) rotate("+(rotation+320)+"deg) scale(.9)"}
+  ],{duration:380,easing:"cubic-bezier(.22,.7,.25,1)",fill:"forwards"});
+  await finish.finished.catch(()=>{});
+  finish.cancel();
+  ball.style.left=slotX+"px";
+  ball.style.top=finishY+"px";
+  ball.style.opacity="0";
+  pegs.querySelectorAll(".is-hit").forEach(pin=>pin.classList.remove("is-hit"));
 }
 async function drop(){
- if(!ready||busy||bet()*100>balance)return;busy=true;render();$("plinkoStatus").textContent="СЕРВЕР СТРОИТ МАРШРУТ";$("plinkoResult").textContent="ШАРИК ПАДАЕТ…";
- $("plinkoSlots").querySelectorAll("span").forEach(s=>s.classList.remove("hit"));
- try{const r=await playPlinkoOnServer(bet()*100,risk);await animatePath(r.path);balance=r.balanceCents;[...$("plinkoSlots").children].forEach((n,i)=>n.classList.toggle("hit",i===r.slot));$("plinkoResult").textContent=r.multiplier.toFixed(2)+"x · ВЫПЛАТА "+fmt(r.payoutCents)+" ₵";$("plinkoStatus").textContent="ЯЧЕЙКА "+(r.slot+1)+" / 9";}
- catch(e){$("plinkoResult").textContent=e.message;await refresh();}
- finally{busy=false;render();}
+  const stake=bet()*100;
+  if(!ready||busy||stake>balance)return;
+  busy=true;
+  render();
+  setStatus("СЕРВЕР СТРОИТ МАРШРУТ");
+  $("plinkoResult").textContent="ШАРИК ПАДАЕТ…";
+  $("plinkoSlots").querySelectorAll("span").forEach(slot=>slot.classList.remove("hit"));
+  try{
+    const result=await playPlinkoOnServer(stake,risk);
+    await animatePath(result.path);
+    balance=result.balanceCents;
+    [...$("plinkoSlots").children].forEach((slot,index)=>{
+      slot.classList.toggle("hit",index===result.slot);
+    });
+    $("plinkoResult").textContent=result.multiplier.toFixed(2)+"x · ВЫПЛАТА "+fmt(result.payoutCents)+" ₽";
+    setStatus("ЯЧЕЙКА "+(result.slot+1)+" / 9");
+  }catch(error){
+    $("plinkoResult").textContent=error.message;
+    await refresh();
+  }finally{
+    busy=false;
+    render();
+  }
 }
-document.querySelectorAll("[data-risk]").forEach(b=>b.addEventListener("click",()=>{if(busy)return;risk=b.dataset.risk;updateRisk();}));
+
+document.querySelectorAll("[data-risk]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    if(busy)return;
+    risk=button.dataset.risk;
+    updateRisk();
+  });
+});
+document.querySelectorAll("[data-bet]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    if(busy)return;
+    const maximum=Math.floor(balance/100);
+    $("betInput").value=Math.max(10,Math.min(maximum,Number(button.dataset.bet)));
+    render();
+  });
+});
 $("dropButton").addEventListener("click",drop);
-$("minusBet").addEventListener("click",()=>{$("betInput").value=Math.max(10,bet()-10);render();});$("plusBet").addEventListener("click",()=>{$("betInput").value=Math.min(Math.floor(balance/100),bet()+10);render();});
-document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{$("betInput").value=Math.max(10,Math.min(Math.floor(balance/100),bet()+Number(b.dataset.add)));render();}));
-$("maxBet").addEventListener("click",()=>{$("betInput").value=Math.floor(balance/100);render();});$("betInput").addEventListener("change",render);
-buildBoard();updateRisk();render();refresh();
+$("minusBet").addEventListener("click",()=>{
+  if(busy)return;
+  $("betInput").value=Math.max(10,bet()-10);
+  render();
+});
+$("plusBet").addEventListener("click",()=>{
+  if(busy)return;
+  $("betInput").value=Math.min(Math.floor(balance/100),bet()+10);
+  render();
+});
+$("betInput").addEventListener("input",render);
+$("betInput").addEventListener("change",render);
+$("plinkoInfoToggle").addEventListener("click",()=>{
+  const button=$("plinkoInfoToggle"),panel=$("plinkoInfoPanel");
+  const expanded=button.getAttribute("aria-expanded")==="true";
+  button.setAttribute("aria-expanded",String(!expanded));
+  panel.hidden=expanded;
+});
+window.addEventListener("resize",()=>{
+  if(busy)return;
+  if(Math.abs($("plinkoBoard").clientWidth-lastBoardWidth)>1){
+    buildBoard();
+    updateRisk();
+  }
+});
+
+buildBoard();
+updateRisk();
+render();
+refresh();
