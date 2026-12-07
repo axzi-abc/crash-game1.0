@@ -53,6 +53,19 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4
 @media(min-width:480px){.fruit-cell{min-height:82px}}
 @media(prefers-reduced-motion:reduce){.fruit-cell img,.fruit-reel.rolling{animation:none}}
 </style>
+<style>
+.fruit-buy-bonus{margin:18px 0;padding:16px;border:1px solid rgba(255,190,75,.25);border-radius:18px;background:linear-gradient(145deg,rgba(255,176,58,.10),rgba(22,18,35,.76));box-shadow:inset 0 1px rgba(255,255,255,.05)}
+.fruit-buy-head{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.fruit-buy-head b{font-size:13px;letter-spacing:.12em;color:#ffd27b}
+.fruit-buy-head span,.fruit-buy-note{font-size:11px;line-height:1.45;color:rgba(238,231,247,.66)}
+.fruit-buy-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fruit-buy-option{min-width:0;padding:12px 5px;border:1px solid rgba(255,194,95,.28);border-radius:12px;background:linear-gradient(180deg,rgba(255,194,95,.16),rgba(255,255,255,.035));color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px}
+.fruit-buy-option b{font-size:clamp(12px,3vw,16px);white-space:nowrap}
+.fruit-buy-option small{font-size:10px;color:#ffd27b;white-space:nowrap}
+.fruit-buy-option:disabled{opacity:.42;cursor:not-allowed}
+.fruit-buy-note{margin:10px 0 0}
+@media(max-width:390px){.fruit-buy-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <main class="fruit-shell">
@@ -79,6 +92,16 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4
 <button data-fruit-step="-1000">−10</button><button data-fruit-step="-100">−1</button><button data-fruit-step="100">+1</button><button data-fruit-step="1000">+10</button><button id="fruitMax">MAX</button>
 </div>
 <button class="fruit-spin" id="fruitSpin">КРУТИТЬ БАРАБАНЫ</button>
+<section class="fruit-buy-bonus" aria-label="Покупка бонусной серии">
+<div class="fruit-buy-head"><b>КУПИТЬ БОНУС</b><span>5 ВРАЩЕНИЙ · БОЛЬШЕ СТАВКА — ВЫШЕ ВЫПЛАТЫ</span></div>
+<div class="fruit-buy-options">
+<button type="button" class="fruit-buy-option" data-bonus-price="100000"><b>1 000 ₵</b><small>200 ₵ / спин</small></button>
+<button type="button" class="fruit-buy-option" data-bonus-price="200000"><b>2 000 ₵</b><small>400 ₵ / спин</small></button>
+<button type="button" class="fruit-buy-option" data-bonus-price="500000"><b>5 000 ₵</b><small>1 000 ₵ / спин</small></button>
+<button type="button" class="fruit-buy-option" data-bonus-price="800000"><b>8 000 ₵</b><small>1 600 ₵ / спин</small></button>
+</div>
+<p class="fruit-buy-note">Цена — общая ставка на всю серию. Сумма списывается сразу; выигрыш начисляется после каждого вращения. Покупка доступна, когда нет активного бонуса.</p>
+</section>
 <div class="fruit-auto">
 <div class="fruit-auto-top"><label for="fruitAutoCount">АВТОСТАВКА · ПЛАТНЫЕ ВРАЩЕНИЯ</label><output id="fruitAutoCountValue" for="fruitAutoCount">10 ВРАЩЕНИЙ</output></div><input class="fruit-auto-slider" id="fruitAutoCount" type="range" min="1" max="100" step="1" value="10" aria-label="Количество платных вращений в автоставке"><div class="fruit-auto-scale"><span>1</span><span>100</span></div>
 <div class="fruit-auto-actions"><button id="fruitAutoStart" type="button">ЗАПУСТИТЬ АВТОСТАВКУ</button><button id="fruitAutoStop" type="button" disabled>ОСТАНОВИТЬ</button></div>
@@ -96,6 +119,6 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4
 </main>
 <div class="fruit-bonus-overlay" id="fruitBonusOverlay" aria-hidden="true"><div class="fruit-bonus-fruits" id="fruitBonusFruitField"></div><div class="fruit-bonus-title">БОНУС!<small>5 БЕСПЛАТНЫХ ВРАЩЕНИЙ</small></div></div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script type="module" src="./js/fruit-slots.js?v=7"></script>
-<script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=84",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));</script>
+<script type="module" src="./js/fruit-slots.js?v=8"></script>
+<script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=85",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));</script>
 </body></html>
