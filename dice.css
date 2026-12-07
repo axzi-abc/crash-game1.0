@@ -689,7 +689,7 @@
 .dice-stars{z-index:2!important}
 .dice-stars i{
   width:max(2px,var(--ss))!important;height:max(2px,var(--ss))!important;
-  background:#fff!important;opacity:.16!important;
+  background:#fff!important;opacity:.76!important;
   box-shadow:0 0 4px 1px rgba(255,255,255,.72),0 0 10px 2px rgba(202,184,255,.58),0 0 18px 3px rgba(145,119,215,.24)!important;
   animation:dice-star-twinkle var(--sd) ease-in-out var(--delay) infinite!important;
 }
@@ -702,9 +702,9 @@
 .dice-stars i:nth-child(5n):before{width:1px;height:9px;transform:translate(-50%,-50%)}
 .dice-stars i:nth-child(5n):after{width:9px;height:1px;transform:translate(-50%,-50%)}
 @keyframes dice-star-twinkle{
-  0%,100%{opacity:.28;transform:scale(.78)}
-  38%{opacity:1;transform:scale(1.42)}
-  68%{opacity:.55;transform:scale(.96)}
+  0%,100%{transform:scale(.78);filter:brightness(.78)}
+  38%{transform:scale(1.42);filter:brightness(1.72)}
+  68%{transform:scale(.96);filter:brightness(1.08)}
 }
 .dice-stars:before,.dice-stars:after{content:none!important;display:none!important}
 .dice-saturn{
