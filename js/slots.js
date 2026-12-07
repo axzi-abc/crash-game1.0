@@ -1,6 +1,6 @@
 import {accountApi} from "./game-account.js";
 const $=id=>document.getElementById(id);
-const symbols={corgi:"./assets/gems/amethyst.svg?v=1",husky:"./assets/gems/sapphire.svg?v=1",golden:"./assets/gems/citrine.svg?v=1",shiba:"./assets/gems/ruby.svg?v=1",bulldog:"./assets/gems/emerald.svg?v=1",wild:"./assets/gems/opal.svg?v=2",scatter:"./assets/gems/diamond.svg?v=2"};
+const symbols={corgi:"./assets/gems/amethyst.svg?v=1",husky:"./assets/gems/sapphire.svg?v=1",golden:"./assets/gems/citrine.svg?v=1",shiba:"./assets/gems/ruby.svg?v=1",bulldog:"./assets/gems/emerald.svg?v=1",wild:"./assets/gems/opal.svg?v=3",scatter:"./assets/gems/diamond.svg?v=3"};
 let stake=1000,balance=0,freeSpins=0,busy=false,autoRunning=false,autoRemaining=0;
 const fmt=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
