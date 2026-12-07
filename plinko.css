@@ -905,3 +905,24 @@
 @keyframes win-confetti-fall{0%{opacity:0;transform:translate3d(0,-8vh,0) rotate(var(--r))}12%{opacity:.9}100%{opacity:0;transform:translate3d(22px,115vh,0) rotate(620deg)}}
 @media(max-width:600px){.plinko-win-overlay{padding:18px}.win-card{width:min(100%,340px);padding:26px 20px 20px;border-radius:23px}.win-emblem{width:68px;height:68px;border-radius:21px}.win-emblem svg{width:43px;height:43px}.win-continue{height:46px;margin-top:20px}}
 @media(prefers-reduced-motion:reduce){.win-card,.win-emblem,.win-confetti i,.win-card:before{animation:none}.plinko-win-overlay{animation:none}}
+
+
+/* Plinko physics engine: restrained frame glow, tactile chrome and collision feedback */
+.plinko-outline .frame-glow{
+ stroke:#a77be8;stroke-width:3.1;opacity:.34;
+ filter:drop-shadow(0 0 3px #a77be8) drop-shadow(0 0 9px #8c58d7);
+ animation:plinko-edge-breathe 4.8s ease-in-out infinite alternate;
+}
+.plinko-outline .frame-flow{opacity:.42;stroke-width:1.35;animation-duration:12s}
+@keyframes plinko-edge-breathe{from{opacity:.24;filter:drop-shadow(0 0 2px #a77be8) drop-shadow(0 0 6px #8c58d7)}to{opacity:.48;filter:drop-shadow(0 0 4px #c5a1ff) drop-shadow(0 0 12px #8c58d7)}}
+.plinko-round-ball{
+ border-radius:50%;
+ background:
+  radial-gradient(ellipse at 27% 18%,#fff 0 4%,#fff 8%,#e8f4ff 14%,#b8cce4 24%,transparent 34%),
+  radial-gradient(circle at 34% 31%,#f8fcff 0 8%,#d6e0ef 19%,#8798b0 37%,#3c4b62 58%,#101a2a 76%,#dceaff 94%,#53647d 100%);
+ box-shadow:inset 2px 2px 4px #fff,inset -3px -4px 5px #101827,0 2px 5px #000d,0 0 8px #dceaff99,0 0 17px #9a75d655;
+ will-change:transform,opacity;
+}
+.peg-row i.is-near{animation:plinko-peg-contact .26s ease-out}
+@keyframes plinko-peg-contact{0%{filter:brightness(1.7);transform:scale(1.2);box-shadow:0 0 12px #d8c0ff}100%{filter:brightness(1);transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.plinko-outline .frame-glow{animation:none;opacity:.34}}
