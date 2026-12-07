@@ -1129,10 +1129,12 @@ body.plinko-page{
  color:#f5f1fb!important;
  background-color:#08070f!important;
  background-image:
-  radial-gradient(ellipse 75% 42% at 50% -8%,#55347b55 0%,transparent 72%),
-  radial-gradient(ellipse 52% 38% at 0% 54%,#163b5840 0%,transparent 74%),
-  radial-gradient(ellipse 52% 38% at 100% 70%,#43205c42 0%,transparent 72%),
+  linear-gradient(180deg,#08061166 0%,#09081788 46%,#080712b8 100%),
+  url("./assets/plinko-aura.svg"),
+  radial-gradient(ellipse 70% 40% at 50% 0%,#9c43ff55 0%,transparent 72%),
   linear-gradient(180deg,#0d0a16 0%,#090811 48%,#07070d 100%)!important;
+ background-size:cover,cover,auto,auto!important;
+ background-position:center,center,center,center!important;
  background-attachment:fixed!important;
 }
 body.plinko-page:before{
@@ -1182,7 +1184,8 @@ body.plinko-page .app-shell{position:relative;z-index:1}
 /* Image-backed atmospheric triangle glow */
 .plinko-board{
  background:
-  url("./assets/plinko-aura.svg") center center / 100% 100% no-repeat,
+  linear-gradient(180deg,#08061155 0%,#09081766 60%,#08071288 100%),
+  url("./assets/plinko-aura.svg") center 48% / 100% 100% no-repeat,
   radial-gradient(ellipse at 50% 42%,#27183d 0%,#100d1c 58%,#08070f 100%)!important;
 }
 .plinko-board:before{
@@ -1191,3 +1194,7 @@ body.plinko-page .app-shell{position:relative;z-index:1}
   linear-gradient(180deg,#0b09142a 0%,#08070f33 100%)!important;
  filter:none!important;
 }
+
+/* Rich mountain-lake scene with dark center for gameplay contrast */
+body.plinko-page{background-repeat:no-repeat!important;background-attachment:fixed!important}
+.plinko-stage,.plinko-board{background-blend-mode:normal,screen,normal!important}
