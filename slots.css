@@ -191,7 +191,7 @@
   box-shadow:0 22px 58px #000a,inset 0 2px #fff3,inset 0 -5px #080610,0 0 34px #9d73c01c
 }
 .dog-slots-page .dog-machine:before{
-  inset:6px;border:1px solid #f8dfb54a;border-radius:17px;pointer-events:none;z-index:-1
+  inset:6px;border:1px solid #f8dfb54a;border-radius:17px;pointer-events:none;z-index:2
 }
 .dog-slots-page .dog-machine:after{
   content:"";position:absolute;left:8%;right:8%;top:0;height:1px;
