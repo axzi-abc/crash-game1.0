@@ -136,11 +136,11 @@ const int START[6] = int[6](${pipConsts.start});
 const float PR = ${PIP_R.toFixed(3)};
 
 vec3 studio(vec3 R){
-  vec3 c = mix(vec3(0.010,0.011,0.014), vec3(0.060,0.066,0.080), smoothstep(-0.35, 0.75, R.y));
-  c += vec3(1.5,1.46,1.4) * smoothstep(0.80, 0.985, R.y);                                  // верхний софтбокс (компактный)
-  c += vec3(1.9,1.95,2.05) * pow(max(dot(R, normalize(vec3(-0.85,0.35,0.45))), 0.0), 20.0); // левая полоса
-  c += vec3(1.25,1.2,1.1)  * pow(max(dot(R, normalize(vec3(0.9,0.25,-0.35))), 0.0), 16.0);  // правый контровой
-  c += vec3(0.30,0.30,0.32)* pow(max(dot(R, normalize(vec3(0.05,0.15,1.0))), 0.0), 5.0);    // фронтальная заливка
+  vec3 c = mix(vec3(0.012,0.010,0.018), vec3(0.075,0.066,0.092), smoothstep(-0.35, 0.75, R.y));
+  c += vec3(1.55,1.48,1.68) * smoothstep(0.80, 0.985, R.y);                                  // верхний мягкий источник
+  c += vec3(1.72,1.55,1.92) * pow(max(dot(R, normalize(vec3(-0.85,0.35,0.45))), 0.0), 20.0); // левая полоса
+  c += vec3(1.42,1.28,1.62) * pow(max(dot(R, normalize(vec3(0.9,0.25,-0.35))), 0.0), 16.0);  // правый контровой
+  c += vec3(0.34,0.29,0.42)* pow(max(dot(R, normalize(vec3(0.05,0.15,1.0))), 0.0), 5.0);    // фронтальная заливка
   return c;
 }
 vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14), 0.0, 1.0); }
@@ -164,7 +164,7 @@ void main(){
   vec3 R = reflect(-V, N);
   float NV = max(dot(N, V), 0.0);
 
-  vec3 bodyAlb = vec3(0.050,0.055,0.064), pipAlb = vec3(0.70,0.63,0.50);
+  vec3 bodyAlb = vec3(0.060,0.052,0.073), pipAlb = vec3(0.72,0.68,0.79);
   vec3 alb = mix(bodyAlb, pipAlb, inside);
   float metal = mix(0.42, 0.92, inside);
   float groove = smoothstep(0.05, 0.0, abs(d)) * (1.0 - inside);   // тонкая канавка вокруг вставки
@@ -179,7 +179,10 @@ void main(){
   float amb = mix(0.015, 0.07, N.y * 0.5 + 0.5);
   vec3 col = alb * (1.0 - metal) * (amb + diff * 0.9);
   col += env * F;
-  col += F * pow(max(dot(N, H), 0.0), 90.0) * 0.9;
+  col += F * pow(max(dot(N, H), 0.0), 90.0) * 1.08;
+  // Тонкий отражённый кант подчёркивает фаски и цельную геометрию куба.
+  float edgeLight = pow(1.0 - NV, 3.2) * (1.0 - inside);
+  col += vec3(0.16,0.12,0.22) * edgeLight * 0.22;
   col += alb * metal * (amb * 0.6 + diff * 0.25);
 
   col = pow(aces(col * 0.95), vec3(1.0 / 2.2));
