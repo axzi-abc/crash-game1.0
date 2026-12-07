@@ -74,6 +74,7 @@
     </div>
 
     <div class="win-message dog-win-message" id="winMessage" aria-live="polite">СОБИРАЙ РЕДКИЕ КРИСТАЛЛЫ И ЗАБИРАЙ ПРИЗЫ</div>
+    <div class="dog-bonus-spin-result" id="bonusSpinResult" hidden><span>БОНУСНОЕ ВРАЩЕНИЕ 1 / 5</span><strong>+0,00 ₵</strong></div>
     <div class="bonus-row dog-bonus-row">
       <div><span>FREE SPINS</span><b id="freeSpins">0</b></div>
       <div><span>ACTIVE LINES</span><b>5</b></div>
@@ -98,6 +99,17 @@
       <button id="max">MAX</button>
     </div>
 
+    <section class="dog-buy-bonus" aria-label="Покупка бонусной серии">
+      <div class="dog-buy-head"><b>КУПИТЬ БОНУС</b><span>5 БЕСПЛАТНЫХ ВРАЩЕНИЙ · БОЛЬШЕ СТАВКА — ВЫШЕ ВЫПЛАТЫ</span></div>
+      <div class="dog-buy-options">
+        <button type="button" data-bonus-price="100000"><b>1 000 ₵</b></button>
+        <button type="button" data-bonus-price="200000"><b>2 000 ₵</b></button>
+        <button type="button" data-bonus-price="500000"><b>5 000 ₵</b></button>
+        <button type="button" data-bonus-price="800000"><b>8 000 ₵</b></button>
+      </div>
+      <p>Цена — общая ставка на 5 вращений. Сумма списывается сразу, выигрыши начисляются после каждого спина. Покупка недоступна при активном бонусе.</p>
+    </section>
+
     <div class="auto-control dog-auto-control">
       <div class="auto-control-head dog-auto-head">
         <span>АВТОСТАВКА</span>
@@ -109,7 +121,7 @@
       <p>Автомат остановится после выбранного количества вращений. Бонусные спины будут завершены автоматически.</p>
     </div>
 
-    <p class="hint dog-hint">Три символа DIAMOND запускают 10 бесплатных вращений. Каждый барабан останавливается отдельно, слева направо. Результат рассчитывается на сервере.</p>
+    <p class="hint dog-hint">Три кирки BONUS запускают 10 бесплатных вращений. Бонус можно купить за виртуальные монеты. Барабаны останавливаются слева направо. Все результаты рассчитываются на сервере.</p>
   </section>
 
   <section class="paytable glossary dog-guide">
@@ -131,11 +143,12 @@
   </section>
 </main>
 
-<script type="module" src="./js/slots.js?v=36"></script>
+<div class="dog-bonus-overlay" id="dogBonusOverlay" aria-hidden="true"><div class="dog-bonus-particles" id="dogBonusParticles"></div><div class="dog-bonus-title" id="dogBonusTitle">БОНУС!<small>10 БЕСПЛАТНЫХ ВРАЩЕНИЙ</small></div></div>
+<script type="module" src="./js/slots.js?v=37"></script>
 <script>
 if("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js?v=89", { updateViaCache: "none" })
+    navigator.serviceWorker.register("./sw.js?v=90", { updateViaCache: "none" })
       .then(registration => registration.update())
       .catch(() => {});
   });
