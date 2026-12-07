@@ -1260,3 +1260,27 @@ body.plinko-page{background-repeat:no-repeat!important;background-attachment:fix
  .plinko-win-overlay .win-amount{font-size:40px}
  .plinko-win-overlay .win-continue{margin-top:9px;height:38px}
 }
+
+
+/* FIX: reveal the scenic background behind the triangle and around the pegs */
+.plinko-stage{
+ background:
+  linear-gradient(180deg,#09071335 0%,#09081755 52%,#08071172 100%),
+  url("./assets/plinko-aura.svg") center 48% / cover no-repeat,
+  radial-gradient(ellipse at 50% 35%,#3b1b5b 0%,#100c1b 70%)!important;
+ background-blend-mode:normal,normal,normal!important;
+}
+.plinko-stage:before{
+ background:
+  radial-gradient(ellipse at 50% 24%,#9b48ff12 0%,transparent 55%),
+  linear-gradient(180deg,#09071310 0%,#09071330 100%)!important;
+}
+.plinko-board{
+ background:transparent!important;
+}
+.plinko-board:before{
+ background:
+  radial-gradient(ellipse at 50% 18%,#24143355 0%,#100d1b55 54%,#08070d88 100%)!important;
+ filter:none!important;
+}
+.plinko-board:after{opacity:.08!important}
