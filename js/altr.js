@@ -2,11 +2,13 @@ import { loadAltrState, playAltrOnServer } from "./game-account.js";
 const $=id=>document.getElementById(id);
 const fmtCoins=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtMultiplier=v=>Number(v).toFixed(2).replace(/\.?0+$/,"");
-const VISUAL=[{type:"exp",label:"EXP",weight:300000},{type:"multiplier",value:1.01,weight:250000},{type:"multiplier",value:1.05,weight:180000},{type:"multiplier",value:1.1,weight:120000},{type:"multiplier",value:1.25,weight:80000},{type:"multiplier",value:1.5,weight:35000},{type:"multiplier",value:2,weight:20000},{type:"multiplier",value:3,weight:8000},{type:"multiplier",value:5,weight:4000},{type:"multiplier",value:7.5,weight:1500},{type:"multiplier",value:10,weight:1000},{type:"multiplier",value:15,weight:350},{type:"multiplier",value:25,weight:100},{type:"multiplier",value:50,weight:40},{type:"multiplier",value:100,weight:10}];
+const VISUAL=[{type:"exp",label:"EXP",weight:400000},{type:"multiplier",value:1.01,weight:210000},{type:"multiplier",value:1.05,weight:150000},{type:"multiplier",value:1.1,weight:90000},{type:"multiplier",value:1.25,weight:60000},{type:"multiplier",value:1.5,weight:35000},{type:"multiplier",value:2,weight:20000},{type:"multiplier",value:3,weight:8000},{type:"multiplier",value:5,weight:15000},{type:"multiplier",value:7.5,weight:6000},{type:"multiplier",value:10,weight:3000},{type:"multiplier",value:15,weight:1500},{type:"multiplier",value:25,weight:700},{type:"multiplier",value:50,weight:400},{type:"multiplier",value:100,weight:400}];
 const TOTAL=VISUAL.reduce((s,o)=>s+o.weight,0),WINNER=31;
-let balanceCents=0,totalExp=0,busy=false,ready=false,currentModel=0;
+let balanceCents=0,totalExp=0,busy=false,ready=false,currentModel=0,autoEnabled=false,autoTimer=null;
 function stake(){return Math.max(10,Math.min(1000000,Math.floor(Number($("altrStake").value)||10)));}
 function progress(exp){const total=Math.max(0,Math.floor(Number(exp)||0)),level=Math.min(20,Math.floor(total/70)+1);return{level,points:total>=1400?70:total%70,done:total>=1400};}
+function stopAuto(){autoEnabled=false;if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null;}const b=$("altrAuto");if(b){b.textContent="AUTO: OFF";b.setAttribute("aria-pressed","false");b.classList.remove("is-active");}}
+function toggleAuto(){if(autoEnabled){stopAuto();message("АВТОСТАВКА ОСТАНОВЛЕНА");return;}autoEnabled=true;const b=$("altrAuto");b.textContent="AUTO: ON · STOP";b.setAttribute("aria-pressed","true");b.classList.add("is-active");message("АВТОСТАВКА ВКЛЮЧЕНА");if(!busy)spin();}
 function message(text,kind){$("altrMessage").textContent=text;$("altrMessage").className="altr-message"+(kind?" is-"+kind:"");}
 function preloadModels(){for(let i=1;i<=20;i++){const image=new Image();image.src="./assets/altr/"+String(i).padStart(2,"0")+".webp";}}
 function renderModel(){
@@ -49,7 +51,7 @@ function makeReel(result){
 }
 function animate(winner){return new Promise((resolve,reject)=>{
  const viewport=$("altrReelWindow"),track=$("altrReelTrack"),center=winner.offsetLeft+winner.offsetWidth/2,target=viewport.clientWidth/2-center;
- const anim=track.animate([{transform:"translateX(0)",offset:0,easing:"cubic-bezier(.18,.7,.12,1)"},{transform:"translateX("+(target*.86)+"px)",offset:.84,easing:"cubic-bezier(.12,.7,.12,1)"},{transform:"translateX("+target+"px)",offset:1}],{duration:2500,easing:"cubic-bezier(.1,.8,.12,1)",fill:"forwards"});
+ const anim=track.animate([{transform:"translate3d(0,0,0)",offset:0,easing:"cubic-bezier(.12,.72,.16,1)"},{transform:"translate3d("+(target*.9)+"px,0,0)",offset:.9,easing:"cubic-bezier(.12,.72,.16,1)"},{transform:"translate3d("+target+"px,0,0)",offset:1}],{duration:1850,easing:"cubic-bezier(.12,.72,.16,1)",fill:"forwards"});
  anim.finished.then(()=>{track.style.transform="translateX("+target+"px)";anim.cancel();resolve();}).catch(reject);
 });}
 async function refresh(){const s=await loadAltrState();balanceCents=Number(s.balanceCents)||0;totalExp=Number(s.totalExp)||0;ready=true;render();}
@@ -65,10 +67,11 @@ async function spin(){
   else{message("ВЫПЛАТА "+fmtCoins(result.payoutCents)+" ₵ · "+fmtMultiplier(result.multiplier)+"x","win");$("altrSpinStatus").textContent=fmtMultiplier(result.multiplier)+"x";}
   try{window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred(result.type==="exp"?"warning":"success");}catch{}
   render();
- }catch(e){message(e.message||"Не удалось завершить вращение.","error");$("altrSpinStatus").textContent="ERROR";try{await refresh();}catch{}}
- finally{busy=false;render();}
+ }catch(e){stopAuto();message(e.message||"Не удалось завершить вращение.","error");$("altrSpinStatus").textContent="ERROR";try{await refresh();}catch{}}
+ finally{busy=false;render();if(autoEnabled){if(stake()*100>balanceCents){stopAuto();message("АВТОСТАВКА ОСТАНОВЛЕНА · НЕДОСТАТОЧНО БАЛАНСА","error");}else{autoTimer=setTimeout(()=>{autoTimer=null;spin();},320);}}}
 }
-$("altrSpin").addEventListener("click",spin);
+$("altrSpin").addEventListener("click",()=>{if(autoEnabled)stopAuto();spin();});
+$("altrAuto").addEventListener("click",toggleAuto);
 $("altrMinus").addEventListener("click",()=>{$("altrStake").value=String(Math.max(10,stake()-10));render();});
 $("altrPlus").addEventListener("click",()=>{$("altrStake").value=String(Math.min(Math.floor(balanceCents/100),stake()+10));render();});
 $("altrStake").addEventListener("input",render);$("altrStake").addEventListener("change",render);
@@ -76,4 +79,4 @@ document.querySelectorAll("[data-stake]").forEach(b=>b.addEventListener("click",
 const tg=window.Telegram?.WebApp;if(tg?.initData){tg.ready();tg.expand();}
 preloadModels();
 refresh().then(()=>message("Выбери ставку и запусти рулетку.")).catch(e=>{ready=false;render();message(e.message||"Открой ALTR через Telegram Mini App.","error");$("altrSpinStatus").textContent="OFFLINE";});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!busy)refresh().catch(()=>{});});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&autoEnabled)stopAuto();if(!document.hidden&&!busy)refresh().catch(()=>{});});

@@ -207,22 +207,23 @@ export async function playRoulette(telegramId, input) {
  });
 }
 
+// Published demo odds: 40% EXP; 2.6% for multipliers above 3x.
 const ALTR_OUTCOMES = [
-  { type: "exp", multiplier: 0, weight: 300000 },
-  { type: "multiplier", multiplier: 1.01, weight: 250000 },
-  { type: "multiplier", multiplier: 1.05, weight: 180000 },
-  { type: "multiplier", multiplier: 1.1, weight: 120000 },
-  { type: "multiplier", multiplier: 1.25, weight: 80000 },
+  { type: "exp", multiplier: 0, weight: 400000 },
+  { type: "multiplier", multiplier: 1.01, weight: 210000 },
+  { type: "multiplier", multiplier: 1.05, weight: 150000 },
+  { type: "multiplier", multiplier: 1.1, weight: 90000 },
+  { type: "multiplier", multiplier: 1.25, weight: 60000 },
   { type: "multiplier", multiplier: 1.5, weight: 35000 },
   { type: "multiplier", multiplier: 2, weight: 20000 },
   { type: "multiplier", multiplier: 3, weight: 8000 },
-  { type: "multiplier", multiplier: 5, weight: 4000 },
-  { type: "multiplier", multiplier: 7.5, weight: 1500 },
-  { type: "multiplier", multiplier: 10, weight: 1000 },
-  { type: "multiplier", multiplier: 15, weight: 350 },
-  { type: "multiplier", multiplier: 25, weight: 100 },
-  { type: "multiplier", multiplier: 50, weight: 40 },
-  { type: "multiplier", multiplier: 100, weight: 10 }
+  { type: "multiplier", multiplier: 5, weight: 15000 },
+  { type: "multiplier", multiplier: 7.5, weight: 6000 },
+  { type: "multiplier", multiplier: 10, weight: 3000 },
+  { type: "multiplier", multiplier: 15, weight: 1500 },
+  { type: "multiplier", multiplier: 25, weight: 700 },
+  { type: "multiplier", multiplier: 50, weight: 400 },
+  { type: "multiplier", multiplier: 100, weight: 400 }
 ];
 const ALTR_TOTAL_WEIGHT = ALTR_OUTCOMES.reduce((sum, item) => sum + item.weight, 0);
 
