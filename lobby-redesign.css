@@ -409,3 +409,122 @@ body{
 @media(prefers-reduced-motion:reduce){
  .hero-orbit,.art-rocket,.art-wheel,.art-dice{animation:none!important}
 }
+
+
+/* GAME SELECT — each card borrows the visual language of its game */
+.game-cards{gap:17px}
+.game-card{
+ border:1px solid #5b4778;
+ border-radius:21px;
+ background:linear-gradient(155deg,#211a30 0%,#100d1a 72%);
+ box-shadow:inset 0 1px #ffffff18,0 16px 36px #0007;
+ transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s;
+}
+.game-card:focus-visible{outline:2px solid #e3d3ff;outline-offset:4px}
+.game-card:hover{
+ transform:translateY(-6px);
+ border-color:var(--card-accent,#bda0ff);
+ box-shadow:inset 0 1px #ffffff22,0 22px 48px #0009,0 0 28px var(--card-glow,#a77aff33);
+}
+.card-art{
+ height:184px;margin:8px 8px 0;border-radius:15px;
+ border:1px solid var(--card-border,#ffffff20);
+ background:var(--card-bg)!important;
+ isolation:isolate;
+}
+.card-art:before{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:linear-gradient(180deg,#05040a00 35%,#07050e99 100%),radial-gradient(ellipse at 50% 100%,var(--card-glow,#a77aff33),transparent 66%);
+}
+.card-art:after{
+ content:"";position:absolute;z-index:0;inset:10px;border:1px solid var(--card-line,#ffffff12);
+ border-radius:11px;opacity:.65;pointer-events:none;
+}
+.card-index{z-index:2;padding:6px 8px;border:1px solid var(--card-line,#ffffff20);border-radius:7px;background:#09071188;color:var(--card-label,#e1d4f5);backdrop-filter:blur(8px)}
+.art-caption{z-index:2;color:var(--card-label,#d7c6f2);text-shadow:0 1px 8px #000}
+.card-copy{position:relative;padding:16px 16px 18px}
+.card-copy h3{letter-spacing:.11em}
+.card-copy p{color:#b8accb}
+.card-arrow{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--card-line,#ffffff22);border-radius:11px;background:var(--card-chip,#ffffff0c);color:var(--card-accent,#e2d4ff)}
+.crash-card{--card-accent:#a8e7ff;--card-glow:#53caff55;--card-border:#83dfff55;--card-line:#9fe7ff33;--card-label:#c9f3ff;--card-chip:#4bb7dc1c}
+.crash-card .card-art{
+ background:
+  radial-gradient(ellipse at 72% 58%,#8feaff55 0%,transparent 34%),
+  linear-gradient(155deg,#183c59 0%,#17223d 44%,#0a111f 100%)!important;
+}
+.crash-card .card-art:before{
+ background:
+  linear-gradient(145deg,transparent 36%,#8beaff16 37%,transparent 39%),
+  radial-gradient(ellipse at 72% 78%,#75e4ff55,transparent 44%),
+  linear-gradient(180deg,transparent 35%,#06101dcc 100%);
+}
+.crash-card .art-rocket{z-index:1;color:#e3fbff;text-shadow:0 0 12px #9cecff,0 0 38px #39caff;filter:drop-shadow(0 10px 12px #0008)}
+.crash-card .art-orbit{border-color:#b4efff99;box-shadow:0 0 14px #55cfff55,0 0 34px #2ca6dd33}
+.roulette-card{--card-accent:#f0d39a;--card-glow:#e9ad5555;--card-border:#d5ae6a66;--card-line:#f4d9a344;--card-label:#ffe6b5;--card-chip:#d6a64c1c}
+.roulette-card .card-art{
+ background:
+  radial-gradient(circle at 50% 50%,#d5a34b44 0%,transparent 43%),
+  radial-gradient(ellipse at 50% 100%,#6b351e77,transparent 70%),
+  linear-gradient(145deg,#39241f,#17111b 78%)!important;
+}
+.roulette-card .art-wheel{
+ border-color:#e4c17e;
+ background:repeating-conic-gradient(#9b292f 0 9.7deg,#17131c 9.7deg 19.4deg);
+ box-shadow:0 0 0 4px #6c472d,0 0 0 7px #d5ad6a55,0 0 32px #efb85c77;
+}
+.roulette-card .art-wheel i{background:radial-gradient(circle at 35% 25%,#fff0c8,#c18b43 62%,#39231e);border-color:#f5dca5}
+.dice-card{--card-accent:#d9c4ff;--card-glow:#a27aff66;--card-border:#bba0ff66;--card-line:#d8c6ff3d;--card-label:#e7dcff;--card-chip:#a887ed22}
+.dice-card .card-art{
+ background:
+  radial-gradient(circle at 50% 48%,#8c62c855 0%,transparent 40%),
+  radial-gradient(circle at 50% 100%,#3b246c 0%,transparent 68%),
+  linear-gradient(145deg,#21183c,#0d0b1c)!important;
+}
+.dice-card .card-art:after{inset:16px;border-radius:18px;transform:rotate(12deg);border-color:#d6c1ff25}
+.dice-card .art-dice{
+ background:linear-gradient(145deg,#fffaff 0%,#d6c2ff 42%,#8964c8 100%);
+ box-shadow:0 14px 35px #0009,0 0 20px #d4b8ff88,0 0 55px #8955e766,inset 0 2px #fff;
+}
+.plinko-card{--card-accent:#d9b4ff;--card-glow:#b35cff66;--card-border:#bd86f577;--card-line:#d4a9ff44;--card-label:#f0d9ff;--card-chip:#a34de722}
+.plinko-card .card-art{
+ background:
+  radial-gradient(ellipse at 50% 65%,#a344e955 0%,transparent 53%),
+  radial-gradient(ellipse at 50% 0%,#5f4bc455 0%,transparent 60%),
+  linear-gradient(155deg,#291443,#100d25 75%)!important;
+}
+.plinko-card .card-art:before{
+ background:
+  repeating-linear-gradient(90deg,#d9baff0a 0 1px,transparent 1px 18px),
+  linear-gradient(180deg,#160b2500 20%,#080611cc 100%);
+}
+.plinko-card .art-pegs{
+ z-index:1;font-size:31px;line-height:1.55;letter-spacing:3px;color:#f2e3ff;
+ text-shadow:0 0 7px #e6c6ff,0 0 18px #b15cff,0 0 34px #8e42e9;
+}
+.slots-card{--card-accent:#ffd78e;--card-glow:#ed9d4e66;--card-border:#e5b76d77;--card-line:#ffdf9a44;--card-label:#ffe7b5;--card-chip:#e6a64c22}
+.slots-card .card-art{
+ background:
+  radial-gradient(ellipse at 50% 55%,#edb75c55 0%,transparent 52%),
+  radial-gradient(ellipse at 50% 100%,#9a3e6c55,transparent 70%),
+  linear-gradient(145deg,#3b1f3a,#151020 76%)!important;
+}
+.slots-card .art-slots{color:#ffe7a9;text-shadow:0 0 14px #ffd27b99,0 5px 15px #0009}
+.slots-card .art-slots b{
+ border-color:#ffdf9d;background:linear-gradient(145deg,#fff0bd,#d7a24f 62%,#87522e);
+ color:#5c2c48;box-shadow:0 0 22px #ffc86d66,inset 0 1px #fff;
+}
+.cases-card{--card-accent:#c9b5e7;--card-glow:#9c7bd044;--card-border:#8e7aa866;--card-line:#c7b5e733;--card-label:#d8c8ed}
+.cases-card .card-art{background:radial-gradient(ellipse at 50% 55%,#9870ba55,transparent 55%),linear-gradient(145deg,#2c203c,#100d19)!important}
+.cases-card .art-case{filter:drop-shadow(0 0 16px #c39bff99)}
+.cases-card.coming-soon{opacity:.82}
+@media(max-width:760px){
+ .game-cards{gap:10px}
+ .game-card{border-radius:16px}
+ .card-art{height:116px;margin:6px 6px 0;border-radius:12px}
+ .card-copy{padding:11px 11px 13px}
+ .card-copy h3{font-size:11px}
+ .card-copy p{font-size:8px}
+ .card-arrow{width:27px;height:27px;border-radius:9px}
+}
+@media(max-width:370px){.card-art{height:103px}}
+@media(prefers-reduced-motion:reduce){.game-card,.art-rocket,.art-wheel,.art-dice{animation:none!important;transition:none!important}}
