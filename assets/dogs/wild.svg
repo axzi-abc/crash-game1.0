@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs>
+ <linearGradient id="gold" x1="22" y1="17" x2="103" y2="108" gradientUnits="userSpaceOnUse"><stop stop-color="#fff0b0"/><stop offset=".4" stop-color="#f4c65d"/><stop offset="1" stop-color="#b9782c"/></linearGradient>
+ <linearGradient id="gem" x1="47" y1="45" x2="82" y2="89" gradientUnits="userSpaceOnUse"><stop stop-color="#e2c7ff"/><stop offset=".5" stop-color="#9e6bd0"/><stop offset="1" stop-color="#543477"/></linearGradient>
+</defs>
+<path d="M18 91 8 33l30 22 26-40 26 40 30-22-10 58Z" fill="url(#gold)" stroke="#84501f" stroke-width="7" stroke-linejoin="round"/>
+<path d="M20 96h88v14H20z" rx="5" fill="#e8b64e" stroke="#84501f" stroke-width="6"/>
+<path d="m19 43 19 20 26-39 26 39 19-20" fill="none" stroke="#fff3c8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="8" cy="29" r="8" fill="#e88b9b" stroke="#91415a" stroke-width="4"/><circle cx="64" cy="12" r="8" fill="#9adcf0" stroke="#477c9d" stroke-width="4"/><circle cx="120" cy="29" r="8" fill="#e88b9b" stroke="#91415a" stroke-width="4"/>
+<path d="M64 51 81 67 64 92 47 67Z" fill="url(#gem)" stroke="#573575" stroke-width="4" stroke-linejoin="round"/>
+<path d="M64 56v28M50 68h28" stroke="#f0ddff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+<path d="M31 102h66" stroke="#fff0b0" stroke-width="4" stroke-linecap="round"/>
+</svg>
