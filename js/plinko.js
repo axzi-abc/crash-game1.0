@@ -211,7 +211,7 @@ async function animateRound(balls){
   await promise;
   const landed=states.map(s=>s.rights);
   const hits=new Set(landed);
-  [...slots.children].forEach((slot,index)=>slot.classList.toggle("hit",hits.has(index)));
+  [...slots.children].forEach((slot,index)=>{slot.classList.toggle("hit",hits.has(index));slot.classList.toggle("landed",hits.has(index));});
   return landed;
  }finally{
   if(raf)cancelAnimationFrame(raf);
