@@ -93,7 +93,7 @@ async function animateRound(balls){
  const slotRects=[...slots.children].map(slot=>{const r=slot.getBoundingClientRect();return{x:r.left-boardRect.left+r.width/2,y:r.top-boardRect.top+r.height/2};});
  const states=balls.map((item,index)=>({
   node:nodes[index],path:item.path.map(v=>Number(v)===1?1:0),row:0,rights:0,
-  x:width/2,y:height*.035-index*radius*2.7,vx:0,vy:0,age:-index*.12,
+  x:width/2,y:height*.035-index*radius*2.7,vx:0,vy:0,age:0,
   rotation:0,done:false,launchDelay:index*.12,contacts:0
  }));
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
@@ -106,6 +106,7 @@ async function animateRound(balls){
  const targetFor=s=>{
   if(s.row<s.path.length){
    s.rights+=s.path[s.row];
+   s.rights=s.path.slice(0,s.row+1).reduce((sum,step)=>sum+step,0);
    const pin=pegRows[s.row]?.[s.rights];
    if(pin){
     const side=s.path[s.row]?1:-1,contactR=radius+pin.r-1;
