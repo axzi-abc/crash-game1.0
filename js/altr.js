@@ -3,8 +3,8 @@ const $=id=>document.getElementById(id);
 const fmtCoins=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtMultiplier=v=>Number(v).toFixed(2).replace(/\.?0+$/,"");
 const VISUAL=[{type:"exp",label:"EXP",weight:400000},{type:"multiplier",value:1.01,weight:210000},{type:"multiplier",value:1.05,weight:150000},{type:"multiplier",value:1.1,weight:90000},{type:"multiplier",value:1.25,weight:60000},{type:"multiplier",value:1.5,weight:35000},{type:"multiplier",value:2,weight:20000},{type:"multiplier",value:3,weight:8000},{type:"multiplier",value:5,weight:15000},{type:"multiplier",value:7.5,weight:6000},{type:"multiplier",value:10,weight:3000},{type:"multiplier",value:15,weight:1500},{type:"multiplier",value:25,weight:700},{type:"multiplier",value:50,weight:400},{type:"multiplier",value:100,weight:400}];
-const TOTAL=VISUAL.reduce((s,o)=>s+o.weight,0),WINNER=31;
-let balanceCents=0,totalExp=0,busy=false,ready=false,currentModel=0,autoEnabled=false,autoTimer=null;
+const TOTAL=VISUAL.reduce((s,o)=>s+o.weight,0),WINNER=63;
+let balanceCents=0,totalExp=0,busy=false,ready=false,currentModel=0,selectedModel=1,autoEnabled=false,autoTimer=null;
 function stake(){return Math.max(10,Math.min(1000000,Math.floor(Number($("altrStake").value)||10)));}
 function progress(exp){const total=Math.max(0,Math.floor(Number(exp)||0)),level=Math.min(20,Math.floor(total/70)+1);return{level,points:total>=1400?70:total%70,done:total>=1400};}
 function stopAuto(){autoEnabled=false;if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null;}const b=$("altrAuto");if(b){b.textContent="AUTO: OFF";b.setAttribute("aria-pressed","false");b.classList.remove("is-active");}}
@@ -12,21 +12,26 @@ function toggleAuto(){if(autoEnabled){stopAuto();message("АВТОСТАВКА �
 function message(text,kind){$("altrMessage").textContent=text;$("altrMessage").className="altr-message"+(kind?" is-"+kind:"");}
 function preloadModels(){for(let i=1;i<=20;i++){const image=new Image();image.src="./assets/altr/"+String(i).padStart(2,"0")+".webp";}}
 function renderModel(){
- const p=progress(totalExp),img=$("altrModelImage");
- $("altrLevel").textContent=String(p.level).padStart(2,"0")+" / 20";
- $("altrModelName").textContent=p.done?"COLLECTION COMPLETE":"MODEL "+String(p.level).padStart(2,"0");
+ const p=progress(totalExp),img=$("altrModelImage"),unlocked=p.level;
+ $("altrLevel").textContent=String(unlocked).padStart(2,"0")+" / 20";
+ $("altrModelName").textContent=p.done?"COLLECTION COMPLETE":"MODEL "+String(selectedModel).padStart(2,"0");
  $("altrExpText").textContent=p.points+" / 70 EXP";
  $("altrProgressFill").style.width=(p.points/70*100)+"%";
  $("altrProgressTrack").setAttribute("aria-valuenow",String(p.points));
- if(currentModel!==p.level){
-  currentModel=p.level;img.classList.add("is-changing");
-  const nextSrc="./assets/altr/"+String(p.level).padStart(2,"0")+".webp";
+ const picker=$("altrModelPicker"),previous=picker.value;
+ picker.replaceChildren();
+ for(let n=1;n<=unlocked;n++){const option=document.createElement("option");option.value=String(n);option.textContent="MODEL "+String(n).padStart(2,"0");picker.append(option);}
+ selectedModel=Math.min(unlocked,Math.max(1,selectedModel));
+ picker.value=String(selectedModel);
+ if(currentModel!==selectedModel){
+  currentModel=selectedModel;img.classList.add("is-changing");
+  const nextSrc="./assets/altr/"+String(selectedModel).padStart(2,"0")+".webp";
   setTimeout(()=>{
    img.onload=()=>img.classList.remove("is-changing");
-   img.onerror=()=>{img.classList.remove("is-changing");message("Не удалось загрузить фото модели "+String(p.level).padStart(2,"0")+".","error");};
+   img.onerror=()=>{img.classList.remove("is-changing");message("Не удалось загрузить фото модели "+String(selectedModel).padStart(2,"0")+".","error");};
    img.src=nextSrc;
-   img.alt="Модель ALTR "+String(p.level).padStart(2,"0");
-  },150);
+   img.alt="Модель ALTR "+String(selectedModel).padStart(2,"0");
+  },120);
  }
 }
 function render(){
@@ -41,7 +46,7 @@ function drawVisual(){let t=Math.floor(Math.random()*TOTAL);for(const o of VISUA
 function makeReel(result){
  const track=$("altrReelTrack");track.replaceChildren();
  const win=result.type==="exp"?{type:"exp",label:"EXP"}:{type:"multiplier",value:Number(result.multiplier),label:fmtMultiplier(result.multiplier)+"x"};
- for(let i=0;i<43;i++){
+ for(let i=0;i<81;i++){
   const o=i===WINNER?win:drawVisual(),item=document.createElement("div");item.className="altr-reel-item";
   if(o.type==="exp")item.classList.add("is-exp");if(o.type==="multiplier"&&o.value>10)item.classList.add("is-high");if(i===WINNER)item.classList.add("is-winner");
   const val=document.createElement("span");val.textContent=o.label||(o.type==="exp"?"EXP":fmtMultiplier(o.value)+"x");
@@ -51,7 +56,13 @@ function makeReel(result){
 }
 function animate(winner){return new Promise((resolve,reject)=>{
  const viewport=$("altrReelWindow"),track=$("altrReelTrack"),center=winner.offsetLeft+winner.offsetWidth/2,target=viewport.clientWidth/2-center;
- const anim=track.animate([{transform:"translate3d(0,0,0)",offset:0,easing:"cubic-bezier(.12,.72,.16,1)"},{transform:"translate3d("+(target*.9)+"px,0,0)",offset:.9,easing:"cubic-bezier(.12,.72,.16,1)"},{transform:"translate3d("+target+"px,0,0)",offset:1}],{duration:1850,easing:"cubic-bezier(.12,.72,.16,1)",fill:"forwards"});
+ const anim=track.animate([
+  {transform:"translate3d(0,0,0)",offset:0,easing:"linear"},
+  {transform:"translate3d("+(target*.18)+"px,0,0)",offset:.12,easing:"cubic-bezier(.08,.72,.12,1)"},
+  {transform:"translate3d("+(target*.78)+"px,0,0)",offset:.72,easing:"cubic-bezier(.12,.82,.16,1)"},
+  {transform:"translate3d("+(target*.96)+"px,0,0)",offset:.91,easing:"cubic-bezier(.18,.7,.2,1)"},
+  {transform:"translate3d("+target+"px,0,0)",offset:1}
+ ],{duration:2450,iterations:1,fill:"forwards",easing:"linear"});
  anim.finished.then(()=>{track.style.transform="translateX("+target+"px)";anim.cancel();resolve();}).catch(reject);
 });}
 async function refresh(){const s=await loadAltrState();balanceCents=Number(s.balanceCents)||0;totalExp=Number(s.totalExp)||0;ready=true;render();}
@@ -78,5 +89,7 @@ $("altrStake").addEventListener("input",render);$("altrStake").addEventListener(
 document.querySelectorAll("[data-stake]").forEach(b=>b.addEventListener("click",()=>{$("altrStake").value=String(Math.min(Math.floor(balanceCents/100),Number(b.dataset.stake)));render();}));
 const tg=window.Telegram?.WebApp;if(tg?.initData){tg.ready();tg.expand();}
 preloadModels();
+const savedModel=Number(localStorage.getItem("altr-selected-model"));if(Number.isInteger(savedModel)&&savedModel>0&&savedModel<=20)selectedModel=savedModel;
+$("altrModelPicker").addEventListener("change",()=>{const p=progress(totalExp),choice=Number($("altrModelPicker").value);if(choice>=1&&choice<=p.level){selectedModel=choice;localStorage.setItem("altr-selected-model",String(choice));currentModel=0;renderModel();}});
 refresh().then(()=>message("Выбери ставку и запусти рулетку.")).catch(e=>{ready=false;render();message(e.message||"Открой ALTR через Telegram Mini App.","error");$("altrSpinStatus").textContent="OFFLINE";});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&autoEnabled)stopAuto();if(!document.hidden&&!busy)refresh().catch(()=>{});});
