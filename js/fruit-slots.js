@@ -83,27 +83,54 @@ function randomSymbol() {
   return symbolIds[Math.floor(Math.random() * symbolIds.length)];
 }
 
+function addFruitFirework(field, count, originX = 50, originY = 50, delayOffset = 0) {
+  const fruitAssets = ["apple", "lemon", "grapes", "cherries", "watermelon", "pineapple"];
+  for (let i = 0; i < count; i++) {
+    const img = document.createElement("img");
+    img.src = assets[fruitAssets[Math.floor(Math.random() * fruitAssets.length)]];
+    img.alt = "";
+    img.className = "fruit-bonus-fly";
+    img.style.left = originX + "%";
+    img.style.top = originY + "%";
+    img.style.setProperty("--fruit-dx", (Math.random() * 52 - 26) + "vw");
+    img.style.setProperty("--fruit-dy", (Math.random() * 52 - 26) + "vh");
+    img.style.setProperty("--fruit-rot", (Math.random() * 900 - 450) + "deg");
+    img.style.setProperty("--fruit-delay", (delayOffset + Math.random() * 180) + "ms");
+    field.append(img);
+  }
+}
+
 async function showBonusSplash() {
   const overlay = $("fruitBonusOverlay");
   const field = $("fruitBonusFruitField");
+  const title = overlay.querySelector(".fruit-bonus-title");
+  title.innerHTML = "БОНУС!<small>5 БЕСПЛАТНЫХ ВРАЩЕНИЙ</small>";
+  overlay.classList.remove("is-result");
   field.replaceChildren();
-  const fruitAssets = ["apple", "lemon", "grapes", "cherries", "watermelon", "pineapple"];
-  for (let i = 0; i < 24; i++) {
-    const img = document.createElement("img");
-    img.src = assets[fruitAssets[i % fruitAssets.length]];
-    img.alt = "";
-    img.className = "fruit-bonus-fly";
-    img.style.setProperty("--fruit-dx", (Math.random() * 100 - 50) + "vw");
-    img.style.setProperty("--fruit-dy", (Math.random() * 100 - 50) + "vh");
-    img.style.setProperty("--fruit-rot", (Math.random() * 720 - 360) + "deg");
-    img.style.setProperty("--fruit-delay", (Math.random() * 420) + "ms");
-    field.append(img);
-  }
+  addFruitFirework(field, 28);
   overlay.classList.add("is-visible");
-  await wait(2600);
+  await wait(2500);
   overlay.classList.remove("is-visible");
-  await wait(260);
+  await wait(280);
   field.replaceChildren();
+}
+
+async function showBonusResult(totalCents) {
+  const overlay = $("fruitBonusOverlay");
+  const field = $("fruitBonusFruitField");
+  const title = overlay.querySelector(".fruit-bonus-title");
+  field.replaceChildren();
+  title.innerHTML = '<small>ИТОГ БОНУСНОЙ СЕРИИ</small><span class="fruit-bonus-total">+' + fmt(totalCents) + ' ₵</span>';
+  overlay.classList.add("is-result", "is-visible");
+  // Three staggered fruit bursts make the final amount feel like a jackpot reveal.
+  addFruitFirework(field, 22, 18, 30, 0);
+  addFruitFirework(field, 22, 82, 34, 260);
+  addFruitFirework(field, 26, 50, 78, 520);
+  await wait(3900);
+  overlay.classList.remove("is-visible", "is-result");
+  await wait(280);
+  field.replaceChildren();
+  title.innerHTML = "БОНУС!<small>5 БЕСПЛАТНЫХ ВРАЩЕНИЙ</small>";
 }
 
 async function spinOnce() {
@@ -191,13 +218,23 @@ async function runSpins(autoCount = null) {
     return result;
   };
 
-  try {
-    // Existing free spins are always completed first and never count as paid spins.
+  const playBonusSeries = async () => {
+    let bonusTotalCents = 0;
     while (freeSpins > 0) {
       $("fruitMessage").textContent = "БОНУС · ОСТАЛОСЬ " + freeSpins + " БЕСПЛАТНЫХ ВРАЩЕНИЙ";
       await wait(450);
-      await playAndReport(true);
+      const bonusResult = await playAndReport(true);
+      bonusTotalCents += Number(bonusResult.payoutCents || 0);
     }
+    await showBonusResult(bonusTotalCents);
+    $("fruitMessage").textContent = "ИТОГ БОНУСА: +" + fmt(bonusTotalCents) + " ₵";
+    $("fruitMessage").classList.remove("fruit-has-win");
+    $("fruitMessage").classList.add("fruit-big-win");
+  };
+
+  try {
+    // Existing free spins are always completed first and never count as paid spins.
+    if (freeSpins > 0) await playBonusSeries();
 
     while (paidSpinsDone < targetPaidSpins) {
       if (autoRunning && stopAutoRequested) break;
@@ -219,11 +256,7 @@ async function runSpins(autoCount = null) {
         $("fruitMessage").classList.add("fruit-big-win");
         $("fruitMessage").textContent = "БОНУС АКТИВИРОВАН · 5 БЕСПЛАТНЫХ ВРАЩЕНИЙ";
       }
-      while (freeSpins > 0) {
-        await wait(450);
-        $("fruitMessage").textContent = "БОНУС · ОСТАЛОСЬ " + freeSpins + " БЕСПЛАТНЫХ ВРАЩЕНИЙ";
-        await playAndReport(true);
-      }
+      if (freeSpins > 0) await playBonusSeries();
     }
 
     if (stoppedForBalance) {
