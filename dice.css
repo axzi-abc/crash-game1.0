@@ -628,3 +628,36 @@
   31%{opacity:1;transform:translate3d(-205px,245px,0) rotate(-42deg)}
   36%,100%{opacity:0;transform:translate3d(-250px,300px,0) rotate(-42deg)}
 }
+
+
+/* DICE — remove artificial streaks; add a distant, restrained Saturn */
+.dice-stars:before,.dice-stars:after{content:none!important;display:none!important;animation:none!important}
+.dice-saturn{
+  position:absolute;z-index:1;right:7.5%;top:23%;
+  width:142px;height:104px;pointer-events:none;opacity:.68;
+  filter:drop-shadow(0 0 18px rgba(151,119,213,.16));
+  transform:rotate(-17deg);
+}
+.dice-saturn .saturn-body{
+  position:absolute;left:40px;top:17px;width:62px;height:62px;border-radius:50%;
+  background:
+    linear-gradient(165deg,rgba(255,255,255,.55),transparent 20% 58%,rgba(7,6,14,.62) 88%),
+    repeating-linear-gradient(178deg,#d9c6a9 0 5px,#9f8aa6 6px 9px,#5f536f 10px 13px,#c7b5b0 14px 18px);
+  box-shadow:inset -10px -5px 16px rgba(4,4,10,.72),inset 5px 3px 9px rgba(255,241,222,.26),0 0 20px rgba(155,126,198,.13);
+}
+.dice-saturn:before{
+  content:"";position:absolute;left:5px;top:30px;width:132px;height:43px;
+  border:8px solid rgba(190,166,211,.62);border-left-color:rgba(125,103,158,.48);
+  border-right-color:rgba(221,199,217,.72);border-radius:50%;
+  transform:rotate(-13deg) scaleY(.42);
+  box-shadow:0 0 9px rgba(189,163,225,.2),inset 0 0 5px rgba(255,255,255,.22);
+}
+.dice-saturn:after{
+  content:"";position:absolute;left:13px;top:42px;width:116px;height:19px;
+  border-top:2px solid rgba(231,214,238,.5);border-radius:50%;
+  transform:rotate(-13deg) scaleY(.55);filter:blur(.5px);
+}
+@media(max-width:760px){
+  .dice-saturn{right:2%;top:19%;transform:rotate(-17deg) scale(.78);transform-origin:top right;opacity:.58}
+}
+@media(max-width:390px){.dice-saturn{right:0;top:17%;transform:rotate(-17deg) scale(.66);opacity:.52}}
