@@ -31,6 +31,9 @@ function render(){
   button.classList.toggle("selected",selected);
   button.setAttribute("aria-pressed",String(selected));
  });
+ const locked=busy||autoRunning;
+ ["betInput","minusBet","plusBet","autoRounds"].forEach(id=>$(id).disabled=locked);
+ document.querySelectorAll("[data-bet],[data-balls],[data-risk]").forEach(button=>button.disabled=locked);
  $("autoToggle").disabled=!ready||busy||autoRunning;
  $("autoStop").disabled=!autoRunning;
  $("autoState").textContent=autoRunning?"АКТИВНА · "+autoRoundsLeft+" РАУНДОВ":"ВЫКЛЮЧЕНА";
