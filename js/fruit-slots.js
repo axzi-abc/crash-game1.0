@@ -71,7 +71,7 @@ function update() {
     : freeSpins > 0 ? "БЕСПЛАТНЫЙ СПИН · " + freeSpins : "КРУТИТЬ БАРАБАНЫ";
   $("fruitSpin").disabled = busy || (!freeSpins && stake > balance);
   $("fruitAutoStart").disabled = busy || (!freeSpins && stake > balance);
-  $("fruitAutoStop").disabled = !busy || !autoRunning;
+  $("fruitAutoStop").disabled = !busy || !autoRunning;\n  $("fruitAutoCount").disabled = busy;
   $("fruitAutoStart").textContent = autoRunning ? "АВТОСТАВКА ИДЁТ…" : "ЗАПУСТИТЬ АВТОСТАВКУ";
   $("fruitMinus").disabled = busy || stake <= 1000;
   $("fruitPlus").disabled = busy || stake >= 100000000;
