@@ -365,3 +365,185 @@
   .frame-flow{animation-duration:30s}
   .plinko-slots span,.plinko-risk-controls button,.settings-button{transition-duration:.01ms}
 }
+
+
+/* Plinko finish pass — chrome pins, richer neon and risk-coded controls */
+.plinko-page{
+  background:
+    radial-gradient(ellipse at 50% 12%,#302044 0,transparent 36%),
+    radial-gradient(ellipse at 0% 60%,#172b43 0,transparent 34%),
+    radial-gradient(ellipse at 100% 78%,#3b1b42 0,transparent 32%),
+    #07060c!important;
+}
+.plinko-stage{
+  border-color:#655078!important;
+  background:
+    radial-gradient(ellipse at 50% 19%,#6b4a9630,transparent 43%),
+    radial-gradient(ellipse at 12% 72%,#274c6c18,transparent 39%),
+    radial-gradient(ellipse at 88% 73%,#7d386d1c,transparent 39%),
+    linear-gradient(145deg,#191621 0%,#0c0b12 55%,#11101a 100%)!important;
+  box-shadow:
+    inset 0 1px #ffffff24,
+    inset 0 -1px #000e,
+    0 18px 48px #000b,
+    0 0 28px #8e5bd51c!important;
+}
+.plinko-stage:before{
+  background:
+    radial-gradient(ellipse at 50% 22%,#b98aff20,transparent 42%),
+    radial-gradient(ellipse at 3% 70%,#62c8ff12,transparent 35%),
+    radial-gradient(ellipse at 97% 73%,#ff7bce12,transparent 35%)!important;
+}
+.plinko-board:before{
+  background:
+    radial-gradient(ellipse at 50% 9%,#4a2d692c 0,transparent 43%),
+    radial-gradient(ellipse at 14% 77%,#173b571c 0,transparent 48%),
+    radial-gradient(ellipse at 86% 77%,#59234d20 0,transparent 48%),
+    linear-gradient(180deg,#17121f 0%,#0c0b12 62%,#08070d 100%)!important;
+  filter:drop-shadow(0 14px 22px #000e) drop-shadow(0 0 15px #8b5dc51c);
+}
+.frame-base{stroke:#a18abf;stroke-width:1.25;opacity:.72}
+.frame-glow{
+  stroke:#a56df0;stroke-width:3.2;opacity:.36;
+  filter:blur(1.3px) drop-shadow(0 0 5px #b47dff) drop-shadow(0 0 12px #8250d6);
+  animation:plinko-edge-breathe 2.8s ease-in-out infinite alternate;
+}
+.frame-flow{
+  stroke:url(#plinkoFlow);stroke-width:1.75;stroke-linecap:round;
+  stroke-dasharray:17 83;stroke-dashoffset:100;opacity:1;
+  filter:drop-shadow(0 0 3px #fff0ff) drop-shadow(0 0 8px #c28bff) drop-shadow(0 0 15px #8654d9);
+  animation:plinko-frame-flow 5.8s linear infinite;
+}
+@keyframes plinko-frame-flow{to{stroke-dashoffset:0}}
+@keyframes plinko-edge-breathe{
+  from{opacity:.23;filter:blur(1px) drop-shadow(0 0 3px #a970fa)}
+  to{opacity:.5;filter:blur(1.6px) drop-shadow(0 0 7px #c08cff) drop-shadow(0 0 17px #8b59dc)}
+}
+.plinko-pegs{--peg-size:clamp(8px,1.55vw,11px)}
+.peg-row i{
+  border:1px solid #b8c5d9;
+  background:
+    radial-gradient(ellipse at 28% 17%,#ffffff 0 5%,#f7fbff 9%,#dce7f3 15%,transparent 28%),
+    radial-gradient(circle at 34% 31%,#f1f6ff 0 8%,#c7d2e2 19%,#8998ad 33%,#485467 49%,#202938 65%,#111722 75%,#9dabc0 86%,#edf3ff 94%,#566174 100%);
+  box-shadow:
+    inset 1px 1px 1px #ffffffd9,
+    inset -1.5px -2px 3px #111722,
+    inset 0 -1px 1px #536078,
+    0 2px 4px #000e,
+    0 0 1px 1px #dce8ff55,
+    0 0 7px #a6b8d72b;
+}
+.peg-row i:before{
+  content:"";position:absolute;inset:1px;border-radius:50%;
+  border:1px solid #ffffff55;pointer-events:none;
+  background:linear-gradient(140deg,#ffffff36,transparent 42%,#05091344 78%);
+}
+.peg-row i:after{
+  left:20%;top:13%;width:34%;height:22%;
+  border-radius:50%;
+  background:linear-gradient(130deg,#fff,#eaf5ff88 68%,transparent);
+  filter:blur(.45px);opacity:.94;
+}
+.peg-row i.is-near{animation:peg-pass .34s ease-out}
+@keyframes peg-pass{
+  0%{filter:brightness(1);transform:scale(1)}
+  45%{
+    filter:brightness(1.55);
+    box-shadow:inset 1px 1px 1px #fff,
+      0 0 4px #fff,0 0 11px #c6a0ff,0 0 18px #9562e9;
+    transform:scale(1.22)
+  }
+  100%{filter:brightness(1);transform:scale(1)}
+}
+.plinko-ball{
+  width:clamp(21px,4vw,28px);height:clamp(21px,4vw,28px);
+  border:1px solid #eef5ff;
+  background:
+    radial-gradient(ellipse at 28% 17%,#fff 0 5%,#ffffff 9%,#dcecff 15%,transparent 27%),
+    radial-gradient(circle at 34% 29%,#f8fcff 0 7%,#d6e0ef 18%,#8d9cb2 34%,#4b596e 48%,#182333 64%,#080e18 75%,#8393aa 86%,#f3f8ff 94%,#46536b 100%);
+  box-shadow:
+    inset 2px 2px 4px #fff,
+    inset -3px -4px 5px #101827,
+    0 3px 8px #000e,
+    0 0 9px #e4e9ffbb,
+    0 0 18px #a678e9a6,
+    0 0 31px #7950c366;
+}
+.plinko-ball:before{
+  left:19%;top:13%;width:36%;height:23%;
+  background:linear-gradient(135deg,#fff 0%,#f3fbff 48%,#c6dcff00 100%);
+  filter:blur(.7px);opacity:.98;
+}
+.plinko-ball:after{
+  right:12%;bottom:15%;width:27%;height:21%;
+  background:linear-gradient(140deg,#b6d7ff,#6f8fc955 70%,transparent);
+  filter:blur(1px);opacity:.72;
+}
+.plinko-slots span{
+  border-color:#51485e;
+  background:linear-gradient(180deg,#393441 0%,#211e29 43%,#121119 100%);
+  box-shadow:inset 0 1px #ffffff25,inset 0 -2px 4px #0009,0 4px 9px #0009;
+}
+.plinko-slots span:first-child,.plinko-slots span:last-child{
+  border-color:#a178d3;
+  background:linear-gradient(180deg,#7654a2,#39264e 72%,#20172d);
+  box-shadow:inset 0 1px #ffffff44,0 0 9px #bd90ff66,0 0 17px #8f59d755;
+}
+.plinko-slots span.hit{
+  background:linear-gradient(145deg,#f1ddff,#c39aef 48%,#8959c3)!important;
+  box-shadow:inset 0 1px #fff,0 0 12px #e4caff,0 0 25px #a36be9,0 0 38px #8050c577!important;
+}
+.plinko-risk-controls button{
+  position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#2c2935,#121119);
+  box-shadow:inset 0 1px #ffffff19,inset 0 -2px 4px #0009,0 5px 13px #0008;
+}
+.plinko-risk-controls button:after{
+  content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(145deg,#ffffff13,transparent 52%);
+}
+.plinko-risk-controls button svg{width:24px;height:24px;stroke-width:1.7}
+.plinko-risk-controls button[data-risk="low"].selected{
+  border-color:#65d9c0;color:#a8ffe9;
+  background:linear-gradient(145deg,#286e66,#183a3e);
+  box-shadow:inset 0 1px #ffffff55,0 0 12px #5fe0c477,0 0 23px #39bba644,0 5px 14px #0008;
+}
+.plinko-risk-controls button[data-risk="medium"].selected{
+  border-color:#c49bff;color:#f0e2ff;
+  background:linear-gradient(145deg,#7853b3,#37234f);
+  box-shadow:inset 0 1px #ffffff55,0 0 13px #c59aff99,0 0 25px #925de566,0 5px 14px #0008;
+}
+.plinko-risk-controls button[data-risk="high"].selected{
+  border-color:#ff9b88;color:#ffe1d8;
+  background:linear-gradient(145deg,#a84f62,#4c263f);
+  box-shadow:inset 0 1px #ffffff55,0 0 13px #ff9a8466,0 0 25px #ec5d7766,0 5px 14px #0008;
+}
+.risk-caption strong{transition:color .2s,text-shadow .2s}
+.plinko-panel .amount-box{
+  border-color:#726481!important;
+  background:linear-gradient(145deg,#34303e,#191720 70%)!important;
+  box-shadow:inset 0 1px #ffffff25,inset 0 -1px #000e,0 0 17px #9066c91c,0 5px 16px #0008;
+}
+.plinko-panel .amount-box>button{background:linear-gradient(145deg,#3b3546,#211e29)}
+.plinko-panel .quick-bets button{
+  background:linear-gradient(180deg,#302b38,#17151e);
+  border-color:#4c4557;
+  box-shadow:inset 0 1px #ffffff20,inset 0 -2px 4px #0008,0 3px 9px #0008;
+}
+.plinko-panel .quick-bets button.active{
+  border-color:#c69cff;color:#fff;
+  background:linear-gradient(145deg,#8b62c4,#533573 72%,#352143);
+  box-shadow:inset 0 1px #ffffff66,0 0 11px #d0a6ff99,0 0 22px #9b64dc66,0 4px 10px #0008;
+}
+.plinko-controlbar .roll-button{
+  background:linear-gradient(105deg,#62418f 0%,#a077d8 35%,#855ec3 70%,#563a83 100%)!important;
+  box-shadow:inset 0 1px #ffffff75,inset 0 -2px 5px #37234f,0 8px 22px #7146a977,0 0 27px #a376df66!important;
+}
+@media(max-width:600px){
+  .plinko-pegs{--peg-size:clamp(8px,2vw,11px)}
+  .plinko-risk-controls button svg{width:22px;height:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  .frame-flow,.frame-glow{animation:none}
+  .peg-row i.is-near{animation:none}
+}
