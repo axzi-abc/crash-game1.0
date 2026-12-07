@@ -11,6 +11,7 @@ const tables={
 const riskNames={low:"НИЗКИЙ",medium:"СРЕДНИЙ",high:"ВЫСОКИЙ"};
 const fmt=n=>(n/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const bet=()=>Math.max(10,Math.floor(Number($("betInput").value)||10));
+const ballPose=(x,y,angle,scale=1)=>"translate3d("+x+"px,"+y+"px,0) translate(-50%,-50%) rotate("+angle+"deg) scale("+scale+")";
 
 function setStatus(message){
   const node=$("plinkoStatusText")||$("plinkoStatus");
@@ -81,8 +82,9 @@ async function animatePath(path){
   ball.getAnimations().forEach(animation=>animation.cancel());
   ball.style.opacity="1";
   let x=center,y=height*.035,rights=0,rotation=0;
-  ball.style.left=x+"px";
-  ball.style.top=y+"px";
+  ball.style.left="0px";
+  ball.style.top="0px";
+  ball.style.transform=ballPose(x,y,rotation,1);
 
   for(let index=0;index<path.length;index++){
     const move=Number(path[index])===1?1:0;
@@ -104,16 +106,15 @@ async function animatePath(path){
     const duration=Math.max(270,520-index*29);
 
     const motion=ball.animate([
-      {left:x+"px",top:y+"px",transform:"translate(-50%,-50%) rotate("+rotation+"deg) scale(1)"},
-      {left:middleX+"px",top:middleY+"px",transform:"translate(-50%,-50%) rotate("+(rotation+spin)/2+"deg) scale(1.08)",offset:.72},
-      {left:targetX+"px",top:targetY+"px",transform:"translate(-50%,-50%) rotate("+spin+"deg) scale(.94)"}
+      {transform:ballPose(x,y,rotation,1)},
+      {transform:ballPose(middleX,middleY,(rotation+spin)/2,1.08),offset:.72},
+      {transform:ballPose(targetX,targetY,spin,.94)}
     ],{duration,easing:"cubic-bezier(.38,.02,.75,.9)",fill:"forwards"});
     await motion.finished.catch(()=>{});
-    motion.cancel();
 
     x=targetX;y=targetY;rotation=spin;
-    ball.style.left=x+"px";
-    ball.style.top=y+"px";
+    ball.style.transform=ballPose(x,y,rotation,.94);
+    motion.cancel();
 
     [pin,neighbor].filter(Boolean).forEach(passedPin=>{
       passedPin.classList.remove("is-near");
@@ -128,14 +129,13 @@ async function animatePath(path){
   const slotX=landedRect?landedRect.left-boardRect.left+landedRect.width/2:center+(rights-4)*step;
   const finishY=landedRect?landedRect.top-boardRect.top+landedRect.height/2:height-34;
   const finish=ball.animate([
-    {left:x+"px",top:y+"px",transform:"translate(-50%,-50%) rotate("+rotation+"deg) scale(.94)"},
-    {left:slotX+"px",top:(y+(finishY-y)*.72)+"px",transform:"translate(-50%,-50%) rotate("+(rotation+240)+"deg) scale(1.02)",offset:.72},
-    {left:slotX+"px",top:finishY+"px",transform:"translate(-50%,-50%) rotate("+(rotation+320)+"deg) scale(.9)"}
+    {transform:ballPose(x,y,rotation,.94)},
+    {transform:ballPose(slotX,y+(finishY-y)*.72,rotation+240,1.02),offset:.72},
+    {transform:ballPose(slotX,finishY,rotation+320,.9)}
   ],{duration:380,easing:"cubic-bezier(.22,.7,.25,1)",fill:"forwards"});
   await finish.finished.catch(()=>{});
+  ball.style.transform=ballPose(slotX,finishY,rotation+320,.9);
   finish.cancel();
-  ball.style.left=slotX+"px";
-  ball.style.top=finishY+"px";
   ball.style.opacity="0";
   pegs.querySelectorAll(".is-hit").forEach(pin=>pin.classList.remove("is-hit"));
 }
