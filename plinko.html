@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="./styles.css?v=18">
   <link rel="stylesheet" href="./design-system.css?v=18">
   <link rel="stylesheet" href="./arcade-premium.css?v=18">
-  <link rel="stylesheet" href="./plinko.css?v=31">
+  <link rel="stylesheet" href="./plinko.css?v=32">
 </head>
 <body class="plinko-page">
   <div class="app-shell plinko-shell">
@@ -164,10 +164,10 @@
     </section>
   </div>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script type="module" src="./js/plinko.js?v=33"></script>
+  <script type="module" src="./js/plinko.js?v=34"></script>
   <script>
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=60", { updateViaCache: "none" })
+      navigator.serviceWorker.register("./sw.js?v=61", { updateViaCache: "none" })
         .then(registration => registration.update())
         .catch(() => {});
     }
