@@ -240,18 +240,18 @@ export async function playPlinko(telegramId,input) {
 
 
 const SLOT_SYMBOLS = [
-  // Scatter is deliberately rarer than the 2% Fruit Slots scatter.
-  { id: "corgi", weight: 22, pay: [0.10,1.6,4,9,18] },
-  { id: "husky", weight: 19, pay: [0.10,2.0,4.7,10.5,21] },
-  { id: "golden", weight: 17, pay: [0.10,2.4,5.4,12,24] },
-  { id: "shiba", weight: 15, pay: [0.10,2.5,6,13.5,27] },
-  { id: "bulldog", weight: 12, pay: [0.10,3.0,6.7,16,32] },
-  { id: "wild", weight: 14, pay: [0,0,5,15,40] },
-  { id: "scatter", weight: 1, pay: [0,0,0,0,0] }
+  // Scatter is slightly rarer than Fruit Slots: 1.5% per cell versus 2%.
+  { id: "corgi", weight: 230, pay: [0.10,1.6,4,9,18] },
+  { id: "husky", weight: 200, pay: [0.10,2.0,4.7,10.5,21] },
+  { id: "golden", weight: 180, pay: [0.10,2.4,5.4,12,24] },
+  { id: "shiba", weight: 160, pay: [0.10,2.5,6,13.5,27] },
+  { id: "bulldog", weight: 140, pay: [0.10,3.0,6.7,16,32] },
+  { id: "wild", weight: 75, pay: [0,0,5,15,40] },
+  { id: "scatter", weight: 15, pay: [0,0,0,0,0] }
 ];
 const SLOT_LINES = [[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2]];
 function weightedSlotSymbol() {
-  let roll = randomInt(0, 100);
+  let roll = randomInt(0, 1000);
   for (const item of SLOT_SYMBOLS) { roll -= item.weight; if (roll < 0) return item.id; }
   return "corgi";
 }
