@@ -1,2 +1,145 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090713"><title>PLINKO — ARCADE</title><link rel="stylesheet" href="./styles.css?v=18"><link rel="stylesheet" href="./plinko.css?v=20"><link rel="stylesheet" href="./design-system.css?v=18"> <link rel="stylesheet" href="./arcade-premium.css?v=18">
-</head><body><div class="app-shell"><header class="topbar"><a class="brand" href="./"><span class="brand-icon">↗</span><span>ARCADE<span class="brand-dot">.</span></span></a><div class="top-actions"><a class="back-link" href="./">← ВСЕ ИГРЫ</a><span class="demo-tag"><i></i> VIRTUAL PLAY</span></div></header><main><div class="dice-top"><div><span class="muted-label">ВАШ БАЛАНС</span><strong class="balance-value" id="balance">— <small>₵</small></strong></div></div><section class="plinko-layout"><div class="plinko-stage"><div class="plinko-head"><span class="stage-kicker">DROP ENGINE / 8 ROWS</span><span id="plinkoStatus">ГОТОВ К ЗАПУСКУ</span></div><div class="plinko-board" id="plinkoBoard"><div class="plinko-pegs" id="plinkoPegs"></div><div class="plinko-ball" id="plinkoBall"></div></div><div class="plinko-slots" id="plinkoSlots"></div><div class="plinko-result" id="plinkoResult">ВЫБЕРИ РИСК И СТАВКУ</div></div><aside class="plinko-panel"><div class="panel-title"><span>ПАРАМЕТРЫ</span><span class="virtual-label">ВИРТУАЛЬНЫЕ ₵</span></div><label for="betInput">Размер ставки</label><div class="amount-box"><button id="minusBet">−</button><input id="betInput" type="number" min="10" step="10" value="100"><span>₵</span><button id="plusBet">+</button></div><div class="quick-bets"><button data-add="-100">−100</button><button data-add="-10">−10</button><button data-add="10">+10</button><button data-add="100">+100</button><button id="maxBet">MAX</button></div><label class="risk-label">Уровень риска</label><div class="risk-choices"><button data-risk="low">НИЗКИЙ</button><button data-risk="medium" class="selected">СРЕДНИЙ</button><button data-risk="high">ВЫСОКИЙ</button></div><div class="plinko-preview-payout"><span>Множители выбранного риска</span><strong id="riskPreview">10x · 2.7x · 1.35x · 0.68x · 0.38x · 0.68x · 1.35x · 2.7x · 10x</strong></div><button class="roll-button" id="dropButton">СБРОСИТЬ ШАРИК</button><p class="plinko-rules">Шарик проходит 8 рядов препятствий. Маршрут, слот и выплата определяются сервером до анимации.</p></aside></section></main><footer><span>ARCADE · PLINKO</span><span>Только виртуальные монеты</span></footer></div><script src="https://telegram.org/js/telegram-web-app.js"></script><script type="module" src="./js/plinko.js?v=21"></script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js?v=47",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});</script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08070d">
+  <title>PLINKO — ARCADE</title>
+  <link rel="stylesheet" href="./styles.css?v=18">
+  <link rel="stylesheet" href="./design-system.css?v=18">
+  <link rel="stylesheet" href="./arcade-premium.css?v=18">
+  <link rel="stylesheet" href="./plinko.css?v=21">
+</head>
+<body class="plinko-page">
+  <div class="app-shell plinko-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="ARCADE — главная">
+        <span class="brand-icon">↗</span>
+        <span>ARCADE<span class="brand-dot">.</span></span>
+      </a>
+      <div class="top-actions">
+        <a class="back-link" href="./#games">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="2"/><rect x="12" y="2" width="6" height="6" rx="2"/><rect x="2" y="12" width="6" height="6" rx="2"/><rect x="12" y="12" width="6" height="6" rx="2"/></svg>
+          <span>Все игры</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="plinko-main">
+      <section class="dice-top balance-card" aria-label="Игровой баланс">
+        <div class="balance-copy">
+          <span class="muted-label">ВАШ БАЛАНС</span>
+          <strong class="balance-value" id="balance">— <small>₽</small></strong>
+        </div>
+        <a class="balance-add" href="./account.html" aria-label="Открыть личный кабинет">+</a>
+      </section>
+
+      <section class="plinko-layout">
+        <section class="plinko-stage" aria-label="Игровое поле Plinko">
+          <div class="plinko-head">
+            <div class="stage-kicker">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.7 17.4 5.9v8.2L10 18.3l-7.4-4.2V5.9L10 1.7Z"/><path d="m2.8 6.1 7.2 4.1 7.2-4.1M10 10.2v8"/></svg>
+              <span>DROP ENGINE / 8 ROWS</span>
+            </div>
+            <div class="stage-status" id="plinkoStatus">
+              <i></i><span id="plinkoStatusText">ГОТОВ К ЗАПУСКУ</span>
+            </div>
+          </div>
+
+          <div class="plinko-board" id="plinkoBoard">
+            <svg class="plinko-outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="plinkoFlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#7650b9"/>
+                  <stop offset="48%" stop-color="#e0c8ff"/>
+                  <stop offset="100%" stop-color="#835bd0"/>
+                </linearGradient>
+              </defs>
+              <path class="frame-base" d="M50 2 L98.2 98 L1.8 98 Z"/>
+              <path class="frame-glow" d="M50 2 L98.2 98 L1.8 98 Z"/>
+              <path class="frame-flow" d="M50 2 L98.2 98 L1.8 98 Z"/>
+            </svg>
+            <div class="plinko-pegs" id="plinkoPegs"></div>
+            <div class="plinko-ball" id="plinkoBall" aria-hidden="true"></div>
+            <div class="plinko-slots" id="plinkoSlots" aria-label="Множители"></div>
+          </div>
+          <div class="plinko-result" id="plinkoResult" aria-live="polite">ВЫБЕРИ СТАВКУ И ЗАПУСТИ ШАРИК</div>
+        </section>
+
+        <div class="plinko-controlbar">
+          <div class="plinko-risk-controls" role="group" aria-label="Уровень риска">
+            <button class="risk-icon" type="button" data-risk="low" aria-label="Низкий риск" aria-pressed="false" title="Низкий риск">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+            </button>
+            <button class="risk-icon selected" type="button" data-risk="medium" aria-label="Средний риск" aria-pressed="true" title="Средний риск">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.3 2.5 5.7 13h5.1l-.5 8.5L18.3 10h-5.2l.2-7.5Z"/></svg>
+            </button>
+            <button class="risk-icon" type="button" data-risk="high" aria-label="Высокий риск" aria-pressed="false" title="Высокий риск">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V12M10 19V5M16 19V9M22 19V2"/></svg>
+            </button>
+          </div>
+
+          <button class="roll-button" id="dropButton" type="button" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.2c0-1 1.1-1.6 2-1.1l10.2 6c.9.5.9 1.8 0 2.3L7 16.4c-.9.5-2-.1-2-1.1V3.2Z"/></svg>
+            <span>ЗАПУСТИТЬ</span>
+          </button>
+
+          <button class="settings-button" id="plinkoInfoToggle" type="button" aria-label="Правила игры" aria-expanded="false" aria-controls="plinkoInfoPanel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/><path d="m19.4 13.8 1.1.9-1.8 3.1-1.4-.5a7.8 7.8 0 0 1-1.6.9l-.2 1.5h-3.6l-.2-1.5a7.8 7.8 0 0 1-1.6-.9l-1.4.5-1.8-3.1 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.8-3.1 1.4.5a7.8 7.8 0 0 1 1.6-.9l.2-1.5h3.6l.2 1.5a7.8 7.8 0 0 1 1.6.9l1.4-.5 1.8 3.1-1.1.9a7 7 0 0 1 0 1.8Z"/></svg>
+          </button>
+        </div>
+
+        <aside class="plinko-panel">
+          <div class="panel-title">
+            <span class="panel-title-main">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5h15M2.5 10h15M2.5 15h15"/><path d="M6 3v4M13.5 8v4M9 13v4"/></svg>
+              ПАРАМЕТРЫ
+            </span>
+            <span class="virtual-label">ВИРТУАЛЬНЫЕ ₽ <i>ⓘ</i></span>
+          </div>
+
+          <div class="risk-caption">
+            <span>УРОВЕНЬ РИСКА</span>
+            <strong id="riskLabel">СРЕДНИЙ</strong>
+          </div>
+
+          <label for="betInput">Размер ставки</label>
+          <div class="amount-box">
+            <button id="minusBet" type="button" aria-label="Уменьшить ставку">−</button>
+            <div class="amount-value">
+              <input id="betInput" type="number" min="10" step="10" value="400" inputmode="numeric">
+              <span>₽</span>
+            </div>
+            <button id="plusBet" type="button" aria-label="Увеличить ставку">+</button>
+          </div>
+
+          <div class="quick-bets" role="group" aria-label="Быстрый выбор ставки">
+            <button type="button" data-bet="100">100 ₽</button>
+            <button type="button" data-bet="250">250 ₽</button>
+            <button type="button" class="active" data-bet="400">400 ₽</button>
+            <button type="button" data-bet="1000">1 000 ₽</button>
+            <button type="button" data-bet="5000">5 000 ₽</button>
+          </div>
+
+          <div class="sr-only" id="riskPreview">10x · 2.7x · 1.35x · 0.68x · 0.38x · 0.68x · 1.35x · 2.7x · 10x</div>
+          <div class="plinko-info-panel" id="plinkoInfoPanel" hidden>
+            <strong>Как работает Plinko</strong>
+            <p>Шарик проходит 8 рядов препятствий. Маршрут, слот и выплата определяются сервером до начала анимации.</p>
+            <p>Выбранный риск влияет на таблицу множителей, но не меняет вероятность маршрута.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script type="module" src="./js/plinko.js?v=22"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js?v=48", { updateViaCache: "none" })
+        .then(registration => registration.update())
+        .catch(() => {});
+    }
+  </script>
+</body>
+</html>
