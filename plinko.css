@@ -709,7 +709,7 @@
   .frame-flow{stroke-width:2.3}
 }
 @media(max-width:370px){
-  .plinko-board{height:clamp(500px,140vw,650px)}
+  .plinko-board{height:clamp(270px,78vw,300px)}
 }
 @media(prefers-reduced-motion:reduce){
   .frame-glow{animation:none;opacity:.8}
@@ -801,7 +801,7 @@
   .plinko-main{padding-bottom:0}
   .plinko-layout{gap:9px}
   .plinko-stage{padding:10px 8px 8px}
-  .plinko-board{height:clamp(330px,92vw,390px);margin-top:3px}
+  .plinko-board{height:clamp(280px,78vw,320px);margin-top:3px}
   .plinko-pegs{inset:12% 0 20%}
   .plinko-slots{bottom:8px;left:4%;right:4%;gap:2px}
   .plinko-slots span{padding:7px 0;font-size:clamp(7px,2vw,9px)}
