@@ -28,7 +28,8 @@ function render(){
 function buildBoard(){
   const board=$("plinkoBoard"),pegs=$("plinkoPegs");
   pegs.replaceChildren();
-  const step=board.clientWidth/9;
+  // Keep each row inside the triangular rails: 9 pins span 72% of board width.
+  const pegPitch=board.clientWidth*.09;
   for(let row=0;row<8;row++){
     const line=document.createElement("div");
     line.className="peg-row";
@@ -36,7 +37,7 @@ function buildBoard(){
     for(let n=0;n<row+2;n++)line.append(document.createElement("i"));
     pegs.append(line);
     const pegSize=line.firstElementChild?.getBoundingClientRect().width||8;
-    line.style.gap=Math.max(0,step-pegSize)+"px";
+    line.style.gap=Math.max(0,pegPitch-pegSize)+"px";
   }
   $("plinkoSlots").replaceChildren();
   tables[risk].forEach(value=>{
