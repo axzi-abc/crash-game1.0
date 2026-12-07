@@ -563,3 +563,44 @@ body{
 .plinko-card .card-art{background-position:center,75% center!important}
 .slots-card .card-art{background-position:center,100% center!important}
 .game-card .card-art>span:not(.card-index):not(.art-caption){display:none!important}
+
+
+/* ARCADE card artwork v3 — real image strip, full-frame composition */
+.game-card .card-art{
+ position:relative;isolation:isolate;overflow:hidden;
+ background-image:url("./assets/arcade-cards-strip.webp")!important;
+ background-repeat:no-repeat!important;
+ background-size:500% 100%!important;
+ background-position:0% center!important;
+ background-color:#100d1c!important;
+}
+.game-card .card-art:before{
+ z-index:1!important;inset:0!important;
+ background:linear-gradient(180deg,#09071122 0%,transparent 34%,#09071122 62%,#090711d9 100%)!important;
+}
+.game-card .card-art:after{z-index:1!important;inset:8px!important;border-color:#ffffff20!important}
+.game-card .card-art>*{z-index:2}
+.crash-card .card-art{background-position:0% center!important}
+.roulette-card .card-art{background-position:25% center!important}
+.dice-card .card-art{background-position:50% center!important}
+.plinko-card .card-art{background-position:75% center!important}
+.slots-card .card-art{background-position:100% center!important}
+.game-card .card-art .card-index{
+ background:#080711b8;border-color:#ffffff30;color:#fff;
+ text-shadow:0 1px 5px #000;backdrop-filter:blur(8px);
+}
+.game-card .card-art .art-caption{
+ background:#080711a8;padding:5px 7px;border-radius:5px;
+ color:#fff;text-shadow:0 1px 5px #000;
+}
+.cases-card .card-art{
+ background-image:url("./assets/alpine-round-panorama.png")!important;
+ background-size:cover!important;background-position:center 42%!important;
+}
+@media(max-width:760px){
+ .card-art{height:clamp(112px,31vw,150px)!important;margin:7px 7px 0!important}
+ .card-copy{min-height:67px}
+ .game-card .card-art:after{inset:6px!important}
+}
+@media(max-width:370px){.card-art{height:108px!important}}
+@media(prefers-reduced-motion:reduce){.game-card{transition:none!important}}
