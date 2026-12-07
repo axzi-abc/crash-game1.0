@@ -39,7 +39,7 @@ function update(){
  $("spin").disabled=busy||buyingBonus||autoRunning||(!freeSpins&&stake>balance);
  const auto=$("autoSpin");
  auto.textContent=autoRunning?"ОСТАНОВИТЬ ПОСЛЕ БОНУСА":"ЗАПУСТИТЬ АВТОСТАВКУ";
- auto.disabled=busy&&!autoRunning||(!autoRunning&&!freeSpins&&stake>balance);
+ auto.disabled=buyingBonus||(busy&&!autoRunning)||(!autoRunning&&!freeSpins&&stake>balance);
  auto.classList.toggle("active",autoRunning);
  $("autoCount").disabled=busy||buyingBonus;
  $("autoCountValue").textContent=$("autoCount").value;
@@ -120,7 +120,7 @@ async function spinOnce(isBonus=false){
  try{
   const result=await accountApi("/api/games/slots/spin",{method:"POST",body:JSON.stringify({stakeCents:stake})});
   for(let reel=0;reel<cols.length;reel++){
-   await wait(430);
+   await wait(335);
    const col=cols[reel];
    col.classList.remove("rolling");
    col.classList.add("braking");
