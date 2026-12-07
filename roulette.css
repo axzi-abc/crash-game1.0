@@ -721,3 +721,58 @@
     filter:brightness(2.15) saturate(1.8) drop-shadow(0 0 13px #ff174d) drop-shadow(0 0 27px rgba(255,25,72,.95))!important;
   }
 }
+
+
+/* ROULETTE — layered wheel depth, machined rim and pocket relief */
+.roulette-wheel-live{
+  border:13px solid #55406f!important;
+  background-color:#100d18!important;
+  box-shadow:
+    0 0 0 2px #d8c2f2,
+    0 0 0 5px #21182f,
+    0 0 0 8px #8f6eaa,
+    0 0 0 11px #171020,
+    0 0 0 13px rgba(203,174,238,.46),
+    inset 0 0 0 2px rgba(245,231,255,.72),
+    inset 0 0 0 7px rgba(15,10,23,.88),
+    inset 0 0 28px rgba(0,0,0,.82),
+    0 22px 34px rgba(0,0,0,.58),
+    0 0 44px rgba(160,119,213,.20)!important;
+}
+.roulette-wheel-live:before{
+  inset:5px!important;
+  border:2px solid rgba(238,220,255,.82)!important;
+  box-shadow:0 0 0 3px rgba(40,28,54,.96),0 0 0 5px rgba(184,151,220,.72),inset 0 0 16px rgba(255,244,255,.16)!important;
+}
+.roulette-wheel-live:after{
+  inset:16px!important;
+  border-color:rgba(235,216,255,.72)!important;
+  background:repeating-conic-gradient(from -4.864deg,rgba(244,226,255,.48) 0deg .24deg,transparent .24deg 9.73deg)!important;
+}
+.roulette-wheel-live .wheel-dividers{
+  inset:12px!important;
+  opacity:.92!important;
+  filter:drop-shadow(0 0 2px rgba(239,221,255,.24));
+  box-shadow:inset 0 0 24px rgba(0,0,0,.38);
+}
+.roulette-wheel-live .wheel-numbers span{
+  text-shadow:0 2px 3px #000,0 0 7px rgba(255,241,220,.25)!important;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.72));
+}
+.roulette-wheel-live .wheel-center{
+  border-color:#ddc0ef!important;
+  background:
+    radial-gradient(circle at 30% 20%,#fff5ff 0,#d9c0ee 15%,#8d6ca8 42%,#392747 74%,#171020 100%)!important;
+  color:#21152c!important;
+  box-shadow:
+    0 0 0 3px #21182d,
+    0 0 0 5px #a887c6,
+    0 0 0 8px rgba(12,9,18,.96),
+    0 10px 24px #000c,
+    inset 0 0 18px rgba(255,246,255,.42),
+    inset 0 -8px 14px rgba(18,10,27,.42)!important;
+}
+.roulette-wheel-live .wheel-center span{color:#3b2948!important}
+.roulette-wheel-live .wheel-center b{color:#2b1d38!important;text-shadow:0 1px 1px #fff9!important}
+.wheel-scene{filter:drop-shadow(0 28px 32px rgba(0,0,0,.82)) drop-shadow(0 0 30px rgba(151,112,211,.23))!important}
+@media(max-width:520px){.roulette-wheel-live{border-width:10px!important}}
