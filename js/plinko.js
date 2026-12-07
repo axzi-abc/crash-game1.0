@@ -84,7 +84,7 @@ async function animateRound(balls){
  const radius=Math.max(10,Math.min(14,width*.027));
  const nodes=balls.map((item,index)=>{
   const node=document.createElement("div");node.className="plinko-ball plinko-round-ball";
-  node.style.zIndex=String(7+index);node.style.opacity="1";board.append(node);
+  node.style.zIndex=String(7+index);node.style.opacity=index===0?"1":"0";board.append(node);
   return node;
  });
  const pegRows=[...pegs.children].map(row=>[...row.children].map(pin=>{
@@ -93,8 +93,8 @@ async function animateRound(balls){
  const slotRects=[...slots.children].map(slot=>{const r=slot.getBoundingClientRect();return{x:r.left-boardRect.left+r.width/2,y:r.top-boardRect.top+r.height/2};});
  const states=balls.map((item,index)=>({
   node:nodes[index],path:item.path.map(v=>Number(v)===1?1:0),row:0,rights:0,
-  x:width/2,y:height*.035-index*radius*2.7,vx:0,vy:0,age:0,
-  rotation:0,done:false,launchDelay:index*.12,contacts:0
+  x:width/2,y:height*.035,vx:0,vy:0,age:0,launched:false,
+  rotation:0,done:false,launchDelay:index*.055,contacts:0
  }));
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
  const maxSpeed=590,gravity=1480,subDt=1/120;
@@ -128,6 +128,7 @@ async function animateRound(balls){
      if(s.done)continue;
      s.age+=subDt;
      if(s.age<s.launchDelay)continue;
+     if(!s.launched){s.launched=true;s.node.style.opacity="1";}
      const target=targetFor(s);
      const ax=clamp((target.x-s.x)*19-s.vx*5.2,-2100,2100);
      s.vx=clamp(s.vx+ax*subDt,-350,350);
@@ -138,7 +139,8 @@ async function animateRound(balls){
      if(s.x>width-radius-3){s.x=width-radius-3;s.vx=-Math.abs(s.vx)*.18;}
      if(target.pin&&s.y>=target.y){
       s.x=target.x;s.y=target.y;
-      s.vx=clamp(s.vx*.18+target.side*112,-145,145);
+      const microJitter=Math.sin((s.row+1)*12.9898+s.launchDelay*37.7)*5;
+      s.vx=clamp(s.vx*.18+target.side*112+microJitter,-145,145);
       s.vy=clamp(s.vy*.24+115,95,220);
       pulse(target.pin.node);s.row++;s.contacts++;
      }else if(!target.pin&&s.y>=target.y){
@@ -147,7 +149,7 @@ async function animateRound(balls){
     }
     // Soft, inelastic sphere-to-sphere contacts prevent overlap without injecting energy.
     for(let i=0;i<states.length;i++)for(let j=i+1;j<states.length;j++){
-     const a=states[i],b=states[j];if(a.done||b.done||a.age<a.launchDelay||b.age<b.launchDelay)continue;
+     const a=states[i],b=states[j];if(a.done||b.done||!a.launched||!b.launched)continue;
      let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),min=radius*2+1;
      if(d>0&&d<min){
       const nx=dx/d,ny=dy/d,overlap=min-d;
