@@ -1017,3 +1017,20 @@
 @media(prefers-reduced-motion:reduce){
  .plinko-outline .frame-glow,.plinko-outline .frame-flow{animation:none}
 }
+
+/* Game Feel: optional synthesized impact audio, tactile status control and crisp landing feedback */
+.stage-actions{display:flex;align-items:center;gap:9px}
+.sound-toggle{
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;height:29px;padding:0 9px;
+ border:1px solid #554965;border-radius:9px;color:#a99dbb;
+ background:linear-gradient(145deg,#211c2b,#121019);font:700 8px system-ui,sans-serif;letter-spacing:.55px;
+ transition:border-color .18s,background .18s,color .18s,box-shadow .18s;
+}
+.sound-toggle svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sound-toggle.is-on{color:#e8d8ff;border-color:#a985d7;background:linear-gradient(145deg,#39284e,#1b1525);box-shadow:0 0 10px #a36cda33,inset 0 1px #fff2}
+.plinko-board.is-impact{animation:board-impact .22s ease-out}
+@keyframes board-impact{0%{box-shadow:inset 0 1px #ffffff12,inset 0 -18px 34px #0008,0 12px 35px #0008,0 0 0 1px #000}42%{box-shadow:inset 0 1px #ffffff25,inset 0 -18px 34px #0008,0 12px 35px #0008,0 0 0 1px #000,0 0 24px #b58aff66}100%{box-shadow:inset 0 1px #ffffff12,inset 0 -18px 34px #0008,0 12px 35px #0008,0 0 0 1px #000}}
+.plinko-slots span.landed{animation:slot-land .48s cubic-bezier(.2,.8,.2,1)}
+@keyframes slot-land{0%{transform:translateY(0) scale(1)}32%{transform:translateY(-5px) scale(1.09);filter:brightness(1.65)}100%{transform:translateY(0) scale(1);filter:brightness(1)}}
+@media(max-width:600px){.stage-actions{gap:5px}.sound-toggle{height:27px;padding:0 7px;font-size:7px}.sound-toggle svg{width:13px;height:13px}}
+@media(prefers-reduced-motion:reduce){.plinko-board.is-impact,.plinko-slots span.landed{animation:none}}
