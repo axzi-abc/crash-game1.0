@@ -1,20 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="golden pickaxe bonus symbol">
 <defs>
- <linearGradient id="gold" x1="30" y1="20" x2="130" y2="125"><stop stop-color="#fff5bf"/><stop offset=".24" stop-color="#ffd45c"/><stop offset=".58" stop-color="#d58a19"/><stop offset="1" stop-color="#75400b"/></linearGradient>
- <linearGradient id="steel" x1="55" y1="18" x2="120" y2="80"><stop stop-color="#f8ffff"/><stop offset=".25" stop-color="#a8e7ff"/><stop offset=".62" stop-color="#5689c8"/><stop offset="1" stop-color="#243d78"/></linearGradient>
- <linearGradient id="wood" x1="55" y1="75" x2="105" y2="150"><stop stop-color="#ffdc9b"/><stop offset=".45" stop-color="#a75b25"/><stop offset="1" stop-color="#512718"/></linearGradient>
- <radialGradient id="aura"><stop stop-color="#ffeaa0" stop-opacity=".5"/><stop offset="1" stop-color="#e6a32d" stop-opacity="0"/></radialGradient>
+ <linearGradient id="handle" x1="62" y1="48" x2="105" y2="145"><stop stop-color="#f8d99a"/><stop offset=".35" stop-color="#9b5b2c"/><stop offset=".72" stop-color="#63351f"/><stop offset="1" stop-color="#321b17"/></linearGradient>
+ <linearGradient id="goldHead" x1="27" y1="24" x2="133" y2="83"><stop stop-color="#fff8c9"/><stop offset=".2" stop-color="#ffe477"/><stop offset=".48" stop-color="#e9a923"/><stop offset=".72" stop-color="#a95c0d"/><stop offset="1" stop-color="#713607"/></linearGradient>
+ <linearGradient id="edge" x1="30" y1="24" x2="120" y2="86"><stop stop-color="#fffde0"/><stop offset=".5" stop-color="#ffd65a"/><stop offset="1" stop-color="#9b570d"/></linearGradient>
+ <radialGradient id="aura"><stop stop-color="#ffc84b" stop-opacity=".38"/><stop offset="1" stop-color="#d88b19" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="3"/></filter>
 </defs>
-<ellipse cx="80" cy="139" rx="43" ry="9" fill="#e9a72c" opacity=".3"/>
-<circle cx="80" cy="76" r="67" fill="url(#aura)"/>
-<g transform="rotate(-34 80 82)">
- <path d="M72 55h17v88q0 8-8.5 8T72 143Z" fill="url(#wood)" stroke="#ffe0a2" stroke-width="2"/>
- <path d="M74 66h13M74 132h13" stroke="#ffe8bc" stroke-width="2" opacity=".6"/>
- <path d="M48 54 39 40Q35 33 43 29L59 19Q68 14 75 22L83 31 107 20Q119 14 128 24L140 37Q146 44 138 51L122 64Q116 69 108 64L91 55 78 66Q68 74 59 65Z" fill="url(#steel)" stroke="#e8faff" stroke-width="3" stroke-linejoin="round"/>
- <path d="M42 35 59 24 72 39 58 54 45 49Z" fill="#fff" opacity=".65"/>
- <path d="M75 26 88 39 111 28 126 34 113 48 89 51Z" fill="url(#gold)" stroke="#fff0b0" stroke-width="2"/>
- <path d="m109 29 18 7-14 8-14-4Z" fill="#fff4c2" opacity=".75"/>
+<ellipse cx="82" cy="139" rx="43" ry="8" fill="#e5a32d" opacity=".3" filter="url(#shadow)"/>
+<circle cx="80" cy="75" r="70" fill="url(#aura)"/>
+<g transform="rotate(-37 80 82)">
+ <!-- one continuous, substantial handle -->
+ <path d="M72 55Q72 49 78 49H88Q94 49 94 55V139Q94 147 83 150Q72 147 72 139Z" fill="url(#handle)" stroke="#f4d39a" stroke-width="2.5"/>
+ <path d="M77 62V137" stroke="#ffe8bd" stroke-width="3" opacity=".38" stroke-linecap="round"/>
+ <path d="M73 124H93M73 132H93" stroke="#3b2119" stroke-width="2.5" opacity=".55"/>
+ <!-- broad, symmetrical forged pickaxe head -->
+ <path d="M28 42Q22 34 31 29L52 17Q61 12 70 19L82 29L103 19Q116 13 126 22L141 36Q147 42 140 49L124 64Q116 71 106 65L86 54L70 68Q60 76 49 68L32 55Q24 50 28 42Z" fill="url(#goldHead)" stroke="#fff0a8" stroke-width="3.5" stroke-linejoin="round"/>
+ <!-- central socket wrapping the handle -->
+ <path d="M68 28L84 26L99 37L91 58L77 66L61 53Z" fill="#9b570e" stroke="#ffe9a0" stroke-width="2.5" stroke-linejoin="round"/>
+ <path d="M72 31L83 31L91 39L85 54L77 58L68 49Z" fill="#d58a17" stroke="#fff0b0" stroke-width="1.5"/>
+ <!-- clean forged facets -->
+ <path d="M32 40L55 24L67 30L55 48L37 52Z" fill="#fff5c3" opacity=".85"/>
+ <path d="M38 53L57 50L68 61L54 66Z" fill="#bd7112" opacity=".75"/>
+ <path d="M96 29L117 22L136 39L121 43L105 42Z" fill="#fff0a0" opacity=".82"/>
+ <path d="M105 48L123 47L137 43L122 61Q115 66 107 59Z" fill="#a75b0c" opacity=".68"/>
+ <path d="M54 23L67 19L78 29L67 31Z" fill="#fffde0" opacity=".75"/>
 </g>
-<path d="m31 35 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff" opacity=".9"/>
-<path d="m126 91 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#fff" opacity=".85"/>
+<path d="m29 29 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff" opacity=".9"/>
+<path d="m132 92 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#fff0b3" opacity=".95"/>
 </svg>
