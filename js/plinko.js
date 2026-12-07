@@ -249,11 +249,22 @@ function closeWinPopup(){
  const overlay=$("plinkoWinOverlay");
  if(overlay.hidden)return;
  overlay.hidden=true;overlay.setAttribute("aria-hidden","true");
- document.body.style.overflow="";
  if(winPopupTimer)clearTimeout(winPopupTimer);
  winPopupTimer=null;
  const resolve=winPopupResolver;winPopupResolver=null;
  if(resolve)resolve();
+}
+function animateWinValue(element,target,formatter,duration=1150){
+ const start=performance.now();
+ const tick=now=>{
+  const progress=Math.min(1,(now-start)/duration);
+  const eased=1-Math.pow(1-progress,3);
+  element.textContent=formatter(target*eased);
+  if(progress<1)requestAnimationFrame(tick);
+  else element.textContent=formatter(target);
+ };
+ element.textContent=formatter(0);
+ requestAnimationFrame(tick);
 }
 function showWinPopup(result){
  if(Number(result.payoutCents)<=Number(result.stakeCents))return Promise.resolve();
@@ -272,11 +283,10 @@ function showWinPopup(result){
  overlay.className="plinko-win-overlay is-"+tier;
  $("plinkoWinEyebrow").textContent=tier==="jackpot"?"ГРАНДИОЗНЫЙ РЕЗУЛЬТАТ":"РАУНД ЗАВЕРШЁН";
  $("plinkoWinTitle").textContent=caption;
- $("plinkoWinAmount").textContent="+"+fmt(result.payoutCents)+" ₽";
- $("plinkoWinMultiplier").textContent="МНОЖИТЕЛЬ "+multiplier.toFixed(2)+"x";
- $("plinkoWinProfit").textContent="Чистый плюс +"+fmt(result.payoutCents-result.stakeCents)+" ₽";
+ animateWinValue($("plinkoWinAmount"),Number(result.payoutCents),value=>"+"+fmt(Math.round(value))+" ₽",1350);
+ animateWinValue($("plinkoWinMultiplier"),multiplier,value=>"МНОЖИТЕЛЬ "+value.toFixed(2)+"x",1050);
+ animateWinValue($("plinkoWinProfit"),Number(result.payoutCents-result.stakeCents),value=>"Чистый плюс +"+fmt(Math.round(value))+" ₽",1250);
  overlay.hidden=false;overlay.setAttribute("aria-hidden","false");
- document.body.style.overflow="hidden";
  $("plinkoWinContinue").focus({preventScroll:true});
  return new Promise(resolve=>{
   winPopupResolver=resolve;
