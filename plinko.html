@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="./styles.css?v=18">
   <link rel="stylesheet" href="./design-system.css?v=18">
   <link rel="stylesheet" href="./arcade-premium.css?v=18">
-  <link rel="stylesheet" href="./plinko.css?v=27">
+  <link rel="stylesheet" href="./plinko.css?v=28">
 </head>
 <body class="plinko-page">
   <div class="app-shell plinko-shell">
@@ -149,11 +149,25 @@
     </main>
   </div>
 
+  <div class="plinko-win-overlay" id="plinkoWinOverlay" hidden aria-hidden="true">
+    <div class="win-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <section class="win-card" id="plinkoWinCard" role="dialog" aria-modal="true" aria-labelledby="plinkoWinTitle">
+      <div class="win-emblem" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M32 4 39 22 58 24 44 37 48 56 32 46 16 56 20 37 6 24 25 22Z"/><circle cx="32" cy="31" r="7"/></svg>
+      </div>
+      <div class="win-eyebrow" id="plinkoWinEyebrow">РАУНД ЗАВЕРШЁН</div>
+      <h2 id="plinkoWinTitle">ВЫИГРЫШ!</h2>
+      <div class="win-amount" id="plinkoWinAmount">+0 ₽</div>
+      <div class="win-multiplier" id="plinkoWinMultiplier">МНОЖИТЕЛЬ 1.00x</div>
+      <div class="win-profit" id="plinkoWinProfit">Чистый плюс +0 ₽</div>
+      <button type="button" class="win-continue" id="plinkoWinContinue">ПРОДОЛЖИТЬ</button>
+    </section>
+  </div>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script type="module" src="./js/plinko.js?v=29"></script>
+  <script type="module" src="./js/plinko.js?v=30"></script>
   <script>
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=56", { updateViaCache: "none" })
+      navigator.serviceWorker.register("./sw.js?v=57", { updateViaCache: "none" })
         .then(registration => registration.update())
         .catch(() => {});
     }
