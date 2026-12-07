@@ -34,6 +34,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4
 @keyframes fruitReelRoll{0%{transform:translateY(-12px)}50%{transform:translateY(12px)}100%{transform:translateY(-12px)}}
 .fruit-win{margin:12px 0 0;text-align:center;min-height:30px;display:grid;place-items:center;color:#fff3c4;font-size:10px;font-weight:900;letter-spacing:.5px;line-height:1.4}
 .fruit-win.fruit-has-win{color:#d8ffbc;text-shadow:0 0 12px #9be27c66}.fruit-win.fruit-big-win{color:#ffe49a;text-shadow:0 0 18px #ffcf5c99}
+.fruit-bonus-spin-result{margin:9px auto 0;padding:9px 12px;width:min(100%,310px);border:1px solid #ffe49a88;border-radius:12px;background:linear-gradient(110deg,#3b285e,#70427a 55%,#3b285e);text-align:center;box-shadow:0 0 18px #ffd75c30,inset 0 1px #ffffff30;animation:fruitSpinResultPop .35s cubic-bezier(.15,1.4,.4,1) both}.fruit-bonus-spin-result[hidden]{display:none}.fruit-bonus-spin-result span{display:block;color:#ffe9a8;font:900 8px ui-monospace,monospace;letter-spacing:1.5px}.fruit-bonus-spin-result strong{display:block;margin-top:3px;color:#fff7c9;font:1000 clamp(19px,5vw,25px) ui-monospace,monospace;text-shadow:0 0 14px #ffd75c88}.fruit-bonus-spin-result.is-empty strong{color:#e5d9ef;font-size:15px;text-shadow:none}@keyframes fruitSpinResultPop{0%{transform:translateY(7px) scale(.92);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
 .fruit-info{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
 .fruit-info div{padding:10px 5px;text-align:center;border:1px solid #ffffff28;border-radius:11px;background:#1a1b37aa}
 .fruit-info span{display:block;color:#b9bfdc;font:8px ui-monospace,monospace;letter-spacing:.7px}.fruit-info b{display:block;margin-top:4px;color:#ffe49a;font:800 14px ui-monospace,monospace}
@@ -78,6 +79,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4
 <section class="fruit-machine">
 <div class="machine-label"><span>★ FRUIT PARTY ★</span><span>5 REELS · 5 LINES</span></div>
 <div class="fruit-reels" id="fruitReels" aria-label="Пять барабанов по три символа"></div>
+<div class="fruit-bonus-spin-result" id="fruitBonusSpinResult" aria-live="polite" hidden><span>БОНУСНОЕ ВРАЩЕНИЕ 1 / 5</span><strong>+0 ₵</strong></div>
 <div class="fruit-win" id="fruitMessage" aria-live="polite">СОБИРАЙ СОЧНЫЕ КОМБИНАЦИИ!</div>
 <div class="fruit-info">
 <div><span>FREE SPINS</span><b id="fruitFreeSpins">0</b></div>
