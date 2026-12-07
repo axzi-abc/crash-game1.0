@@ -1223,3 +1223,40 @@ body.plinko-page{background-repeat:no-repeat!important;background-attachment:fix
   radial-gradient(ellipse at 50% 16%,#36204d88 0%,#100d1b99 54%,#08070ddd 100%)!important;
 }
 .plinko-board:after{opacity:.08!important}
+
+/* Victory panel stays inside the Plinko game stage */
+.plinko-stage{position:relative}
+.plinko-win-overlay{
+ position:absolute!important;inset:0!important;z-index:20!important;
+ display:grid;place-items:center;padding:12px!important;overflow:hidden;
+ border-radius:inherit;
+ background:radial-gradient(ellipse at 50% 45%,#22102f88 0%,#080611b8 72%)!important;
+ -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+}
+.plinko-win-overlay[hidden]{display:none!important}
+.plinko-win-overlay .win-card{
+ width:min(100%,330px);max-height:calc(100% - 18px);overflow:auto;
+ padding:clamp(14px,3vw,24px) 20px 17px;border-radius:22px;
+}
+.plinko-win-overlay .win-emblem{width:54px;height:54px;margin-bottom:9px;border-radius:17px}
+.plinko-win-overlay .win-emblem svg{width:34px;height:34px}
+.plinko-win-overlay .win-card h2{margin:5px 0 2px;font-size:clamp(20px,5vw,27px)}
+.plinko-win-overlay .win-amount{margin-top:9px;font-size:clamp(42px,11vw,60px);line-height:1;letter-spacing:-2px;white-space:nowrap}
+.plinko-win-overlay .win-multiplier{margin-top:9px}
+.plinko-win-overlay .win-profit{margin-top:8px;font-size:13px}
+.plinko-win-overlay .win-continue{height:42px;margin-top:14px}
+.plinko-win-overlay .win-confetti{inset:0}
+.plinko-win-overlay .win-confetti i{animation-name:win-confetti-local}
+@keyframes win-confetti-local{
+ 0%{opacity:0;transform:translate3d(0,-12px,0) rotate(var(--r))}
+ 15%{opacity:.9}
+ 100%{opacity:0;transform:translate3d(16px,110%,0) rotate(420deg)}
+}
+@media(max-height:620px){
+ .plinko-win-overlay .win-card{padding:10px 16px}
+ .plinko-win-overlay .win-emblem{width:42px;height:42px;margin-bottom:5px}
+ .plinko-win-overlay .win-emblem svg{width:27px;height:27px}
+ .plinko-win-overlay .win-card h2{font-size:20px}
+ .plinko-win-overlay .win-amount{font-size:40px}
+ .plinko-win-overlay .win-continue{margin-top:9px;height:38px}
+}
