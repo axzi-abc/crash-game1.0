@@ -123,3 +123,286 @@
 .dog-slots-page .reel-col.stopped{animation:none!important;transition:none;filter:none!important;transform:none!important}
 @media(max-width:370px){.dog-slots-page .slots-shell{padding-left:11px;padding-right:11px}.dog-slots-page .machine{padding:13px 10px 11px}.dog-slots-page .controls{padding:12px}.dog-slots-page .quick{gap:4px}}
 @media(prefers-reduced-motion:reduce){.dog-slots-page .reel-col.braking{transition:none}}
+
+
+/* DOG SLOTS — illustrated cabinet system, isolated from FRUIT SLOTS */
+.dog-slots-page{
+  --dog-ink:#fff8ed;
+  --dog-muted:#b8abc9;
+  --dog-lilac:#d8bfff;
+  --dog-gold:#f0c77b;
+  --dog-deep:#100b19;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% -12%,rgba(126,83,170,.34),transparent 44%),
+    radial-gradient(ellipse at 3% 42%,rgba(93,56,126,.17),transparent 33%),
+    radial-gradient(ellipse at 100% 72%,rgba(111,70,128,.13),transparent 31%),
+    #0d0915;
+  color:var(--dog-ink);
+}
+.dog-slots-page *{box-sizing:border-box}
+.dog-slots-page .dog-shell{width:min(560px,100%);padding:0 15px 40px}
+.dog-slots-page .dog-header{
+  height:70px;gap:12px;border-bottom:1px solid rgba(226,203,255,.13)
+}
+.dog-slots-page .dog-header>a{
+  width:40px;height:40px;border-radius:13px;border:1px solid #9a7cbb66;
+  background:linear-gradient(145deg,#352747,#1b1427);box-shadow:inset 0 1px #ffffff18;
+  font-size:27px;color:#fff4e7
+}
+.dog-slots-page .dog-brand{gap:3px}
+.dog-slots-page .dog-brand b{font-size:14px;letter-spacing:1.9px;color:#fff8ed}
+.dog-slots-page .dog-brand span{font-size:7px;letter-spacing:1.45px;color:#bba9d0}
+.dog-slots-page .dog-header>strong{
+  margin-left:auto;padding:9px 11px;border:1px solid #b18bd255;border-radius:11px;
+  background:linear-gradient(145deg,#282037,#17111f);color:#f3e5ff;font-size:11px;
+  box-shadow:inset 0 1px #ffffff12
+}
+.dog-slots-page .dog-hero{
+  position:relative;overflow:hidden;text-align:center;padding:22px 4px 17px
+}
+.dog-slots-page .dog-hero:before{
+  content:"";position:absolute;left:50%;top:44px;width:210px;height:80px;
+  transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(ellipse,#ad86d32b,transparent 70%);filter:blur(8px);pointer-events:none
+}
+.dog-slots-page .dog-hero-kicker{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:10px;
+  color:#d5b9ef;font:900 8px ui-monospace,monospace;letter-spacing:2px
+}
+.dog-slots-page .dog-hero-kicker span{width:24px;height:1px;background:linear-gradient(90deg,transparent,#c7a6e8)}
+.dog-slots-page .dog-hero-kicker span:last-child{transform:rotate(180deg)}
+.dog-slots-page .dog-hero h1{
+  position:relative;margin:8px 0 5px;font-size:clamp(34px,9vw,43px);font-weight:1000;
+  letter-spacing:-1.8px;line-height:1;
+  background:linear-gradient(180deg,#fff9e8 0%,#e9d2ff 55%,#ad83d4 100%);
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 #3c2850) drop-shadow(0 8px 14px #0008)
+}
+.dog-slots-page .dog-hero p{position:relative;margin:9px 0 0;color:#c5b8d5;font-size:10px;letter-spacing:.1px}
+.dog-slots-page .dog-hero-paws{display:flex;justify-content:center;gap:12px;margin-top:11px;color:#a984ca;font-size:8px;opacity:.72}
+.dog-slots-page .dog-hero-paws i:nth-child(2){font-size:11px;transform:translateY(-3px)}
+.dog-slots-page .dog-machine{
+  position:relative;isolation:isolate;overflow:hidden;margin-top:1px;padding:15px 13px 13px;
+  border:2px solid #c59a63;border-radius:25px;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(174,130,207,.24),transparent 43%),
+    linear-gradient(155deg,#39284e 0%,#21172f 35%,#15101f 100%);
+  box-shadow:0 22px 58px #000a,inset 0 2px #fff3,inset 0 -5px #080610,0 0 34px #9d73c01c
+}
+.dog-slots-page .dog-machine:before{
+  inset:6px;border:1px solid #f8dfb54a;border-radius:17px;pointer-events:none;z-index:-1
+}
+.dog-slots-page .dog-machine:after{
+  content:"";position:absolute;left:8%;right:8%;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,#fff0cfaa,transparent);pointer-events:none
+}
+.dog-slots-page .dog-machine-label{
+  position:relative;z-index:1;display:flex;align-items:center;padding:2px 3px 12px;
+  border-bottom:1px solid #fff2;color:#fff0d6
+}
+.dog-slots-page .dog-machine-label>span{
+  display:flex;align-items:center;gap:8px;font:900 9px ui-monospace,monospace;
+  letter-spacing:1.65px;color:#f2dfc3;text-shadow:0 2px 5px #0008
+}
+.dog-slots-page .dog-machine-label>span i{font-style:normal;color:#e8c47e;font-size:10px}
+.dog-slots-page .dog-machine-label b{
+  color:#cbb6df;font:800 8px ui-monospace,monospace;letter-spacing:1px
+}
+.dog-slots-page .dog-machine-label em{color:#e8bf79;font-style:normal;padding:0 2px}
+.dog-slots-page .dog-jackpot{padding:16px 0 13px;text-align:center}
+.dog-slots-page .dog-jackpot small{
+  display:block;color:#c3b0d7;font:800 8px ui-monospace,monospace;letter-spacing:2px
+}
+.dog-slots-page .dog-jackpot>strong{
+  display:block;margin-top:4px;color:#fff0cf;font:900 clamp(34px,9vw,42px) ui-monospace,monospace;
+  letter-spacing:-1.8px;text-shadow:0 0 22px #d4ae6a55,0 3px 3px #0008
+}
+.dog-slots-page .dog-bonus-live{
+  gap:4px;margin:9px auto 0;padding:9px 14px;border:1px solid #dfb86e88;border-radius:12px;
+  background:linear-gradient(120deg,#45314b,#24172f 52%,#493347);
+  box-shadow:inset 0 1px #fff2,0 0 20px #d9b36b25
+}
+.dog-slots-page .dog-bonus-live span{font-size:7px;letter-spacing:1.3px;color:#e1c99f}
+.dog-slots-page .dog-bonus-live strong{font-size:19px;color:#ffe7ab;text-shadow:0 0 12px #e6bf6c66}
+.dog-slots-page .dog-reels-frame{
+  position:relative;padding:9px 9px 8px;border:3px solid #e3c28b;border-radius:17px;
+  background:linear-gradient(145deg,#fff0c8 0%,#b78d59 9%,#5f456d 20%,#2d203d 79%,#b38b62 100%);
+  box-shadow:inset 0 0 0 2px #fff7,0 11px 26px #05030b99,0 0 22px #d1a96b2b
+}
+.dog-slots-page .dog-reels-frame:before{
+  content:"";position:absolute;inset:4px;border:1px solid #fff8d77d;border-radius:10px;
+  pointer-events:none
+}
+.dog-slots-page .dog-reels-caption{
+  display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 7px;
+  color:#f8e7c7;font:900 7px ui-monospace,monospace;letter-spacing:2.1px;text-shadow:0 2px 4px #0008
+}
+.dog-slots-page .dog-reels-caption span{color:#f2cc82;font-size:9px}
+.dog-slots-page .dog-reels{
+  position:relative;gap:5px;padding:7px;border:1px solid #f6e2be66;border-radius:10px;
+  background:linear-gradient(180deg,#110d19,#191225 48%,#100c17);
+  box-shadow:inset 0 5px 13px #000c,inset 0 0 0 1px #fff1
+}
+.dog-slots-page .dog-reel,.dog-slots-page .dog-reels .reel-col{gap:5px}
+.dog-slots-page .dog-cell{
+  position:relative;display:grid;place-items:center;overflow:hidden;
+  height:clamp(64px,18vw,88px);min-width:0;margin:0;
+  border:1px solid #fff9e1aa;border-radius:9px;
+  background:linear-gradient(145deg,#fff9e9 0%,#e8d9c8 47%,#c4b1bd 100%);
+  box-shadow:inset 0 2px 4px #fff,inset 0 -4px 8px #66506a28,0 3px 7px #0007;
+  font-style:normal
+}
+.dog-slots-page .dog-cell:after{
+  content:"";position:absolute;inset:3px;border:1px solid #ffffff80;border-radius:6px;pointer-events:none
+}
+.dog-slots-page .dog-cell img{
+  position:relative;z-index:1;width:94%;height:94%;object-fit:contain;display:block;
+  filter:drop-shadow(0 4px 2px #4c314255);transform-origin:50% 72%;
+  animation:dogSymbolFloat 4.1s ease-in-out infinite
+}
+.dog-slots-page .dog-cell:nth-child(2) img{animation-delay:-1.1s}
+.dog-slots-page .dog-cell:nth-child(3) img{animation-delay:-2.2s}
+.dog-slots-page .dog-cell.wild{
+  border-color:#f0d58f;background:linear-gradient(145deg,#fff3c9,#c8a4d5 52%,#78558d);
+  box-shadow:inset 0 2px 5px #fff,0 0 12px #edc87855
+}
+.dog-slots-page .dog-cell.scatter{
+  border-color:#f2c77f;background:linear-gradient(145deg,#fff0c8,#d9a77d 50%,#8d5d75);
+  box-shadow:inset 0 2px 5px #fff,0 0 12px #e9b86b55
+}
+@keyframes dogSymbolFloat{0%,100%{transform:translateY(0) rotate(-1.3deg)}50%{transform:translateY(-2px) rotate(1.3deg)}}
+.dog-slots-page .dog-payline{
+  left:8px;right:8px;height:1px;top:50%;opacity:.48;
+  background:#fff0d0;box-shadow:0 0 9px #f6d69a
+}
+.dog-slots-page .dog-reels-foot{
+  display:flex;justify-content:space-between;margin:7px 2px 0;color:#ddc9aa;
+  font:700 6px ui-monospace,monospace;letter-spacing:1.2px;opacity:.82
+}
+.dog-slots-page .dog-win-message{
+  min-height:39px;margin:10px 0 8px;padding:8px 7px;display:grid;place-items:center;
+  border:1px solid #fff2;border-radius:10px;background:linear-gradient(90deg,#181122,#2a1d35 50%,#181122);
+  color:#dfd0e9;font-size:10px;font-weight:800;letter-spacing:.25px;text-align:center;
+  transition:background .25s,border-color .25s,box-shadow .25s
+}
+.dog-slots-page .dog-win-message.has-win{
+  border-color:#b38bd1;background:linear-gradient(100deg,#382448,#51365e,#382448);
+  color:#f1dfff;box-shadow:0 0 20px #ad83d933
+}
+.dog-slots-page .dog-win-message.big-win{
+  border-color:#e4bf79;background:linear-gradient(100deg,#47313b,#654b3e,#47313b);
+  color:#ffedc5;box-shadow:0 0 24px #e6bd7144
+}
+.dog-slots-page .dog-win-message.bonus-result{
+  min-height:110px;margin:11px 0 9px;padding:14px 10px;gap:7px;
+  border:1px solid #d5ad6c99;border-radius:14px;
+  background:radial-gradient(ellipse at 50% 0%,#d1a65a25,transparent 68%),linear-gradient(135deg,#33213e,#17101f 76%);
+  box-shadow:inset 0 1px #fff2,0 0 25px #c79c5a24
+}
+.dog-slots-page .bonus-result-label{color:#e5cda4;font-size:8px;letter-spacing:1.8px}
+.dog-slots-page .bonus-result-amount{
+  color:#ffe8b4;background:linear-gradient(100deg,#fff0bd,#e7c078 45%,#fff6d5 75%);
+  background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  font-size:clamp(27px,8vw,39px);filter:drop-shadow(0 0 11px #d4a65c77)
+}
+.dog-slots-page .bonus-result-detail{color:#c1a8cd;font-size:7px;letter-spacing:1.5px}
+.dog-slots-page .dog-bonus-row{gap:7px}
+.dog-slots-page .dog-bonus-row>div{
+  padding:10px 4px;border:1px solid #705781;border-radius:10px;
+  background:linear-gradient(145deg,#33243f,#1d1528);box-shadow:inset 0 1px #fff1
+}
+.dog-slots-page .dog-bonus-row span{color:#c7b2d8;font-size:7px;letter-spacing:.8px}
+.dog-slots-page .dog-bonus-row b{margin-top:1px;color:#f6dfb4;font-size:15px}
+.dog-slots-page .dog-controls{
+  display:flex;flex-direction:column;gap:0;margin-top:13px;padding:15px;
+  border:1px solid #735b89;border-radius:18px;
+  background:linear-gradient(145deg,#282039,#17111f 72%,#120d19);
+  box-shadow:0 16px 38px #0007,inset 0 1px #fff1
+}
+.dog-slots-page .dog-spin-button{
+  order:1;width:100%;height:55px;margin:0 0 17px;border:1px solid #fff0c5;
+  border-radius:13px;background:linear-gradient(110deg,#b77d48,#e2bb70 48%,#f3d795);
+  color:#38233a;font-size:12px;font-weight:1000;letter-spacing:1.1px;
+  box-shadow:inset 0 1px #fff9,0 8px 22px #d5a45d3d;
+  text-shadow:0 1px #fff5;transition:filter .18s,transform .18s,box-shadow .18s
+}
+.dog-slots-page .dog-spin-button:not(:disabled):hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:inset 0 1px #fff9,0 11px 27px #d5a45d55}
+.dog-slots-page .dog-spin-button:not(:disabled):active{transform:translateY(1px) scale(.995)}
+.dog-slots-page .dog-spin-button:disabled{opacity:.48;filter:saturate(.55)}
+.dog-slots-page .dog-stake-head{order:2;padding-top:1px;color:#cbbbd8;font-size:8px}
+.dog-slots-page .dog-stake-head b{color:#e7c787}
+.dog-slots-page .dog-stake-control{order:3;grid-template-columns:48px 1fr 48px;gap:8px;margin-top:10px}
+.dog-slots-page .dog-stake-control button{
+  height:45px;border:1px solid #765d8e;border-radius:10px;
+  background:linear-gradient(145deg,#40304e,#281e35);color:#fff4e8;font-size:22px
+}
+.dog-slots-page .dog-stake-control strong{
+  border:1px solid #765d8e;border-radius:10px;background:#100c18;
+  color:#fff1d5;font-size:15px;box-shadow:inset 0 2px 8px #0008
+}
+.dog-slots-page .dog-quick{order:4;gap:6px;margin-top:8px}
+.dog-slots-page .dog-quick button{
+  padding:9px 2px;border:1px solid #5b486e;border-radius:9px;
+  background:linear-gradient(145deg,#342740,#21192d);color:#e3d5ed;font-size:9px;font-weight:800
+}
+.dog-slots-page .dog-quick button:last-child{border-color:#b18a5a;background:linear-gradient(145deg,#4c3a37,#302435);color:#f3d79d}
+.dog-slots-page .dog-auto-control{
+  order:5;margin-top:13px;padding:12px;border:1px solid #67517c;border-radius:12px;
+  background:linear-gradient(145deg,#30243e,#1b1427)
+}
+.dog-slots-page .dog-auto-head{color:#d0c0dc;font-size:8px;letter-spacing:.8px}
+.dog-slots-page .dog-auto-head strong{color:#f1dfb8;font-size:10px}
+.dog-slots-page .dog-auto-head strong b{color:#f2cb83;font-size:15px}
+.dog-slots-page .dog-auto-control input[type=range]{
+  width:100%;height:22px;margin:10px 0 0;accent-color:#e3bb76;cursor:pointer
+}
+.dog-slots-page .dog-range-scale{display:flex;justify-content:space-between;margin-top:-3px;color:#a99ab9;font:7px ui-monospace,monospace}
+.dog-slots-page .dog-auto-button{
+  height:41px;margin-top:10px;border:1px solid #9b7bb8;border-radius:10px;
+  background:linear-gradient(110deg,#4a365c,#302440);color:#f0e2ff;
+  font-size:9px;font-weight:900;letter-spacing:1.1px
+}
+.dog-slots-page .dog-auto-button.active{
+  border-color:#e3c17b;background:linear-gradient(110deg,#74512d,#4b352a);
+  color:#ffedc2;box-shadow:0 0 15px #d6ae6c2b
+}
+.dog-slots-page .dog-auto-control p{margin:8px 0 0;color:#a99bb8;font-size:8px;line-height:1.5}
+.dog-slots-page .dog-hint{order:6;margin:11px 0 0;color:#a99bb8;font-size:8px;line-height:1.6}
+.dog-slots-page .dog-guide{
+  margin-top:13px;padding:15px;border:1px solid #514060;border-radius:17px;
+  background:linear-gradient(145deg,#21192e,#130f1d);box-shadow:0 14px 32px #0005
+}
+.dog-slots-page .dog-guide-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dog-slots-page .dog-guide-heading>div>span{display:block;color:#ba9bd8;font:800 7px ui-monospace,monospace;letter-spacing:1.8px}
+.dog-slots-page .dog-guide h2{margin:4px 0 0;color:#f3dfb9;font-size:10px;letter-spacing:1.35px}
+.dog-slots-page .dog-guide-heading>i{color:#e4bd7d;font-size:17px;font-style:normal}
+.dog-slots-page .dog-symbol-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.dog-slots-page .dog-symbol-grid>div{
+  min-width:0;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;padding:7px 3px;border:1px solid #5a466c;border-radius:10px;
+  background:linear-gradient(145deg,#342740,#21192d);box-shadow:inset 0 1px #fff1
+}
+.dog-slots-page .dog-symbol-grid img{display:block;width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 3px 2px #0006)}
+.dog-slots-page .dog-symbol-grid b{color:#d8c6e7;font:800 7px ui-monospace,monospace;letter-spacing:.8px}
+.dog-slots-page .dog-guide-notes{margin-top:12px;padding-top:9px;border-top:1px solid #ffffff17}
+.dog-slots-page .dog-guide-notes p{margin:6px 0;color:#b8aabe;font-size:8px;line-height:1.55}
+.dog-slots-page .dog-guide-notes b{color:#e6d3ac}
+.dog-slots-page .reels.spinning .reel-col.rolling{animation:dogReelRoll .055s linear infinite!important}
+.dog-slots-page .reel-col.braking{animation:none!important;transition:transform .19s cubic-bezier(.2,.8,.2,1),filter .19s ease;transform:translateY(0)!important;filter:blur(0)!important}
+.dog-slots-page .reel-col.stopped{animation:none!important;transition:none;filter:none!important;transform:none!important}
+.dog-slots-page .reel-col.rolling img{animation:none!important}
+.dog-slots-page .reel-col.stopped img{animation:dogSymbolFloat 4.1s ease-in-out infinite}
+@media(max-width:390px){
+  .dog-slots-page .dog-shell{padding-left:11px;padding-right:11px}
+  .dog-slots-page .dog-machine{padding:13px 10px 11px}
+  .dog-slots-page .dog-controls{padding:12px}
+  .dog-slots-page .dog-quick{gap:4px}
+  .dog-slots-page .dog-cell{height:clamp(58px,17.4vw,70px)}
+  .dog-slots-page .dog-symbol-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .dog-slots-page .dog-cell img,.dog-slots-page .reels.spinning .reel-col{animation:none!important}
+  .dog-slots-page .reel-col.braking{transition:none}
+}
+
