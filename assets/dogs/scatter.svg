@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs>
+ <linearGradient id="house" x1="18" y1="16" x2="110" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#c59ce9"/><stop offset=".48" stop-color="#7954a9"/><stop offset="1" stop-color="#3d2c68"/></linearGradient>
+ <linearGradient id="door" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7d58d"/><stop offset="1" stop-color="#bd7d3e"/></linearGradient>
+</defs>
+<path d="M13 57 64 13l51 44-9 11-42-35-42 35Z" fill="#f0c66e" stroke="#70472b" stroke-width="6" stroke-linejoin="round"/>
+<path d="M24 54h80v58H24z" rx="8" fill="url(#house)" stroke="#44305e" stroke-width="6"/>
+<path d="M48 112V82q0-18 16-18t16 18v30Z" fill="url(#door)" stroke="#70472b" stroke-width="5"/>
+<circle cx="72" cy="91" r="3" fill="#fff1bd"/>
+<path d="M42 47h44" stroke="#fff3d4" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+<path d="M64 7q8 8 0 16-8-8 0-16Z" fill="#f28b9b" stroke="#9c4669" stroke-width="3"/>
+<path d="M15 25q8-12 16 0-8 12-16 0ZM97 22q8-12 16 0-8 12-16 0Z" fill="#a5e1ef" stroke="#4d819e" stroke-width="3"/>
+<path d="M24 95q-9-8-17 0 8 8 17 0ZM104 95q9-8 17 0-8 8-17 0Z" fill="#ffe5a0" stroke="#9d6a35" stroke-width="3"/>
+<path d="M54 36h20" stroke="#fff1c8" stroke-width="4" stroke-linecap="round"/>
+</svg>
