@@ -207,16 +207,34 @@ export async function playRoulette(telegramId, input) {
  });
 }
 const PLINKO_MULTIPLIERS={low:[3.7,1.5,1.1,.9,.8,.9,1.1,1.5,3.7],medium:[10,2.7,1.35,.68,.38,.68,1.35,2.7,10],high:[18,4,1.4,.35,.15,.35,1.4,4,18]};
+const PLINKO_BALL_COUNTS=new Set([1,3,5,10]);
 export async function playPlinko(telegramId,input) {
  const stake=validateStake(input.stakeCents),risk=String(input.risk||"medium");
+ const ballCount=Number(input.ballCount||1);
  if(!Object.hasOwn(PLINKO_MULTIPLIERS,risk)) fail(400,"Некорректный уровень риска.");
+ if(!PLINKO_BALL_COUNTS.has(ballCount)) fail(400,"Количество шариков должно быть 1, 3, 5 или 10.");
+ if(stake%ballCount!==0) fail(400,"Общая ставка должна поровну делиться между шариками.");
+ const ballStake=stake/ballCount;
+ validateStake(ballStake);
  return transaction(telegramId,async(client,user)=>{
   if(stake>Number(user.balance_cents)) fail(409,"Недостаточно средств.");
-  const path=Array.from({length:8},()=>randomInt(0,2)),slot=path.reduce((sum,step)=>sum+step,0);
-  const multiplier=PLINKO_MULTIPLIERS[risk][slot],payout=Math.floor(stake*multiplier),win=payout>=stake;
+  const balls=Array.from({length:ballCount},()=>{
+   const path=Array.from({length:8},()=>randomInt(0,2));
+   const slot=path.reduce((sum,step)=>sum+step,0);
+   const multiplier=PLINKO_MULTIPLIERS[risk][slot];
+   const payout=Math.floor(ballStake*multiplier);
+   return {path,slot,multiplier,payoutCents:payout,stakeCents:ballStake,win:payout>=ballStake};
+  });
+  const payout=balls.reduce((sum,ball)=>sum+ball.payoutCents,0);
+  const multiplier=payout/stake;
+  const win=payout>=stake;
   const updated=await client.query("UPDATE users SET balance_cents=balance_cents-$2+$3 WHERE telegram_id=$1 RETURNING balance_cents",[String(telegramId),stake,payout]);
   await client.query("INSERT INTO game_history (telegram_id,game,stake_cents,payout_cents,multiplier,outcome) VALUES ($1,'plinko',$2,$3,$4,$5)",[String(telegramId),stake,payout,multiplier,win?"win":"loss"]);
-  return {path,slot,risk,multiplier,win,stakeCents:stake,payoutCents:payout,balanceCents:Number(updated.rows[0].balance_cents)};
+  return {
+   balls,ballCount,risk,stakeCents:stake,ballStakeCents:ballStake,
+   payoutCents:payout,multiplier,win,balanceCents:Number(updated.rows[0].balance_cents),
+   path:balls[0].path,slot:balls[0].slot
+  };
  });
 }
 
