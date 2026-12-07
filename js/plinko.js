@@ -262,7 +262,9 @@ function showWinPopup(result){
   big:["КРУПНЫЙ ВЫИГРЫШ!","ОТЛИЧНЫЙ ЗАХОД!","СИЛЬНО!"],
   win:["ЕСТЬ ВЫИГРЫШ!","ХОРОШИЙ ЗАХОД!","В ПЛЮСЕ!"]
  };
- const choices=captions[tier],caption=choices[Math.floor(Math.random()*choices.length)];\n impactFeedback(tier==="jackpot"||tier==="mega"?"heavy":"medium");\n if(soundEnabled){playTone(tier==="jackpot"?880:tier==="mega"?740:620,.16,"triangle",.06);setTimeout(()=>playTone(tier==="jackpot"?1175:940,.2,"sine",.045),95);}
+ const choices=captions[tier],caption=choices[Math.floor(Math.random()*choices.length)];
+ impactFeedback(tier==="jackpot"||tier==="mega"?"heavy":"medium");
+ if(soundEnabled){playTone(tier==="jackpot"?880:tier==="mega"?740:620,.16,"triangle",.06);setTimeout(()=>playTone(tier==="jackpot"?1175:940,.2,"sine",.045),95);}
  overlay.className="plinko-win-overlay is-"+tier;
  $("plinkoWinEyebrow").textContent=tier==="jackpot"?"ГРАНДИОЗНЫЙ РЕЗУЛЬТАТ":"РАУНД ЗАВЕРШЁН";
  $("plinkoWinTitle").textContent=caption;
@@ -277,7 +279,8 @@ function showWinPopup(result){
   winPopupTimer=setTimeout(closeWinPopup,3200);
  });
 }
-$("plinkoWinContinue").addEventListener("click",closeWinPopup);\n$("soundToggle").addEventListener("click",()=>{soundEnabled=!soundEnabled;updateSoundButton();if(soundEnabled){playTone(620,.07,"sine",.035);}});
+$("plinkoWinContinue").addEventListener("click",closeWinPopup);
+$("soundToggle").addEventListener("click",()=>{soundEnabled=!soundEnabled;updateSoundButton();if(soundEnabled){playTone(620,.07,"sine",.035);}});
 $("plinkoWinOverlay").addEventListener("click",event=>{
  if(event.target===$("plinkoWinOverlay"))closeWinPopup();
 });
