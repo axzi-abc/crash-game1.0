@@ -336,6 +336,32 @@ function weightedFruitSlotSymbol() {
   }
   return "apple";
 }
+export async function buyFruitSlotsBonus(telegramId, input) {
+  const priceCents = Number(input.priceCents);
+  const allowedPrices = new Set([100000, 200000, 500000, 800000]);
+  if (!allowedPrices.has(priceCents)) fail(400, "Выберите один из доступных пакетов бонуса.");
+  return transaction(telegramId, async (client, user) => {
+    if (Number(user.fruit_slots_free_spins || 0) > 0) {
+      fail(409, "Сначала завершите текущую бонусную серию.");
+    }
+    const balance = Number(user.balance_cents);
+    if (priceCents > balance) fail(409, "Недостаточно виртуальных монет для покупки бонуса.");
+    const spins = 5;
+    const spinStakeCents = priceCents / spins;
+    const updated = await client.query(
+      "UPDATE users SET balance_cents = balance_cents - $2, fruit_slots_free_spins = $3, fruit_slots_free_spin_bet_cents = $4, fruit_slots_pending_payout_cents = 0 WHERE telegram_id = $1 RETURNING balance_cents, fruit_slots_free_spins",
+      [String(telegramId), priceCents, spins, spinStakeCents]
+    );
+    return {
+      purchased: true,
+      bonusPriceCents: priceCents,
+      freeSpins: Number(updated.rows[0].fruit_slots_free_spins),
+      bonusSpinStakeCents: spinStakeCents,
+      balanceCents: Number(updated.rows[0].balance_cents)
+    };
+  });
+}
+
 export async function playFruitSlots(telegramId, input) {
   return transaction(telegramId, async (client, user) => {
     const freeBefore = Number(user.fruit_slots_free_spins || 0);
