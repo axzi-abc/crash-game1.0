@@ -125,13 +125,15 @@ async function animateRound(balls){
   const r=pin.getBoundingClientRect();return{x:r.left-boardRect.left+r.width/2,y:r.top-boardRect.top+r.height/2,r:r.width/2,node:pin};
  }));
  const slotRects=[...slots.children].map(slot=>{const r=slot.getBoundingClientRect();return{x:r.left-boardRect.left+r.width/2,y:r.top-boardRect.top+r.height/2};});
- const states=balls.map((item,index)=>({
-  node:nodes[index],path:item.path.map(v=>Number(v)===1?1:0),row:0,rights:0,
-  x:width/2,y:height*.035,vx:0,vy:0,age:0,launched:false,
-  rotation:0,done:false,launchDelay:index*.055,contacts:0
- }));
- const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
- const maxSpeed=590,gravity=1480,subDt=1/120;
+ const states=balls.map((item,index)=>{
+  const path=item.path.map(v=>Number(v)===1?1:0),prefix=[];
+  let total=0;for(let i=0;i<path.length;i++){total+=path[i];prefix.push(total);}
+  return{node:nodes[index],path,prefix,row:0,rights:0,
+   x:width/2,y:height*.035,vx:0,vy:0,age:0,launched:false,
+   rotation:0,done:false,launchDelay:index*.055,contacts:0,target:null};
+ });
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));\n const reducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false;
+ const maxSpeed=590,gravity=1480,subDt=1/90;
  const draw=s=>{s.node.style.transform=ballPose(s.x,s.y,s.rotation,1);};
  const pulse=pin=>{
   if(!pin)return;impactFeedback("light");pin.classList.remove("is-near");void pin.offsetWidth;pin.classList.add("is-near");
@@ -139,8 +141,7 @@ async function animateRound(balls){
  };
  const targetFor=s=>{
   if(s.row<s.path.length){
-   s.rights+=s.path[s.row];
-   s.rights=s.path.slice(0,s.row+1).reduce((sum,step)=>sum+step,0);
+   s.rights=s.prefix[s.row]||0;
    const pin=pegRows[s.row]?.[s.rights];
    if(pin){
     const side=s.path[s.row]?1:-1,contactR=radius+pin.r-1;
@@ -163,7 +164,7 @@ async function animateRound(balls){
      s.age+=subDt;
      if(s.age<s.launchDelay)continue;
      if(!s.launched){s.launched=true;s.node.style.opacity="1";}
-     const target=targetFor(s);
+     const target=s.target||(s.target=targetFor(s));
      const ax=clamp((target.x-s.x)*19-s.vx*5.2,-2100,2100);
      s.vx=clamp(s.vx+ax*subDt,-350,350);
      s.vy=clamp(s.vy+gravity*subDt,0,maxSpeed);
@@ -176,7 +177,7 @@ async function animateRound(balls){
       const microJitter=Math.sin((s.row+1)*12.9898+s.launchDelay*37.7)*5;
       s.vx=clamp(s.vx*.18+target.side*112+microJitter,-145,145);
       s.vy=clamp(s.vy*.24+115,95,220);
-      pulse(target.pin.node);s.row++;s.contacts++;
+      pulse(target.pin.node);s.row++;s.target=null;s.contacts++;
      }else if(!target.pin&&s.y>=target.y){
       s.x=target.x;s.y=target.y;s.vx*=.15;s.vy=0;s.done=true;s.node.style.opacity="0";impactFeedback("medium");
      }
