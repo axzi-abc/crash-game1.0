@@ -1,1 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="opal gemstone"><defs><linearGradient id="body" x1="20" y1="15" x2="140" y2="145"><stop stop-color="#fff"/><stop offset=".22" stop-color="#b9f4f4"/><stop offset=".5" stop-color="#b9a2ff"/><stop offset=".76" stop-color="#ffb8df"/><stop offset="1" stop-color="#5a3d91"/></linearGradient><linearGradient id="facet" x1="35" y1="20" x2="120" y2="130"><stop stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#c5a6ff" stop-opacity=".02"/></linearGradient><radialGradient id="glow"><stop stop-color="#f4d8ff" stop-opacity=".7"/><stop offset="1" stop-color="#7c5bdb" stop-opacity="0"/></radialGradient></defs><ellipse cx="80" cy="137" rx="45" ry="9" fill="#bb8cff" opacity=".25"/><path d="M25 51 49 19 111 19 136 51 122 113 80 145 38 113Z" fill="url(#body)" stroke="#fff" stroke-width="2.5"/><path d="M25 51 49 19 80 51 38 113Z" fill="#d4ffff" opacity=".65"/><path d="M49 19 111 19 80 51Z" fill="#fff" opacity=".75"/><path d="M111 19 136 51 122 113 80 51Z" fill="#7e65c4" opacity=".55"/><path d="M38 113 80 51 80 145Z" fill="#efb6ff" opacity=".68"/><path d="M80 51 122 113 80 145Z" fill="#53418e" opacity=".55"/><path d="M25 51 80 51 49 19Z" fill="url(#facet)" opacity=".55"/><path d="M45 29 62 25 43 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/><ellipse cx="80" cy="75" rx="48" ry="54" fill="url(#glow)"/><path d="m124 27 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff" opacity=".95"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="gold coin pot wild symbol">
+<defs>
+ <linearGradient id="pot" x1="35" y1="55" x2="126" y2="145"><stop stop-color="#fff0b0"/><stop offset=".22" stop-color="#e9a92e"/><stop offset=".58" stop-color="#a85d13"/><stop offset="1" stop-color="#57270a"/></linearGradient>
+ <linearGradient id="rim" x1="38" y1="55" x2="122" y2="78"><stop stop-color="#fff8d2"/><stop offset=".3" stop-color="#ffd95f"/><stop offset=".7" stop-color="#c77b18"/><stop offset="1" stop-color="#fff0a3"/></linearGradient>
+ <linearGradient id="coin" x1="40" y1="18" x2="118" y2="90"><stop stop-color="#fff9c9"/><stop offset=".28" stop-color="#ffdb62"/><stop offset=".7" stop-color="#d58a16"/><stop offset="1" stop-color="#8b4a0b"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ffd76a" stop-opacity=".55"/><stop offset="1" stop-color="#e69a20" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="80" cy="143" rx="47" ry="9" fill="#e7a12d" opacity=".3"/>
+<ellipse cx="80" cy="86" rx="68" ry="66" fill="url(#glow)"/>
+<!-- coins spilling from the pot -->
+<g stroke="#fff0a7" stroke-width="2">
+ <ellipse cx="50" cy="43" rx="17" ry="10" transform="rotate(-25 50 43)" fill="url(#coin)"/>
+ <ellipse cx="81" cy="29" rx="18" ry="11" transform="rotate(12 81 29)" fill="url(#coin)"/>
+ <ellipse cx="111" cy="43" rx="16" ry="10" transform="rotate(28 111 43)" fill="url(#coin)"/>
+ <ellipse cx="68" cy="55" rx="17" ry="10" transform="rotate(18 68 55)" fill="url(#coin)"/>
+</g>
+<g fill="none" stroke="#fff3bd" stroke-width="2" opacity=".8">
+ <path d="M43 42q7-7 14-4M74 28q8-6 15-2M105 42q7-6 13-2"/>
+</g>
+<!-- pot body -->
+<path d="M34 67Q29 57 42 57H118Q131 57 126 70L116 119Q112 140 80 141Q48 140 44 119Z" fill="url(#pot)" stroke="#ffe5a0" stroke-width="3"/>
+<path d="M39 68Q80 82 121 68" fill="none" stroke="#fff4c3" stroke-width="4" opacity=".8"/>
+<path d="M43 78Q80 91 117 78L108 119Q104 132 80 134Q56 132 52 119Z" fill="#8a470e" opacity=".35"/>
+<!-- embossed coin mark -->
+<circle cx="80" cy="105" r="20" fill="url(#coin)" stroke="#fff0a6" stroke-width="2.5"/>
+<path d="M87 92H77Q69 92 69 100Q69 108 80 108H84Q92 108 92 116Q92 124 82 124H70M80 86V130" fill="none" stroke="#9a570c" stroke-width="4" stroke-linecap="round"/>
+<path d="M80 87V129" stroke="#fff1a7" stroke-width="1.5" opacity=".8"/>
+<path d="M47 86 53 89M107 86 113 82" stroke="#fff4c0" stroke-width="3" stroke-linecap="round"/>
+<path d="m132 28 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff" opacity=".95"/>
+<path d="m24 91 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#ffe9a0"/>
+</svg>
