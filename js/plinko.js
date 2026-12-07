@@ -26,11 +26,11 @@ function playTone(freq=520,duration=.055,type="sine",volume=.035){
 }
 function impactFeedback(kind="light"){
  const now=performance.now();
- if(now-lastHapticAt>65){
+ if(now-lastHapticAt>220){
   lastHapticAt=now;
   try{window.Telegram?.WebApp?.HapticFeedback?.impactOccurred(kind);}catch{}
  }
- if(now-lastImpactAt>55){
+ if(soundEnabled&&now-lastImpactAt>120){
   lastImpactAt=now;
   playTone(kind==="heavy"?210:kind==="medium"?330:510,kind==="heavy"?.11:.045,kind==="heavy"?"triangle":"sine",kind==="heavy"?.055:.025);
  }
@@ -132,12 +132,14 @@ async function animateRound(balls){
    x:width/2,y:height*.035,vx:0,vy:0,age:0,launched:false,
    rotation:0,done:false,launchDelay:index*.055,contacts:0,target:null};
  });
- const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));\n const reducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false;
- const maxSpeed=590,gravity=1480,subDt=1/90;
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ const reducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false;
+ const maxSpeed=590,gravity=1480,subDt=1/60;
  const draw=s=>{s.node.style.transform=ballPose(s.x,s.y,s.rotation,1);};
  const pulse=pin=>{
-  if(!pin)return;impactFeedback("light");pin.classList.remove("is-near");void pin.offsetWidth;pin.classList.add("is-near");
-  setTimeout(()=>pin.classList.remove("is-near"),260);
+  if(!pin||pin.classList.contains("is-near"))return;
+  pin.classList.add("is-near");
+  window.setTimeout(()=>pin.classList.remove("is-near"),220);
  };
  const targetFor=s=>{
   if(s.row<s.path.length){
@@ -157,7 +159,7 @@ async function animateRound(balls){
   const frame=now=>{
    if(!last)last=now;
    const frameDt=clamp((now-last)/1000,0,.034);last=now;elapsed+=frameDt;
-   acc+=frameDt*.82;
+   acc+=frameDt;
    while(acc>=subDt){
     for(const s of states){
      if(s.done)continue;
@@ -177,7 +179,7 @@ async function animateRound(balls){
       const microJitter=Math.sin((s.row+1)*12.9898+s.launchDelay*37.7)*5;
       s.vx=clamp(s.vx*.18+target.side*112+microJitter,-145,145);
       s.vy=clamp(s.vy*.24+115,95,220);
-      pulse(target.pin.node);s.row++;s.target=null;s.contacts++;
+      pulse(target.pin.node);if(s.contacts===0)impactFeedback("light");s.row++;s.target=null;s.contacts++;
      }else if(!target.pin&&s.y>=target.y){
       s.x=target.x;s.y=target.y;s.vx*=.15;s.vy=0;s.done=true;s.node.style.opacity="0";impactFeedback("medium");
      }
