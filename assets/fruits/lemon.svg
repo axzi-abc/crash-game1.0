@@ -1,1 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="y" x2=".8" y2="1"><stop stop-color="#fff28a"/><stop offset=".43" stop-color="#ffd43f"/><stop offset="1" stop-color="#e99516"/></linearGradient><linearGradient id="l" x2="1" y2="1"><stop stop-color="#b6e96c"/><stop offset="1" stop-color="#3b8c4c"/></linearGradient></defs><path d="M27 62Q9 60 8 42 28 43 39 52M91 56Q105 37 121 46 112 66 96 68" fill="url(#l)" stroke="#367644" stroke-width="5" stroke-linejoin="round"/><path d="M20 65Q7 56 14 42 25 22 43 28 63 9 84 27 106 23 115 45 126 67 105 85 91 111 63 104 39 117 20 95 5 81 20 65Z" fill="url(#y)" stroke="#c27b17" stroke-width="6" stroke-linejoin="round"/><path d="M31 49q13-15 28-10" fill="none" stroke="#fff5ad" stroke-width="9" stroke-linecap="round"/><path d="M33 87q13 13 27 8" fill="none" stroke="#f9b72a" stroke-width="4" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="lemonSkin" x1="20" y1="28" x2="105" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff99a"/>
+      <stop offset=".34" stop-color="#ffe84d"/>
+      <stop offset=".72" stop-color="#ffc928"/>
+      <stop offset="1" stop-color="#e99a16"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="47" y1="10" x2="82" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a8df63"/>
+      <stop offset="1" stop-color="#438d42"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="31" y1="36" x2="60" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fffde0" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fffde0" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M58 31C57 20 64 11 76 8C73 19 67 27 58 31Z" fill="#6c9d43" stroke="#39733c" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M62 31C73 13 92 12 105 22C92 35 76 39 62 31Z" fill="url(#leaf)" stroke="#39733c" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M12 68C24 62 29 46 48 37C70 25 91 32 105 48C113 57 119 63 125 64C117 72 111 81 98 90C77 105 54 104 35 92C22 84 17 75 12 68Z" fill="url(#lemonSkin)" stroke="#c47d17" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M24 64C34 52 42 43 55 40C67 36 78 39 87 46C70 41 52 49 43 62C37 70 31 76 24 78C19 75 19 69 24 64Z" fill="url(#shine)"/>
+  <path d="M37 87C51 98 72 99 88 89" fill="none" stroke="#f5b51d" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+  <path d="M31 55C39 47 45 43 53 41" fill="none" stroke="#fff9bd" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+</svg>
