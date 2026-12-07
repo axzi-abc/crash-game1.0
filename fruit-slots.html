@@ -45,6 +45,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4
 .fruit-quick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}.fruit-quick button{padding:9px 2px;font-size:10px;color:#e5d9ef}.fruit-quick button:last-child{color:#ffe49a;border-color:#f6c86d88}
 .fruit-spin{width:100%;height:54px;margin-top:14px;border:1px solid #fff2bd;border-radius:13px;background:linear-gradient(110deg,#ed8a72,#e3b94f 55%,#f4d77e);color:#39213d;font-weight:1000;font-size:13px;letter-spacing:.7px;box-shadow:0 9px 25px #e6a75d55}
 .fruit-spin:disabled,.fruit-stake-control button:disabled,.fruit-quick button:disabled{opacity:.45}
+.fruit-auto{margin-top:12px;padding:12px;border:1px solid #f6c86d55;border-radius:13px;background:linear-gradient(145deg,#292341,#17182d)}.fruit-auto-top{display:grid;grid-template-columns:1fr 132px;gap:8px;align-items:center}.fruit-auto-top label{font:800 8px ui-monospace,monospace;letter-spacing:.5px;color:#ffe49a}.fruit-auto-top select{width:100%;padding:10px 7px;border:1px solid #ffffff35;border-radius:9px;background:#101326;color:#fff;font:800 11px ui-monospace,monospace}.fruit-auto-actions{display:grid;grid-template-columns:1fr 112px;gap:8px;margin-top:9px}.fruit-auto-actions button{min-height:42px;border:1px solid #f6c86d88;border-radius:10px;background:linear-gradient(110deg,#e7b85c,#f4d77e);color:#39213d;font-size:10px;font-weight:1000}.fruit-auto-actions button:last-child{border-color:#ff8f9b88;background:#6c344c;color:#ffe8eb}.fruit-auto-actions button:disabled{opacity:.4}.fruit-auto p{margin:9px 0 0;color:#b9bfd5;font-size:8px;line-height:1.5}
 .fruit-hint{margin:10px 0 0;color:#b9bfd5;font-size:9px;line-height:1.55}
 .fruit-glossary h2{margin:0 0 10px;color:#ffe49a;font:900 10px ui-monospace,monospace;letter-spacing:1.4px}
 .fruit-glossary p{margin:7px 0;color:#c7c9df;font-size:9px;line-height:1.5}.fruit-glossary b{color:#fff1c2}
@@ -76,7 +77,11 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4
 <div class="fruit-quick">
 <button data-fruit-step="-1000">−10</button><button data-fruit-step="-100">−1</button><button data-fruit-step="100">+1</button><button data-fruit-step="1000">+10</button><button id="fruitMax">MAX</button>
 </div>
-<button class="fruit-spin" id="fruitSpin">КРУТИТЬ БАРАБАНЫ</button>
+<button class="fruit-spin" id="fruitSpin">КРУТИТЬ БАРАБАНЫ</button>\n<div class="fruit-auto">
+<div class="fruit-auto-top"><label for="fruitAutoCount">АВТОСТАВКА · КОЛИЧЕСТВО ПЛАТНЫХ ВРАЩЕНИЙ</label><select id="fruitAutoCount"><option value="10">10 вращений</option><option value="25">25 вращений</option><option value="50">50 вращений</option><option value="100">100 вращений</option></select></div>
+<div class="fruit-auto-actions"><button id="fruitAutoStart" type="button">ЗАПУСТИТЬ АВТОСТАВКУ</button><button id="fruitAutoStop" type="button" disabled>ОСТАНОВИТЬ</button></div>
+<p>Бонусные бесплатные вращения запускаются и завершаются автоматически и не входят в выбранное количество. Остановка срабатывает после текущего вращения и завершения бонуса.</p>
+</div>
 <p class="fruit-hint">Бонус запускают 3 символа SCATTER на одном поле. В бонусной серии — 5 бесплатных вращений. Барабаны останавливаются последовательно слева направо.</p>
 </section>
 <section class="fruit-glossary">
@@ -88,6 +93,6 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4
 </section>
 </main>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script type="module" src="./js/fruit-slots.js?v=3"></script>
+<script type="module" src="./js/fruit-slots.js?v=4"></script>
 <script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=84",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));</script>
 </body></html>
