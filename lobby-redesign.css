@@ -699,3 +699,11 @@ body{
  .game-card .card-index{left:11px!important;top:10px!important;font-size:7px!important}
  .game-card .art-caption{right:11px!important;bottom:11px!important;font-size:6px!important}
 }
+
+
+/* ALTR game tile */
+.altr-card{--tile-accent:#82cfff;--card-accent:#8ed2ff;--card-glow:#58b7ff55}
+.altr-card .card-art{background:radial-gradient(circle at 50% 54%,#bfe8ff88 0 18%,transparent 19%),radial-gradient(circle at 50% 54%,transparent 0 32%,#8bcfff7a 32.4% 32.9%,transparent 33.3%),radial-gradient(circle at 50% 54%,transparent 0 45%,#acdfff55 45.4% 45.8%,transparent 46.2%),linear-gradient(145deg,#e9f7ff,#b9e3ff 55%,#f7fbff)!important;background-size:cover!important}
+.altr-card .altr-card-symbol{z-index:2;display:grid;place-items:center;width:108px;height:64px;border:1px solid #ffffffc9;border-radius:14px;background:linear-gradient(145deg,#ffffffdd,#e9f7ffb8);color:#197fc3;font:900 29px Manrope,sans-serif;letter-spacing:5px;text-shadow:0 3px 14px #55a9e533;box-shadow:0 14px 35px #258bc633,inset 0 1px #fff}
+.altr-card .card-index,.altr-card .art-caption{color:#174a71!important;background:#f5fbffdd!important;border-color:#fff!important}
+.altr-card .card-copy h3{color:#a7dfff!important}.altr-card .card-arrow{color:#8ed4ff!important}
