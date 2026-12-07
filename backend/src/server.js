@@ -4,7 +4,7 @@ import helmet from "helmet";
 import { pool, initializeDatabase } from "./db.js";
 import { verifyTelegramInitData } from "./telegram-auth.js";
 import { startBot, stopBot } from "./bot.js";
-import { playDice, placeCrashBet, getCrashState, cashOutCrash, playRoulette, playPlinko, playSlots, buySlotsBonus, playFruitSlots, buyFruitSlotsBonus } from "./games.js";
+import { playDice, placeCrashBet, getCrashState, cashOutCrash, playRoulette, playPlinko, playSlots, buySlotsBonus, playFruitSlots, buyFruitSlotsBonus, getAltrState, playAltr } from "./games.js";
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
@@ -127,6 +127,8 @@ app.post("/api/games/crash/cashout", telegramUser, async (req, res, next) => {
 });
 
 app.post("/api/games/roulette/play", telegramUser, async (req,res,next) => { try { res.json(await playRoulette(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
+app.get("/api/games/altr/state", telegramUser, async (req,res,next) => { try { res.json(await getAltrState(req.telegramUser.id)); } catch(error) { next(error); } });
+app.post("/api/games/altr/play", telegramUser, async (req,res,next) => { try { res.json(await playAltr(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
 app.post("/api/games/plinko/play", telegramUser, async (req,res,next) => { try { res.json(await playPlinko(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
 app.post("/api/games/slots/spin", telegramUser, async (req,res,next) => { try { res.json(await playSlots(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
 app.post("/api/games/slots/buy-bonus", telegramUser, async (req,res,next) => { try { res.json(await buySlotsBonus(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });

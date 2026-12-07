@@ -39,6 +39,9 @@ export const cashOutCrashOnServer = () =>
 
 export const playRouletteOnServer = (stakeCents, choice) =>
   accountApi("/api/games/roulette/play", { method: "POST", body: JSON.stringify({ stakeCents, choice }) });
+export const loadAltrState = () => accountApi("/api/games/altr/state");
+export const playAltrOnServer = (stakeCents) =>
+  accountApi("/api/games/altr/play", { method: "POST", body: JSON.stringify({ stakeCents }) });
 export const playPlinkoOnServer = (stakeCents, risk, ballCount = 1) =>
   accountApi("/api/games/plinko/play", { method: "POST", body: JSON.stringify({ stakeCents, risk, ballCount }) });
 export const loadPlinkoHistory = (limit = 8) =>

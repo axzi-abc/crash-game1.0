@@ -206,6 +206,69 @@ export async function playRoulette(telegramId, input) {
   return {pocket,color,choice,win,stakeCents:stake,payoutCents:payout,multiplier:win?multiplier:0,balanceCents:Number(updated.rows[0].balance_cents)};
  });
 }
+
+const ALTR_OUTCOMES = [
+  { type: "exp", multiplier: 0, weight: 300000 },
+  { type: "multiplier", multiplier: 1.01, weight: 250000 },
+  { type: "multiplier", multiplier: 1.05, weight: 180000 },
+  { type: "multiplier", multiplier: 1.1, weight: 120000 },
+  { type: "multiplier", multiplier: 1.25, weight: 80000 },
+  { type: "multiplier", multiplier: 1.5, weight: 35000 },
+  { type: "multiplier", multiplier: 2, weight: 20000 },
+  { type: "multiplier", multiplier: 3, weight: 8000 },
+  { type: "multiplier", multiplier: 5, weight: 4000 },
+  { type: "multiplier", multiplier: 7.5, weight: 1500 },
+  { type: "multiplier", multiplier: 10, weight: 1000 },
+  { type: "multiplier", multiplier: 15, weight: 350 },
+  { type: "multiplier", multiplier: 25, weight: 100 },
+  { type: "multiplier", multiplier: 50, weight: 40 },
+  { type: "multiplier", multiplier: 100, weight: 10 }
+];
+const ALTR_TOTAL_WEIGHT = ALTR_OUTCOMES.reduce((sum, item) => sum + item.weight, 0);
+
+function drawAltrOutcome() {
+  let ticket = randomInt(0, ALTR_TOTAL_WEIGHT);
+  for (const outcome of ALTR_OUTCOMES) {
+    if (ticket < outcome.weight) return outcome;
+    ticket -= outcome.weight;
+  }
+  return ALTR_OUTCOMES[0];
+}
+
+export async function getAltrState(telegramId) {
+  return transaction(telegramId, async (_client, user) => ({
+    balanceCents: Number(user.balance_cents),
+    totalExp: Number(user.altr_exp || 0)
+  }));
+}
+
+export async function playAltr(telegramId, input) {
+  const stake = validateStake(input.stakeCents);
+  return transaction(telegramId, async (client, user) => {
+    if (stake > Number(user.balance_cents)) fail(409, "Недостаточно виртуальных монет.");
+    const outcome = drawAltrOutcome();
+    const expAdded = outcome.type === "exp" ? 10 : 0;
+    const payout = outcome.type === "exp" ? 0 : Math.round(stake * outcome.multiplier);
+    const updated = await client.query(
+      "UPDATE users SET balance_cents = balance_cents - $2 + $3, altr_exp = altr_exp + $4 WHERE telegram_id = $1 RETURNING balance_cents, altr_exp",
+      [String(telegramId), stake, payout, expAdded]
+    );
+    await client.query(
+      "INSERT INTO game_history (telegram_id, game, stake_cents, payout_cents, multiplier, outcome) VALUES ($1, 'altr', $2, $3, $4, $5)",
+      [String(telegramId), stake, payout, outcome.multiplier || 0, expAdded ? "loss" : "win"]
+    );
+    return {
+      type: outcome.type,
+      multiplier: outcome.multiplier || 0,
+      expAdded,
+      totalExp: Number(updated.rows[0].altr_exp),
+      stakeCents: stake,
+      payoutCents: payout,
+      balanceCents: Number(updated.rows[0].balance_cents)
+    };
+  });
+}
+
 const PLINKO_MULTIPLIERS={low:[3.7,1.5,1.1,.9,.8,.9,1.1,1.5,3.7],medium:[10,2.7,1.35,.68,.38,.68,1.35,2.7,10],high:[18,4,1.4,.35,.15,.35,1.4,4,18]};
 const PLINKO_BALL_COUNTS=new Set([1,3,5,10]);
 export async function playPlinko(telegramId,input) {
