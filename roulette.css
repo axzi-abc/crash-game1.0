@@ -857,3 +857,28 @@
   100%{background-position:180px 900px,-120px 1080px,470px 1250px,0 0,0 0,0 0,0 0,0 0,0 0}
 }
 @media(prefers-reduced-motion:reduce){.roulette-ambient:before{animation:none!important}}
+
+
+/* ROULETTE — falling rain droplets instead of sharp shooting streaks */
+.roulette-ambient:before{
+  inset:-22% -12%!important;
+  opacity:.88!important;
+  background-image:
+    radial-gradient(ellipse 1.35px 3.8px at 50% 50%,rgba(246,239,255,.92) 0 58%,rgba(183,153,232,.55) 72%,transparent 100%),
+    radial-gradient(ellipse 1.1px 3.1px at 50% 50%,rgba(210,196,255,.82) 0 58%,rgba(151,125,205,.38) 74%,transparent 100%),
+    radial-gradient(ellipse 1.5px 4.2px at 50% 50%,rgba(255,244,226,.86) 0 58%,rgba(207,174,232,.42) 73%,transparent 100%),
+    radial-gradient(ellipse 1px 2.8px at 50% 50%,rgba(229,219,255,.72) 0 60%,transparent 100%),
+    radial-gradient(ellipse 1.2px 3.4px at 50% 50%,rgba(187,170,235,.78) 0 58%,transparent 100%),
+    radial-gradient(2px 2px at 8% 18%,rgba(246,229,255,.82) 45%,transparent 70%),
+    radial-gradient(1.5px 1.5px at 74% 24%,rgba(255,230,184,.72) 45%,transparent 75%);
+  background-size:82px 156px,117px 214px,151px 246px,193px 182px,239px 278px,310px 290px,430px 390px!important;
+  background-position:12px -180px,48px -320px,91px -90px,18px -420px,126px -250px,0 0,0 0!important;
+  animation:roulette-rain-fall 5.8s linear infinite,roulette-star-glimmer 5.5s ease-in-out infinite alternate!important;
+}
+@keyframes roulette-rain-fall{
+  0%{background-position:12px -180px,48px -320px,91px -90px,18px -420px,126px -250px,0 0,0 0}
+  100%{background-position:-20px 760px,85px 920px,48px 840px,66px 1060px,94px 980px,0 0,0 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .roulette-ambient:before{animation:none!important}
+}
