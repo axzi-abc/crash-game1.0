@@ -134,7 +134,7 @@ async function animateRound(balls){
  });
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
  const reducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false;
- const maxSpeed=470,gravity=1050,subDt=1/120;
+ const maxSpeed=360,gravity=780,subDt=1/120;
  const draw=(s,alpha)=>{const x=s.px+(s.x-s.px)*alpha,y=s.py+(s.y-s.py)*alpha,a=s.previousRotation+(s.rotation-s.previousRotation)*alpha;s.node.style.transform=ballPose(x,y,a,1);};
  const pulse=pin=>{
   if(!pin||pin.classList.contains("is-near"))return;
@@ -168,8 +168,8 @@ async function animateRound(balls){
      if(s.age<s.launchDelay)continue;
      if(!s.launched){s.launched=true;s.node.style.opacity="1";}
      const target=s.target||(s.target=targetFor(s));
-     const ax=clamp((target.x-s.x)*16-s.vx*4.8,-1750,1750);
-     s.vx=clamp(s.vx+ax*subDt,-350,350);
+     const ax=clamp((target.x-s.x)*13-s.vx*4.2,-1750,1750);
+     s.vx=clamp(s.vx+ax*subDt,-270,270);
      s.vy=clamp(s.vy+gravity*subDt,0,maxSpeed);
      s.x+=s.vx*subDt;s.y+=s.vy*subDt;
      s.rotation+=s.vx*subDt*1.25;
@@ -178,8 +178,8 @@ async function animateRound(balls){
      if(target.pin&&s.y>=target.y){
       s.x=target.x;s.y=target.y;
       const microJitter=Math.sin((s.row+1)*12.9898+s.launchDelay*37.7)*5;
-      s.vx=clamp(s.vx*.2+target.side*86+microJitter*.65,-112,112);
-      s.vy=clamp(s.vy*.28+82,72,165);
+      s.vx=clamp(s.vx*.2+target.side*64+microJitter*.5,-88,88);
+      s.vy=clamp(s.vy*.3+62,55,125);
       pulse(target.pin.node);if(s.contacts===0)impactFeedback("light");s.row++;s.target=null;s.contacts++;
      }else if(!target.pin&&s.y>=target.y){
       s.x=target.x;s.y=target.y;s.vx*=.15;s.vy=0;s.done=true;s.node.style.opacity="0";impactFeedback("medium");
