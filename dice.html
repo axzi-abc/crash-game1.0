@@ -1,2 +1,82 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090713"><meta name="description" content="DICE — игра на вероятность и виртуальные монеты."><title>DICE — ARCADE</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=18"><link rel="stylesheet" href="./design-system.css?v=18"> <link rel="stylesheet" href="./arcade-premium.css?v=18"><link rel="stylesheet" href="./dice.css?v=51">
-</head><body class="dice-page"><div class="app-shell"><header class="topbar"><a class="brand" href="./"><span class="brand-icon">↗</span><span>ARCADE<span class="brand-dot">.</span></span></a><div class="top-actions"><a class="back-link" href="./">← ИГРЫ</a><span class="demo-tag"><i></i> DEMO</span><div class="dice-balance"><span>БАЛАНС</span><strong class="balance-value" id="balance">1 000.00 <small>₵</small></strong></div></div></header><main><section class="dice-layout"><div class="dice-stage"><div class="dice-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dice-saturn" aria-hidden="true"><span class="saturn-body"></span></div><div class="dice-visual" id="diceVisual"><div class="dice-motion-trails" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="diceCanvas" role="img" aria-label="Игральный кубик"></canvas></div><div class="dice-impact-wave" aria-hidden="true"><i></i><i></i></div><div class="dice-outcome" id="diceOutcome">—</div><div class="dice-message" id="diceMessage">Нажми «БРОСИТЬ КУБИК», чтобы начать</div></div><aside class="dice-panel"><button class="roll-button" id="rollButton">БРОСИТЬ КУБИК</button><div class="panel-title"><span>ПАРАМЕТРЫ СТАВКИ</span><span class="virtual-label">ВИРТУАЛЬНЫЕ ₵</span></div><label for="betInput">Размер ставки</label><div class="amount-box"><button id="minusBet">−</button><input id="betInput" type="number" min="10" step="10" value="100" inputmode="numeric"><span>₵</span><button id="plusBet">+</button></div><div class="quick-bets"><button data-add="-100">−100</button><button data-add="-10">−10</button><button data-add="10">+10</button><button data-add="100">+100</button><button id="maxBet">MAX</button></div><div class="dice-payouts"><div class="dice-stat"><span>1–3 · проигрыш</span><strong>0×</strong></div><div class="dice-stat"><span>4 · выплата</span><strong>1,25×</strong></div><div class="dice-stat"><span>5 · выплата</span><strong>1,5×</strong></div><div class="dice-stat"><span>6 · выплата</span><strong>1,75×</strong></div></div><div class="dice-rules">При 1–3 ставка проигрывает. При 4, 5 или 6 выплата составляет 1,25×, 1,5× или 1,75× ставки. Выплата включает первоначальную ставку.</div></aside></section></main><footer><span>ARCADE <b>·</b> DICE</span><span>Только виртуальные монеты · Фиксированные выплаты</span></footer></div><script src="https://telegram.org/js/telegram-web-app.js"></script><script type="module" src="./js/dice.js?v=34"></script><script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=19",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}</script></body></html>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090713"><meta name="description" content="DICE — игра на вероятность и виртуальные монеты."><title>DICE — ARCADE</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=18"><link rel="stylesheet" href="./design-system.css?v=18"> <link rel="stylesheet" href="./arcade-premium.css?v=18"><link rel="stylesheet" href="./dice.css?v=52">
+</head><body class="dice-page"><div class="app-shell"><header class="topbar"><a class="brand" href="./"><span class="brand-icon">↗</span><span>ARCADE<span class="brand-dot">.</span></span></a><div class="top-actions"><a class="back-link" href="./">← ИГРЫ</a><span class="demo-tag"><i></i> DEMO</span><div class="dice-balance"><span>БАЛАНС</span><strong class="balance-value" id="balance">1 000.00 <small>₵</small></strong></div></div></header><main><section class="dice-layout"><div class="dice-stage"><div class="dice-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><svg class="dice-saturn" viewBox="0 0 240 150" aria-hidden="true">
+<defs>
+  <linearGradient id="saturn-ring-back" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7d719e" stop-opacity=".12"/>
+    <stop offset=".34" stop-color="#c9b9d9" stop-opacity=".66"/>
+    <stop offset=".62" stop-color="#8f82aa" stop-opacity=".48"/>
+    <stop offset="1" stop-color="#e0d1dc" stop-opacity=".18"/>
+  </linearGradient>
+  <linearGradient id="saturn-ring-front" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#8e7cae" stop-opacity=".25"/>
+    <stop offset=".43" stop-color="#e2d3e2" stop-opacity=".82"/>
+    <stop offset=".72" stop-color="#a99abf" stop-opacity=".72"/>
+    <stop offset="1" stop-color="#74678e" stop-opacity=".24"/>
+  </linearGradient>
+  <radialGradient id="saturn-planet" cx="30%" cy="24%" r="76%">
+    <stop offset="0" stop-color="#f2e3ca"/>
+    <stop offset=".28" stop-color="#cbb9aa"/>
+    <stop offset=".62" stop-color="#95879f"/>
+    <stop offset=".86" stop-color="#5a536d"/>
+    <stop offset="1" stop-color="#302d43"/>
+  </radialGradient>
+  <linearGradient id="saturn-band" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#786e83" stop-opacity=".05"/>
+    <stop offset=".48" stop-color="#f0d9bd" stop-opacity=".38"/>
+    <stop offset="1" stop-color="#5b526f" stop-opacity=".08"/>
+  </linearGradient>
+  <clipPath id="saturn-clip"><circle cx="120" cy="75" r="37"/></clipPath>
+  <filter id="saturn-glow" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="7"/>
+  </filter>
+</defs>
+<ellipse cx="120" cy="75" rx="104" ry="31" transform="rotate(-17 120 75)" fill="none" stroke="#b6a2d0" stroke-opacity=".12" stroke-width="23" filter="url(#saturn-glow)"/>
+<ellipse cx="120" cy="75" rx="104" ry="31" transform="rotate(-17 120 75)" fill="none" stroke="url(#saturn-ring-back)" stroke-width="13"/>
+<circle cx="120" cy="75" r="39" fill="#b9a2c7" opacity=".16" filter="url(#saturn-glow)"/>
+<circle cx="120" cy="75" r="37" fill="url(#saturn-planet)"/>
+<g clip-path="url(#saturn-clip)" opacity=".8">
+  <path d="M78 49 C102 43 139 44 162 51 L162 57 C135 52 102 52 78 57Z" fill="#f1dfc8" opacity=".45"/>
+  <path d="M80 61 C105 56 139 57 160 62 L160 68 C132 64 104 65 80 69Z" fill="#554e68" opacity=".42"/>
+  <path d="M82 75 C104 70 138 71 158 76 L158 82 C134 78 106 80 82 84Z" fill="url(#saturn-band)"/>
+  <path d="M83 91 C107 87 137 87 157 91 L157 98 C132 94 105 96 83 100Z" fill="#39364d" opacity=".4"/>
+  <path d="M91 106 C112 102 134 102 149 105 L149 111 C128 109 109 111 91 114Z" fill="#d3bda9" opacity=".2"/>
+</g>
+<path d="M91 48 C101 39 119 35 135 41" fill="none" stroke="#fff0d9" stroke-opacity=".3" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M16 83 C48 124 169 135 224 68" fill="none" stroke="#171523" stroke-opacity=".5" stroke-width="17" stroke-linecap="round"/>
+<path d="M16 83 C48 124 169 135 224 68" fill="none" stroke="url(#saturn-ring-front)" stroke-width="11" stroke-linecap="round"/>
+<path d="M23 86 C60 119 165 127 216 72" fill="none" stroke="#f0e2e8" stroke-opacity=".34" stroke-width="1.5" stroke-linecap="round"/>
+</svg><div class="dice-comets" aria-hidden="true">
+<svg class="dice-comet comet-a" viewBox="0 0 150 56">
+ <defs>
+  <linearGradient id="comet-tail-a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c7bd5" stop-opacity="0"/><stop offset=".52" stop-color="#b9a1e8" stop-opacity=".12"/><stop offset=".88" stop-color="#e8dcff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity=".92"/></linearGradient>
+  <radialGradient id="comet-head-a"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="#fff8ff"/><stop offset=".58" stop-color="#dac4ff"/><stop offset="1" stop-color="#a37bdf" stop-opacity="0"/></radialGradient>
+ </defs>
+ <path d="M139 27 C104 9 55 16 5 39 C43 28 91 38 139 31Z" fill="url(#comet-tail-a)"/>
+ <path d="M137 28 C104 18 69 21 29 34" fill="none" stroke="#f4eaff" stroke-opacity=".42" stroke-width="1.4" stroke-linecap="round"/>
+ <circle cx="137" cy="28" r="16" fill="#b99be9" opacity=".25"/>
+ <circle cx="139" cy="27" r="9" fill="url(#comet-head-a)"/>
+ <circle cx="141" cy="25" r="2.2" fill="#fff"/>
+</svg>
+<svg class="dice-comet comet-b" viewBox="0 0 150 56">
+ <defs>
+  <linearGradient id="comet-tail-b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8da7e4" stop-opacity="0"/><stop offset=".55" stop-color="#a9b8ed" stop-opacity=".13"/><stop offset=".9" stop-color="#edf0ff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
+  <radialGradient id="comet-head-b"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#f7fbff"/><stop offset=".62" stop-color="#b9cffb"/><stop offset="1" stop-color="#8ba9e8" stop-opacity="0"/></radialGradient>
+ </defs>
+ <path d="M139 27 C105 8 58 16 5 39 C49 29 92 38 139 31Z" fill="url(#comet-tail-b)"/>
+ <path d="M138 28 C108 18 70 21 27 35" fill="none" stroke="#e9f2ff" stroke-opacity=".4" stroke-width="1.3" stroke-linecap="round"/>
+ <circle cx="137" cy="28" r="15" fill="#a9c2f2" opacity=".22"/>
+ <circle cx="139" cy="27" r="9" fill="url(#comet-head-b)"/>
+ <circle cx="141" cy="25" r="2" fill="#fff"/>
+</svg>
+<svg class="dice-comet comet-c" viewBox="0 0 150 56">
+ <defs>
+  <linearGradient id="comet-tail-c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4a9cf" stop-opacity="0"/><stop offset=".6" stop-color="#d7a9df" stop-opacity=".12"/><stop offset=".9" stop-color="#fff0ef" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
+  <radialGradient id="comet-head-c"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#fff8f4"/><stop offset=".62" stop-color="#f1c6df"/><stop offset="1" stop-color="#d39ac8" stop-opacity="0"/></radialGradient>
+ </defs>
+ <path d="M139 27 C101 10 54 17 5 39 C45 29 92 39 139 31Z" fill="url(#comet-tail-c)"/>
+ <path d="M137 28 C103 18 68 22 28 35" fill="none" stroke="#fff0f8" stroke-opacity=".4" stroke-width="1.2" stroke-linecap="round"/>
+ <circle cx="137" cy="28" r="15" fill="#d9a8d1" opacity=".2"/>
+ <circle cx="139" cy="27" r="9" fill="url(#comet-head-c)"/>
+ <circle cx="141" cy="25" r="2" fill="#fff"/>
+</svg>
+</div><div class="dice-visual" id="diceVisual"><div class="dice-motion-trails" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="diceCanvas" role="img" aria-label="Игральный кубик"></canvas></div><div class="dice-impact-wave" aria-hidden="true"><i></i><i></i></div><div class="dice-outcome" id="diceOutcome">—</div><div class="dice-message" id="diceMessage">Нажми «БРОСИТЬ КУБИК», чтобы начать</div></div><aside class="dice-panel"><button class="roll-button" id="rollButton">БРОСИТЬ КУБИК</button><div class="panel-title"><span>ПАРАМЕТРЫ СТАВКИ</span><span class="virtual-label">ВИРТУАЛЬНЫЕ ₵</span></div><label for="betInput">Размер ставки</label><div class="amount-box"><button id="minusBet">−</button><input id="betInput" type="number" min="10" step="10" value="100" inputmode="numeric"><span>₵</span><button id="plusBet">+</button></div><div class="quick-bets"><button data-add="-100">−100</button><button data-add="-10">−10</button><button data-add="10">+10</button><button data-add="100">+100</button><button id="maxBet">MAX</button></div><div class="dice-payouts"><div class="dice-stat"><span>1–3 · проигрыш</span><strong>0×</strong></div><div class="dice-stat"><span>4 · выплата</span><strong>1,25×</strong></div><div class="dice-stat"><span>5 · выплата</span><strong>1,5×</strong></div><div class="dice-stat"><span>6 · выплата</span><strong>1,75×</strong></div></div><div class="dice-rules">При 1–3 ставка проигрывает. При 4, 5 или 6 выплата составляет 1,25×, 1,5× или 1,75× ставки. Выплата включает первоначальную ставку.</div></aside></section></main><footer><span>ARCADE <b>·</b> DICE</span><span>Только виртуальные монеты · Фиксированные выплаты</span></footer></div><script src="https://telegram.org/js/telegram-web-app.js"></script><script type="module" src="./js/dice.js?v=34"></script><script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=19",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}</script></body></html>
