@@ -23,7 +23,6 @@ function render(){
  $("balance").innerHTML=fmt(balance)+' <small>₽</small>';
  $("betInput").min=String(minTotal());
  $("betInput").max=String(Math.floor(balance/100));
- $("betInput").value=String(bet());
  $("dropButton").disabled=!ready||busy||autoRunning||balance<bet()*100||bet()*100>balance;
  document.querySelectorAll("[data-bet]").forEach(button=>button.classList.toggle("active",Number(button.dataset.bet)===bet()));
  $("perBallNote").textContent=ballCount+" "+(ballCount===1?"шарик":ballCount<5?"шарика":"шариков")+" · "+fmt((bet()*100)/ballCount)+" ₽ на каждый";
@@ -126,9 +125,9 @@ async function animateRound(balls){
   ball.style.zIndex=String(6+index);board.append(ball);return ball;
  });
  try{
-  const results=await Promise.all(balls.map((item,index)=>animatePath(item.path,nodes[index],index*85)));
-  const lastSlot=results[results.length-1];
-  [...$("plinkoSlots").children].forEach((slot,index)=>slot.classList.toggle("hit",index===lastSlot));
+  const results=await Promise.all(balls.map((item,index)=>animatePath(item.path,nodes[index],index*140)));
+  const landedSlots=new Set(results);
+  [...$("plinkoSlots").children].forEach((slot,index)=>slot.classList.toggle("hit",landedSlots.has(index)));
  }finally{nodes.forEach(node=>node.remove());}
 }
 async function loadHistory(){
@@ -227,7 +226,7 @@ $("plusBet").addEventListener("click",()=>{
  $("betInput").value=String(Math.min(Math.floor(maximum/ballCount)*ballCount,bet()+ballCount));render();
 });
 $("betInput").addEventListener("input",render);
-$("betInput").addEventListener("change",render);
+$("betInput").addEventListener("change",()=>{$("betInput").value=String(bet());render();});
 $("autoToggle").addEventListener("click",startAuto);
 $("autoStop").addEventListener("click",stopAuto);
 $("historyRefresh").addEventListener("click",loadHistory);
