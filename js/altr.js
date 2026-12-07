@@ -6,17 +6,17 @@ const VISUAL=[{type:"exp",label:"EXP",weight:400000},{type:"multiplier",value:1.
 const TOTAL=VISUAL.reduce((s,o)=>s+o.weight,0),WINNER=63;
 let balanceCents=0,totalExp=0,busy=false,ready=false,currentModel=0,selectedModel=1,autoEnabled=false,autoTimer=null,winBannerTimer=null,winCountFrame=null;
 function stake(){return Math.max(10,Math.min(1000000,Math.floor(Number($("altrStake").value)||10)));}
-function progress(exp){const total=Math.max(0,Math.floor(Number(exp)||0)),level=Math.min(20,Math.floor(total/70)+1);return{level,points:total>=1400?70:total%70,done:total>=1400};}
+function progress(exp){const total=Math.max(0,Math.floor(Number(exp)||0)),level=Math.min(22,Math.floor(total/70)+1);return{level,points:total>=1540?70:total%70,done:total>=1540};}
 function stopAuto(){autoEnabled=false;if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null;}const b=$("altrAuto");if(b){b.textContent="AUTO: OFF";b.setAttribute("aria-pressed","false");b.classList.remove("is-active");}}
 function toggleAuto(){if(autoEnabled){stopAuto();message("АВТОСТАВКА ОСТАНОВЛЕНА");return;}autoEnabled=true;const b=$("altrAuto");b.textContent="AUTO: ON · STOP";b.setAttribute("aria-pressed","true");b.classList.add("is-active");message("АВТОСТАВКА ВКЛЮЧЕНА");if(!busy)spin();}
 function message(text,kind){$("altrMessage").textContent=text;$("altrMessage").className="altr-message"+(kind?" is-"+kind:"");}
-function preloadModels(){for(let i=1;i<=20;i++){const image=new Image();image.src="./assets/altr/"+String(i).padStart(2,"0")+".webp";}}
+function preloadModels(){for(let i=1;i<=22;i++){const image=new Image();image.src="./assets/altr/"+String(i).padStart(2,"0")+".webp";}}
 function renderModel(){
  const p=progress(totalExp),img=$("altrModelImage"),unlocked=p.level;
  const lastUnlocked=Math.max(1,Number(localStorage.getItem("altr-last-unlocked"))||1);
  if(unlocked>lastUnlocked){selectedModel=unlocked;localStorage.setItem("altr-selected-model",String(selectedModel));message("НОВАЯ МОДЕЛЬ ОТКРЫТА · MODEL "+String(unlocked).padStart(2,"0"),"win");}
  localStorage.setItem("altr-last-unlocked",String(unlocked));
- $("altrLevel").textContent=String(unlocked).padStart(2,"0")+" / 20";
+ $("altrLevel").textContent=String(unlocked).padStart(2,"0")+" / 22";
  $("altrModelName").textContent=p.done?"COLLECTION COMPLETE":"MODEL "+String(selectedModel).padStart(2,"0");
  $("altrExpText").textContent=p.points+" / 70 EXP";
  $("altrProgressFill").style.width=(p.points/70*100)+"%";
@@ -101,7 +101,7 @@ $("altrStake").addEventListener("input",render);$("altrStake").addEventListener(
 document.querySelectorAll("[data-stake]").forEach(b=>b.addEventListener("click",()=>{$("altrStake").value=String(Math.min(Math.floor(balanceCents/100),Number(b.dataset.stake)));render();}));
 const tg=window.Telegram?.WebApp;if(tg?.initData){tg.ready();tg.expand();}
 preloadModels();
-const savedModel=Number(localStorage.getItem("altr-selected-model"));if(Number.isInteger(savedModel)&&savedModel>0&&savedModel<=20)selectedModel=savedModel;
+const savedModel=Number(localStorage.getItem("altr-selected-model"));if(Number.isInteger(savedModel)&&savedModel>0&&savedModel<=22)selectedModel=savedModel;
 $("altrModelPicker").addEventListener("change",()=>{const p=progress(totalExp),choice=Number($("altrModelPicker").value);if(choice>=1&&choice<=p.level){selectedModel=choice;localStorage.setItem("altr-selected-model",String(choice));currentModel=0;renderModel();}});
 refresh().then(()=>message("Выбери ставку и запусти рулетку.")).catch(e=>{ready=false;render();message(e.message||"Открой ALTR через Telegram Mini App.","error");$("altrSpinStatus").textContent="OFFLINE";});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&autoEnabled)stopAuto();if(!document.hidden&&!busy)refresh().catch(()=>{});});
