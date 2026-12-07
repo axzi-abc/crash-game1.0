@@ -1,197 +1,235 @@
 import {accountApi} from "./game-account.js";
 const $=id=>document.getElementById(id);
-const symbols={corgi:"./assets/gems/amethyst.svg?v=1",husky:"./assets/gems/sapphire.svg?v=1",golden:"./assets/gems/citrine.svg?v=1",shiba:"./assets/gems/ruby.svg?v=1",bulldog:"./assets/gems/emerald.svg?v=1",wild:"./assets/gems/opal.svg?v=3",scatter:"./assets/gems/diamond.svg?v=3"};
-let stake=1000,balance=0,freeSpins=0,busy=false,autoRunning=false,autoRemaining=0;
+const symbols={
+ corgi:"./assets/gems/amethyst.svg?v=1",husky:"./assets/gems/sapphire.svg?v=1",
+ golden:"./assets/gems/citrine.svg?v=1",shiba:"./assets/gems/ruby.svg?v=1",
+ bulldog:"./assets/gems/emerald.svg?v=1",wild:"./assets/gems/opal.svg?v=3",
+ scatter:"./assets/gems/diamond.svg?v=3"
+};
+const symbolIds=Object.keys(symbols);
+let stake=1000,balance=0,freeSpins=0,busy=false,autoRunning=false,stopAutoRequested=false,buyingBonus=false;
 const fmt=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-const money=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
-const symbolIds=Object.keys(symbols);
 function randomSymbol(){return symbolIds[Math.floor(Math.random()*symbolIds.length)];}
 function renderCell(cell,id){
  let img=cell.querySelector("img");
- if(!img){
-  img=document.createElement("img");
-  img.alt="";
-  img.setAttribute("aria-hidden","true");
-  img.draggable=false;
-  cell.replaceChildren(img);
- }
+ if(!img){img=document.createElement("img");img.alt="";img.setAttribute("aria-hidden","true");img.draggable=false;cell.replaceChildren(img);}
  const src=symbols[id]||symbols.corgi;
  if(img.getAttribute("src")!==src)img.setAttribute("src",src);
  cell.dataset.symbol=id;
  cell.classList.toggle("wild",id==="wild");
  cell.classList.toggle("scatter",id==="scatter");
 }
-function renderColumn(col,ids){
+function renderColumn(col,grid,reel){
  const cells=[...col.children];
- for(let row=0;row<3;row++)renderCell(cells[row],ids[row]);
+ for(let row=0;row<3;row++)renderCell(cells[row],grid[row][reel]);
 }
-function updateBonusLive(totalPayout,visible=true){
- const panel=$("bonusLive"),amount=$("bonusTotal");
- if(!panel||!amount)return;
- panel.hidden=!visible;
- amount.textContent=fmt(totalPayout)+" ₵";
-}
-function showBonusWin(totalPayout,totalSpins){
- const box=$("winMessage");box.replaceChildren();box.classList.add("bonus-result");
- const label=document.createElement("span");label.className="bonus-result-label";label.textContent="БОНУСНАЯ СЕРИЯ ЗАВЕРШЕНА";
- const amount=document.createElement("strong");amount.className="bonus-result-amount";amount.textContent="0,00 ₵";
- const detail=document.createElement("small");detail.className="bonus-result-detail";detail.textContent=`ИТОГО ЗА ${totalSpins} ВРАЩЕНИЙ`;
- box.append(label,amount,detail);
- const target=Number(totalPayout||0),duration=1500,start=performance.now();
- const tick=now=>{const p=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-p,4);amount.textContent=money(Math.round(target*ease))+" ₵";if(p<1)requestAnimationFrame(tick);else{amount.textContent=money(target)+" ₵";box.classList.add("bonus-result-complete");}};
- if(target>0)requestAnimationFrame(tick);else{amount.textContent="0,00 ₵";box.classList.add("bonus-result-complete");}
-}
-function draw(grid){
- const root=$("reels");root.replaceChildren();
- for(let reel=0;reel<5;reel++){
-  const col=document.createElement("div");col.className="reel-col";
-  for(let row=0;row<3;row++){
-   const cell=document.createElement("i"),id=grid[row][reel];
-   renderCell(cell,id);
-   col.append(cell);
-  }
-  root.append(col);
- }
+async function refreshBalance(){
+ const me=await accountApi("/api/me");
+ balance=Number(me.balanceCents||0);
+ freeSpins=Number(me.freeSpins||0);
+ update();
+ return me;
 }
 function update(){
- $("slotsBalance").textContent=fmt(balance)+" ₵";$("stakeValue").textContent=fmt(stake)+" ₵";
- $("freeSpins").textContent=freeSpins;
- $("spin").textContent=busy?"АВТОМАТИЧЕСКОЕ ВРАЩЕНИЕ…":freeSpins>0?"БЕСПЛАТНЫЕ ВРАЩЕНИЯ: "+freeSpins:"КРУТИТЬ БАРАБАНЫ";
- $("spin").disabled=busy||autoRunning||(!freeSpins&&stake>balance);
- const ab=$("autoSpin");if(ab){ab.textContent=autoRunning?"ОСТАНОВИТЬ · "+autoRemaining:"АВТОСТАВКА";ab.classList.toggle("active",autoRunning);ab.disabled=!autoRunning&&!freeSpins&&stake>balance;}
- if($("autoCountValue"))$("autoCountValue").textContent=$("autoCount").value;
+ $("slotsBalance").textContent=fmt(balance)+" ₵";
+ $("stakeValue").textContent=fmt(stake)+" ₵";
+ $("freeSpins").textContent=String(freeSpins);
+ $("spin").textContent=busy?(freeSpins>0?"БОНУСНЫЕ ВРАЩЕНИЯ…":"БАРАБАНЫ ВРАЩАЮТСЯ…"):freeSpins>0?"БЕСПЛАТНЫЕ ВРАЩЕНИЯ · "+freeSpins:"КРУТИТЬ БАРАБАНЫ";
+ $("spin").disabled=busy||buyingBonus||autoRunning||(!freeSpins&&stake>balance);
+ const auto=$("autoSpin");
+ auto.textContent=autoRunning?"ОСТАНОВИТЬ ПОСЛЕ БОНУСА":"ЗАПУСТИТЬ АВТОСТАВКУ";
+ auto.disabled=busy&&!autoRunning||(!autoRunning&&!freeSpins&&stake>balance);
+ auto.classList.toggle("active",autoRunning);
+ $("autoCount").disabled=busy||buyingBonus;
+ $("autoCountValue").textContent=$("autoCount").value;
+ $("minus").disabled=busy||stake<=1000;
+ $("plus").disabled=busy||stake>=100000000;
+ $("max").disabled=busy||buyingBonus||balance<1000;
+ document.querySelectorAll("[data-step]").forEach(b=>b.disabled=busy);
+ document.querySelectorAll("[data-bonus-price]").forEach(b=>b.disabled=busy||buyingBonus||freeSpins>0||balance<Number(b.dataset.bonusPrice));
 }
-async function init(){
- try{const me=await accountApi("/api/me");balance=me.balanceCents;freeSpins=me.freeSpins||0;update();if(freeSpins>0)spin();}
- catch(e){$("winMessage").textContent=e.message;$("spin").disabled=true;}
+function addGemBurst(field,count,originX=50,originY=50,delayOffset=0){
+ const assets=[symbols.scatter,symbols.wild,symbols.corgi,symbols.husky,symbols.golden,symbols.shiba,symbols.bulldog];
+ for(let i=0;i<count;i++){
+  const img=document.createElement("img");
+  img.src=assets[Math.floor(Math.random()*assets.length)];
+  img.alt="";img.className="dog-bonus-fly";
+  img.style.left=originX+"%";img.style.top=originY+"%";
+  img.style.setProperty("--gem-dx",(Math.random()*58-29)+"vw");
+  img.style.setProperty("--gem-dy",(Math.random()*58-29)+"vh");
+  img.style.setProperty("--gem-rot",(Math.random()*900-450)+"deg");
+  img.style.setProperty("--gem-delay",(delayOffset+Math.random()*180)+"ms");
+  field.append(img);
+ }
 }
-async function spinOnce(payoutBefore=0){
- const root=$("reels");
- // Symbols keep moving until the server result is ready.
- const cols=[...root.children];
+async function showBonusSplash(spins=10){
+ const overlay=$("dogBonusOverlay"),field=$("dogBonusParticles"),title=$("dogBonusTitle");
+ title.innerHTML='БОНУС АКТИВИРОВАН<small>'+spins+' БЕСПЛАТНЫХ ВРАЩЕНИЙ</small>';
+ overlay.classList.remove("is-result");
+ field.replaceChildren();
+ addGemBurst(field,34,50,48,0);
+ addGemBurst(field,14,18,70,180);
+ addGemBurst(field,14,82,70,320);
+ overlay.classList.add("is-visible");
+ await wait(2600);
+ overlay.classList.remove("is-visible");
+ await wait(300);
+ field.replaceChildren();
+}
+function showBonusSpinResult(payout,number,total){
+ const panel=$("bonusSpinResult");
+ panel.querySelector("span").textContent="БОНУСНОЕ ВРАЩЕНИЕ "+number+" / "+total;
+ panel.querySelector("strong").textContent=payout>0?"+"+fmt(payout)+" ₵":"ВЫИГРЫША НЕТ";
+ panel.classList.toggle("is-empty",payout<=0);
+ panel.hidden=false;
+}
+async function showBonusResult(totalPayout,totalSpins){
+ const overlay=$("dogBonusOverlay"),field=$("dogBonusParticles"),title=$("dogBonusTitle");
+ field.replaceChildren();
+ title.innerHTML='<small>ИТОГ БОНУСНОЙ СЕРИИ · '+totalSpins+' ВРАЩЕНИЙ</small><span class="dog-bonus-total">+0,00 ₵</span>';
+ overlay.classList.add("is-result","is-visible");
+ addGemBurst(field,26,18,28,0);
+ addGemBurst(field,26,82,32,260);
+ addGemBurst(field,32,50,78,520);
+ const amount=title.querySelector(".dog-bonus-total");
+ const start=performance.now(),duration=1750,target=Number(totalPayout||0);
+ await new Promise(resolve=>{
+  const tick=now=>{
+   const p=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-p,4);
+   amount.textContent="+"+fmt(Math.round(target*ease))+" ₵";
+   if(p<1)requestAnimationFrame(tick);else{amount.textContent="+"+fmt(target)+" ₵";resolve();}
+  };
+  requestAnimationFrame(tick);
+ });
+ await wait(2600);
+ overlay.classList.remove("is-visible","is-result");
+ await wait(300);
+ field.replaceChildren();
+ title.innerHTML="БОНУС!<small>БЕСПЛАТНЫЕ ВРАЩЕНИЯ</small>";
+}
+async function spinOnce(isBonus=false){
+ const root=$("reels"),cols=[...root.children];
  const timers=cols.map(col=>{
-  col.classList.remove("stopped");
+  col.classList.remove("stopped","braking");
   col.classList.add("rolling");
   return setInterval(()=>{
-   const cells=[...col.children];
-   for(const cell of cells){
-    const id=randomSymbol();
-    renderCell(cell,id);
-   }
-  },22);
+   for(const cell of [...col.children])renderCell(cell,randomSymbol());
+  },55);
  });
- let result;
  try{
-  result=await accountApi("/api/games/slots/spin",{method:"POST",body:JSON.stringify({stakeCents:stake})});
-  const targetMultiplier=(Number(payoutBefore||0)+Number(result.payoutCents||0))/Math.max(1,stake);
-  const startMultiplier=Number(payoutBefore||0)/Math.max(1,stake);
-  const revealDuration=cols.length*95;
-  const started=performance.now();
-  let frame=0;
-  const animateMultiplier=now=>{
-   const progress=Math.min(1,(now-started)/revealDuration);
-   const eased=1-Math.pow(1-progress,3);
-   $("lastWin").textContent=(startMultiplier+(targetMultiplier-startMultiplier)*eased).toFixed(2)+"x";
-   if(progress<1)frame=requestAnimationFrame(animateMultiplier);
-  };
-  frame=requestAnimationFrame(animateMultiplier);
-  // The multiplier counts up during the reveal and locks on the exact frame the last reel stops.
+  const result=await accountApi("/api/games/slots/spin",{method:"POST",body:JSON.stringify({stakeCents:stake})});
   for(let reel=0;reel<cols.length;reel++){
-   await wait(125);
+   await wait(430);
    const col=cols[reel];
    col.classList.remove("rolling");
    col.classList.add("braking");
-   await wait(175);
+   await wait(95);
    clearInterval(timers[reel]);
-   renderColumn(col,Array.from({length:3},(_,row)=>result.grid[row][reel]));
+   renderColumn(col,result.grid,reel);
    col.classList.remove("braking");
    col.classList.add("stopped");
    if(reel===cols.length-1){
-    cancelAnimationFrame(frame);
-    $("lastWin").textContent=targetMultiplier.toFixed(2)+"x";
-    const accumulated=Number(payoutBefore||0)+Number(result.payoutCents||0);
-    const bonusActive=Boolean(result.isFreeSpin||result.freeSpins>0||Number(result.awardedFreeSpins||0)>0||payoutBefore>0);
-    const winBox=$("winMessage");
-    winBox.classList.remove("bonus-result","big-win");
-    winBox.classList.toggle("has-win",accumulated>0);
-    if(bonusActive){
-     updateBonusLive(accumulated,true);
-     winBox.textContent="ВЫИГРЫШ СЕРИИ: "+fmt(accumulated)+" ₵";
-    }else{
-     winBox.textContent=accumulated>0?"ВЫИГРЫШ: "+fmt(accumulated)+" ₵":"ПОПРОБУЙТЕ ЕЩЁ РАЗ";
-    }
-    // Server balance is credited on the final bonus spin; reflect it on the same stop frame.
-    balance=result.balanceCents;
-    freeSpins=result.freeSpins;
+    balance=Number(result.balanceCents||0);
+    freeSpins=Number(result.freeSpins||0);
+    $("lastWin").textContent=(Number(result.multiplier||0)).toFixed(2)+"x";
+    const win=Number(result.payoutCents||0);
+    const box=$("winMessage");
+    box.classList.remove("bonus-result","big-win","has-win");
+    box.classList.toggle("has-win",win>0);
+    box.textContent=win>0?(isBonus?"БОНУСНЫЙ ВЫИГРЫШ: +":"ВЫИГРЫШ: +")+fmt(win)+" ₵":(isBonus?"БОНУСНОЕ ВРАЩЕНИЕ · ВЫИГРЫША НЕТ":"ПОПРОБУЙТЕ ЕЩЁ РАЗ");
     update();
    }
   }
+  await wait(500);
+  return result;
  }catch(error){
   timers.forEach(clearInterval);
-  cols.forEach(col=>col.classList.remove("rolling"));
+  cols.forEach(col=>col.classList.remove("rolling","braking"));
   throw error;
  }
- await wait(700);
- return result;
 }
-async function spin(){
- if(busy)return;
- if(!freeSpins&&stake>balance){$("winMessage").textContent="Недостаточно виртуальных монет";return;}
- busy=true;update();$("reels").classList.add("spinning");
- let totalPayout=0,totalSpins=0,awarded=0;const startedAsBonus=freeSpins>0;updateBonusLive(0,startedAsBonus);
- try{
-  $("winMessage").textContent=freeSpins>0?"БОНУСНАЯ СЕРИЯ · СМОТРИТЕ НА БАРАБАНЫ":"Барабаны вращаются…";
-  let result=await spinOnce(totalPayout);
-  totalPayout+=Number(result.payoutCents||0);totalSpins++;
-  awarded+=Number(result.awardedFreeSpins||0);
-  const bonusActive=startedAsBonus||freeSpins>0||Number(result.awardedFreeSpins||0)>0;
-  if(bonusActive){updateBonusLive(totalPayout,true);$("lastWin").textContent=(totalPayout/Math.max(1,stake)).toFixed(2)+"x";$("winMessage").classList.remove("bonus-result","big-win");$("winMessage").classList.add("has-win");$("winMessage").textContent="ВЫИГРЫШ СЕРИИ: "+fmt(totalPayout)+" ₵";}
-  else $("lastWin").textContent=(totalPayout/Math.max(1,stake)).toFixed(2)+"x";
-  while(freeSpins>0){
-   // Keep the accumulated payout visible while the next free spin is rolling.
-   updateBonusLive(totalPayout,true);
-   $("reels").classList.add("spinning");
-   await wait(450);
-   result=await spinOnce(totalPayout);
-   totalPayout+=Number(result.payoutCents||0);totalSpins++;
-   awarded+=Number(result.awardedFreeSpins||0);
-   updateBonusLive(totalPayout,true);
-
-   $("winMessage").classList.remove("bonus-result","big-win");
-   $("winMessage").classList.add("has-win");
-   $("winMessage").textContent="ВЫИГРЫШ СЕРИИ: "+fmt(totalPayout)+" ₵";
-  }
-  $("reels").classList.remove("spinning");
-  if(totalSpins>1||startedAsBonus||awarded>0){
-   updateBonusLive(totalPayout,false);
-   if(totalPayout>0)showBonusWin(totalPayout,totalSpins);
-   else{$("winMessage").textContent="Бонусная серия завершена без выигрыша";$ ("winMessage").classList.remove("bonus-result");}
-  }else{
-   $("winMessage").textContent=totalPayout>0?"ВЫИГРЫШ: "+fmt(totalPayout)+" ₵":"Попробуйте ещё раз";
-   $("winMessage").classList.toggle("has-win",totalPayout>0);
-   $("winMessage").classList.toggle("big-win",totalPayout>0);
-  }
- }catch(e){$("winMessage").textContent=e.message;}
- finally{$("reels").classList.remove("spinning");busy=false;update();}
-}
-async function runAuto(){
- if(autoRunning){autoRunning=false;update();return;}
- if(busy||(!freeSpins&&stake>balance)){$("winMessage").textContent="Недостаточно виртуальных монет";return;}
- autoRunning=true;autoRemaining=Number($("autoCount").value)||10;update();
- while(autoRunning&&autoRemaining>0){
-  if(!freeSpins&&stake>balance){$("winMessage").textContent="Автоставка остановлена: недостаточно монет";break;}
-  autoRemaining--;update();
-  await spin();
-  if(autoRunning&&autoRemaining>0)await wait(1300);
+async function playBonusSeries(){
+ const totalSpinsAtStart=freeSpins;
+ let totalPayout=0,spinNumber=0;
+ $("bonusSpinResult").hidden=false;
+ while(freeSpins>0){
+  $("winMessage").textContent="БОНУС · ОСТАЛОСЬ "+freeSpins+" ВРАЩЕНИЙ";
+  await wait(850);
+  const result=await spinOnce(true);
+  spinNumber++;
+  const payout=Number(result.payoutCents||0);
+  totalPayout+=payout;
+  showBonusSpinResult(payout,spinNumber,totalSpinsAtStart);
  }
- autoRunning=false;autoRemaining=0;update();
+ await showBonusResult(totalPayout,totalSpinsAtStart);
+ $("bonusSpinResult").hidden=true;
+ $("winMessage").classList.remove("has-win");
+ $("winMessage").classList.add("big-win");
+ $("winMessage").textContent="ИТОГ БОНУСА: +"+fmt(totalPayout)+" ₵";
 }
-$("spin").addEventListener("click",spin);
+async function runSpins(autoCount=null){
+ if(busy||buyingBonus)return;
+ busy=true;autoRunning=autoCount!==null;stopAutoRequested=false;update();
+ try{
+  await refreshBalance();
+  let paidDone=0;
+  const targetPaid=autoCount===null?(freeSpins>0?0:1):autoCount;
+  if(freeSpins>0)await playBonusSeries();
+  while(paidDone<targetPaid){
+   if(autoRunning&&stopAutoRequested)break;
+   if(stake>balance){$("winMessage").textContent="АВТОСТАВКА ОСТАНОВЛЕНА · НЕДОСТАТОЧНО МОНЕТ";break;}
+   if(paidDone>0)await wait(850);
+   if(autoRunning)$("winMessage").textContent="АВТОСТАВКА · "+paidDone+" / "+targetPaid;
+   const result=await spinOnce(false);
+   paidDone++;
+   if(Number(result.awardedFreeSpins||0)>0){
+    $("winMessage").textContent="КИРКИ СОБРАНЫ · БОНУС АКТИВИРОВАН";
+    await showBonusSplash(Number(result.awardedFreeSpins));
+    await playBonusSeries();
+   }
+  }
+  if(autoRunning&&stopAutoRequested)$("winMessage").textContent="АВТОСТАВКА ОСТАНОВЛЕНА · "+paidDone+" / "+targetPaid;
+  else if(autoRunning&&paidDone>=targetPaid)$("winMessage").textContent="АВТОСТАВКА ЗАВЕРШЕНА · "+paidDone+" ВРАЩЕНИЙ";
+ }catch(error){
+  $("winMessage").textContent=error.message||"Не удалось выполнить вращение";
+ }finally{
+  $("reels").classList.remove("spinning");
+  busy=false;autoRunning=false;stopAutoRequested=false;update();
+ }
+}
+async function buyBonus(priceCents){
+ if(busy||buyingBonus||freeSpins>0)return;
+ buyingBonus=true;update();
+ try{
+  const result=await accountApi("/api/games/slots/buy-bonus",{method:"POST",body:JSON.stringify({priceCents})});
+  balance=Number(result.balanceCents||0);
+  freeSpins=Number(result.freeSpins||0);
+  buyingBonus=false;update();
+  $("winMessage").textContent="БОНУС КУПЛЕН · 5 ВРАЩЕНИЙ · "+fmt(priceCents)+" ₵";
+  await showBonusSplash(5);
+  await runSpins(null);
+ }catch(error){
+  $("winMessage").textContent=error.message||"Не удалось купить бонус";
+  try{await refreshBalance();}catch{}
+  buyingBonus=false;update();
+ }
+}
+$("spin").addEventListener("click",()=>runSpins(null));
 $("minus").addEventListener("click",()=>{stake=Math.max(1000,stake-1000);update();});
 $("plus").addEventListener("click",()=>{stake=Math.min(100000000,stake+1000);update();});
 document.querySelectorAll("[data-step]").forEach(b=>b.addEventListener("click",()=>{stake=Math.max(1000,Math.min(100000000,stake+Number(b.dataset.step)));update();}));
 $("max").addEventListener("click",()=>{stake=Math.max(1000,Math.floor(balance/1000)*1000);update();});
-$("autoSpin").addEventListener("click",runAuto);
+$("autoSpin").addEventListener("click",()=>{
+ if(autoRunning){stopAutoRequested=true;$("winMessage").textContent="ОСТАНОВКА ПОСЛЕ ТЕКУЩЕГО БОНУСА…";return;}
+ runSpins(Number($("autoCount").value)||10);
+});
 $("autoCount").addEventListener("input",update);
+document.querySelectorAll("[data-bonus-price]").forEach(b=>b.addEventListener("click",()=>buyBonus(Number(b.dataset.bonusPrice))));
+async function init(){
+ try{await refreshBalance();if(freeSpins>0)runSpins(null);}
+ catch(error){$("winMessage").textContent=error.message||"Не удалось загрузить аккаунт";$("spin").disabled=true;}
+}
+window.addEventListener("focus",()=>{if(!busy)refreshBalance().catch(()=>{});});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!busy)refreshBalance().catch(()=>{});});
 init();
