@@ -1177,3 +1177,17 @@ body.plinko-page .app-shell{position:relative;z-index:1}
 @media(max-width:600px){
  .plinko-round-ball{box-shadow:inset 2px 2px 4px #fff,inset -3px -4px 6px #091321,0 1px 3px #000d,0 0 5px #fff,0 0 10px #8bdcff,0 0 14px #a45cff88!important}
 }
+
+
+/* Image-backed atmospheric triangle glow */
+.plinko-board{
+ background:
+  url("./assets/plinko-aura.svg") center center / 100% 100% no-repeat,
+  radial-gradient(ellipse at 50% 42%,#27183d 0%,#100d1c 58%,#08070f 100%)!important;
+}
+.plinko-board:before{
+ background:
+  radial-gradient(ellipse at 50% 18%,#21132c44 0%,transparent 55%),
+  linear-gradient(180deg,#0b09142a 0%,#08070f33 100%)!important;
+ filter:none!important;
+}
