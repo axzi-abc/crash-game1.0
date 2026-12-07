@@ -1079,3 +1079,44 @@
 }
 .plinko-board:after{opacity:.12}
 @media(prefers-reduced-motion:reduce){.plinko-round-ball{animation:none}}
+
+
+/* iPhone performance profile: keep the premium light, remove per-frame blur/filter work */
+.peg-row i{
+ filter:none!important;
+ box-shadow:
+  inset 1px 1px 2px #fff,
+  inset -2px -2px 3px #101827,
+  0 1px 2px #fff8,
+  0 0 4px #bde5ffcc,
+  0 0 9px #8d5be977!important;
+}
+.peg-row i:before{filter:none!important;box-shadow:inset 0 0 2px #fff8}
+.peg-row i:after{filter:none!important}
+.peg-row i.is-near{animation:peg-light-burst .24s ease-out}
+.plinko-round-ball{
+ filter:none!important;
+ animation:none!important;
+ box-shadow:
+  inset 2px 2px 4px #fff,
+  inset -3px -4px 6px #091321,
+  0 2px 5px #000e,
+  0 0 7px #fff,
+  0 0 13px #8bdcff,
+  0 0 19px #a45cff99!important;
+ will-change:transform,opacity;
+}
+.plinko-outline{filter:none!important}
+.plinko-outline .frame-glow{
+ filter:drop-shadow(0 0 2px #a77be8)!important;
+ animation:none!important;
+ opacity:.4;
+}
+.plinko-outline .frame-flow{filter:none!important;opacity:.38;animation:none!important}
+.plinko-board:after{opacity:.08}
+@media(max-width:600px){
+ .peg-row i{box-shadow:inset 1px 1px 2px #fff,inset -2px -2px 3px #101827,0 0 4px #bde5ffcc,0 0 8px #8d5be977!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .peg-row i.is-near{animation:none}
+}
