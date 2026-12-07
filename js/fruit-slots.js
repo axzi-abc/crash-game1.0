@@ -293,6 +293,7 @@ async function init() {
 }
 
 $("fruitSpin").addEventListener("click", spin);
+$("fruitAutoCount").addEventListener("input", () => { $("fruitAutoCountValue").textContent = $("fruitAutoCount").value + " ВРАЩЕНИЙ"; });
 $("fruitAutoStart").addEventListener("click", () => runSpins(Number($("fruitAutoCount").value)));
 $("fruitAutoStop").addEventListener("click", () => { if (autoRunning) { stopAutoRequested = true; $("fruitMessage").textContent = "ОСТАНОВКА ПОСЛЕ ТЕКУЩЕГО БОНУСА…"; } });
 $("fruitMinus").addEventListener("click", () => { stake = Math.max(1000, stake - 1000); update(); });
