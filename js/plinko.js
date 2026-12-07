@@ -154,6 +154,51 @@ async function loadHistory(){
   });
  }catch(error){$("plinkoHistory").innerHTML='<div class="history-empty">Не удалось загрузить историю</div>';}
 }
+let winPopupResolver=null,winPopupTimer=null;
+function closeWinPopup(){
+ const overlay=$("plinkoWinOverlay");
+ if(overlay.hidden)return;
+ overlay.hidden=true;overlay.setAttribute("aria-hidden","true");
+ document.body.style.overflow="";
+ if(winPopupTimer)clearTimeout(winPopupTimer);
+ winPopupTimer=null;
+ const resolve=winPopupResolver;winPopupResolver=null;
+ if(resolve)resolve();
+}
+function showWinPopup(result){
+ if(Number(result.payoutCents)<=Number(result.stakeCents))return Promise.resolve();
+ const overlay=$("plinkoWinOverlay"),card=$("plinkoWinCard");
+ const multiplier=Number(result.multiplier)||0;
+ const tier=multiplier>=10?"jackpot":multiplier>=5?"mega":multiplier>=2?"big":"win";
+ const captions={
+  jackpot:["ДЖЕКПОТ!","НЕВЕРОЯТНЫЙ ЗАНОС!","СОРВАЛ ДЖЕКПОТ!"],
+  mega:["МЕГА ВЫИГРЫШ!","ВОТ ЭТО ЗАНОС!","МОЩНЫЙ ВЫИГРЫШ!"],
+  big:["КРУПНЫЙ ВЫИГРЫШ!","ОТЛИЧНЫЙ ЗАХОД!","СИЛЬНО!"],
+  win:["ЕСТЬ ВЫИГРЫШ!","ХОРОШИЙ ЗАХОД!","В ПЛЮСЕ!"]
+ };
+ const choices=captions[tier],caption=choices[Math.floor(Math.random()*choices.length)];
+ overlay.className="plinko-win-overlay is-"+tier;
+ $("plinkoWinEyebrow").textContent=tier==="jackpot"?"ГРАНДИОЗНЫЙ РЕЗУЛЬТАТ":"РАУНД ЗАВЕРШЁН";
+ $("plinkoWinTitle").textContent=caption;
+ $("plinkoWinAmount").textContent="+"+fmt(result.payoutCents)+" ₽";
+ $("plinkoWinMultiplier").textContent="МНОЖИТЕЛЬ "+multiplier.toFixed(2)+"x";
+ $("plinkoWinProfit").textContent="Чистый плюс +"+fmt(result.payoutCents-result.stakeCents)+" ₽";
+ overlay.hidden=false;overlay.setAttribute("aria-hidden","false");
+ document.body.style.overflow="hidden";
+ $("plinkoWinContinue").focus({preventScroll:true});
+ return new Promise(resolve=>{
+  winPopupResolver=resolve;
+  winPopupTimer=setTimeout(closeWinPopup,3200);
+ });
+}
+$("plinkoWinContinue").addEventListener("click",closeWinPopup);
+$("plinkoWinOverlay").addEventListener("click",event=>{
+ if(event.target===$("plinkoWinOverlay"))closeWinPopup();
+});
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"&&!$("plinkoWinOverlay").hidden)closeWinPopup();
+});
+
 async function playRound(stakeRubles,count){
  const stakeCents=stakeRubles*100;
  if(!ready||busy||stakeCents>balance)throw new Error("Недостаточно средств для следующего раунда.");
@@ -166,6 +211,7 @@ async function playRound(stakeRubles,count){
   await animateRound(result.balls);
   $("plinkoResult").textContent=count+" ШАР. · "+Number(result.multiplier).toFixed(2)+"x · ВЫПЛАТА "+fmt(result.payoutCents)+" ₽";
   setStatus("РАУНД ЗАВЕРШЁН");
+  await showWinPopup(result);
   await loadHistory();
   return result;
  }catch(error){
