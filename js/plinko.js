@@ -134,7 +134,7 @@ async function animateRound(balls){
  });
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
  const reducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false;
- const maxSpeed=590,gravity=1480,subDt=1/60;
+ const maxSpeed=470,gravity=1050,subDt=1/120;
  const draw=s=>{s.node.style.transform=ballPose(s.x,s.y,s.rotation,1);};
  const pulse=pin=>{
   if(!pin||pin.classList.contains("is-near"))return;
@@ -158,7 +158,7 @@ async function animateRound(balls){
  const promise=new Promise(resolve=>{
   const frame=now=>{
    if(!last)last=now;
-   const frameDt=clamp((now-last)/1000,0,.034);last=now;elapsed+=frameDt;
+   const frameDt=clamp((now-last)/1000,0,.025);last=now;elapsed+=frameDt;
    acc+=frameDt;
    while(acc>=subDt){
     for(const s of states){
@@ -167,18 +167,18 @@ async function animateRound(balls){
      if(s.age<s.launchDelay)continue;
      if(!s.launched){s.launched=true;s.node.style.opacity="1";}
      const target=s.target||(s.target=targetFor(s));
-     const ax=clamp((target.x-s.x)*19-s.vx*5.2,-2100,2100);
+     const ax=clamp((target.x-s.x)*16-s.vx*4.8,-1750,1750);
      s.vx=clamp(s.vx+ax*subDt,-350,350);
      s.vy=clamp(s.vy+gravity*subDt,0,maxSpeed);
      s.x+=s.vx*subDt;s.y+=s.vy*subDt;
-     s.rotation+=s.vx*subDt*1.8;
+     s.rotation+=s.vx*subDt*1.25;
      if(s.x<radius+3){s.x=radius+3;s.vx=Math.abs(s.vx)*.18;}
      if(s.x>width-radius-3){s.x=width-radius-3;s.vx=-Math.abs(s.vx)*.18;}
      if(target.pin&&s.y>=target.y){
       s.x=target.x;s.y=target.y;
       const microJitter=Math.sin((s.row+1)*12.9898+s.launchDelay*37.7)*5;
-      s.vx=clamp(s.vx*.18+target.side*112+microJitter,-145,145);
-      s.vy=clamp(s.vy*.24+115,95,220);
+      s.vx=clamp(s.vx*.2+target.side*86+microJitter*.65,-112,112);
+      s.vy=clamp(s.vy*.28+82,72,165);
       pulse(target.pin.node);if(s.contacts===0)impactFeedback("light");s.row++;s.target=null;s.contacts++;
      }else if(!target.pin&&s.y>=target.y){
       s.x=target.x;s.y=target.y;s.vx*=.15;s.vy=0;s.done=true;s.node.style.opacity="0";impactFeedback("medium");
@@ -202,7 +202,7 @@ async function animateRound(balls){
    states.forEach(draw);
    if(states.every(s=>s.done)){resolve();return;}
    // A conservative recovery path for extreme slow frames; it still lands in the server-selected slot.
-   if(elapsed>12){
+   if(elapsed>18){
     states.forEach(s=>{if(!s.done){const slot=slotRects[clamp(s.rights,0,slotRects.length-1)]||{x:width/2,y:height-25};s.x=slot.x;s.y=Math.min(height-radius-2,slot.y+radius*.15);s.done=true;s.node.style.opacity="0";}});
     resolve();return;
    }
