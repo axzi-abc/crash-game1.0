@@ -10,7 +10,7 @@ async function refreshBalance() {
 
 const $ = id => document.getElementById(id);
 const assets = {
-  apple: "./assets/fruits/apple.svg",
+  apple: "./assets/fruits/apple.svg?v=2",
   lemon: "./assets/fruits/lemon.svg?v=3",
   grapes: "./assets/fruits/grapes.svg",
   cherries: "./assets/fruits/cherries.svg",
