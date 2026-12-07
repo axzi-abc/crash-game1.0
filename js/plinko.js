@@ -75,8 +75,7 @@ async function animatePath(path){
   const board=$("plinkoBoard"),ball=$("plinkoBall"),pegs=$("plinkoPegs");
   const width=board.clientWidth,height=board.clientHeight;
   const step=width/9,center=width/2;
-  const topInset=height*.095,bottomInset=height*.175;
-  const rowGap=(height-topInset-bottomInset)/7;
+  const boardRect=board.getBoundingClientRect();
 
   ball.getAnimations().forEach(animation=>animation.cancel());
   ball.style.opacity="1";
@@ -87,8 +86,12 @@ async function animatePath(path){
   for(let index=0;index<path.length;index++){
     const move=Number(path[index])===1?1:0;
     rights+=move;
-    const targetX=center+(rights-(index+1)/2)*step;
-    const targetY=topInset+index*rowGap;
+    const row=pegs.children[index];
+    const pin=row?.children[rights];
+    const rowRect=row?.getBoundingClientRect();
+    const pinRect=pin?.getBoundingClientRect();
+    const targetX=pinRect?pinRect.left-boardRect.left+pinRect.width/2:center+(rights-(index+1)/2)*step;
+    const targetY=rowRect?rowRect.top-boardRect.top+rowRect.height/2:height*.095+index*(height*.73/7);
     const middleX=(x+targetX)/2;
     const middleY=(y+targetY)/2-Math.min(9,step*.14);
     const spin=rotation+(move?155:-155);
@@ -106,7 +109,6 @@ async function animatePath(path){
     ball.style.left=x+"px";
     ball.style.top=y+"px";
 
-    const pin=pegs.children[index]?.children[rights];
     if(pin){
       pin.classList.remove("is-hit");
       void pin.offsetWidth;
