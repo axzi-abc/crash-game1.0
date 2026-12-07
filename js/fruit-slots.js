@@ -105,6 +105,15 @@ function addFruitFirework(field, count, originX = 50, originY = 50, delayOffset 
   }
 }
 
+function showBonusSpinResult(payoutCents, spinNumber) {
+  const panel = $("fruitBonusSpinResult");
+  const amount = panel.querySelector("strong");
+  panel.querySelector("span").textContent = "БОНУСНОЕ ВРАЩЕНИЕ " + spinNumber + " / 5";
+  panel.classList.toggle("is-empty", payoutCents <= 0);
+  amount.textContent = payoutCents > 0 ? "+" + fmt(payoutCents) + " ₵" : "ВЫИГРЫША НЕТ";
+  panel.hidden = false;
+}
+
 async function showBonusSplash() {
   const overlay = $("fruitBonusOverlay");
   const field = $("fruitBonusFruitField");
@@ -203,6 +212,7 @@ async function runSpins(autoCount = null) {
 
   let paidSpinsDone = 0;
   const targetPaidSpins = autoCount === null ? (freeSpins > 0 ? 0 : 1) : autoCount;
+  if (freeSpins === 0) $("fruitBonusSpinResult").hidden = true;
   let stoppedForBalance = false;
   $("fruitMessage").textContent = autoRunning
     ? "АВТОСТАВКА · 0 / " + targetPaidSpins
@@ -229,7 +239,9 @@ async function runSpins(autoCount = null) {
       $("fruitMessage").textContent = "БОНУС · ОСТАЛОСЬ " + freeSpins + " БЕСПЛАТНЫХ ВРАЩЕНИЙ";
       await wait(950);
       const bonusResult = await playAndReport(true);
-      bonusTotalCents += Number(bonusResult.payoutCents || 0);
+      const spinPayout = Number(bonusResult.payoutCents || 0);
+      bonusTotalCents += spinPayout;
+      showBonusSpinResult(spinPayout, Math.min(5, 5 - freeSpins));
     }
     await showBonusResult(bonusTotalCents);
     $("fruitMessage").textContent = "ИТОГ БОНУСА: +" + fmt(bonusTotalCents) + " ₵";
