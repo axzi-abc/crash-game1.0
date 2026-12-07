@@ -767,14 +767,12 @@
 .dice-moon,.dice-moon *{display:none!important;visibility:hidden!important;content:none!important}
 
 
-/* DICE — космический фон со светящимися падающими звёздами */
-.dice-stage{background:
-  radial-gradient(ellipse at 18% 22%,rgba(104,67,160,.25),transparent 34%),
-  radial-gradient(ellipse at 82% 32%,rgba(65,49,111,.22),transparent 37%),
-  radial-gradient(ellipse at 50% 88%,rgba(92,62,132,.15),transparent 42%),
-  linear-gradient(145deg,#12101b 0%,#090a12 54%,#151020 100%)!important}
-.dice-rain{
-  position:absolute;inset:-18% -12%;z-index:0;overflow:hidden;pointer-events:none;
+
+/* DICE — падающие звёзды на общем фоне страницы, позади интерфейса */
+.dice-page{position:relative;isolation:isolate}
+.dice-page .app-shell{position:relative;z-index:1}
+.dice-page .dice-rain{
+  position:fixed;inset:-18% -12%;z-index:0;overflow:hidden;pointer-events:none;
   opacity:.88;mix-blend-mode:screen;
   background-image:
     linear-gradient(116deg,transparent 0 43%,rgba(255,255,255,0) 46%,rgba(255,255,255,.98) 49%,rgba(207,177,255,.88) 51%,transparent 58%),
@@ -794,4 +792,4 @@
   100%{background-position:180px 900px,-120px 1080px,470px 1250px,0 0,0 0,0 0,0 0,0 0}
 }
 @keyframes dice-star-glimmer{from{opacity:.5}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.dice-rain{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.dice-page .dice-rain{animation:none!important}}
