@@ -26,6 +26,7 @@ let freeSpins = 0;
 let busy = false;
 let autoRunning = false;
 let stopAutoRequested = false;
+let buyingBonus = false;
 
 const fmt = cents => (Number(cents || 0) / 100).toLocaleString("ru-RU", {
   minimumFractionDigits: 2,
@@ -69,15 +70,18 @@ function update() {
   $("fruitSpin").textContent = busy
     ? "БАРАБАНЫ ВРАЩАЮТСЯ…"
     : freeSpins > 0 ? "БЕСПЛАТНЫЙ СПИН · " + freeSpins : "КРУТИТЬ БАРАБАНЫ";
-  $("fruitSpin").disabled = busy || (!freeSpins && stake > balance);
-  $("fruitAutoStart").disabled = busy || (!freeSpins && stake > balance);
+  $("fruitSpin").disabled = busy || buyingBonus || (!freeSpins && stake > balance);
+  $("fruitAutoStart").disabled = busy || buyingBonus || (!freeSpins && stake > balance);
   $("fruitAutoStop").disabled = !busy || !autoRunning;
-  $("fruitAutoCount").disabled = busy;
+  $("fruitAutoCount").disabled = busy || buyingBonus;
   $("fruitAutoCountValue").textContent = $("fruitAutoCount").value + " ВРАЩЕНИЙ";
   $("fruitAutoStart").textContent = autoRunning ? "АВТОСТАВКА ИДЁТ…" : "ЗАПУСТИТЬ АВТОСТАВКУ";
   $("fruitMinus").disabled = busy || stake <= 1000;
   $("fruitPlus").disabled = busy || stake >= 100000000;
-  $("fruitMax").disabled = busy || balance < 1000;
+  $("fruitMax").disabled = busy || buyingBonus || balance < 1000;
+  document.querySelectorAll("[data-bonus-price]").forEach(button => {
+    button.disabled = busy || buyingBonus || freeSpins > 0 || balance < Number(button.dataset.bonusPrice);
+  });
 }
 
 function randomSymbol() {
@@ -279,6 +283,30 @@ async function runSpins(autoCount = null) {
     update();
   }
 }
+async function buyBonus(priceCents) {
+  if (busy || buyingBonus || freeSpins > 0) return;
+  buyingBonus = true;
+  update();
+  try {
+    const result = await accountApi("/api/games/fruit-slots/buy-bonus", {
+      method: "POST",
+      body: JSON.stringify({ priceCents })
+    });
+    balance = Number(result.balanceCents || 0);
+    freeSpins = Number(result.freeSpins || 0);
+    $("fruitMessage").textContent = "БОНУС КУПЛЕН · 5 ВРАЩЕНИЙ · " + fmt(priceCents) + " ₵";
+  } catch (error) {
+    $("fruitMessage").textContent = error.message || "Не удалось купить бонус";
+    try { await refreshBalance(); } catch {}
+    buyingBonus = false;
+    update();
+    return;
+  }
+  buyingBonus = false;
+  update();
+  await runSpins(null);
+}
+
 function spin() {
   return runSpins(null);
 }
@@ -293,6 +321,7 @@ async function init() {
 }
 
 $("fruitSpin").addEventListener("click", spin);
+document.querySelectorAll("[data-bonus-price]").forEach(button => button.addEventListener("click", () => buyBonus(Number(button.dataset.bonusPrice))));
 $("fruitAutoCount").addEventListener("input", () => { $("fruitAutoCountValue").textContent = $("fruitAutoCount").value + " ВРАЩЕНИЙ"; });
 $("fruitAutoStart").addEventListener("click", () => runSpins(Number($("fruitAutoCount").value)));
 $("fruitAutoStop").addEventListener("click", () => { if (autoRunning) { stopAutoRequested = true; $("fruitMessage").textContent = "ОСТАНОВКА ПОСЛЕ ТЕКУЩЕГО БОНУСА…"; } });
