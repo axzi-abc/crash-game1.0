@@ -92,11 +92,15 @@ async function spinOnce(payoutBefore=0){
   frame=requestAnimationFrame(animateMultiplier);
   // The multiplier counts up during the reveal and locks on the exact frame the last reel stops.
   for(let reel=0;reel<cols.length;reel++){
-   await wait(95);
+   await wait(125);
+   const col=cols[reel];
+   col.classList.remove("rolling");
+   col.classList.add("braking");
+   await wait(175);
    clearInterval(timers[reel]);
-   renderColumn(cols[reel],Array.from({length:3},(_,row)=>result.grid[row][reel]));
-   cols[reel].classList.remove("rolling");
-   cols[reel].classList.add("stopped");
+   renderColumn(col,Array.from({length:3},(_,row)=>result.grid[row][reel]));
+   col.classList.remove("braking");
+   col.classList.add("stopped");
    if(reel===cols.length-1){
     cancelAnimationFrame(frame);
     $("lastWin").textContent=targetMultiplier.toFixed(2)+"x";
