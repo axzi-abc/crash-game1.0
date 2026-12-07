@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="diamond gemstone"><defs><linearGradient id="body" x1="20" y1="15" x2="140" y2="145"><stop stop-color="#fff"/><stop offset=".18" stop-color="#e8faff"/><stop offset=".48" stop-color="#9dd8ff"/><stop offset=".78" stop-color="#b7a9ff"/><stop offset="1" stop-color="#3b478f"/></linearGradient><linearGradient id="facet" x1="35" y1="20" x2="120" y2="130"><stop stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#a8dfff" stop-opacity=".02"/></linearGradient><radialGradient id="glow"><stop stop-color="#d6f7ff" stop-opacity=".7"/><stop offset="1" stop-color="#788fff" stop-opacity="0"/></radialGradient></defs><ellipse cx="80" cy="137" rx="45" ry="9" fill="#9bdcff" opacity=".28"/><path d="M25 51 49 19 111 19 136 51 122 113 80 145 38 113Z" fill="url(#body)" stroke="#fff" stroke-width="2.5"/><path d="M25 51 49 19 80 51 38 113Z" fill="#fff" opacity=".7"/><path d="M49 19 111 19 80 51Z" fill="#fff" opacity=".9"/><path d="M111 19 136 51 122 113 80 51Z" fill="#718acb" opacity=".55"/><path d="M38 113 80 51 80 145Z" fill="#b4eaff" opacity=".72"/><path d="M80 51 122 113 80 145Z" fill="#4b4c9d" opacity=".55"/><path d="M25 51 80 51 49 19Z" fill="url(#facet)" opacity=".7"/><path d="M45 29 62 25 43 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".95"/><ellipse cx="80" cy="75" rx="48" ry="54" fill="url(#glow)"/><path d="m124 27 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff" opacity=".98"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="golden pickaxe bonus symbol">
+<defs>
+ <linearGradient id="gold" x1="30" y1="20" x2="130" y2="125"><stop stop-color="#fff5bf"/><stop offset=".24" stop-color="#ffd45c"/><stop offset=".58" stop-color="#d58a19"/><stop offset="1" stop-color="#75400b"/></linearGradient>
+ <linearGradient id="steel" x1="55" y1="18" x2="120" y2="80"><stop stop-color="#f8ffff"/><stop offset=".25" stop-color="#a8e7ff"/><stop offset=".62" stop-color="#5689c8"/><stop offset="1" stop-color="#243d78"/></linearGradient>
+ <linearGradient id="wood" x1="55" y1="75" x2="105" y2="150"><stop stop-color="#ffdc9b"/><stop offset=".45" stop-color="#a75b25"/><stop offset="1" stop-color="#512718"/></linearGradient>
+ <radialGradient id="aura"><stop stop-color="#ffeaa0" stop-opacity=".5"/><stop offset="1" stop-color="#e6a32d" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="80" cy="139" rx="43" ry="9" fill="#e9a72c" opacity=".3"/>
+<circle cx="80" cy="76" r="67" fill="url(#aura)"/>
+<g transform="rotate(-34 80 82)">
+ <path d="M72 55h17v88q0 8-8.5 8T72 143Z" fill="url(#wood)" stroke="#ffe0a2" stroke-width="2"/>
+ <path d="M74 66h13M74 132h13" stroke="#ffe8bc" stroke-width="2" opacity=".6"/>
+ <path d="M48 54 39 40Q35 33 43 29L59 19Q68 14 75 22L83 31 107 20Q119 14 128 24L140 37Q146 44 138 51L122 64Q116 69 108 64L91 55 78 66Q68 74 59 65Z" fill="url(#steel)" stroke="#e8faff" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M42 35 59 24 72 39 58 54 45 49Z" fill="#fff" opacity=".65"/>
+ <path d="M75 26 88 39 111 28 126 34 113 48 89 51Z" fill="url(#gold)" stroke="#fff0b0" stroke-width="2"/>
+ <path d="m109 29 18 7-14 8-14-4Z" fill="#fff4c2" opacity=".75"/>
+</g>
+<path d="m31 35 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff" opacity=".9"/>
+<path d="m126 91 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#fff" opacity=".85"/>
+</svg>
