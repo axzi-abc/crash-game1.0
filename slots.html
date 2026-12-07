@@ -1,6 +1,45 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111326"><title>SLOTS — ARCADE</title><link rel="stylesheet" href="./design-system.css?v=31"><link rel="stylesheet" href="./arcade-premium.css?v=31"><style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#44366c 0,transparent 50%),#101222;color:#fff8ee;font-family:Manrope,system-ui,sans-serif}.slots-home{width:min(560px,100%);margin:auto;padding:0 16px 38px}.slots-head{height:68px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #ffffff1b}.back{width:38px;height:38px;display:grid;place-items:center;border:1px solid #ffffff30;border-radius:12px;background:#ffffff10;color:#fff;text-decoration:none;font-size:25px}.brand{display:flex;flex-direction:column;gap:2px}.brand b{font-size:14px;letter-spacing:2px}.brand span{font-size:8px;letter-spacing:2px;color:#b8bad2}.balance{margin-left:auto;color:#ffe29b;font:12px ui-monospace,monospace}.slots-intro{text-align:center;padding:32px 4px 23px}.eyebrow{font:900 9px ui-monospace,monospace;letter-spacing:2.4px;color:#a9dff0}.slots-intro h1{margin:8px 0 6px;font-size:clamp(35px,10vw,50px);font-weight:1000;letter-spacing:2px;line-height:1;background:linear-gradient(180deg,#fff8d8,#ffba86);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #583e71)}.slots-intro p{max-width:330px;margin:10px auto 0;color:#c4c6dc;font-size:11px;line-height:1.55}.slot-options{display:grid;gap:15px}.slot-option{position:relative;display:block;overflow:hidden;padding:0;border:2px solid #ffffff35;border-radius:22px;color:inherit;text-decoration:none;background:#242541;box-shadow:0 16px 35px #0005;transition:transform .2s,border-color .2s}.slot-option:active{transform:scale(.99)}.option-art{position:relative;height:184px;display:flex;align-items:center;justify-content:center;overflow:hidden}.dog-art{background:radial-gradient(circle at 50% 45%,#8d70b7,#59427e 45%,#292744 100%)}.fruit-art{background:radial-gradient(circle at 50% 45%,#ffb17e,#ec718b 45%,#57428b 100%)}.option-art:before,.option-art:after{content:"";position:absolute;border:1px solid #ffffff38;border-radius:50%;width:210px;height:210px}.option-art:after{width:270px;height:270px}.art-label{position:absolute;top:14px;left:15px;z-index:2;font:900 8px ui-monospace,monospace;letter-spacing:1.5px;color:#fff8d9}.art-stamp{position:absolute;right:13px;top:12px;z-index:2;padding:6px 9px;border:1px solid #fff8;border-radius:30px;background:#17152d55;font:900 8px ui-monospace,monospace;letter-spacing:1px}.dog-symbols,.fruit-symbols{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:clamp(3px,2vw,13px);filter:drop-shadow(0 8px 5px #17132e66)}.dog-symbols span{font-size:clamp(40px,12vw,63px);transform:rotate(var(--r,0deg))}.dog-symbols span:nth-child(2){font-size:clamp(55px,15vw,80px);--r:-7deg}.dog-symbols span:nth-child(4){--r:7deg}.fruit-symbols span{width:clamp(43px,13vw,68px);height:clamp(43px,13vw,68px);display:grid;place-items:center;transform:rotate(var(--r,0deg))}.fruit-symbols span:nth-child(2){--r:-9deg}.fruit-symbols span:nth-child(4){--r:8deg}.fruit-symbols img{width:100%;height:100%;object-fit:contain}.option-copy{display:flex;align-items:center;justify-content:space-between;padding:15px 16px 17px;background:linear-gradient(110deg,#292844,#1c1e35)}.fruit-option .option-copy{background:linear-gradient(110deg,#54304d,#2c254a)}.option-copy h2{margin:0;font-size:18px;font-weight:1000;letter-spacing:1px}.option-copy p{margin:4px 0 0;color:#c0c1d6;font-size:10px}.option-arrow{width:38px;height:38px;display:grid;place-items:center;border:1px solid #ffffff40;border-radius:50%;font-size:21px;color:#fff2bf}.fruit-option{border-color:#f5a3a2}.dog-option{border-color:#b9a2df}.option-tag{margin-top:9px;display:inline-block;padding:4px 7px;border-radius:5px;background:#ffffff17;color:#fff1c8;font:800 7px ui-monospace,monospace;letter-spacing:1px}.slots-note{margin:18px 4px 0;text-align:center;color:#989bb7;font-size:9px;line-height:1.5}
+
+/* FRUIT SLOTS cover — CSS-only polish, scoped to this tile */
+.fruit-option{border-color:#d995b7;box-shadow:0 18px 42px #0007,0 0 0 1px #ffd6e51c,0 0 28px #d66caa26;background:#21182f}
+.fruit-art{
+ background:
+  radial-gradient(ellipse at 50% 104%,#ffb56a44 0,transparent 46%),
+  radial-gradient(circle at 50% 42%,#ffcf9c 0,#e98aa5 30%,#925d9c 66%,#382b58 100%);
+ isolation:isolate;
+}
+.fruit-art:before{
+ width:228px;height:228px;border:1px solid #ffe6d45c;
+ background:radial-gradient(circle,#fff0d51c 0 38%,transparent 69%);
+ box-shadow:0 0 55px #ffbd9a30,inset 0 0 35px #fff2;
+}
+.fruit-art:after{
+ width:278px;height:278px;border:1px solid #ffe6d42b;
+ box-shadow:0 0 0 12px #fff1,inset 0 0 35px #ffcfb018;
+}
+.fruit-art .art-label{color:#fff3dc;text-shadow:0 2px 8px #3a1c3e}
+.fruit-symbols{gap:clamp(5px,2.1vw,14px);filter:drop-shadow(0 13px 10px #27122d88)}
+.fruit-symbols span{
+ position:relative;width:clamp(46px,13.5vw,70px);height:clamp(46px,13.5vw,70px);
+ padding:5px;border:1px solid #fff9;border-radius:19px;
+ background:linear-gradient(145deg,#fff7e65c,#fff1e512 58%,#38254c55);
+ box-shadow:inset 0 1px 0 #fff9,0 7px 18px #30152f44;
+ backdrop-filter:blur(5px);
+ animation:fruitCoverFloat 4.2s ease-in-out infinite;
+}
+.fruit-symbols span:nth-child(2){animation-delay:-.8s}
+.fruit-symbols span:nth-child(3){animation-delay:-1.6s}
+.fruit-symbols span:nth-child(4){animation-delay:-2.4s}
+.fruit-symbols span:nth-child(5){animation-delay:-3.2s}
+.fruit-symbols img{filter:drop-shadow(0 4px 4px #29152f66)}
+.fruit-option .option-copy{background:linear-gradient(110deg,#54304d,#2c254a 72%,#24203e)}
+.fruit-option .option-arrow{border-color:#f6c6d477;color:#ffe4c5;box-shadow:inset 0 1px #fff3,0 0 16px #f4a8c522}
+.fruit-option .option-tag{background:linear-gradient(100deg,#ffffff22,#ffffff0d);border:1px solid #ffffff20}
+@keyframes fruitCoverFloat{0%,100%{transform:translateY(3px) rotate(var(--r,0deg))}50%{transform:translateY(-5px) rotate(var(--r,0deg))}}
+@media(prefers-reduced-motion:reduce){.fruit-symbols span{animation:none}}
+
 </style></head><body><main class="slots-home"><header class="slots-head"><a class="back" href="./" aria-label="На главную">‹</a><div class="brand"><b>ARCADE SLOTS</b><span>CHOOSE YOUR MACHINE</span></div><strong class="balance">₵ —</strong></header>
 <section class="slots-intro"><div class="eyebrow">TWO WORLDS · ONE SLOT ZONE</div><h1>SLOTS</h1><p>Выбери свой автомат. Два самостоятельных мира, каждый со своим характером и символами.</p></section>
 <section class="slot-options">
