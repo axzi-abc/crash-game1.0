@@ -240,14 +240,14 @@ export async function playPlinko(telegramId,input) {
 
 
 const SLOT_SYMBOLS = [
-  // Scatter is slightly rarer than Fruit Slots: 1.5% per cell versus 2%.
-  { id: "corgi", weight: 230, pay: [0.10,1.6,4,9,18] },
+  // Scatter is slightly rarer than Fruit Slots: 1.8% per cell versus 2%.
+  { id: "corgi", weight: 235, pay: [0.10,1.6,4,9,18] },
   { id: "husky", weight: 200, pay: [0.10,2.0,4.7,10.5,21] },
   { id: "golden", weight: 180, pay: [0.10,2.4,5.4,12,24] },
   { id: "shiba", weight: 160, pay: [0.10,2.5,6,13.5,27] },
   { id: "bulldog", weight: 140, pay: [0.10,3.0,6.7,16,32] },
   { id: "wild", weight: 75, pay: [0,0,5,15,40] },
-  { id: "scatter", weight: 15, pay: [0,0,0,0,0] }
+  { id: "scatter", weight: 18, pay: [0,0,0,0,0] }
 ];
 const SLOT_LINES = [[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2]];
 function weightedSlotSymbol() {
