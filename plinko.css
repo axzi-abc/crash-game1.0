@@ -1120,3 +1120,45 @@
 @media(prefers-reduced-motion:reduce){
  .peg-row i.is-near{animation:none}
 }
+
+
+/* Restore the full page atmosphere explicitly; do not rely on inherited theme backgrounds */
+html:has(body.plinko-page){background:#08070f!important}
+body.plinko-page{
+ min-height:100vh!important;
+ color:#f5f1fb!important;
+ background-color:#08070f!important;
+ background-image:
+  radial-gradient(ellipse 75% 42% at 50% -8%,#55347b55 0%,transparent 72%),
+  radial-gradient(ellipse 52% 38% at 0% 54%,#163b5840 0%,transparent 74%),
+  radial-gradient(ellipse 52% 38% at 100% 70%,#43205c42 0%,transparent 72%),
+  linear-gradient(180deg,#0d0a16 0%,#090811 48%,#07070d 100%)!important;
+ background-attachment:fixed!important;
+}
+body.plinko-page:before{
+ content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ opacity:.18;
+ background-image:radial-gradient(#c9b4ff 0.6px,transparent .8px);
+ background-size:18px 18px;
+ mask-image:linear-gradient(180deg,#000 0%,#0008 58%,transparent 100%);
+}
+body.plinko-page .app-shell{position:relative;z-index:1}
+.plinko-stage{
+ background:
+  radial-gradient(ellipse at 50% 40%,#5d3c7b22,transparent 58%),
+  linear-gradient(145deg,#191323 0%,#0b0912 78%)!important;
+}
+.plinko-board{
+ background:
+  radial-gradient(ellipse at 50% 15%,#4b2d6c55 0%,transparent 50%),
+  radial-gradient(ellipse at 50% 72%,#142e4328 0%,transparent 58%),
+  linear-gradient(180deg,#151020 0%,#0b0a13 58%,#08070f 100%)!important;
+}
+.plinko-board:before{
+ clip-path:polygon(50% 1.8%,99.2% 98%,.8% 98%);
+ background:
+  radial-gradient(ellipse at 50% 18%,#7545a833 0%,transparent 55%),
+  linear-gradient(180deg,#171020 0%,#0c0a14 65%,#08070f 100%)!important;
+ filter:none!important;
+}
+.plinko-board:after{opacity:.10!important}
