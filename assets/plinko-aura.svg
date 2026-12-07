@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <radialGradient id="core" cx="50%" cy="43%" r="66%"><stop offset="0" stop-color="#32204f" stop-opacity=".58"/><stop offset=".48" stop-color="#17152d" stop-opacity=".34"/><stop offset="1" stop-color="#080812" stop-opacity="0"/></radialGradient>
+ <radialGradient id="violet" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#a44dff" stop-opacity=".48"/><stop offset=".38" stop-color="#713bd8" stop-opacity=".22"/><stop offset="1" stop-color="#713bd8" stop-opacity="0"/></radialGradient>
+ <radialGradient id="blue" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#278dff" stop-opacity=".32"/><stop offset="1" stop-color="#278dff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7a8ff"/><stop offset=".48" stop-color="#9d6cff"/><stop offset="1" stop-color="#55baff"/></linearGradient>
+ <filter id="blur40" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="42"/></filter>
+ <filter id="blur18" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+ <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#c7b5ff" opacity=".23"/></pattern>
+</defs>
+<rect width="900" height="1100" fill="url(#core)"/>
+<ellipse cx="450" cy="420" rx="430" ry="410" fill="url(#violet)" filter="url(#blur40)"/>
+<ellipse cx="125" cy="590" rx="270" ry="360" fill="url(#blue)" filter="url(#blur40)"/>
+<ellipse cx="790" cy="590" rx="260" ry="350" fill="url(#violet)" filter="url(#blur40)"/>
+<path d="M450 70 L95 820 L805 820 Z" fill="none" stroke="#9e62ff" stroke-width="46" opacity=".5" filter="url(#blur40)"/>
+<path d="M450 70 L95 820 L805 820 Z" fill="none" stroke="#a978ff" stroke-width="18" opacity=".72" filter="url(#blur18)"/>
+<path d="M450 70 L95 820 L805 820 Z" fill="none" stroke="url(#edge)" stroke-width="5" opacity=".3"/>
+<path d="M450 70 L95 820 L805 820 Z" fill="url(#dots)" opacity=".55"/>
+<ellipse cx="450" cy="830" rx="380" ry="85" fill="url(#violet)" filter="url(#blur40)" opacity=".8"/>
+</svg>
