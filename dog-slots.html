@@ -1,1 +1,145 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090713"><title>DOG SLOTS — ARCADE</title><link rel="stylesheet" href="./design-system.css?v=31"><link rel="stylesheet" href="./slots.css?v=32"><script src="https://telegram.org/js/telegram-web-app.js"></script><link rel="stylesheet" href="./arcade-premium.css?v=31"></head><body class="dog-slots-page"><main class="slots-shell"><header><a href="./slots.html" aria-label="Назад к выбору слотов">‹</a><div><b>DOG SLOTS</b><span>ARCADE ORIGINAL</span></div><strong id="slotsBalance">— ₵</strong></header><section class="machine"><div class="machine-top"><span>🐾 THE DOG CLUB</span><b>5 REELS · 5 LINES</b></div><div class="jackpot"><small>ПРИЗОВОЙ МНОЖИТЕЛЬ</small><strong id="lastWin">0.00x</strong><div class="bonus-live" id="bonusLive" hidden><span>НАКОПЛЕННЫЙ ВЫИГРЫШ БОНУСНОЙ СЕРИИ</span><strong id="bonusTotal">0,00 ₵</strong></div></div><div class="reels-frame"><div class="reels" id="reels" aria-label="Пять барабанов и три ряда"><div class="reel-col"><i>🐶</i><i>🐕</i><i>🦮</i></div><div class="reel-col"><i>🐩</i><i>🐶</i><i>🐾</i></div><div class="reel-col"><i>🐕</i><i>👑</i><i>🐶</i></div><div class="reel-col"><i>🦮</i><i>🐩</i><i>🐕</i></div><div class="reel-col"><i>🐶</i><i>🐾</i><i>🐩</i></div></div><div class="payline"></div></div><div class="win-message" id="winMessage">Собери комбинацию и забери приз</div><div class="bonus-row"><div><span>FREE SPINS</span><b id="freeSpins">0</b></div><div><span>АКТИВНЫЕ ЛИНИИ</span><b>5</b></div><div><span>SCATTER БОНУС</span><b>10 FS</b></div></div></section><section class="controls"><div class="stake-head"><span>СТАВКА ЗА ВРАЩЕНИЕ</span><b>VIRTUAL ₵</b></div><div class="stake-control"><button id="minus">−</button><strong id="stakeValue">10.00 ₵</strong><button id="plus">+</button></div><div class="quick"><button data-step="-1000">−10</button><button data-step="-100">−1</button><button data-step="100">+1</button><button data-step="1000">+10</button><button id="max">MAX</button></div><div class="auto-control"><div class="auto-control-head"><span>АВТОСТАВКА</span><strong><b id="autoCountValue">10</b> вращений</strong></div><input id="autoCount" type="range" min="1" max="50" step="1" value="10" aria-label="Количество автоматических вращений"><button class="auto-button" id="autoSpin">АВТОСТАВКА</button></div><button class="spin-button" id="spin">КРУТИТЬ БАРАБАНЫ</button><p class="hint">3 символа SCATTER запускают 10 бесплатных вращений. Расчёт результата выполняется на сервере.</p></section><section class="paytable glossary"><h2>КОРОТКО О СИМВОЛАХ</h2><p><b>WILD — корона:</b> заменяет обычные символы в комбинации.</p><p><b>SCATTER — подарок:</b> три символа запускают 10 бесплатных вращений.</p><p><b>Линии:</b> совпадения считаются слева направо по активным линиям.</p><p><b>Выплата:</b> множитель применяется к ставке одной линии.</p></section></main><script type="module" src="./js/slots.js?v=32"></script><script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=85",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));</script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100b19">
+<title>DOG SLOTS — ARCADE</title>
+<link rel="stylesheet" href="./design-system.css?v=31">
+<link rel="stylesheet" href="./slots.css?v=33">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="./arcade-premium.css?v=31">
+</head>
+<body class="dog-slots-page">
+<main class="slots-shell dog-shell">
+  <header class="dog-header">
+    <a href="./slots.html" aria-label="Назад к выбору слотов">‹</a>
+    <div class="dog-brand"><b>DOG SLOTS</b><span>ARCADE ORIGINAL · THE DOG CLUB</span></div>
+    <strong id="slotsBalance">— ₵</strong>
+  </header>
+
+  <section class="dog-hero">
+    <div class="dog-hero-kicker"><span></span> THE GOOD BOYS COLLECTION <span></span></div>
+    <h1>DOG SLOTS</h1>
+    <p>Пять барабанов. Пять линий. Вся стая в одном автомате.</p>
+    <div class="dog-hero-paws" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i></div>
+  </section>
+
+  <section class="machine dog-machine" aria-label="Игровой автомат DOG SLOTS">
+    <div class="machine-top dog-machine-label">
+      <span><i>✦</i> THE DOG CLUB <i>✦</i></span>
+      <b>5 REELS <em>·</em> 5 LINES</b>
+    </div>
+
+    <div class="jackpot dog-jackpot">
+      <small>МНОЖИТЕЛЬ ПОСЛЕДНЕГО ВЫИГРЫША</small>
+      <strong id="lastWin">0.00x</strong>
+      <div class="bonus-live dog-bonus-live" id="bonusLive" hidden>
+        <span>НАКОПЛЕНО ЗА БОНУСНУЮ СЕРИЮ</span>
+        <strong id="bonusTotal">0,00 ₵</strong>
+      </div>
+    </div>
+
+    <div class="reels-frame dog-reels-frame">
+      <div class="dog-reels-caption"><span>✦</span> THE PACK <span>✦</span></div>
+      <div class="reels dog-reels" id="reels" aria-label="Пять барабанов по три символа">
+        <div class="reel-col">
+          <i class="dog-cell" data-symbol="corgi"><img src="./assets/dogs/corgi.svg?v=1" alt="" aria-hidden="true" draggable="false"></i>
+          <i class="dog-cell" data-symbol="husky"><img src="./assets/dogs/husky.svg?v=1" alt="" aria-hidden="true" draggable="false"></i>
+          <i class="dog-cell" data-symbol="golden"><img src="./assets/dogs/golden.svg?v=1" alt="" aria-hidden="true" draggable="false"></i>
+        </div>
+        <div class="reel-col">
+          <i class="dog-cell" data-symbol="shiba"><img src="./assets/dogs/shiba.svg?v=1" alt="" aria-hidden="true" draggable="false"></i>
+          <i class="dog-cell" data-symbol="corgi"><img src="./assets/dogs/corgi.svg?v=1" alt="" aria-hidden="true" draggable="false"></i>
+          <i class="dog-cell" data-symbol="wild"><img src="./assets/dogs/wild.svg?v=1" alt="" aria-hidden="true" draggable="false"></i>
+        </div>
+        <div class="reel-col">
+          <i class="dog-cell" data-symbol="golden"><img src="./assets/dogs/golden.svg?v=1" alt="" aria-hidden="true" draggable="false"></i>
+          <i class="dog-cell" data-symbol="scatter"><img src="./assets/dogs/scatter.svg?v=1" alt="" aria-hidden="true" draggable="false"></i>
+          <i class="dog-cell" data-symbol="husky"><img src="./assets/dogs/husky.svg?v=1" alt="" aria-hidden="true" draggable="false"></i>
+        </div>
+        <div class="reel-col">
+          <i class="dog-cell" data-symbol="bulldog"><img src="./assets/dogs/bulldog.svg?v=1" alt="" aria-hidden="true" draggable="false"></i>
+          <i class="dog-cell" data-symbol="shiba"><img src="./assets/dogs/shiba.svg?v=1" alt="" aria-hidden="true" draggable="false"></i>
+          <i class="dog-cell" data-symbol="corgi"><img src="./assets/dogs/corgi.svg?v=1" alt="" aria-hidden="true" draggable="false"></i>
+        </div>
+        <div class="reel-col">
+          <i class="dog-cell" data-symbol="husky"><img src="./assets/dogs/husky.svg?v=1" alt="" aria-hidden="true" draggable="false"></i>
+          <i class="dog-cell" data-symbol="golden"><img src="./assets/dogs/golden.svg?v=1" alt="" aria-hidden="true" draggable="false"></i>
+          <i class="dog-cell" data-symbol="bulldog"><img src="./assets/dogs/bulldog.svg?v=1" alt="" aria-hidden="true" draggable="false"></i>
+        </div>
+      </div>
+      <div class="payline dog-payline" aria-hidden="true"></div>
+      <div class="dog-reels-foot"><span>LEFT TO RIGHT</span><span>5 ACTIVE PAYLINES</span></div>
+    </div>
+
+    <div class="win-message dog-win-message" id="winMessage" aria-live="polite">СОБЕРИ КОМБИНАЦИЮ И ЗАБЕРИ ПРИЗ</div>
+    <div class="bonus-row dog-bonus-row">
+      <div><span>FREE SPINS</span><b id="freeSpins">0</b></div>
+      <div><span>ACTIVE LINES</span><b>5</b></div>
+      <div><span>SCATTER BONUS</span><b>10 FS</b></div>
+    </div>
+  </section>
+
+  <section class="controls dog-controls" aria-label="Управление ставкой">
+    <button class="spin-button dog-spin-button" id="spin">КРУТИТЬ БАРАБАНЫ</button>
+
+    <div class="stake-head dog-stake-head"><span>СТАВКА ЗА ВРАЩЕНИЕ</span><b>VIRTUAL ₵</b></div>
+    <div class="stake-control dog-stake-control">
+      <button id="minus" aria-label="Уменьшить ставку">−</button>
+      <strong id="stakeValue">10,00 ₵</strong>
+      <button id="plus" aria-label="Увеличить ставку">+</button>
+    </div>
+    <div class="quick dog-quick">
+      <button data-step="-1000">−10</button>
+      <button data-step="-100">−1</button>
+      <button data-step="100">+1</button>
+      <button data-step="1000">+10</button>
+      <button id="max">MAX</button>
+    </div>
+
+    <div class="auto-control dog-auto-control">
+      <div class="auto-control-head dog-auto-head">
+        <span>АВТОСТАВКА</span>
+        <strong><b id="autoCountValue">10</b> вращений</strong>
+      </div>
+      <input id="autoCount" type="range" min="1" max="50" step="1" value="10" aria-label="Количество автоматических вращений">
+      <div class="dog-range-scale"><span>1</span><span>50</span></div>
+      <button class="auto-button dog-auto-button" id="autoSpin">ЗАПУСТИТЬ АВТОСТАВКУ</button>
+      <p>Автомат остановится после выбранного количества вращений. Бонусные спины будут завершены автоматически.</p>
+    </div>
+
+    <p class="hint dog-hint">Три символа SCATTER запускают 10 бесплатных вращений. Каждый барабан останавливается отдельно, слева направо. Результат рассчитывается на сервере.</p>
+  </section>
+
+  <section class="paytable glossary dog-guide">
+    <div class="dog-guide-heading"><div><span>MEET THE PACK</span><h2>СИМВОЛЫ АВТОМАТА</h2></div><i>✦</i></div>
+    <div class="dog-symbol-grid">
+      <div><img src="./assets/dogs/corgi.svg?v=1" alt=""><b>CORGI</b></div>
+      <div><img src="./assets/dogs/husky.svg?v=1" alt=""><b>HUSKY</b></div>
+      <div><img src="./assets/dogs/golden.svg?v=1" alt=""><b>GOLDEN</b></div>
+      <div><img src="./assets/dogs/shiba.svg?v=1" alt=""><b>SHIBA</b></div>
+      <div><img src="./assets/dogs/bulldog.svg?v=1" alt=""><b>BULLDOG</b></div>
+      <div><img src="./assets/dogs/wild.svg?v=1" alt=""><b>WILD</b></div>
+      <div><img src="./assets/dogs/scatter.svg?v=1" alt=""><b>SCATTER</b></div>
+    </div>
+    <div class="dog-guide-notes">
+      <p><b>WILD — корона:</b> заменяет обычные символы в комбинации.</p>
+      <p><b>SCATTER — домик:</b> три символа запускают 10 бесплатных вращений.</p>
+      <p><b>Линии:</b> совпадения считаются слева направо по пяти активным линиям.</p>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="./js/slots.js?v=33"></script>
+<script>
+if("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js?v=86", { updateViaCache: "none" })
+      .then(registration => registration.update())
+      .catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
