@@ -741,3 +741,8 @@ body{
 
 /* Hide numbered category pills on game cards */
 .game-card .card-index{display:none!important}
+
+
+/* Remove ALL text badges printed over game preview artwork */
+.game-card .card-art .card-index,
+.game-card .card-art .art-caption{display:none!important;visibility:hidden!important}
