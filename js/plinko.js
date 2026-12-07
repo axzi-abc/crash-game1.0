@@ -129,13 +129,13 @@ async function animateRound(balls){
   const path=item.path.map(v=>Number(v)===1?1:0),prefix=[];
   let total=0;for(let i=0;i<path.length;i++){total+=path[i];prefix.push(total);}
   return{node:nodes[index],path,prefix,row:0,rights:0,
-   x:width/2,y:height*.035,vx:0,vy:0,age:0,launched:false,
-   rotation:0,done:false,launchDelay:index*.055,contacts:0,target:null};
+   x:width/2,y:height*.035,px:width/2,py:height*.035,rotation:0,previousRotation:0,vx:0,vy:0,age:0,launched:false,
+   done:false,launchDelay:index*.055,contacts:0,target:null};
  });
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
  const reducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false;
  const maxSpeed=470,gravity=1050,subDt=1/120;
- const draw=s=>{s.node.style.transform=ballPose(s.x,s.y,s.rotation,1);};
+ const draw=(s,alpha)=>{const x=s.px+(s.x-s.px)*alpha,y=s.py+(s.y-s.py)*alpha,a=s.previousRotation+(s.rotation-s.previousRotation)*alpha;s.node.style.transform=ballPose(x,y,a,1);};
  const pulse=pin=>{
   if(!pin||pin.classList.contains("is-near"))return;
   pin.classList.add("is-near");
@@ -163,6 +163,7 @@ async function animateRound(balls){
    while(acc>=subDt){
     for(const s of states){
      if(s.done)continue;
+     s.px=s.x;s.py=s.y;s.previousRotation=s.rotation;
      s.age+=subDt;
      if(s.age<s.launchDelay)continue;
      if(!s.launched){s.launched=true;s.node.style.opacity="1";}
@@ -199,7 +200,7 @@ async function animateRound(balls){
     }
     acc-=subDt;
    }
-   states.forEach(draw);
+   const interpolation=Math.min(1,acc/subDt);states.forEach(s=>draw(s,interpolation));
    if(states.every(s=>s.done)){resolve();return;}
    // A conservative recovery path for extreme slow frames; it still lands in the server-selected slot.
    if(elapsed>18){
