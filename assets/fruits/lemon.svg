@@ -1,24 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <defs>
-    <linearGradient id="lemonSkin" x1="20" y1="28" x2="105" y2="100" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#fff99a"/>
-      <stop offset=".34" stop-color="#ffe84d"/>
-      <stop offset=".72" stop-color="#ffc928"/>
-      <stop offset="1" stop-color="#e99a16"/>
-    </linearGradient>
-    <linearGradient id="leaf" x1="47" y1="10" x2="82" y2="32" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#a8df63"/>
-      <stop offset="1" stop-color="#438d42"/>
-    </linearGradient>
-    <linearGradient id="shine" x1="31" y1="36" x2="60" y2="64" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#fffde0" stop-opacity=".95"/>
-      <stop offset="1" stop-color="#fffde0" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <path d="M58 31C57 20 64 11 76 8C73 19 67 27 58 31Z" fill="#6c9d43" stroke="#39733c" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M62 31C73 13 92 12 105 22C92 35 76 39 62 31Z" fill="url(#leaf)" stroke="#39733c" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M12 68C24 62 29 46 48 37C70 25 91 32 105 48C113 57 119 63 125 64C117 72 111 81 98 90C77 105 54 104 35 92C22 84 17 75 12 68Z" fill="url(#lemonSkin)" stroke="#c47d17" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M24 64C34 52 42 43 55 40C67 36 78 39 87 46C70 41 52 49 43 62C37 70 31 76 24 78C19 75 19 69 24 64Z" fill="url(#shine)"/>
-  <path d="M37 87C51 98 72 99 88 89" fill="none" stroke="#f5b51d" stroke-width="4" stroke-linecap="round" opacity=".8"/>
-  <path d="M31 55C39 47 45 43 53 41" fill="none" stroke="#fff9bd" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+<defs>
+ <linearGradient id="peel" x1="25" y1="30" x2="99" y2="99" gradientUnits="userSpaceOnUse"><stop stop-color="#fff98a"/><stop offset=".28" stop-color="#ffed35"/><stop offset=".68" stop-color="#ffc51d"/><stop offset="1" stop-color="#e9940c"/></linearGradient>
+ <linearGradient id="leaf" x1="61" y1="8" x2="96" y2="35" gradientUnits="userSpaceOnUse"><stop stop-color="#b4e86a"/><stop offset="1" stop-color="#398347"/></linearGradient>
+ <radialGradient id="gloss" cx="0" cy="0" r="1" gradientTransform="matrix(29 0 0 18 43 47)" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<!-- leaf and short stem -->
+<path d="M66 31C66 20 72 12 82 7C82 18 77 27 66 31Z" fill="#568e3e" stroke="#326d36" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M67 30C76 13 96 10 111 19C100 35 82 40 67 30Z" fill="url(#leaf)" stroke="#326d36" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M70 29C82 25 94 21 105 20" fill="none" stroke="#d4f18a" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>
+<!-- unmistakable tapered lemon body -->
+<path d="M13 68C20 64 24 56 31 48C43 34 57 29 72 33C88 36 99 48 109 57C114 62 119 64 125 65C119 71 114 75 108 82C96 96 82 103 66 101C49 100 35 91 25 81C20 76 16 72 13 68Z" fill="url(#peel)" stroke="#c17a13" stroke-width="4.5" stroke-linejoin="round"/>
+<!-- peel edge and dimensional highlights -->
+<path d="M23 65C33 51 46 39 61 37C74 35 86 41 96 51C80 44 65 43 52 50C41 56 35 69 25 75C20 73 19 69 23 65Z" fill="url(#gloss)"/>
+<path d="M35 83C48 94 65 98 80 93" fill="none" stroke="#f6ad12" stroke-width="3.2" stroke-linecap="round" opacity=".85"/>
+<path d="M31 57C40 47 49 42 58 40" fill="none" stroke="#fffbd0" stroke-width="3.5" stroke-linecap="round" opacity=".9"/>
+<!-- tiny natural peel dimples -->
+<g fill="#e9a51a" opacity=".48"><circle cx="47" cy="73" r="1.1"/><circle cx="59" cy="84" r=".9"/><circle cx="75" cy="72" r="1"/><circle cx="88" cy="80" r="1.1"/><circle cx="99" cy="67" r=".9"/></g>
 </svg>
