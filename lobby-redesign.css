@@ -707,3 +707,33 @@ body{
 .altr-card .altr-card-symbol{z-index:2;display:grid;place-items:center;width:108px;height:64px;border:1px solid #ffffffc9;border-radius:14px;background:linear-gradient(145deg,#ffffffdd,#e9f7ffb8);color:#197fc3;font:900 29px Manrope,sans-serif;letter-spacing:5px;text-shadow:0 3px 14px #55a9e533;box-shadow:0 14px 35px #258bc633,inset 0 1px #fff}
 .altr-card .card-index,.altr-card .art-caption{color:#174a71!important;background:#f5fbffdd!important;border-color:#fff!important}
 .altr-card .card-copy h3{color:#a7dfff!important}.altr-card .card-arrow{color:#8ed4ff!important}
+
+
+/* INDIVIDUAL GAME PREVIEWS — telegram-mini-app */
+.game-card .card-art{
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+  background-size:cover!important;
+}
+.crash-card .card-art{
+  background-image:linear-gradient(180deg,#07050d1c 0%,transparent 42%,#08061125 64%,#080611a8 100%),url("./assets/crash-preview.webp")!important;
+}
+.roulette-card .card-art{
+  background-image:linear-gradient(180deg,#07050d1c 0%,transparent 42%,#08061125 64%,#080611a8 100%),url("./assets/roulette-preview.webp")!important;
+}
+.altr-card .card-art{
+  background-image:linear-gradient(180deg,#07050d1c 0%,transparent 42%,#08061125 64%,#080611a8 100%),url("./assets/altr-preview.webp")!important;
+}
+.altr-card .altr-card-symbol{display:none!important}
+.dice-card .card-art{
+  background-image:linear-gradient(180deg,#07050d1c 0%,transparent 42%,#08061125 64%,#080611a8 100%),url("./assets/dice-preview.webp")!important;
+}
+.plinko-card .card-art{
+  background-image:linear-gradient(180deg,#07050d1c 0%,transparent 42%,#08061125 64%,#080611a8 100%),url("./assets/plinko-preview.webp")!important;
+}
+.slots-card .card-art{
+  background-image:linear-gradient(180deg,#07050d1c 0%,transparent 42%,#08061125 64%,#080611a8 100%),url("./assets/slots-preview.webp")!important;
+}
+.cases-card .card-art{
+  background-image:linear-gradient(180deg,#07050d1c 0%,transparent 42%,#08061125 64%,#080611a8 100%),url("./assets/cases-preview.webp")!important;
+}
