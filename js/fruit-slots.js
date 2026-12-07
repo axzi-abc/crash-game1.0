@@ -83,6 +83,29 @@ function randomSymbol() {
   return symbolIds[Math.floor(Math.random() * symbolIds.length)];
 }
 
+async function showBonusSplash() {
+  const overlay = $("fruitBonusOverlay");
+  const field = $("fruitBonusFruitField");
+  field.replaceChildren();
+  const fruitAssets = ["apple", "lemon", "grapes", "cherries", "watermelon", "pineapple"];
+  for (let i = 0; i < 24; i++) {
+    const img = document.createElement("img");
+    img.src = assets[fruitAssets[i % fruitAssets.length]];
+    img.alt = "";
+    img.className = "fruit-bonus-fly";
+    img.style.setProperty("--fruit-x", (Math.random() * 100) + "vw");
+    img.style.setProperty("--fruit-y", (Math.random() * 100) + "vh");
+    img.style.setProperty("--fruit-rot", (Math.random() * 720 - 360) + "deg");
+    img.style.setProperty("--fruit-delay", (Math.random() * 420) + "ms");
+    field.append(img);
+  }
+  overlay.classList.add("is-visible");
+  await wait(2600);
+  overlay.classList.remove("is-visible");
+  await wait(260);
+  field.replaceChildren();
+}
+
 async function spinOnce() {
   const root = $("fruitReels");
   const columns = [...root.children];
@@ -121,6 +144,7 @@ async function spinOnce() {
         update();
       }
     }
+    if (Number(result.awardedFreeSpins || 0) > 0) await showBonusSplash();
     return result;
   } catch (error) {
     timers.forEach(clearInterval);
@@ -145,28 +169,36 @@ async function runSpins(autoCount = null) {
     return;
   }
 
-  let totalPayout = 0;
   let paidSpinsDone = 0;
-  let allSpinsDone = 0;
-  let lastResult = null;
-  let bonusStarted = freeSpins > 0;
+  const targetPaidSpins = autoCount === null ? (freeSpins > 0 ? 0 : 1) : autoCount;
   let stoppedForBalance = false;
   $("fruitMessage").textContent = autoRunning
-    ? "АВТОСТАВКА ЗАПУЩЕНА · " + autoCount + " ПЛАТНЫХ ВРАЩЕНИЙ"
-    : bonusStarted ? "БОНУСНАЯ СЕРИЯ · БАРАБАНЫ КРУТЯТСЯ" : "БАРАБАНЫ ЗАПУЩЕНЫ";
+    ? "АВТОСТАВКА · 0 / " + targetPaidSpins
+    : freeSpins > 0 ? "БОНУСНЫЕ ВРАЩЕНИЯ ПРОДОЛЖАЮТСЯ" : "БАРАБАНЫ ЗАПУЩЕНЫ";
+
+  const playAndReport = async (isBonus = false) => {
+    const result = await spinOnce();
+    const payout = Number(result.payoutCents || 0);
+    $("fruitMessage").classList.remove("fruit-has-win", "fruit-big-win");
+    if (payout > 0) {
+      $("fruitMessage").textContent = (isBonus ? "БОНУСНЫЙ ВЫИГРЫШ +" : "ВЫИГРЫШ +") + fmt(payout) + " ₵";
+      $("fruitMessage").classList.add(isBonus ? "fruit-big-win" : "fruit-has-win");
+    } else {
+      $("fruitMessage").textContent = isBonus
+        ? "БОНУСНОЕ ВРАЩЕНИЕ · ВЫИГРЫША НЕТ"
+        : "ВЫИГРЫША НЕТ · ПОПРОБУЙ ЕЩЁ РАЗ";
+    }
+    return result;
+  };
 
   try {
-    // Any already-awarded bonus is completed first. Bonus spins never count
-    // toward the selected number of paid auto spins.
+    // Existing free spins are always completed first and never count as paid spins.
     while (freeSpins > 0) {
       $("fruitMessage").textContent = "БОНУС · ОСТАЛОСЬ " + freeSpins + " БЕСПЛАТНЫХ ВРАЩЕНИЙ";
       await wait(450);
-      lastResult = await spinOnce();
-      totalPayout += Number(lastResult.payoutCents || 0);
-      allSpinsDone++;
+      await playAndReport(true);
     }
 
-    const targetPaidSpins = autoCount === null ? (bonusStarted ? 0 : 1) : autoCount;
     while (paidSpinsDone < targetPaidSpins) {
       if (autoRunning && stopAutoRequested) break;
       if (stake > balance) {
@@ -174,23 +206,23 @@ async function runSpins(autoCount = null) {
         break;
       }
       if (paidSpinsDone > 0) await wait(350);
-      $("fruitMessage").textContent = autoRunning
-        ? "АВТОСТАВКА · " + paidSpinsDone + " / " + targetPaidSpins + " ПЛАТНЫХ"
-        : "БАРАБАНЫ ВРАЩАЮТСЯ…";
-      lastResult = await spinOnce();
-      totalPayout += Number(lastResult.payoutCents || 0);
+      if (autoRunning) {
+        $("fruitMessage").textContent = "АВТОСТАВКА · " + paidSpinsDone + " / " + targetPaidSpins;
+      }
+      const result = await playAndReport(false);
       paidSpinsDone++;
-      allSpinsDone++;
-      if (Number(lastResult.awardedFreeSpins || 0) > 0) bonusStarted = true;
 
-      // A bonus round is always played to completion automatically and is
-      // excluded from the paid-spin counter.
+      // A bonus awarded by this paid spin is played out in full. Its results
+      // are credited and displayed one spin at a time; it does not use quota.
+      if (Number(result.awardedFreeSpins || 0) > 0) {
+        $("fruitMessage").classList.remove("fruit-has-win");
+        $("fruitMessage").classList.add("fruit-big-win");
+        $("fruitMessage").textContent = "БОНУС АКТИВИРОВАН · 5 БЕСПЛАТНЫХ ВРАЩЕНИЙ";
+      }
       while (freeSpins > 0) {
-        $("fruitMessage").textContent = "БОНУС · ОСТАЛОСЬ " + freeSpins + " БЕСПЛАТНЫХ ВРАЩЕНИЙ";
         await wait(450);
-        lastResult = await spinOnce();
-        totalPayout += Number(lastResult.payoutCents || 0);
-        allSpinsDone++;
+        $("fruitMessage").textContent = "БОНУС · ОСТАЛОСЬ " + freeSpins + " БЕСПЛАТНЫХ ВРАЩЕНИЙ";
+        await playAndReport(true);
       }
     }
 
@@ -198,17 +230,11 @@ async function runSpins(autoCount = null) {
       $("fruitMessage").textContent = "АВТОСТАВКА ОСТАНОВЛЕНА · НЕДОСТАТОЧНО МОНЕТ · " + paidSpinsDone + " / " + targetPaidSpins;
       $("fruitMessage").classList.remove("fruit-has-win", "fruit-big-win");
     } else if (autoRunning && stopAutoRequested && paidSpinsDone < targetPaidSpins) {
-      $("fruitMessage").textContent = "АВТОСТАВКА ОСТАНОВЛЕНА · " + paidSpinsDone + " / " + targetPaidSpins + " ПЛАТНЫХ";
+      $("fruitMessage").textContent = "АВТОСТАВКА ОСТАНОВЛЕНА · " + paidSpinsDone + " / " + targetPaidSpins;
       $("fruitMessage").classList.remove("fruit-has-win", "fruit-big-win");
-    } else if (bonusStarted) {
-      $("fruitMessage").textContent = "БОНУС ЗАВЕРШЁН · " + fmt(totalPayout) + " ₵ · ПЛАТНЫХ: " + paidSpinsDone;
-      $("fruitMessage").classList.add("fruit-big-win");
-    } else if (totalPayout > 0) {
-      $("fruitMessage").textContent = "ВЫИГРЫШ " + fmt(totalPayout) + " ₵ · ПЛАТНЫХ ВРАЩЕНИЙ: " + paidSpinsDone;
-      $("fruitMessage").classList.add("fruit-has-win");
-    } else {
-      $("fruitMessage").textContent = "СЕРИЯ ЗАВЕРШЕНА · " + paidSpinsDone + " ПЛАТНЫХ ВРАЩЕНИЙ · БЕЗ ВЫИГРЫША";
-      $("fruitMessage").classList.remove("fruit-has-win", "fruit-big-win");
+    } else if (autoRunning) {
+      $("fruitMessage").textContent = "АВТОСТАВКА ЗАВЕРШЕНА · " + paidSpinsDone + " ВРАЩЕНИЙ";
+      $("fruitMessage").classList.remove("fruit-has-win");
     }
   } catch (error) {
     $("fruitMessage").textContent = error.message || "Не удалось выполнить вращение";
@@ -219,7 +245,6 @@ async function runSpins(autoCount = null) {
     update();
   }
 }
-
 function spin() {
   return runSpins(null);
 }
