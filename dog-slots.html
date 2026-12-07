@@ -51,11 +51,11 @@
         <div class="reel-col">
           <i class="dog-cell" data-symbol="shiba"><img src="./assets/gems/ruby.svg?v=1" alt="" aria-hidden="true" draggable="false"></i>
           <i class="dog-cell" data-symbol="corgi"><img src="./assets/gems/amethyst.svg?v=1" alt="" aria-hidden="true" draggable="false"></i>
-          <i class="dog-cell" data-symbol="wild"><img src="./assets/gems/opal.svg?v=1" alt="" aria-hidden="true" draggable="false"></i>
+          <i class="dog-cell" data-symbol="wild"><img src="./assets/gems/opal.svg?v=2" alt="" aria-hidden="true" draggable="false"></i>
         </div>
         <div class="reel-col">
           <i class="dog-cell" data-symbol="golden"><img src="./assets/gems/citrine.svg?v=1" alt="" aria-hidden="true" draggable="false"></i>
-          <i class="dog-cell" data-symbol="scatter"><img src="./assets/gems/diamond.svg?v=1" alt="" aria-hidden="true" draggable="false"></i>
+          <i class="dog-cell" data-symbol="scatter"><img src="./assets/gems/diamond.svg?v=2" alt="" aria-hidden="true" draggable="false"></i>
           <i class="dog-cell" data-symbol="husky"><img src="./assets/gems/sapphire.svg?v=1" alt="" aria-hidden="true" draggable="false"></i>
         </div>
         <div class="reel-col">
@@ -120,22 +120,22 @@
       <div><img src="./assets/gems/citrine.svg?v=1" alt=""><b>CITRINE</b></div>
       <div><img src="./assets/gems/ruby.svg?v=1" alt=""><b>RUBY</b></div>
       <div><img src="./assets/gems/emerald.svg?v=1" alt=""><b>EMERALD</b></div>
-      <div><img src="./assets/gems/opal.svg?v=1" alt=""><b>OPAL WILD</b></div>
-      <div><img src="./assets/gems/diamond.svg?v=1" alt=""><b>DIAMOND SCATTER</b></div>
+      <div><img src="./assets/gems/opal.svg?v=2" alt=""><b>COIN POT WILD</b></div>
+      <div><img src="./assets/gems/diamond.svg?v=2" alt=""><b>PICKAXE BONUS</b></div>
     </div>
     <div class="dog-guide-notes">
-      <p><b>WILD — опал:</b> заменяет обычные символы в комбинации.</p>
-      <p><b>SCATTER — бриллиант:</b> три символа запускают 10 бесплатных вращений.</p>
+      <p><b>WILD — горшочек с монетами:</b> заменяет обычные символы в комбинации.</p>
+      <p><b>BONUS — золотая кирка:</b> три символа запускают 10 бесплатных вращений.</p>
       <p><b>Линии:</b> совпадения считаются слева направо по пяти активным линиям.</p>
     </div>
   </section>
 </main>
 
-<script type="module" src="./js/slots.js?v=34"></script>
+<script type="module" src="./js/slots.js?v=35"></script>
 <script>
 if("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js?v=87", { updateViaCache: "none" })
+    navigator.serviceWorker.register("./sw.js?v=88", { updateViaCache: "none" })
       .then(registration => registration.update())
       .catch(() => {});
   });
