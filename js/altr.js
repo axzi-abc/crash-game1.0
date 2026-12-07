@@ -56,14 +56,8 @@ function makeReel(result){
 }
 function animate(winner){return new Promise((resolve,reject)=>{
  const viewport=$("altrReelWindow"),track=$("altrReelTrack"),center=winner.offsetLeft+winner.offsetWidth/2,target=viewport.clientWidth/2-center;
- const anim=track.animate([
-  {transform:"translate3d(0,0,0)",offset:0,easing:"linear"},
-  {transform:"translate3d("+(target*.18)+"px,0,0)",offset:.12,easing:"cubic-bezier(.08,.72,.12,1)"},
-  {transform:"translate3d("+(target*.78)+"px,0,0)",offset:.72,easing:"cubic-bezier(.12,.82,.16,1)"},
-  {transform:"translate3d("+(target*.96)+"px,0,0)",offset:.91,easing:"cubic-bezier(.18,.7,.2,1)"},
-  {transform:"translate3d("+target+"px,0,0)",offset:1}
- ],{duration:2450,iterations:1,fill:"forwards",easing:"linear"});
- anim.finished.then(()=>{track.style.transform="translateX("+target+"px)";anim.cancel();resolve();}).catch(reject);
+ const anim=track.animate([{transform:"translate3d(0,0,0)"},{transform:"translate3d("+target+"px,0,0)"}],{duration:5200,iterations:1,fill:"forwards",easing:"cubic-bezier(.12,.72,.18,1)"});
+ anim.finished.then(()=>{track.style.transform="translate3d("+target+"px,0,0)";anim.cancel();resolve();}).catch(reject);
 });}
 async function refresh(){const s=await loadAltrState();balanceCents=Number(s.balanceCents)||0;totalExp=Number(s.totalExp)||0;ready=true;render();}
 async function spin(){
