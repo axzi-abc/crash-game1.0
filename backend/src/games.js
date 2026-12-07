@@ -390,7 +390,7 @@ export async function playFruitSlots(telegramId, input) {
       isFreeSpin, stakeCents: stake, payoutCents: payout,
       multiplier: spinStake > 0 ? payout / spinStake : 0,
       balanceCents: Number(updated.rows[0].balance_cents),
-      pendingPayoutCents: bonusFinished ? 0 : pendingAfter,
+      pendingPayoutCents: 0,
       bonusFinished, creditedPayoutCents: balanceCredit
     };
   });
