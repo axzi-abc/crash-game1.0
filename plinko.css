@@ -845,3 +845,63 @@
 .plinko-panel .auto-rounds-label{
  display:block;margin:0;color:#bdb3cb;font:500 10px system-ui,sans-serif;
 }
+
+
+/* Plinko win celebration overlay */
+.plinko-win-overlay[hidden]{display:none!important}
+.plinko-win-overlay{
+  position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
+  padding:22px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 46%,#7542a65c 0,transparent 46%),#08060de8;
+  -webkit-backdrop-filter:blur(13px);backdrop-filter:blur(13px);
+  animation:win-backdrop-in .24s ease-out both;
+}
+.win-card{
+  position:relative;isolation:isolate;width:min(100%,360px);padding:30px 24px 23px;
+  overflow:hidden;text-align:center;border:1px solid #d5b2ff8a;border-radius:27px;
+  background:radial-gradient(ellipse at 50% 0%,#b77aff35,transparent 48%),linear-gradient(155deg,#292039 0%,#171320 56%,#100e17 100%);
+  box-shadow:inset 0 1px #ffffff38,0 22px 75px #000c,0 0 24px #a76bff55,0 0 65px #7136c944;
+  animation:win-card-in .48s cubic-bezier(.16,1.25,.32,1) both;
+}
+.win-card:before{
+  content:"";position:absolute;z-index:-1;inset:-1px;pointer-events:none;opacity:.65;
+  background:conic-gradient(from 0deg at 50% 42%,transparent 0 24%,#d9b2ff24 29%,transparent 35% 64%,#a56aff20 70%,transparent 76%);
+  animation:win-card-shine 5s linear infinite;
+}
+.win-emblem{
+  display:grid;place-items:center;width:76px;height:76px;margin:0 auto 15px;
+  border:1px solid #f0d7ffb0;border-radius:24px;
+  background:radial-gradient(circle at 35% 25%,#fff5,transparent 42%),linear-gradient(145deg,#a878db,#65408f 65%,#38254f);
+  box-shadow:inset 0 1px #fff9,0 0 20px #c08aff88,0 0 42px #8e4edb55;
+  animation:win-emblem-pulse 1.8s ease-in-out infinite alternate;
+}
+.win-emblem svg{width:48px;height:48px;fill:#fff0c8;stroke:#fff4d8;stroke-width:1.5;filter:drop-shadow(0 2px 6px #fff8)}
+.win-eyebrow{color:#c6a9e8;font:700 10px/1.3 system-ui,sans-serif;letter-spacing:2.2px}
+.win-card h2{margin:8px 0 5px;color:#fff4d6;font:900 clamp(25px,7vw,34px)/1.05 system-ui,sans-serif;letter-spacing:1.2px;text-shadow:0 2px 16px #f4c77c55}
+.win-amount{margin-top:12px;color:#fff;font:900 clamp(35px,10vw,48px)/1.05 system-ui,sans-serif;letter-spacing:-1.6px;font-variant-numeric:tabular-nums;text-shadow:0 0 14px #d8b2ff88,0 0 32px #9a65e977}
+.win-multiplier{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;padding:7px 13px;border:1px solid #b78ce777;border-radius:999px;color:#e5ccff;background:#9a68d322;font:800 11px system-ui,sans-serif;letter-spacing:1px}
+.win-profit{margin-top:11px;color:#9be7bd;font:600 12px system-ui,sans-serif}
+.win-continue{width:100%;height:48px;margin-top:23px;border:1px solid #d5b2ff;border-radius:14px;color:#fff;background:linear-gradient(105deg,#71469d,#a978d8 48%,#7548a1);box-shadow:inset 0 1px #ffffff75,0 7px 20px #8d5ac866;font:800 11px system-ui,sans-serif;letter-spacing:1.2px;transition:transform .16s ease,filter .16s ease}
+.win-continue:active{transform:scale(.98);filter:brightness(1.15)}
+.plinko-win-overlay.is-big .win-card{border-color:#f0d18a99;box-shadow:inset 0 1px #fff6,0 22px 75px #000c,0 0 30px #f2bf6a55,0 0 65px #b7773e44}
+.plinko-win-overlay.is-big .win-emblem{background:linear-gradient(145deg,#d9ae5d,#94632d 65%,#49301f);box-shadow:inset 0 1px #fff9,0 0 22px #ffd27b99}
+.plinko-win-overlay.is-mega .win-card,.plinko-win-overlay.is-jackpot .win-card{border-color:#ffe3a9;box-shadow:inset 0 1px #fff8,0 22px 75px #000d,0 0 35px #ffcf6d88,0 0 85px #e58b3f66}
+.plinko-win-overlay.is-mega .win-emblem,.plinko-win-overlay.is-jackpot .win-emblem{background:linear-gradient(145deg,#f3d37e,#bd813d 58%,#69401f);box-shadow:inset 0 1px #fff,0 0 26px #ffd779bb,0 0 52px #e99a3f77}
+.plinko-win-overlay.is-jackpot .win-amount{color:#ffe7a4;text-shadow:0 0 16px #ffd46c,0 0 38px #f2a83c}
+.win-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.win-confetti i{position:absolute;top:-12%;left:var(--x);width:5px;height:12px;border-radius:2px;background:var(--c);opacity:0;transform:rotate(var(--r));animation:win-confetti-fall var(--d) ease-in infinite;animation-delay:var(--delay)}
+.win-confetti i:nth-child(1){--x:12%;--c:#e4b7ff;--r:24deg;--d:2.8s;--delay:.1s}
+.win-confetti i:nth-child(2){--x:25%;--c:#ffe09a;--r:70deg;--d:3.3s;--delay:.45s}
+.win-confetti i:nth-child(3){--x:39%;--c:#a6e9ff;--r:12deg;--d:2.6s;--delay:.8s}
+.win-confetti i:nth-child(4){--x:57%;--c:#f4b4d8;--r:48deg;--d:3.1s;--delay:.25s}
+.win-confetti i:nth-child(5){--x:72%;--c:#c5ffcf;--r:86deg;--d:2.9s;--delay:.65s}
+.win-confetti i:nth-child(6){--x:87%;--c:#ffe09a;--r:34deg;--d:3.4s;--delay:.35s}
+.win-confetti i:nth-child(7){--x:5%;--c:#c9b0ff;--r:58deg;--d:3.6s;--delay:1s}
+.win-confetti i:nth-child(8){--x:95%;--c:#a6e9ff;--r:18deg;--d:2.7s;--delay:.9s}
+@keyframes win-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes win-card-in{from{opacity:0;transform:translateY(22px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes win-card-shine{to{transform:rotate(360deg)}}
+@keyframes win-emblem-pulse{from{transform:translateY(0) scale(1);filter:brightness(1)}to{transform:translateY(-3px) scale(1.045);filter:brightness(1.13)}}
+@keyframes win-confetti-fall{0%{opacity:0;transform:translate3d(0,-8vh,0) rotate(var(--r))}12%{opacity:.9}100%{opacity:0;transform:translate3d(22px,115vh,0) rotate(620deg)}}
+@media(max-width:600px){.plinko-win-overlay{padding:18px}.win-card{width:min(100%,340px);padding:26px 20px 20px;border-radius:23px}.win-emblem{width:68px;height:68px;border-radius:21px}.win-emblem svg{width:43px;height:43px}.win-continue{height:46px;margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.win-card,.win-emblem,.win-confetti i,.win-card:before{animation:none}.plinko-win-overlay{animation:none}}
