@@ -46,6 +46,7 @@ function buildBoard(){
   lastBoardWidth=board.clientWidth;
 }
 function updateRisk(){
+  document.documentElement.dataset.risk=risk;
   $("riskPreview").textContent=tables[risk].map(value=>value+"x").join(" · ");
   $("riskLabel").textContent=riskNames[risk];
   document.querySelectorAll("[data-risk]").forEach(button=>{
@@ -90,10 +91,15 @@ async function animatePath(path){
     const pin=row?.children[rights];
     const rowRect=row?.getBoundingClientRect();
     const pinRect=pin?.getBoundingClientRect();
-    const targetX=pinRect?pinRect.left-boardRect.left+pinRect.width/2:center+(rights-(index+1)/2)*step;
+    const pinCenter=pinRect?pinRect.left-boardRect.left+pinRect.width/2:center+(rights-(index+1)/2)*step;
+    const side=move?1:-1;
+    const neighbor=row?.children[rights+side];
+    const neighborRect=neighbor?.getBoundingClientRect();
+    const neighborCenter=neighborRect?neighborRect.left-boardRect.left+neighborRect.width/2:null;
+    const targetX=neighborCenter===null?pinCenter+side*step/2:(pinCenter+neighborCenter)/2;
     const targetY=rowRect?rowRect.top-boardRect.top+rowRect.height/2:height*.095+index*(height*.73/7);
     const middleX=(x+targetX)/2;
-    const middleY=(y+targetY)/2-Math.min(9,step*.14);
+    const middleY=(y+targetY)/2-Math.min(10,step*.16);
     const spin=rotation+(move?155:-155);
     const duration=Math.max(270,520-index*29);
 
@@ -109,16 +115,18 @@ async function animatePath(path){
     ball.style.left=x+"px";
     ball.style.top=y+"px";
 
-    if(pin){
-      pin.classList.remove("is-hit");
-      void pin.offsetWidth;
-      pin.classList.add("is-hit");
-      pin.addEventListener("animationend",()=>pin.classList.remove("is-hit"),{once:true});
-    }
+    [pin,neighbor].filter(Boolean).forEach(passedPin=>{
+      passedPin.classList.remove("is-near");
+      void passedPin.offsetWidth;
+      passedPin.classList.add("is-near");
+      passedPin.addEventListener("animationend",()=>passedPin.classList.remove("is-near"),{once:true});
+    });
   }
 
-  const slotX=center+(rights-4)*step;
-  const finishY=height-34;
+  const landedSlot=$("plinkoSlots").children[rights];
+  const landedRect=landedSlot?.getBoundingClientRect();
+  const slotX=landedRect?landedRect.left-boardRect.left+landedRect.width/2:center+(rights-4)*step;
+  const finishY=landedRect?landedRect.top-boardRect.top+landedRect.height/2:height-34;
   const finish=ball.animate([
     {left:x+"px",top:y+"px",transform:"translate(-50%,-50%) rotate("+rotation+"deg) scale(.94)"},
     {left:slotX+"px",top:(y+(finishY-y)*.72)+"px",transform:"translate(-50%,-50%) rotate("+(rotation+240)+"deg) scale(1.02)",offset:.72},
