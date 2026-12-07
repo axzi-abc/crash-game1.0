@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#f8fbff"><meta name="description" content="ALTR — демо-рулетка с виртуальными монетами и системой EXP.">
 <title>ALTR — ARCADE</title>
 <link rel="stylesheet" href="./styles.css?v=19"><link rel="stylesheet" href="./design-system.css?v=19">
-<link rel="stylesheet" href="./arcade-premium.css?v=20"><link rel="stylesheet" href="./altr.css?v=4">
+<link rel="stylesheet" href="./arcade-premium.css?v=20"><link rel="stylesheet" href="./altr.css?v=5">
 </head><body class="altr-page"><div class="altr-shell">
 <header class="altr-topbar">
 <a class="altr-back" href="./#games">← ВСЕ ИГРЫ</a><a class="altr-wordmark" href="./">ALTR<span> / ARCADE</span></a>
@@ -21,7 +21,7 @@
 <div class="altr-model-caption"><span>ALTR COLLECTION</span><strong id="altrModelName">MODEL 01</strong></div></div>
 </section>
 <section class="altr-reel-panel" aria-label="Рулетка множителей"><div class="altr-reel-head"><span>REWARD ROULETTE</span><strong id="altrSpinStatus">READY</strong></div>
-<div class="altr-reel-window" id="altrReelWindow"><div class="altr-reel-pointer"></div><div class="altr-reel-track" id="altrReelTrack"></div></div></section>
+<div class="altr-reel-window" id="altrReelWindow"><div class="altr-reel-pointer"></div><div class="altr-reel-track" id="altrReelTrack"></div><div class="altr-win-banner" id="altrWinBanner" aria-hidden="true"><span class="altr-win-kicker">YOU WON</span><strong id="altrWinAmount">0,00 ₵</strong><small id="altrWinMultiplier">2x</small></div></div></section>
 <section class="altr-controls" aria-label="Управление игрой">
 <div class="altr-stake-panel"><label for="altrStake">BET AMOUNT</label><div class="altr-stake-input">
 <button type="button" id="altrMinus" aria-label="Уменьшить ставку">−</button><input id="altrStake" type="number" min="10" max="1000000" step="1" value="10" inputmode="numeric"><span>₵</span>
@@ -32,6 +32,6 @@
 <p class="altr-message" id="altrMessage" aria-live="polite">Подключаем виртуальный игровой баланс…</p></div></section>
 <footer class="altr-footer"><span>ALTR · ARCADE</span><span>ТОЛЬКО ВИРТУАЛЬНЫЕ МОНЕТЫ · БЕЗ ВЫВОДА</span></footer>
 </main></div>
-<script src="https://telegram.org/js/telegram-web-app.js"></script><script type="module" src="./js/altr.js?v=4"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script type="module" src="./js/altr.js?v=5"></script>
 <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js?v=87",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});</script>
 </body></html>

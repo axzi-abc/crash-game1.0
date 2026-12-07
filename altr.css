@@ -62,3 +62,20 @@ body.altr-page{background:radial-gradient(ellipse at 50% 0%,#eaf5ff,#f8fbff 48%,
 @keyframes altrOrbit{from{rotate:0deg}to{rotate:360deg}}
 @media(max-width:600px){.altr-model-picker-wrap{left:8px;bottom:7px;padding:4px 6px}.altr-model-picker-wrap select{max-width:88px;font-size:7px}.altr-model-picker-wrap label{font-size:5px}.altr-model-caption{right:8px;bottom:8px}}
 @media(prefers-reduced-motion:reduce){.altr-model-stage:before,.altr-orbit-one,.altr-orbit-two,.altr-orbit-three{animation:none}}
+
+
+/* ALTR smoother reel, compact win announcement and richer stage lighting */
+.altr-reel-track{contain:layout;will-change:transform;backface-visibility:hidden}
+.altr-reel-window{isolation:isolate}
+.altr-win-banner{position:absolute;z-index:8;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:145px;padding:12px 22px;border:1px solid #fff9;border-radius:16px;background:linear-gradient(135deg,#0879e8f5,#27b7ffef 55%,#6a6bffed);color:#fff;box-shadow:0 12px 35px #0879e866,0 0 0 5px #55baff22,inset 0 1px #ffffff80;backdrop-filter:blur(12px);opacity:0;pointer-events:none;transform:translate(-50%,-35%) scale(.72);filter:blur(5px);transition:opacity .2s,transform .34s cubic-bezier(.16,1,.3,1),filter .25s}
+.altr-win-banner.is-visible{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0);animation:altrWinPulse .65s ease-out}
+.altr-win-kicker{font:900 8px var(--mono);letter-spacing:2px;color:#e8f8ff}
+.altr-win-banner strong{font:900 clamp(19px,4vw,27px) Manrope,sans-serif;letter-spacing:.3px;text-shadow:0 2px 10px #004a9b88;font-variant-numeric:tabular-nums}
+.altr-win-banner small{font:800 9px var(--mono);color:#e1f5ff}
+@keyframes altrWinPulse{0%{box-shadow:0 0 0 0 #53c8ff99,0 12px 35px #0879e866}100%{box-shadow:0 0 0 12px #53c8ff00,0 12px 35px #0879e866}}
+.altr-model-stage{background:radial-gradient(ellipse at 50% 42%,#cce8ff 0%,#e5f3ff 19%,#f2f8ff 42%,#fff 76%);box-shadow:inset 0 0 75px #8ac8f522}
+.altr-model-stage:after{background:radial-gradient(ellipse at 50% 100%,#50a9e944,transparent 58%),radial-gradient(ellipse at 8% 12%,#b5e3ff55,transparent 35%),radial-gradient(ellipse at 92% 18%,#c7d8ff55,transparent 36%),linear-gradient(115deg,transparent 18%,#fff9 49%,transparent 76%);opacity:.9}
+.altr-model-stage:before{box-shadow:0 0 0 10px #dff1ff99,0 0 0 26px #e9f5ffbb,0 0 0 50px #f1f8ff,0 0 75px #72bdf066,inset 0 0 42px #9ed5fa44;animation:altrAura 6s ease-in-out infinite alternate}
+.altr-orbit{border-color:#65b5ec;box-shadow:0 0 15px #80c7f277,inset 0 0 16px #80c7f233}
+.altr-model-glow{background:#45aef9;filter:blur(48px);opacity:.38}
+@media(prefers-reduced-motion:reduce){.altr-win-banner,.altr-win-banner.is-visible{transition:none;animation:none}}

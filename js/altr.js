@@ -4,7 +4,7 @@ const fmtCoins=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigi
 const fmtMultiplier=v=>Number(v).toFixed(2).replace(/\.?0+$/,"");
 const VISUAL=[{type:"exp",label:"EXP",weight:400000},{type:"multiplier",value:1.01,weight:210000},{type:"multiplier",value:1.05,weight:150000},{type:"multiplier",value:1.1,weight:90000},{type:"multiplier",value:1.25,weight:60000},{type:"multiplier",value:1.5,weight:35000},{type:"multiplier",value:2,weight:20000},{type:"multiplier",value:3,weight:8000},{type:"multiplier",value:5,weight:15000},{type:"multiplier",value:7.5,weight:6000},{type:"multiplier",value:10,weight:3000},{type:"multiplier",value:15,weight:1500},{type:"multiplier",value:25,weight:700},{type:"multiplier",value:50,weight:400},{type:"multiplier",value:100,weight:400}];
 const TOTAL=VISUAL.reduce((s,o)=>s+o.weight,0),WINNER=63;
-let balanceCents=0,totalExp=0,busy=false,ready=false,currentModel=0,selectedModel=1,autoEnabled=false,autoTimer=null;
+let balanceCents=0,totalExp=0,busy=false,ready=false,currentModel=0,selectedModel=1,autoEnabled=false,autoTimer=null,winBannerTimer=null,winCountFrame=null;
 function stake(){return Math.max(10,Math.min(1000000,Math.floor(Number($("altrStake").value)||10)));}
 function progress(exp){const total=Math.max(0,Math.floor(Number(exp)||0)),level=Math.min(20,Math.floor(total/70)+1);return{level,points:total>=1400?70:total%70,done:total>=1400};}
 function stopAuto(){autoEnabled=false;if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null;}const b=$("altrAuto");if(b){b.textContent="AUTO: OFF";b.setAttribute("aria-pressed","false");b.classList.remove("is-active");}}
@@ -12,7 +12,7 @@ function toggleAuto(){if(autoEnabled){stopAuto();message("АВТОСТАВКА �
 function message(text,kind){$("altrMessage").textContent=text;$("altrMessage").className="altr-message"+(kind?" is-"+kind:"");}
 function preloadModels(){for(let i=1;i<=20;i++){const image=new Image();image.src="./assets/altr/"+String(i).padStart(2,"0")+".webp";}}
 function renderModel(){
- const p=progress(totalExp),img=$("altrModelImage"),unlocked=p.level;
+ const p=progress(totalExp),img=$("altrModelImage"),unlocked=p.level;\n const lastUnlocked=Math.max(1,Number(localStorage.getItem("altr-last-unlocked"))||1);\n if(unlocked>lastUnlocked){selectedModel=unlocked;localStorage.setItem("altr-selected-model",String(selectedModel));message("НОВАЯ МОДЕЛЬ ОТКРЫТА · MODEL "+String(unlocked).padStart(2,"0"),"win");}\n localStorage.setItem("altr-last-unlocked",String(unlocked));
  $("altrLevel").textContent=String(unlocked).padStart(2,"0")+" / 20";
  $("altrModelName").textContent=p.done?"COLLECTION COMPLETE":"MODEL "+String(selectedModel).padStart(2,"0");
  $("altrExpText").textContent=p.points+" / 70 EXP";
@@ -75,7 +75,7 @@ async function spin(){
   balanceCents=Number(result.balanceCents)||0;totalExp=Number(result.totalExp)||0;
   await animate(makeReel(result));
   if(result.type==="exp"){message("EXP +10 · СТАВКА СГОРЕЛА","exp");$("altrSpinStatus").textContent="EXP +10";}
-  else{message("ВЫПЛАТА "+fmtCoins(result.payoutCents)+" ₵ · "+fmtMultiplier(result.multiplier)+"x","win");$("altrSpinStatus").textContent=fmtMultiplier(result.multiplier)+"x";}
+  else{message("ВЫПЛАТА "+fmtCoins(result.payoutCents)+" ₵ · "+fmtMultiplier(result.multiplier)+"x","win");$("altrSpinStatus").textContent=fmtMultiplier(result.multiplier)+"x";if(Number(result.payoutCents)>Number(result.stakeCents))showWinBanner(result.payoutCents,result.multiplier);}
   try{window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred(result.type==="exp"?"warning":"success");}catch{}
   render();
  }catch(e){stopAuto();message(e.message||"Не удалось завершить вращение.","error");$("altrSpinStatus").textContent="ERROR";try{await refresh();}catch{}}
