@@ -93,8 +93,8 @@ async function showBonusSplash() {
     img.src = assets[fruitAssets[i % fruitAssets.length]];
     img.alt = "";
     img.className = "fruit-bonus-fly";
-    img.style.setProperty("--fruit-x", (Math.random() * 100) + "vw");
-    img.style.setProperty("--fruit-y", (Math.random() * 100) + "vh");
+    img.style.setProperty("--fruit-dx", (Math.random() * 100 - 50) + "vw");
+    img.style.setProperty("--fruit-dy", (Math.random() * 100 - 50) + "vh");
     img.style.setProperty("--fruit-rot", (Math.random() * 720 - 360) + "deg");
     img.style.setProperty("--fruit-delay", (Math.random() * 420) + "ms");
     field.append(img);
