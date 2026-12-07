@@ -78,61 +78,110 @@ async function refresh(){
   $("plinkoResult").textContent=error.message;setStatus("ОЖИДАНИЕ СЕССИИ");
  }
 }
-async function animatePath(path,ball,launchDelay=0){
- const board=$("plinkoBoard"),pegs=$("plinkoPegs");
- const width=board.clientWidth,height=board.clientHeight,step=width/9,center=width/2;
- const boardRect=board.getBoundingClientRect();
- ball.getAnimations().forEach(animation=>animation.cancel());
- ball.style.opacity="1";
- let x=center,y=height*.035,rights=0,rotation=0;
- ball.style.left="0px";ball.style.top="0px";ball.style.transform=ballPose(x,y,rotation,1);
- for(let index=0;index<path.length;index++){
-  const move=Number(path[index])===1?1:0;rights+=move;
-  const row=pegs.children[index],pin=row?.children[rights];
-  const rowRect=row?.getBoundingClientRect(),pinRect=pin?.getBoundingClientRect();
-  const pinCenter=pinRect?pinRect.left-boardRect.left+pinRect.width/2:center+(rights-(index+1)/2)*step;
-  const side=move?1:-1,neighbor=row?.children[rights+side],neighborRect=neighbor?.getBoundingClientRect();
-  const neighborCenter=neighborRect?neighborRect.left-boardRect.left+neighborRect.width/2:null;
-  const targetX=neighborCenter===null?pinCenter+side*step/2:(pinCenter+neighborCenter)/2;
-  const targetY=rowRect?rowRect.top-boardRect.top+rowRect.height/2:height*.095+index*(height*.73/7);
-  const middleX=(x+targetX)/2,middleY=(y+targetY)/2-Math.min(10,step*.16);
-  const spin=rotation+(move?155:-155),duration=Math.max(270,520-index*29);
-  const motion=ball.animate([
-   {transform:ballPose(x,y,rotation,1)},
-   {transform:ballPose(middleX,middleY,(rotation+spin)/2,1.08),offset:.72},
-   {transform:ballPose(targetX,targetY,spin,.94)}
-  ],{duration,delay:index===0?launchDelay:0,easing:"cubic-bezier(.38,.02,.75,.9)",fill:"forwards"});
-  await motion.finished.catch(()=>{});
-  x=targetX;y=targetY;rotation=spin;
-  ball.style.transform=ballPose(x,y,rotation,.94);motion.cancel();
-  [pin,neighbor].filter(Boolean).forEach(passedPin=>{
-   passedPin.classList.remove("is-near");void passedPin.offsetWidth;passedPin.classList.add("is-near");
-   passedPin.addEventListener("animationend",()=>passedPin.classList.remove("is-near"),{once:true});
-  });
- }
- const landedSlot=$("plinkoSlots").children[rights],landedRect=landedSlot?.getBoundingClientRect();
- const slotX=landedRect?landedRect.left-boardRect.left+landedRect.width/2:center+(rights-4)*step;
- const finishY=landedRect?landedRect.top-boardRect.top+landedRect.height/2:height-34;
- const finish=ball.animate([
-  {transform:ballPose(x,y,rotation,.94)},
-  {transform:ballPose(slotX,y+(finishY-y)*.72,rotation+240,1.02),offset:.72},
-  {transform:ballPose(slotX,finishY,rotation+320,.9)}
- ],{duration:380,easing:"cubic-bezier(.22,.7,.25,1)",fill:"forwards"});
- await finish.finished.catch(()=>{});
- ball.style.transform=ballPose(slotX,finishY,rotation+320,.9);finish.cancel();ball.style.opacity="0";
- return rights;
-}
 async function animateRound(balls){
- const board=$("plinkoBoard"),nodes=balls.map((item,index)=>{
-  const ball=document.createElement("div");ball.className="plinko-ball plinko-round-ball";
-  ball.style.zIndex=String(6+index);board.append(ball);return ball;
+ const board=$("plinkoBoard"),pegs=$("plinkoPegs"),slots=$("plinkoSlots");
+ const boardRect=board.getBoundingClientRect(),width=board.clientWidth,height=board.clientHeight;
+ const radius=Math.max(10,Math.min(14,width*.027));
+ const nodes=balls.map((item,index)=>{
+  const node=document.createElement("div");node.className="plinko-ball plinko-round-ball";
+  node.style.zIndex=String(7+index);node.style.opacity="1";board.append(node);
+  return node;
+ });
+ const pegRows=[...pegs.children].map(row=>[...row.children].map(pin=>{
+  const r=pin.getBoundingClientRect();return{x:r.left-boardRect.left+r.width/2,y:r.top-boardRect.top+r.height/2,r:r.width/2,node:pin};
+ }));
+ const slotRects=[...slots.children].map(slot=>{const r=slot.getBoundingClientRect();return{x:r.left-boardRect.left+r.width/2,y:r.top-boardRect.top+r.height/2};});
+ const states=balls.map((item,index)=>({
+  node:nodes[index],path:item.path.map(v=>Number(v)===1?1:0),row:0,rights:0,
+  x:width/2,y:height*.035-index*radius*2.7,vx:0,vy:0,age:-index*.12,
+  rotation:0,done:false,launchDelay:index*.12,contacts:0
+ }));
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ const maxSpeed=590,gravity=1480,subDt=1/120;
+ const draw=s=>{s.node.style.transform=ballPose(s.x,s.y,s.rotation,1);};
+ const pulse=pin=>{
+  if(!pin)return;pin.classList.remove("is-near");void pin.offsetWidth;pin.classList.add("is-near");
+  setTimeout(()=>pin.classList.remove("is-near"),260);
+ };
+ const targetFor=s=>{
+  if(s.row<s.path.length){
+   s.rights+=s.path[s.row];
+   const pin=pegRows[s.row]?.[s.rights];
+   if(pin){
+    const side=s.path[s.row]?1:-1,contactR=radius+pin.r-1;
+    const dx=side*contactR*.34;
+    return{x:pin.x-dx,y:pin.y-Math.sqrt(Math.max(0,contactR*contactR-dx*dx)),pin,side};
+   }
+  }
+  const slot=slotRects[clamp(s.rights,0,slotRects.length-1)]||{x:width/2,y:height-28};
+  return{x:slot.x,y:Math.min(height-radius-2,slot.y+radius*.15),pin:null,side:0};
+ };
+ let raf=0,last=0,acc=0,elapsed=0;
+ const promise=new Promise(resolve=>{
+  const frame=now=>{
+   if(!last)last=now;
+   const frameDt=clamp((now-last)/1000,0,.034);last=now;elapsed+=frameDt;
+   acc+=frameDt*1.2;
+   while(acc>=subDt){
+    for(const s of states){
+     if(s.done)continue;
+     s.age+=subDt;
+     if(s.age<s.launchDelay)continue;
+     const target=targetFor(s);
+     const ax=clamp((target.x-s.x)*19-s.vx*5.2,-2100,2100);
+     s.vx=clamp(s.vx+ax*subDt,-350,350);
+     s.vy=clamp(s.vy+gravity*subDt,0,maxSpeed);
+     s.x+=s.vx*subDt;s.y+=s.vy*subDt;
+     s.rotation+=s.vx*subDt*1.8;
+     if(s.x<radius+3){s.x=radius+3;s.vx=Math.abs(s.vx)*.18;}
+     if(s.x>width-radius-3){s.x=width-radius-3;s.vx=-Math.abs(s.vx)*.18;}
+     if(target.pin&&s.y>=target.y){
+      s.x=target.x;s.y=target.y;
+      s.vx=clamp(s.vx*.18+target.side*112,-145,145);
+      s.vy=clamp(s.vy*.24+115,95,220);
+      pulse(target.pin.node);s.row++;s.contacts++;
+     }else if(!target.pin&&s.y>=target.y){
+      s.x=target.x;s.y=target.y;s.vx*=.15;s.vy=0;s.done=true;s.node.style.opacity="0";
+     }
+    }
+    // Soft, inelastic sphere-to-sphere contacts prevent overlap without injecting energy.
+    for(let i=0;i<states.length;i++)for(let j=i+1;j<states.length;j++){
+     const a=states[i],b=states[j];if(a.done||b.done||a.age<a.launchDelay||b.age<b.launchDelay)continue;
+     let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),min=radius*2+1;
+     if(d>0&&d<min){
+      const nx=dx/d,ny=dy/d,overlap=min-d;
+      a.x-=nx*overlap*.5;a.y-=ny*overlap*.5;b.x+=nx*overlap*.5;b.y+=ny*overlap*.5;
+      const rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+      if(rel<0){const impulse=-(1+.12)*rel*.5;a.vx-=impulse*nx;a.vy-=impulse*ny;b.vx+=impulse*nx;b.vy+=impulse*ny;}
+      a.vx=clamp(a.vx,-maxSpeed*.72,maxSpeed*.72);a.vy=clamp(a.vy,0,maxSpeed);
+      b.vx=clamp(b.vx,-maxSpeed*.72,maxSpeed*.72);b.vy=clamp(b.vy,0,maxSpeed);
+     }
+    }
+    acc-=subDt;
+   }
+   states.forEach(draw);
+   if(states.every(s=>s.done)){resolve();return;}
+   // A conservative recovery path for extreme slow frames; it still lands in the server-selected slot.
+   if(elapsed>12){
+    states.forEach(s=>{if(!s.done){const slot=slotRects[clamp(s.rights,0,slotRects.length-1)]||{x:width/2,y:height-25};s.x=slot.x;s.y=Math.min(height-radius-2,slot.y+radius*.15);s.done=true;s.node.style.opacity="0";}});
+    resolve();return;
+   }
+   raf=requestAnimationFrame(frame);
+  };
+  raf=requestAnimationFrame(frame);
  });
  try{
-  const results=await Promise.all(balls.map((item,index)=>animatePath(item.path,nodes[index],index*140)));
-  const landedSlots=new Set(results);
-  [...$("plinkoSlots").children].forEach((slot,index)=>slot.classList.toggle("hit",landedSlots.has(index)));
- }finally{nodes.forEach(node=>node.remove());}
+  await promise;
+  const landed=states.map(s=>s.rights);
+  const hits=new Set(landed);
+  [...slots.children].forEach((slot,index)=>slot.classList.toggle("hit",hits.has(index)));
+  return landed;
+ }finally{
+  if(raf)cancelAnimationFrame(raf);
+  nodes.forEach(node=>node.remove());
+ }
 }
+
 async function loadHistory(){
  try{
   const data=await loadPlinkoHistory(30);
