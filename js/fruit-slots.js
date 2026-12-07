@@ -81,6 +81,9 @@ async function spinOnce() {
   const root = $("fruitReels");
   const columns = [...root.children];
   const timers = columns.map(column => {
+    // A stopped reel must be reset before the next spin; otherwise the
+    // later .stopped rule cancels the rolling animation.
+    column.classList.remove("stopped");
     column.classList.add("rolling");
     return setInterval(() => {
       const imgs = [...column.querySelectorAll("img")];
@@ -122,19 +125,23 @@ async function spinOnce() {
 
 async function spin() {
   if (busy) return;
+  // Lock immediately, including while the account balance is refreshed.
+  busy = true;
+  update();
   try {
     await refreshBalance();
   } catch (error) {
     $("fruitMessage").textContent = error.message || "Не удалось обновить баланс";
+    busy = false;
+    update();
     return;
   }
   if (!freeSpins && stake > balance) {
     $("fruitMessage").textContent = "Недостаточно виртуальных монет";
+    busy = false;
+    update();
     return;
   }
-
-  busy = true;
-  update();
   let totalPayout = 0;
   let spinsInSeries = 0;
   let bonusStarted = freeSpins > 0;
