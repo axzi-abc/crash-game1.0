@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="./styles.css?v=18">
   <link rel="stylesheet" href="./design-system.css?v=18">
   <link rel="stylesheet" href="./arcade-premium.css?v=18">
-  <link rel="stylesheet" href="./plinko.css?v=24">
+  <link rel="stylesheet" href="./plinko.css?v=25">
 </head>
 <body class="plinko-page">
   <div class="app-shell plinko-shell">
@@ -93,50 +93,67 @@
           <div class="panel-title">
             <span class="panel-title-main">
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5h15M2.5 10h15M2.5 15h15"/><path d="M6 3v4M13.5 8v4M9 13v4"/></svg>
-              ПАРАМЕТРЫ
+              ПАРАМЕТРЫ РАУНДА
             </span>
             <span class="virtual-label">ВИРТУАЛЬНЫЕ ₽ <i>ⓘ</i></span>
           </div>
-
-          <div class="risk-caption">
-            <span>УРОВЕНЬ РИСКА</span>
-            <strong id="riskLabel">СРЕДНИЙ</strong>
-          </div>
-
-          <label for="betInput">Размер ставки</label>
-          <div class="amount-box">
-            <button id="minusBet" type="button" aria-label="Уменьшить ставку">−</button>
-            <div class="amount-value">
-              <input id="betInput" type="number" min="10" step="10" value="400" inputmode="numeric">
-              <span>₽</span>
+          <div class="risk-caption"><span>УРОВЕНЬ РИСКА</span><strong id="riskLabel">СРЕДНИЙ</strong></div>
+          <div class="round-settings">
+            <div class="stake-setting">
+              <label for="betInput">Общая ставка</label>
+              <div class="amount-box">
+                <button id="minusBet" type="button" aria-label="Уменьшить ставку">−</button>
+                <div class="amount-value"><input id="betInput" type="number" min="10" step="10" value="400" inputmode="numeric"><span>₽</span></div>
+                <button id="plusBet" type="button" aria-label="Увеличить ставку">+</button>
+              </div>
             </div>
-            <button id="plusBet" type="button" aria-label="Увеличить ставку">+</button>
+            <div class="ball-setting">
+              <span class="setting-label">Количество шариков</span>
+              <div class="ball-counts" role="group" aria-label="Количество шариков">
+                <button type="button" data-balls="1" class="selected" aria-pressed="true">1</button>
+                <button type="button" data-balls="3" aria-pressed="false">3</button>
+                <button type="button" data-balls="5" aria-pressed="false">5</button>
+                <button type="button" data-balls="10" aria-pressed="false">10</button>
+              </div>
+              <div class="per-ball-note" id="perBallNote">1 шарик · 400 ₽ на каждый</div>
+            </div>
           </div>
-
-          <div class="quick-bets" role="group" aria-label="Быстрый выбор ставки">
-            <button type="button" data-bet="100">100 ₽</button>
-            <button type="button" data-bet="250">250 ₽</button>
-            <button type="button" class="active" data-bet="400">400 ₽</button>
-            <button type="button" data-bet="1000">1 000 ₽</button>
-            <button type="button" data-bet="5000">5 000 ₽</button>
+          <div class="quick-bets" role="group" aria-label="Быстрый выбор общей ставки">
+            <button type="button" data-bet="100">100 ₽</button><button type="button" data-bet="250">250 ₽</button><button type="button" data-bet="400" class="active">400 ₽</button><button type="button" data-bet="1000">1 000 ₽</button><button type="button" data-bet="5000">5 000 ₽</button>
           </div>
-
+          <div class="auto-panel" id="autoPanel">
+            <div class="auto-heading"><span>АВТОСТАВКА</span><span class="auto-state" id="autoState">ВЫКЛЮЧЕНА</span></div>
+            <div class="auto-controls">
+              <label class="auto-rounds-label" for="autoRounds">Раундов</label>
+              <input id="autoRounds" type="number" min="1" max="500" step="1" value="10" inputmode="numeric">
+              <button id="autoToggle" type="button" class="auto-toggle">ЗАПУСТИТЬ АВТО</button>
+              <button id="autoStop" type="button" class="auto-stop" disabled>СТОП</button>
+            </div>
+            <div class="auto-hint" id="autoHint">Используются текущие ставка, риск и количество шариков</div>
+          </div>
           <div class="sr-only" id="riskPreview">10x · 2.7x · 1.35x · 0.68x · 0.38x · 0.68x · 1.35x · 2.7x · 10x</div>
           <div class="plinko-info-panel" id="plinkoInfoPanel" hidden>
             <strong>Как работает Plinko</strong>
-            <p>Шарик проходит 8 рядов препятствий. Маршрут, слот и выплата определяются сервером до начала анимации.</p>
-            <p>Выбранный риск влияет на таблицу множителей, но не меняет вероятность маршрута.</p>
+            <p>Каждый шарик получает независимый серверный маршрут. Общая ставка списывается один раз, выплаты суммируются в одном раунде.</p>
+            <p>Риск меняет таблицу множителей, но не вероятность маршрута.</p>
           </div>
         </aside>
+      </section>
+      <section class="plinko-history" aria-label="История игр">
+        <div class="history-heading">
+          <div><span class="history-eyebrow">ВАША СТАТИСТИКА</span><strong>Последние раунды</strong></div>
+          <button type="button" id="historyRefresh" aria-label="Обновить историю">↻</button>
+        </div>
+        <div class="history-list" id="plinkoHistory"><div class="history-empty">История появится после первой игры</div></div>
       </section>
     </main>
   </div>
 
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script type="module" src="./js/plinko.js?v=25"></script>
+  <script type="module" src="./js/plinko.js?v=26"></script>
   <script>
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=51", { updateViaCache: "none" })
+      navigator.serviceWorker.register("./sw.js?v=52", { updateViaCache: "none" })
         .then(registration => registration.update())
         .catch(() => {});
     }
