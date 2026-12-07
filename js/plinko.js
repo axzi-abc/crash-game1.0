@@ -122,7 +122,7 @@ async function animateRound(balls){
   const frame=now=>{
    if(!last)last=now;
    const frameDt=clamp((now-last)/1000,0,.034);last=now;elapsed+=frameDt;
-   acc+=frameDt*1.2;
+   acc+=frameDt*.82;
    while(acc>=subDt){
     for(const s of states){
      if(s.done)continue;
