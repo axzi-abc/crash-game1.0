@@ -777,3 +777,7 @@
   .dice-moon{right:1%;top:10%;width:108px;height:108px;opacity:.6}
 }
 @media(prefers-reduced-motion:reduce){.dice-moon{filter:none}}
+
+
+/* DICE — remove lunar illustration */
+.dice-moon{display:none!important}
