@@ -759,3 +759,21 @@
   .dice-stars i{opacity:.65!important}
   .dice-comet{display:none!important}
 }
+
+
+/* DICE — quiet lunar backdrop; comets removed */
+.dice-saturn,.dice-comets,.dice-comet{display:none!important}
+.dice-moon{
+  position:absolute;z-index:1;right:6.5%;top:13%;
+  display:block;width:148px;height:148px;overflow:visible;pointer-events:none;
+  opacity:.72;filter:drop-shadow(0 8px 18px rgba(4,6,16,.48)) drop-shadow(0 0 12px rgba(185,181,216,.12));
+}
+.dice-visual{z-index:3!important}
+.dice-stars{z-index:2!important}
+@media(max-width:760px){
+  .dice-moon{right:3%;top:11%;width:122px;height:122px;opacity:.65}
+}
+@media(max-width:390px){
+  .dice-moon{right:1%;top:10%;width:108px;height:108px;opacity:.6}
+}
+@media(prefers-reduced-motion:reduce){.dice-moon{filter:none}}
