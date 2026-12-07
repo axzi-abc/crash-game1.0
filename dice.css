@@ -413,3 +413,107 @@
 .dice-stage.dice-rolling .dice-motion-trails i{border-color:rgba(194,168,242,.24)!important}
 .dice-visual canvas{filter:drop-shadow(0 13px 15px rgba(0,0,0,.40)) drop-shadow(0 0 17px rgba(151,119,213,.12))}
 @media(prefers-reduced-motion:reduce){.dice-stage:before,.dice-stage:after{animation:none!important}}
+
+
+/* DICE — betting tile matched to Plinko's black interactive control panel */
+.dice-panel{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:21px 22px 23px!important;
+  border:1px solid #393440!important;border-radius:23px!important;
+  background:linear-gradient(145deg,#17151e 0%,#0b0a10 72%)!important;
+  box-shadow:inset 0 1px #ffffff17,inset 0 -1px #000b,0 16px 38px #0009!important;
+}
+.dice-panel:before{
+  content:"";position:absolute;inset:7px;z-index:-1;pointer-events:none;
+  border:1px solid rgba(185,157,225,.10);border-radius:16px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(151,111,218,.09),transparent 58%);
+}
+.dice-panel .panel-title{
+  min-height:24px;color:#f1edf7!important;font:700 13px system-ui,sans-serif!important;
+  letter-spacing:.45px!important;
+}
+.dice-panel .virtual-label{color:#aaa0ba!important;font-size:9px!important;letter-spacing:.55px}
+.dice-panel label{margin:17px 0 10px!important;color:#bbb5c5!important;font:500 13px system-ui,sans-serif!important}
+.dice-panel .amount-box{
+  position:relative;height:58px!important;overflow:hidden;
+  border:1px solid #595363!important;border-radius:15px!important;
+  background:linear-gradient(145deg,#26232f,#111017)!important;
+  box-shadow:inset 0 1px #ffffff17,inset 0 -1px #0009,0 5px 16px #0007!important;
+  transition:border-color .18s,box-shadow .18s,transform .18s!important;
+}
+.dice-panel .amount-box:focus-within{
+  border-color:#b38ce9!important;
+  box-shadow:inset 0 1px #ffffff17,0 0 0 2px #9e73dc33,0 0 18px #9e73dc33!important;
+}
+.dice-panel .amount-box button{
+  width:48px!important;min-width:48px;height:100%;
+  border:0!important;border-radius:0!important;
+  background:linear-gradient(145deg,#302c39,#1c1a24)!important;color:#f1edf8!important;
+  font-size:25px!important;transition:background .16s,filter .16s,transform .16s!important;
+}
+.dice-panel .amount-box button:hover{background:linear-gradient(145deg,#4a3b5e,#282033)!important;filter:brightness(1.16)}
+.dice-panel .amount-box button:active{background:#55416f!important;transform:scale(.94)}
+.dice-panel .amount-box input{
+  flex:1;min-width:0;background:transparent!important;color:#f8f4ff!important;
+  text-align:center;font:600 23px system-ui,sans-serif!important;font-variant-numeric:tabular-nums;
+}
+.dice-panel .amount-box>span{color:#f5f0ff!important;font:600 17px system-ui,sans-serif}
+.dice-panel .quick-bets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px!important;margin-top:11px!important}
+.dice-panel .quick-bets button{
+  min-width:0;height:39px;padding:0 3px;border:1px solid #393542!important;border-radius:11px!important;
+  background:linear-gradient(180deg,#24212c,#121017)!important;color:#e6e0ee!important;
+  font:700 10px system-ui,sans-serif!important;
+  box-shadow:inset 0 1px #ffffff12,0 3px 8px #0007!important;
+  transition:transform .16s,border-color .16s,background .16s,box-shadow .16s!important;
+}
+.dice-panel .quick-bets button:hover{
+  transform:translateY(-2px);border-color:#9c79c7!important;
+  background:linear-gradient(145deg,#3b2d4d,#21182e)!important;
+  box-shadow:0 5px 13px #0008,0 0 12px #9e73dc30!important;
+}
+.dice-panel .quick-bets button:active{transform:scale(.94)}
+.dice-panel .quick-bets button:last-child{
+  color:#f0dcff!important;border-color:#765b98!important;
+  background:linear-gradient(145deg,#493264,#241a34)!important;
+}
+.dice-panel .dice-payouts{
+  margin:16px 0 2px!important;padding:12px 13px!important;
+  border:1px solid #393440!important;border-radius:14px!important;
+  background:linear-gradient(145deg,#1c1924,#100e15)!important;
+  box-shadow:inset 0 1px #ffffff0d,0 5px 15px #0004!important;
+}
+.dice-panel .dice-payouts .dice-stat{color:#aaa2b4!important}
+.dice-panel .dice-payouts .dice-stat strong{color:#d8c8ed!important}
+.dice-panel .dice-rules{color:#92899e!important}
+.dice-panel>.roll-button{
+  border:1px solid #b995ee!important;border-radius:13px!important;
+  background:linear-gradient(105deg,#624486,#9b70d1 52%,#68488d)!important;
+  color:#fff!important;box-shadow:0 8px 22px #8e61c044,inset 0 1px #ffffff45!important;
+  transition:transform .18s,filter .18s,box-shadow .18s!important;
+}
+.dice-panel>.roll-button:hover:not(:disabled){
+  transform:translateY(-2px);filter:brightness(1.12);
+  box-shadow:0 12px 28px #8e61c066,inset 0 1px #ffffff55!important;
+}
+.dice-panel>.roll-button:active:not(:disabled){transform:scale(.985)}
+@media(max-width:760px){.dice-panel{padding:18px 17px 19px!important;border-radius:21px!important}}
+/* Clearly visible falling shooting stars across the Dice arena */
+.dice-stars i{
+  width:2px!important;height:2px!important;opacity:0!important;
+  background:#fff!important;
+  box-shadow:0 0 5px 2px #e8dcff,0 0 13px 4px #a77be9,0 0 25px 5px #8c62ce!important;
+  animation:dice-shooting-star var(--sd) linear var(--delay) infinite!important;
+}
+.dice-stars i:after{
+  content:"";position:absolute;left:50%;top:0;width:2px;height:42px;
+  transform:translateX(-50%) rotate(-32deg);transform-origin:top;
+  background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(211,185,255,.72) 30%,rgba(153,111,218,.24) 72%,transparent);
+  filter:drop-shadow(0 0 5px #c5a4ff);
+}
+@keyframes dice-shooting-star{
+  0%{opacity:0;transform:translate3d(-18px,-42px,0) scale(.7)}
+  7%{opacity:1}
+  24%{opacity:.9;transform:translate3d(58px,86px,0) scale(1.1)}
+  32%,100%{opacity:0;transform:translate3d(88px,132px,0) scale(.6)}
+}
+@media(prefers-reduced-motion:reduce){.dice-stars i{animation:none!important;opacity:.42!important}}
