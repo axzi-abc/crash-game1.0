@@ -1198,3 +1198,28 @@ body.plinko-page .app-shell{position:relative;z-index:1}
 /* Rich mountain-lake scene with dark center for gameplay contrast */
 body.plinko-page{background-repeat:no-repeat!important;background-attachment:fixed!important}
 .plinko-stage,.plinko-board{background-blend-mode:normal,screen,normal!important}
+
+
+/* Make the illustrated landscape visible across the actual game stage */
+.plinko-stage{
+ background:
+  linear-gradient(180deg,#09071399 0%,#0a0817a8 42%,#080711c9 100%),
+  url("./assets/plinko-aura.svg") center 48% / cover no-repeat,
+  radial-gradient(ellipse at 50% 35%,#3b1b5b 0%,#100c1b 70%)!important;
+ background-blend-mode:normal,screen,normal!important;
+}
+.plinko-stage:before{
+ background:
+  radial-gradient(ellipse at 50% 25%,#9b48ff20 0%,transparent 55%),
+  linear-gradient(180deg,#09071322 0%,#09071355 100%)!important;
+}
+.plinko-board{
+ background:
+  linear-gradient(180deg,#0b071c66 0%,#09081777 55%,#08071288 100%),
+  radial-gradient(ellipse at 50% 42%,#34204e 0%,#100d1c 72%)!important;
+}
+.plinko-board:before{
+ background:
+  radial-gradient(ellipse at 50% 16%,#36204d88 0%,#100d1b99 54%,#08070ddd 100%)!important;
+}
+.plinko-board:after{opacity:.08!important}
