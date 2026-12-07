@@ -553,3 +553,13 @@ body{
 @media(max-width:760px){
  .game-card .card-art{background-size:100% 100%,cover!important}
 }
+
+/* Optimized card art: five independent 16:9 panels in one lightweight sprite */
+.game-card .card-art{background-image:linear-gradient(180deg,#08061112 0%,#08061108 34%,#080611a8 100%),url("./assets/arcade-cards-strip.webp")!important;background-size:100% 100%,500% 100%!important;background-repeat:no-repeat!important}
+.game-card .card-art:before{display:none!important}
+.crash-card .card-art{background-position:center,0% center!important}
+.roulette-card .card-art{background-position:center,25% center!important}
+.dice-card .card-art{background-position:center,50% center!important}
+.plinko-card .card-art{background-position:center,75% center!important}
+.slots-card .card-art{background-position:center,100% center!important}
+.game-card .card-art>span:not(.card-index):not(.art-caption){display:none!important}
