@@ -1,20 +1,30 @@
 import {accountApi} from "./game-account.js";
 const $=id=>document.getElementById(id);
-const symbols={corgi:"🐶",husky:"🐕",golden:"🦮",shiba:"🐕",bulldog:"🐩",wild:"👑",scatter:"🎁"};
+const symbols={corgi:"./assets/dogs/corgi.svg?v=1",husky:"./assets/dogs/husky.svg?v=1",golden:"./assets/dogs/golden.svg?v=1",shiba:"./assets/dogs/shiba.svg?v=1",bulldog:"./assets/dogs/bulldog.svg?v=1",wild:"./assets/dogs/wild.svg?v=1",scatter:"./assets/dogs/scatter.svg?v=1"};
 let stake=1000,balance=0,freeSpins=0,busy=false,autoRunning=false,autoRemaining=0;
 const fmt=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const money=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const symbolIds=Object.keys(symbols);
 function randomSymbol(){return symbolIds[Math.floor(Math.random()*symbolIds.length)];}
+function renderCell(cell,id){
+ let img=cell.querySelector("img");
+ if(!img){
+  img=document.createElement("img");
+  img.alt="";
+  img.setAttribute("aria-hidden","true");
+  img.draggable=false;
+  cell.replaceChildren(img);
+ }
+ const src=symbols[id]||symbols.corgi;
+ if(img.getAttribute("src")!==src)img.setAttribute("src",src);
+ cell.dataset.symbol=id;
+ cell.classList.toggle("wild",id==="wild");
+ cell.classList.toggle("scatter",id==="scatter");
+}
 function renderColumn(col,ids){
  const cells=[...col.children];
- for(let row=0;row<3;row++){
-  const id=ids[row],cell=cells[row];
-  cell.textContent=symbols[id]||"🐾";
-  cell.classList.toggle("wild",id==="wild");
-  cell.classList.toggle("scatter",id==="scatter");
- }
+ for(let row=0;row<3;row++)renderCell(cells[row],ids[row]);
 }
 function updateBonusLive(totalPayout,visible=true){
  const panel=$("bonusLive"),amount=$("bonusTotal");
@@ -38,9 +48,7 @@ function draw(grid){
   const col=document.createElement("div");col.className="reel-col";
   for(let row=0;row<3;row++){
    const cell=document.createElement("i"),id=grid[row][reel];
-   cell.textContent=symbols[id]||"🐾";
-   if(id==="wild")cell.classList.add("wild");
-   if(id==="scatter")cell.classList.add("scatter");
+   renderCell(cell,id);
    col.append(cell);
   }
   root.append(col);
@@ -69,9 +77,7 @@ async function spinOnce(payoutBefore=0){
    const cells=[...col.children];
    for(const cell of cells){
     const id=randomSymbol();
-    cell.textContent=symbols[id]||"🐾";
-    cell.classList.toggle("wild",id==="wild");
-    cell.classList.toggle("scatter",id==="scatter");
+    renderCell(cell,id);
    }
   },22);
  });
