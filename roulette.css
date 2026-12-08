@@ -993,3 +993,15 @@
   .roulette-stage{padding:42px 10px 20px!important}
   .wheel-scene{width:min(390px,83vw)!important;filter:drop-shadow(0 28px 32px rgba(0,0,0,.82)) drop-shadow(0 0 30px rgba(151,112,211,.23))!important}
 }
+
+
+/* ROULETTE BACKGROUND ART — uploaded casino backdrop with integrated chips */
+.roulette-page .roulette-ambient{
+  background-image:
+    linear-gradient(180deg,rgba(5,3,12,.12),rgba(5,3,12,.34)),
+    url("./assets/roulette-bg.webp")!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  background-color:#08050e!important;
+}
