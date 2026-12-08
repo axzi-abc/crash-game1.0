@@ -50,6 +50,12 @@ export async function initializeDatabase() {
     ALTER TABLE game_history ADD COLUMN IF NOT EXISTS pocket INTEGER;
     ALTER TABLE game_history DROP CONSTRAINT IF EXISTS game_history_stake_cents_check;
     ALTER TABLE game_history ADD CONSTRAINT game_history_stake_cents_check CHECK (stake_cents >= 0);
+    CREATE TABLE IF NOT EXISTS admin_access (
+      telegram_id BIGINT PRIMARY KEY REFERENCES users(telegram_id) ON DELETE CASCADE,
+      granted_by BIGINT NOT NULL,
+      granted_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS admin_access_granted_at_idx ON admin_access(granted_at DESC);
     CREATE TABLE IF NOT EXISTS balance_ledger (
       id BIGSERIAL PRIMARY KEY,
       telegram_id BIGINT NOT NULL REFERENCES users(telegram_id) ON DELETE CASCADE,
