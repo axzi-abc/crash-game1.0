@@ -202,7 +202,7 @@ export async function playRoulette(telegramId, input) {
   const pocket=randomInt(0,37), color=pocket===0?"green":ROULETTE_RED.has(pocket)?"red":"black";
   const win=color===choice, multiplier=choice==="green"?36:2, payout=win?stake*multiplier:0;
   const updated=await client.query("UPDATE users SET balance_cents=balance_cents-$2+$3 WHERE telegram_id=$1 RETURNING balance_cents",[String(telegramId),stake,payout]);
-  await client.query("INSERT INTO game_history (telegram_id,game,stake_cents,payout_cents,multiplier,outcome) VALUES ($1,'roulette',$2,$3,$4,$5)",[String(telegramId),stake,payout,win?multiplier:0,win?"win":"loss"]);
+  await client.query("INSERT INTO game_history (telegram_id,game,stake_cents,payout_cents,multiplier,outcome,pocket) VALUES ($1,'roulette',$2,$3,$4,$5,$6)",[String(telegramId),stake,payout,win?multiplier:0,win?"win":"loss",pocket]);
   return {pocket,color,choice,win,stakeCents:stake,payoutCents:payout,multiplier:win?multiplier:0,balanceCents:Number(updated.rows[0].balance_cents)};
  });
 }
