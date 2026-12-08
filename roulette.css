@@ -899,3 +899,27 @@
 .roulette-wheel-live{background-color:#171321!important}
 .roulette-wheel-live .wheel-numbers{display:block!important;visibility:visible!important;opacity:1!important}
 .roulette-wheel-live .wheel-numbers span{display:grid!important;visibility:visible!important;opacity:1!important}
+
+/* Compact roulette controls and keep history visible near the top */
+@media(max-width:760px){
+ .roulette-layout{grid-template-columns:minmax(0,1fr);gap:8px;padding:8px 0 10px}
+ .roulette-stage{min-height:0;padding:39px 9px 10px}
+ .wheel-scene{width:min(245px,60vw)}
+ .roulette-result{margin-top:4px;font-size:13px}
+ .roulette-message{margin-top:3px}
+ .roulette-launchbar{margin:0!important;padding:0!important;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ .roulette-panel{padding:10px!important;border-radius:14px!important}
+ .roulette-panel label{margin:5px 0 4px}
+ .roulette-panel .amount-box{height:42px}
+ .roulette-panel .quick-bets{margin-top:5px}
+ .roulette-panel .quick-bets button{height:29px}
+ .roulette-choices{margin-top:8px;gap:5px}
+ .roulette-choices button{min-height:43px;padding:5px;font-size:8px}
+ .roulette-panel .roll-button{height:43px;margin-top:8px}
+ .roulette-rules{display:none}
+ .roulette-auto-control{margin:0;padding:8px}
+ .roulette-auto-control input[type=range]{margin:6px 0}
+ .roulette-auto-button{height:36px}
+ .roulette-page footer{display:none}
+}
+.roulette-panel input[type=number]{font-size:16px!important;min-width:0}
