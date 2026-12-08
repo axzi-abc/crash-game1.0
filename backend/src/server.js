@@ -200,7 +200,7 @@ app.get("/api/admin/access", telegramUser, requireAdmin, requireOwner, async (_r
 app.post("/api/admin/access", telegramUser, requireAdmin, requireOwner, async (req, res, next) => {
   try {
     const telegramId = String(req.body?.telegramId || "").trim();
-    if (!/^\\d{5,20}$/.test(telegramId)) return res.status(400).json({ error: "Некорректный Telegram ID." });
+    if (!/^\d{5,20}$/.test(telegramId)) return res.status(400).json({ error: "Некорректный Telegram ID." });
     if (isOwner(telegramId)) return res.status(400).json({ error: "Владелец уже имеет полный доступ." });
     const result = await pool.query(
       `INSERT INTO admin_access (telegram_id, granted_by)
@@ -220,7 +220,7 @@ app.post("/api/admin/access", telegramUser, requireAdmin, requireOwner, async (r
 app.delete("/api/admin/access/:telegramId", telegramUser, requireAdmin, requireOwner, async (req, res, next) => {
   try {
     const telegramId = String(req.params.telegramId || "").trim();
-    if (!/^\\d{5,20}$/.test(telegramId)) return res.status(400).json({ error: "Некорректный Telegram ID." });
+    if (!/^\d{5,20}$/.test(telegramId)) return res.status(400).json({ error: "Некорректный Telegram ID." });
     const result = await pool.query("DELETE FROM admin_access WHERE telegram_id = $1 RETURNING telegram_id", [telegramId]);
     if (!result.rowCount) return res.status(404).json({ error: "Выданный доступ не найден." });
     res.json({ ok: true, telegramId });
