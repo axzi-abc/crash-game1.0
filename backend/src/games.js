@@ -5,7 +5,7 @@ const EDGE = 0.03;
 const GROWTH_RATE = 0.000075;
 const MAX_MULTIPLIER = 10000;
 const MIN_STAKE = 1000;
-const MAX_STAKE = 100000000;
+const MAX_STAKE = 1000000000;
 
 function fail(status, message) {
   const error = new Error(message);
@@ -42,7 +42,7 @@ async function transaction(telegramId, work) {
 function validateStake(value) {
   const stake = Number(value);
   if (!Number.isSafeInteger(stake) || stake < MIN_STAKE || stake > MAX_STAKE) {
-    fail(400, "Ставка должна быть от 10 до 1 000 000 виртуальных монет.");
+    fail(400, "Ставка должна быть от 10 до 10 000 000 виртуальных монет.");
   }
   return stake;
 }
