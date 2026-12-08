@@ -534,3 +534,41 @@
  .dog-slots-page .dog-auto-button{min-height:36px}
 }
 .dog-stake-control input{font-size:16px!important}
+
+
+/* GEM SLOTS cover — same compact hero treatment as FRUIT SLOTS */
+.dog-slots-page .dog-hero{
+ display:block!important;position:relative;isolation:isolate;overflow:hidden;
+ margin:0 -2px 8px;padding:23px 4px 16px;text-align:center;
+}
+.dog-slots-page .dog-hero:before,.dog-slots-page .dog-hero:after{
+ content:"";position:absolute;z-index:-1;left:50%;top:48%;width:210px;height:210px;
+ border:1px solid #c9b8ff24;border-radius:50%;transform:translate(-50%,-50%);
+ box-shadow:0 0 42px #9e7ce51c,inset 0 0 35px #b9a2ff0d;pointer-events:none
+}
+.dog-slots-page .dog-hero:after{width:270px;height:270px;border-color:#c9b8ff14}
+.dog-slots-page .dog-hero-kicker{
+ display:flex;align-items:center;justify-content:center;gap:9px;
+ color:#c8b7f4;font:800 9px ui-monospace,monospace;letter-spacing:2px
+}
+.dog-slots-page .dog-hero-kicker span{display:block;width:18px;height:1px;background:linear-gradient(90deg,transparent,#cbb6ff)}
+.dog-slots-page .dog-hero-kicker span:last-child{transform:rotate(180deg)}
+.dog-slots-page .dog-hero h1{
+ margin:7px 0 4px;font-size:clamp(28px,8vw,40px);font-weight:1000;letter-spacing:-1.5px;line-height:1;
+ background:linear-gradient(180deg,#fffaff 0%,#d9c6ff 48%,#a98be9 100%);
+ background-clip:text;-webkit-background-clip:text;color:transparent;
+ filter:drop-shadow(0 4px 0 #493365) drop-shadow(0 0 16px #a98bea44)
+}
+.dog-slots-page .dog-hero p{margin:8px 0 0;color:#d0c6e2;font-size:11px;line-height:1.45}
+.dog-slots-page .dog-hero-paws{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:12px;color:#d7c3ff;opacity:.82}
+.dog-slots-page .dog-hero-paws i{font-style:normal;font-size:13px;text-shadow:0 0 12px #b99affaa}
+.dog-slots-page .dog-hero-paws i:nth-child(2){font-size:18px;transform:translateY(-3px)}
+@media(max-width:760px){.dog-slots-page .dog-hero{display:block!important}}
+/* Match FRUIT SLOTS reel cadence and motion blur */
+.dog-slots-page .dog-reels.spinning .reel-col.rolling,
+.dog-slots-page .reel-col.rolling{
+ animation:dogReelRoll .09s linear infinite!important;
+ filter:blur(1.7px) brightness(1.13)!important
+}
+@keyframes dogReelRoll{0%{transform:translateY(-12px)}50%{transform:translateY(12px)}100%{transform:translateY(-12px)}}
+.dog-slots-page .reel-col.braking{display:none}
