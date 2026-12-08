@@ -1,11 +1,22 @@
-import {loadServerBalance,playRouletteOnServer} from "./game-account.js";
+import {loadServerBalance,playRouletteOnServer,loadRouletteHistory} from "./game-account.js";
 const $=id=>document.getElementById(id);
 let balance=0,choice="red",busy=false,ready=false,currentRotation=0,autoRunning=false,autoRemaining=0;
 const order=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
 const red=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
 const fmt=n=>(n/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const bet=()=>Math.max(10,Math.floor(Number($("betInput").value)||10));
-function buildWheel(){
+const rouletteColor=n=>n===0?"green":red.has(n)?"red":"black";
+async function renderRouletteHistory(){
+ const host=$("rouletteHistoryTiles");if(!host)return;
+ try{
+  const data=await loadRouletteHistory(30);
+  const items=(data.items||[]).filter(item=>item.game==="roulette"&&Number.isInteger(item.pocket)).slice(0,12);
+  host.replaceChildren();
+  if(!items.length){const empty=document.createElement("span");empty.className="roulette-history-empty";empty.textContent="ПОКА НЕТ РЕЗУЛЬТАТОВ";host.append(empty);return;}
+  items.forEach(item=>{const tile=document.createElement("span");tile.className="roulette-history-tile "+rouletteColor(item.pocket);tile.textContent=String(item.pocket);tile.title="Выпало "+item.pocket;host.append(tile);});
+ }catch{host.innerHTML='<span class="roulette-history-empty">ИСТОРИЯ НЕДОСТУПНА</span>';}
+}
+\nfunction buildWheel(){
  const wheel=$("rouletteWheel"),numbers=wheel.querySelector(".wheel-numbers"),step=360/order.length;
  const stops=order.map((n,i)=>{
   const c=n===0?"#075b40":red.has(n)?(i%2?"#8e243c":"#a32a45"):(i%2?"#0c1019":"#171923");
@@ -75,4 +86,4 @@ $("minusBet").addEventListener("click",()=>{$("betInput").value=Math.max(10,bet(
 $("plusBet").addEventListener("click",()=>{$("betInput").value=Math.min(Math.floor(balance/100),bet()+10);render();});
 document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{$("betInput").value=Math.max(10,Math.min(Math.floor(balance/100),bet()+Number(b.dataset.add)));render();}));
 $("maxBet").addEventListener("click",()=>{$("betInput").value=Math.floor(balance/100);render();});$("betInput").addEventListener("change",render);
-buildWheel();window.addEventListener("resize",buildWheel);render();refresh();
+buildWheel();window.addEventListener("resize",buildWheel);render();refresh();renderRouletteHistory();
