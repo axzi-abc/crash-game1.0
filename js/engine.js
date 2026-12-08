@@ -60,7 +60,7 @@ export class CrashEngine extends EventTarget{
    this.pending=false;this.emit("bet",{stake:stakeCents,slot:item.slot});return true;
   }catch(error){this.pending=false;this.emit("error",{message:error.message});this.emit("pending");return false;}
  }
- async cashOut(slot=1){
+ async cashOut(slot=1,targetMultiplier=null){
   const target=this.bets.find(b=>b.slot===slot);
   if(this.phase!==Phase.RUNNING||!target||target.cashedOut||this.pending)return false;
   if(!this.serverMode){
@@ -71,7 +71,7 @@ export class CrashEngine extends EventTarget{
   }
   this.pending=true;this.emit("pending");
   try{
-   const result=await cashOutCrashOnServer(slot);this.balance=result.balanceCents;this.crashAt=result.crashAt||result.multiplier;
+   const result=await cashOutCrashOnServer(slot,targetMultiplier);this.balance=result.balanceCents;this.crashAt=result.crashAt||result.multiplier;
    this.pending=false;
    if(result.outcome==="loss"){this.multiplier=result.multiplier;this.endRound();return false;}
    target.cashedOut=true;target.payout=result.payoutCents;target.at=result.multiplier;
