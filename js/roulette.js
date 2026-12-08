@@ -1,6 +1,7 @@
 import {loadServerBalance,playRouletteOnServer} from "./game-account.js?v=2";
 const $=id=>document.getElementById(id);
-let balance=0,choice="red",busy=false,ready=false,currentRotation=0,autoRunning=false,autoRemaining=0;\n// UI history lives only in this page instance. Never read or write it to storage.
+let balance=0,choice="red",busy=false,ready=false,currentRotation=0,autoRunning=false,autoRemaining=0;
+// UI history lives only in this page instance. Never read or write it to storage.
 const rouletteHistory=[];
 const order=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
 const red=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
@@ -45,7 +46,11 @@ async function spin(){
  if(!ready||busy||bet()*100>balance)return false;
  busy=true;render();$("rouletteWheel").classList.remove("win-red","win-black","win-green");$("rouletteWheel").classList.add("is-spinning");$("rouletteWheel").querySelector(".wheel-winning-sector")?.classList.remove("visible");$("rouletteResult").classList.remove("win-red","win-black","win-green");$("rouletteResult").textContent="КОЛЕСО ВРАЩАЕТСЯ";$("rouletteMessage").textContent="Определяем результат…";
  try{
-  const r=await playRouletteOnServer(bet()*100,choice);\n  balance=r.balanceCents;\n  // Update the visible strip as soon as the server confirms the pocket; do not wait for wheel animation.\n  addRouletteResult(r);\n  render();
+  const r=await playRouletteOnServer(bet()*100,choice);
+  balance=r.balanceCents;
+  // Update the visible strip as soon as the server confirms the pocket; do not wait for wheel animation.
+  addRouletteResult(r);
+  render();
   const index=Math.max(0,order.indexOf(Number(r.pocket))),step=360/order.length;
   const target=currentRotation+360*7+((360-(index*step+currentRotation%360))%360);
   const wheel=$("rouletteWheel"),animation=wheel.animate([
