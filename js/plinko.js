@@ -50,7 +50,7 @@ const bet=()=>Math.max(minTotal(),Math.floor(rawBet()/ballCount)*ballCount);
 const ballPose=(x,y,angle,scale=1)=>"translate3d("+x+"px,"+y+"px,0) translate(-50%,-50%) rotate("+angle+"deg) scale("+scale+")";
 
 function setStatus(message){
- const node=$("plinkoStatusText")||$("plinkoStatus");
+ const node=$("plinkoStatusText");
  if(node)node.textContent=message;
 }
 function render(){
