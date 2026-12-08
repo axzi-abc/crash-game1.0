@@ -130,11 +130,11 @@ async function animateRound(balls){
   let total=0;for(let i=0;i<path.length;i++){total+=path[i];prefix.push(total);}
   return{node:nodes[index],path,prefix,row:0,rights:0,
    x:width/2,y:height*.035,px:width/2,py:height*.035,rotation:0,previousRotation:0,vx:0,vy:0,age:0,launched:false,
-   done:false,launchDelay:index*.055,contacts:0,target:null};
+   done:false,launchDelay:index*.075,contacts:0,target:null};
  });
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
  const reducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false;
- const maxSpeed=360,gravity=780,subDt=1/120;
+ const maxSpeed=255,gravity=520,subDt=1/120;
  const draw=(s,alpha)=>{const x=s.px+(s.x-s.px)*alpha,y=s.py+(s.y-s.py)*alpha,a=s.previousRotation+(s.rotation-s.previousRotation)*alpha;s.node.style.transform=ballPose(x,y,a,1);};
  const pulse=pin=>{
   if(!pin||pin.classList.contains("is-near"))return;
@@ -168,8 +168,8 @@ async function animateRound(balls){
      if(s.age<s.launchDelay)continue;
      if(!s.launched){s.launched=true;s.node.style.opacity="1";}
      const target=s.target||(s.target=targetFor(s));
-     const ax=clamp((target.x-s.x)*13-s.vx*4.2,-1750,1750);
-     s.vx=clamp(s.vx+ax*subDt,-270,270);
+     const ax=clamp((target.x-s.x)*9.5-s.vx*4.8,-1050,1050);
+     s.vx=clamp(s.vx+ax*subDt,-175,175);
      s.vy=clamp(s.vy+gravity*subDt,0,maxSpeed);
      s.x+=s.vx*subDt;s.y+=s.vy*subDt;
      s.rotation+=s.vx*subDt*1.25;
@@ -177,9 +177,9 @@ async function animateRound(balls){
      if(s.x>width-radius-3){s.x=width-radius-3;s.vx=-Math.abs(s.vx)*.18;}
      if(target.pin&&s.y>=target.y){
       s.x=target.x;s.y=target.y;
-      const microJitter=Math.sin((s.row+1)*12.9898+s.launchDelay*37.7)*5;
-      s.vx=clamp(s.vx*.2+target.side*64+microJitter*.5,-88,88);
-      s.vy=clamp(s.vy*.3+62,55,125);
+      const microJitter=Math.sin((s.row+1)*12.9898+s.launchDelay*37.7)*2.2;
+      s.vx=clamp(s.vx*.28+target.side*38+microJitter*.22,-54,54);
+      s.vy=clamp(s.vy*.28+42,34,82);
       pulse(target.pin.node);if(s.contacts===0)impactFeedback("light");s.row++;s.target=null;s.contacts++;
      }else if(!target.pin&&s.y>=target.y){
       s.x=target.x;s.y=target.y;s.vx*=.15;s.vy=0;s.done=true;s.node.style.opacity="0";impactFeedback("medium");
