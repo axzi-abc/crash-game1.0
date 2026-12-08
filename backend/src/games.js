@@ -69,7 +69,34 @@ export async function getCrashState(telegramId){
 }
 export async function cashOutCrash(telegramId,input={}){
  const slot=Number(input.slot||1);if(![1,2].includes(slot))fail(400,"Некорректный номер ставки.");
- return transaction(telegramId,async(client,user)=>{const result=await client.query("SELECT * FROM active_crash_games WHERE telegram_id=$1 FOR UPDATE",[String(telegramId)]);if(!result.rowCount)fail(409,"Активная ставка не найдена.");const game=result.rows[0],startsAt=new Date(game.starts_at).getTime(),now=Date.now();if(now<startsAt)fail(409,"Раунд ещё не начался.");const stake=slot===1?Number(game.stake_cents):(game.stake2_cents===null?0:Number(game.stake2_cents)),cashed=slot===1?game.cashed_out1:game.cashed_out2;if(!stake)fail(409,"Вторая ставка не размещена.");if(cashed)fail(409,"Эта ставка уже выведена.");const multiplier=Math.exp((now-startsAt)*GROWTH_RATE),crashAt=Number(game.crash_at);if(multiplier>=crashAt){await settleCrashLoss(client,telegramId,game);return {outcome:"loss",multiplier:crashAt,crashAt,payoutCents:0,balanceCents:Number(user.balance_cents)};}const finalMultiplier=Math.floor(multiplier*100)/100,payout=Math.floor(stake*finalMultiplier),updated=await client.query("UPDATE users SET balance_cents=balance_cents+$2 WHERE telegram_id=$1 RETURNING balance_cents",[String(telegramId),payout]);const flag=slot===1?"cashed_out1":"cashed_out2",payoutCol=slot===1?"payout1_cents":"payout2_cents",multCol=slot===1?"cashout1_multiplier":"cashout2_multiplier";await client.query("UPDATE active_crash_games SET "+flag+"=TRUE,"+payoutCol+"=$2,"+multCol+"=$3 WHERE telegram_id=$1",[String(telegramId),payout,finalMultiplier]);await client.query("INSERT INTO game_history (telegram_id,game,stake_cents,payout_cents,multiplier,outcome) VALUES ($1,'crash',$2,$3,$4,'win')",[String(telegramId),stake,payout,finalMultiplier]);const stillOpen=slot===1?game.stake2_cents!==null&&!game.cashed_out2:!game.cashed_out1;if(!stillOpen)await client.query("DELETE FROM active_crash_games WHERE telegram_id=$1",[String(telegramId)]);return {outcome:"win",slot,multiplier:finalMultiplier,crashAt,payoutCents:payout,balanceCents:Number(updated.rows[0].balance_cents)};});
+ const requestedTarget=Number(input.targetMultiplier),hasTarget=Number.isFinite(requestedTarget)&&requestedTarget>=1.01&&requestedTarget<=10000;
+ return transaction(telegramId,async(client,user)=>{
+  const result=await client.query("SELECT * FROM active_crash_games WHERE telegram_id=$1 FOR UPDATE",[String(telegramId)]);
+  if(!result.rowCount)fail(409,"Активная ставка не найдена.");
+  const game=result.rows[0],startsAt=new Date(game.starts_at).getTime(),now=Date.now();
+  if(now<startsAt)fail(409,"Раунд ещё не начался.");
+  const stake=slot===1?Number(game.stake_cents):(game.stake2_cents===null?0:Number(game.stake2_cents)),cashed=slot===1?game.cashed_out1:game.cashed_out2;
+  if(!stake)fail(409,"Вторая ставка не размещена.");if(cashed)fail(409,"Эта ставка уже выведена.");
+  const multiplier=Math.exp((now-startsAt)*GROWTH_RATE),crashAt=Number(game.crash_at);
+  let finalMultiplier;
+  if(hasTarget){
+   const targetAt=startsAt+Math.log(requestedTarget)/GROWTH_RATE;
+   if(now<targetAt)fail(409,"Целевой множитель ещё не достигнут.");
+   if(requestedTarget>=crashAt){await settleCrashLoss(client,telegramId,game);return {outcome:"loss",multiplier:crashAt,crashAt,payoutCents:0,balanceCents:Number(user.balance_cents)};}
+   // Credit the configured target, not the later multiplier at which the HTTP request arrived.
+   finalMultiplier=Math.round(requestedTarget*100)/100;
+  }else{
+   if(multiplier>=crashAt){await settleCrashLoss(client,telegramId,game);return {outcome:"loss",multiplier:crashAt,crashAt,payoutCents:0,balanceCents:Number(user.balance_cents)};}
+   finalMultiplier=Math.floor(multiplier*100)/100;
+  }
+  const payout=Math.floor(stake*finalMultiplier),updated=await client.query("UPDATE users SET balance_cents=balance_cents+$2 WHERE telegram_id=$1 RETURNING balance_cents",[String(telegramId),payout]);
+  const flag=slot===1?"cashed_out1":"cashed_out2",payoutCol=slot===1?"payout1_cents":"payout2_cents",multCol=slot===1?"cashout1_multiplier":"cashout2_multiplier";
+  await client.query("UPDATE active_crash_games SET "+flag+"=TRUE,"+payoutCol+"=$2,"+multCol+"=$3 WHERE telegram_id=$1",[String(telegramId),payout,finalMultiplier]);
+  await client.query("INSERT INTO game_history (telegram_id,game,stake_cents,payout_cents,multiplier,outcome) VALUES ($1,'crash',$2,$3,$4,'win')",[String(telegramId),stake,payout,finalMultiplier]);
+  const stillOpen=slot===1?game.stake2_cents!==null&&!game.cashed_out2:!game.cashed_out1;
+  if(!stillOpen)await client.query("DELETE FROM active_crash_games WHERE telegram_id=$1",[String(telegramId)]);
+  return {outcome:"win",slot,multiplier:finalMultiplier,crashAt,payoutCents:payout,balanceCents:Number(updated.rows[0].balance_cents)};
+ });
 }
 const ROULETTE_RED = new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
 export async function playRoulette(telegramId, input) {
