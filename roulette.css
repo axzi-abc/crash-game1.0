@@ -986,3 +986,10 @@
   .roulette-launchbar .roulette-auto-control{grid-template-columns:minmax(0,1fr) auto!important}
   .roulette-launchbar .roulette-auto-button{min-width:68px!important;font-size:7px!important}
 }
+
+/* Restore the roulette window/wheel to its previous mobile scale.
+   Betting and spin controls are intentionally unchanged. */
+@media(max-width:760px){
+  .roulette-stage{padding:42px 10px 20px!important}
+  .wheel-scene{width:min(390px,83vw)!important;filter:drop-shadow(0 28px 32px rgba(0,0,0,.82)) drop-shadow(0 0 30px rgba(151,112,211,.23))!important}
+}
