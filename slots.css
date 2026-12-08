@@ -571,4 +571,3 @@
  filter:blur(1.7px) brightness(1.13)!important
 }
 @keyframes dogReelRoll{0%{transform:translateY(-12px)}50%{transform:translateY(12px)}100%{transform:translateY(-12px)}}
-.dog-slots-page .reel-col.braking{display:none}
