@@ -894,3 +894,8 @@
 .roulette-history-tile.green{background:linear-gradient(145deg,#16845c,#075039);border-color:#45c894}
 .roulette-history-empty{color:#817891;font:8px var(--mono);letter-spacing:.8px;white-space:nowrap}
 @media(max-width:390px){.roulette-history-bar{top:12px;left:12px;right:12px;gap:7px}.roulette-history-tile{flex-basis:26px;width:26px;height:27px;font-size:11px}}
+
+/* Ensure the wheel sectors and labels remain visible on narrow Telegram webviews */
+.roulette-wheel-live{background-color:#171321!important}
+.roulette-wheel-live .wheel-numbers{display:block!important;visibility:visible!important;opacity:1!important}
+.roulette-wheel-live .wheel-numbers span{display:grid!important;visibility:visible!important;opacity:1!important}
