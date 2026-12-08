@@ -1,6 +1,7 @@
 import {loadServerBalance,playRouletteOnServer} from "./game-account.js?v=2";
 const $=id=>document.getElementById(id);
-let balance=0,choice="red",busy=false,ready=false,currentRotation=0,autoRunning=false,autoRemaining=0;\nconst rouletteHistory=[];
+let balance=0,choice="red",busy=false,ready=false,currentRotation=0,autoRunning=false,autoRemaining=0;\n// Roulette strip is intentionally session-only: it resets whenever the game page is reopened.
+const rouletteHistory=[];
 const order=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
 const red=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
 const fmt=n=>(n/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -87,4 +88,4 @@ $("minusBet").addEventListener("click",()=>{$("betInput").value=Math.max(10,bet(
 $("plusBet").addEventListener("click",()=>{$("betInput").value=Math.min(Math.floor(balance/100),bet()+10);render();});
 document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{$("betInput").value=Math.max(10,Math.min(Math.floor(balance/100),bet()+Number(b.dataset.add)));render();}));
 $("maxBet").addEventListener("click",()=>{$("betInput").value=Math.floor(balance/100);render();});$("betInput").addEventListener("change",render);
-requestAnimationFrame(()=>{buildWheel();requestAnimationFrame(buildWheel);});window.addEventListener("resize",buildWheel);render();refresh();renderRouletteHistory();
+requestAnimationFrame(()=>{buildWheel();requestAnimationFrame(buildWheel);});window.addEventListener("resize",buildWheel);renderRouletteHistory();render();refresh();
