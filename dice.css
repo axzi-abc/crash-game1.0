@@ -793,3 +793,21 @@
 }
 @keyframes dice-star-glimmer{from{opacity:.5}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.dice-page .dice-rain{animation:none!important}}
+
+/* Compact one-screen DICE layout */
+@media(max-width:760px){
+ .dice-layout{grid-template-columns:minmax(0,1fr);gap:9px;padding:10px 0 12px}
+ .dice-stage{min-height:clamp(190px,32vh,260px);padding:10px 14px}
+ .dice-visual{height:clamp(130px,21vh,175px);width:min(100%,230px)}
+ .dice-panel{padding:11px;gap:7px}
+ .dice-panel>.roll-button{height:43px;margin:0 0 4px}
+ .dice-panel label{margin:5px 0 4px}
+ .dice-panel .amount-box{height:43px}
+ .dice-panel .quick-bets{margin-top:5px}
+ .dice-panel .quick-bets button{height:30px}
+ .dice-payouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:7px 0 0;padding:7px}
+ .dice-payouts .dice-stat{display:flex;flex-direction:column;gap:4px;margin:2px;font-size:8px}
+ .dice-rules{display:none}
+ .dice-page footer{display:none}
+}
+.dice-panel input[type=number]{font-size:16px!important;min-width:0}
