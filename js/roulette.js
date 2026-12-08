@@ -1,20 +1,21 @@
-import {loadServerBalance,playRouletteOnServer,loadRouletteHistory} from "./game-account.js?v=2";
+import {loadServerBalance,playRouletteOnServer} from "./game-account.js?v=2";
 const $=id=>document.getElementById(id);
-let balance=0,choice="red",busy=false,ready=false,currentRotation=0,autoRunning=false,autoRemaining=0;
+let balance=0,choice="red",busy=false,ready=false,currentRotation=0,autoRunning=false,autoRemaining=0;\nconst rouletteHistory=[];
 const order=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
 const red=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
 const fmt=n=>(n/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const bet=()=>Math.max(10,Math.floor(Number($("betInput").value)||10));
 const rouletteColor=n=>n===0?"green":red.has(n)?"red":"black";
-async function renderRouletteHistory(){
+function renderRouletteHistory(){
  const host=$("rouletteHistoryTiles");if(!host)return;
- try{
-  const data=await loadRouletteHistory(30);
-  const items=(data.items||[]).filter(item=>item.game==="roulette"&&Number.isInteger(item.pocket)).slice(0,12);
-  host.replaceChildren();
-  if(!items.length){const empty=document.createElement("span");empty.className="roulette-history-empty";empty.textContent="ПОКА НЕТ РЕЗУЛЬТАТОВ";host.append(empty);return;}
-  items.forEach(item=>{const tile=document.createElement("span");tile.className="roulette-history-tile "+rouletteColor(item.pocket);tile.textContent=String(item.pocket);tile.title="Выпало "+item.pocket;host.append(tile);});
- }catch{host.innerHTML='<span class="roulette-history-empty">ИСТОРИЯ НЕДОСТУПНА</span>';}
+ host.replaceChildren();
+ if(!rouletteHistory.length){const empty=document.createElement("span");empty.className="roulette-history-empty";empty.textContent="ПОКА НЕТ РЕЗУЛЬТАТОВ";host.append(empty);return;}
+ rouletteHistory.slice(0,12).forEach(item=>{const tile=document.createElement("span");tile.className="roulette-history-tile "+rouletteColor(item.pocket);tile.textContent=String(item.pocket);tile.title="Выпало "+item.pocket;host.append(tile);});
+}
+function addRouletteResult(result){
+ rouletteHistory.unshift({pocket:Number(result.pocket),color:result.color});
+ rouletteHistory.length=Math.min(rouletteHistory.length,12);
+ renderRouletteHistory();
 }
 
 function buildWheel(){
@@ -43,7 +44,7 @@ async function spin(){
  if(!ready||busy||bet()*100>balance)return false;
  busy=true;render();$("rouletteWheel").classList.remove("win-red","win-black","win-green");$("rouletteWheel").classList.add("is-spinning");$("rouletteWheel").querySelector(".wheel-winning-sector")?.classList.remove("visible");$("rouletteResult").classList.remove("win-red","win-black","win-green");$("rouletteResult").textContent="КОЛЕСО ВРАЩАЕТСЯ";$("rouletteMessage").textContent="Определяем результат…";
  try{
-  const [r]=await Promise.all([playRouletteOnServer(bet()*100,choice),new Promise(resolve=>setTimeout(resolve,80))]);
+  const r=await playRouletteOnServer(bet()*100,choice);\n  balance=r.balanceCents;\n  addRouletteResult(r);\n  render();
   const index=Math.max(0,order.indexOf(Number(r.pocket))),step=360/order.length;
   const target=currentRotation+360*7+((360-(index*step+currentRotation%360))%360);
   const wheel=$("rouletteWheel"),animation=wheel.animate([
