@@ -117,18 +117,18 @@ const ALTR_OUTCOMES = [
   { type: "exp", multiplier: 0, weight: 400000 },
   { type: "multiplier", multiplier: 1.01, weight: 100000 },
   { type: "multiplier", multiplier: 1.05, weight: 80000 },
-  { type: "multiplier", multiplier: 1.1, weight: 103158 },
-  { type: "multiplier", multiplier: 1.25, weight: 81053 },
-  { type: "multiplier", multiplier: 1.5, weight: 66316 },
-  { type: "multiplier", multiplier: 2, weight: 58947 },
-  { type: "multiplier", multiplier: 3, weight: 29474 },
-  { type: "multiplier", multiplier: 5, weight: 36842 },
-  { type: "multiplier", multiplier: 7.5, weight: 17684 },
-  { type: "multiplier", multiplier: 10, weight: 11789 },
-  { type: "multiplier", multiplier: 15, weight: 7368 },
-  { type: "multiplier", multiplier: 25, weight: 4421 },
-  { type: "multiplier", multiplier: 50, weight: 2211 },
-  { type: "multiplier", multiplier: 100, weight: 737 }
+  { type: "multiplier", multiplier: 1.1, weight: 131938 },
+  { type: "multiplier", multiplier: 1.25, weight: 100049 },
+  { type: "multiplier", multiplier: 1.5, weight: 77154 },
+  { type: "multiplier", multiplier: 2, weight: 60925 },
+  { type: "multiplier", multiplier: 3, weight: 24041 },
+  { type: "multiplier", multiplier: 5, weight: 18716 },
+  { type: "multiplier", multiplier: 7.5, weight: 4971 },
+  { type: "multiplier", multiplier: 10, weight: 1833 },
+  { type: "multiplier", multiplier: 15, weight: 351 },
+  { type: "multiplier", multiplier: 25, weight: 20 },
+  { type: "multiplier", multiplier: 50, weight: 1 },
+  { type: "multiplier", multiplier: 100, weight: 1 }
 ];
 const ALTR_TOTAL_WEIGHT = ALTR_OUTCOMES.reduce((sum, item) => sum + item.weight, 0);
 
