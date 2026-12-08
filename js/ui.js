@@ -1,4 +1,4 @@
-import {Phase} from "./engine.js";
+import {Phase} from "./engine.js?v=2";
 import {formatCoins,payoutCents} from "./math.js";
 const el=id=>document.getElementById(id);
 export class GameUI{
