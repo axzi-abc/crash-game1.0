@@ -50,6 +50,13 @@ export async function initializeDatabase() {
     ALTER TABLE game_history ADD COLUMN IF NOT EXISTS pocket INTEGER;
     ALTER TABLE game_history DROP CONSTRAINT IF EXISTS game_history_stake_cents_check;
     ALTER TABLE game_history ADD CONSTRAINT game_history_stake_cents_check CHECK (stake_cents >= 0);
+    ALTER TABLE active_crash_games ADD COLUMN IF NOT EXISTS stake2_cents BIGINT;
+    ALTER TABLE active_crash_games ADD COLUMN IF NOT EXISTS cashed_out1 BOOLEAN NOT NULL DEFAULT FALSE;
+    ALTER TABLE active_crash_games ADD COLUMN IF NOT EXISTS cashed_out2 BOOLEAN NOT NULL DEFAULT FALSE;
+    ALTER TABLE active_crash_games ADD COLUMN IF NOT EXISTS payout1_cents BIGINT NOT NULL DEFAULT 0;
+    ALTER TABLE active_crash_games ADD COLUMN IF NOT EXISTS payout2_cents BIGINT NOT NULL DEFAULT 0;
+    ALTER TABLE active_crash_games ADD COLUMN IF NOT EXISTS cashout1_multiplier NUMERIC(12, 2);
+    ALTER TABLE active_crash_games ADD COLUMN IF NOT EXISTS cashout2_multiplier NUMERIC(12, 2);
     CREATE TABLE IF NOT EXISTS balance_ledger (
       id BIGSERIAL PRIMARY KEY,
       telegram_id BIGINT NOT NULL REFERENCES users(telegram_id) ON DELETE CASCADE,
@@ -67,6 +74,13 @@ export async function initializeDatabase() {
     CREATE TABLE IF NOT EXISTS active_crash_games (
       telegram_id BIGINT PRIMARY KEY REFERENCES users(telegram_id) ON DELETE CASCADE,
       stake_cents BIGINT NOT NULL CHECK (stake_cents > 0),
+      stake2_cents BIGINT CHECK (stake2_cents > 0),
+      cashed_out1 BOOLEAN NOT NULL DEFAULT FALSE,
+      cashed_out2 BOOLEAN NOT NULL DEFAULT FALSE,
+      payout1_cents BIGINT NOT NULL DEFAULT 0,
+      payout2_cents BIGINT NOT NULL DEFAULT 0,
+      cashout1_multiplier NUMERIC(12, 2),
+      cashout2_multiplier NUMERIC(12, 2),
       crash_at NUMERIC(12, 2) NOT NULL CHECK (crash_at >= 1),
       starts_at TIMESTAMPTZ NOT NULL,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
