@@ -39,6 +39,7 @@ export const cashOutCrashOnServer = () =>
 
 export const playRouletteOnServer = (stakeCents, choice) =>
   accountApi("/api/games/roulette/play", { method: "POST", body: JSON.stringify({ stakeCents, choice }) });
+export const loadRouletteHistory = (limit = 12) => accountApi("/api/history?limit=" + encodeURIComponent(limit));
 export const loadAltrState = () => accountApi("/api/games/altr/state");
 export const playAltrOnServer = (stakeCents) =>
   accountApi("/api/games/altr/play", { method: "POST", body: JSON.stringify({ stakeCents }) });
