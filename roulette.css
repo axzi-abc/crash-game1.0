@@ -923,3 +923,66 @@
  .roulette-page footer{display:none}
 }
 .roulette-panel input[type=number]{font-size:16px!important;min-width:0}
+
+
+/* FINAL MOBILE FIT — roulette controls stay within one phone viewport */
+@media(max-width:760px){
+  .roulette-page{min-height:100svh}
+  .roulette-page .topbar{min-height:42px;padding-top:5px;padding-bottom:5px}
+  .roulette-page .brand{font-size:13px}
+  .roulette-page .back-link{padding:5px 7px;font-size:7px}
+  .roulette-balance{padding:4px 6px}
+  .roulette-layout{gap:6px!important;padding:5px 0 8px!important}
+  .roulette-stage{padding:31px 8px 7px!important;border-radius:15px!important}
+  .roulette-history-bar{top:7px!important;left:10px!important;right:10px!important;min-height:24px!important;gap:6px!important}
+  .roulette-history-label{font-size:7px!important}
+  .roulette-history-tile{width:22px!important;height:22px!important;flex-basis:22px!important;font-size:9px!important;border-radius:5px!important}
+  .roulette-history-tiles{gap:3px!important;padding:0!important}
+  .wheel-scene{width:min(205px,49vw)!important;filter:drop-shadow(0 12px 15px #000b)!important}
+  .wheel-pointer{border-left-width:10px!important;border-right-width:10px!important;border-top-width:22px!important}
+  .roulette-result{margin-top:3px!important;font-size:12px!important;line-height:1.15}
+  .roulette-message{margin-top:2px!important;font-size:9px!important;line-height:1.2}
+  .roulette-launchbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:6px!important}
+  .roulette-launchbar>.roll-button{min-height:43px!important;height:43px!important;font-size:10px!important;border-radius:10px!important;letter-spacing:.5px!important}
+  .roulette-launchbar .roulette-auto-control{
+    min-height:43px!important;height:43px!important;padding:4px 7px!important;
+    display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-rows:13px 15px!important;column-gap:5px!important;row-gap:0!important;
+    align-content:center!important;border-radius:10px!important
+  }
+  .roulette-launchbar .roulette-auto-head{grid-column:1/-1!important;font-size:7px!important;line-height:12px}
+  .roulette-launchbar .roulette-auto-head strong{font-size:8px!important}
+  .roulette-launchbar .roulette-auto-head strong b{font-size:10px!important}
+  .roulette-launchbar .roulette-auto-control input[type=range]{grid-column:1!important;grid-row:2!important;width:100%!important;margin:2px 0!important;height:12px}
+  .roulette-launchbar .roulette-auto-button{grid-column:2!important;grid-row:2!important;width:auto!important;min-width:76px!important;height:24px!important;padding:0 6px!important;font-size:8px!important;border-radius:7px!important}
+  .roulette-panel{
+    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    grid-template-rows:auto auto auto auto!important;gap:5px 8px!important;
+    padding:8px 9px!important;border-radius:13px!important
+  }
+  .roulette-panel .panel-title{grid-column:1/-1!important;min-height:15px!important;font-size:10px!important;margin:0!important}
+  .roulette-panel label{grid-column:1!important;grid-row:2!important;margin:0!important;font-size:9px!important;align-self:end}
+  .roulette-panel .amount-box{grid-column:1!important;grid-row:3!important;height:34px!important;border-radius:9px!important}
+  .roulette-panel .amount-box button{width:29px!important;font-size:17px!important}
+  .roulette-panel .amount-box input{font-size:16px!important;padding:0 2px!important}
+  .roulette-panel .amount-box>span{font-size:10px!important}
+  .roulette-panel .quick-bets{grid-column:2!important;grid-row:3!important;align-self:stretch!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;margin:0!important}
+  .roulette-panel .quick-bets button{height:34px!important;padding:0 1px!important;font-size:8px!important;border-radius:7px!important}
+  .roulette-panel .roulette-choices{grid-column:1/-1!important;grid-row:4!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;margin:0!important}
+  .roulette-panel .roulette-choices button{min-height:35px!important;height:35px!important;padding:3px!important;font-size:8px!important;border-radius:8px!important}
+  .roulette-panel .roulette-choices b{margin-top:2px!important;font-size:8px!important}
+  .roulette-panel .roulette-rules{display:none!important}
+  .roulette-page footer{display:none!important}
+}
+@media(max-width:390px){
+  .roulette-page .topbar{gap:5px!important}
+  .roulette-page .brand{font-size:11px!important}
+  .roulette-page .top-actions{gap:4px!important}
+  .roulette-page .back-link{font-size:6px!important;padding:5px!important}
+  .roulette-balance>span{display:none!important}
+  .roulette-balance .balance-value{font-size:9px!important}
+  .roulette-stage{padding-top:29px!important}
+  .wheel-scene{width:min(188px,47vw)!important}
+  .roulette-launchbar .roulette-auto-control{grid-template-columns:minmax(0,1fr) auto!important}
+  .roulette-launchbar .roulette-auto-button{min-width:68px!important;font-size:7px!important}
+}
