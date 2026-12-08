@@ -509,3 +509,28 @@
  .dog-bonus-title,.dog-bonus-fly,.dog-bonus-total{animation:none}
  .dog-bonus-fly{opacity:.45}
 }
+
+/* GEM SLOTS compact mobile dashboard */
+.dog-stake-control input{width:min(54%,190px);min-width:0;border:1px solid #8271bd;border-radius:9px;background:#17152b;color:#fff;text-align:center;font:700 16px ui-monospace,monospace;padding:8px 4px;appearance:textfield}
+.dog-stake-control input::-webkit-inner-spin-button,.dog-stake-control input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+@media(max-width:760px){
+ .dog-slots-page .dog-hero{display:none}
+ .dog-slots-page .dog-machine{margin-top:8px}
+ .dog-slots-page .dog-jackpot{padding:5px 8px}
+ .dog-slots-page .dog-reels-frame{padding:8px}
+ .dog-slots-page .dog-cell{min-height:clamp(48px,10vh,72px)}
+ .dog-slots-page .dog-controls{margin-top:8px;padding:10px;gap:7px}
+ .dog-slots-page .dog-spin-button{min-height:42px}
+ .dog-slots-page .dog-stake-head{margin:0}
+ .dog-slots-page .dog-stake-control{margin:0;min-height:40px}
+ .dog-slots-page .dog-quick{margin:0;gap:5px}
+ .dog-slots-page .dog-quick button{min-height:30px;padding:4px}
+ .dog-slots-page .dog-buy-bonus{margin:0;padding:8px}
+ .dog-slots-page .dog-buy-head{margin-bottom:5px}
+ .dog-slots-page .dog-buy-options button{padding:6px 2px}
+ .dog-slots-page .dog-buy-bonus>p,.dog-slots-page .dog-auto-control>p,.dog-slots-page .dog-hint{display:none}
+ .dog-slots-page .dog-auto-control{padding:8px;margin:0}
+ .dog-slots-page .dog-auto-control input{margin:5px 0}
+ .dog-slots-page .dog-auto-button{min-height:36px}
+}
+.dog-stake-control input{font-size:16px!important}
