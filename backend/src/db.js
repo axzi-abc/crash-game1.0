@@ -34,6 +34,7 @@ export async function initializeDatabase() {
       payout_cents BIGINT NOT NULL DEFAULT 0 CHECK (payout_cents >= 0),
       multiplier NUMERIC(12, 4),
       outcome TEXT NOT NULL CHECK (outcome IN ('win', 'loss')),
+      pocket INTEGER,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
     ALTER TABLE game_history DROP CONSTRAINT IF EXISTS game_history_game_check;
@@ -46,6 +47,7 @@ export async function initializeDatabase() {
     ALTER TABLE users ADD COLUMN IF NOT EXISTS fruit_slots_free_spins INTEGER NOT NULL DEFAULT 0 CHECK (fruit_slots_free_spins >= 0);
     ALTER TABLE users ADD COLUMN IF NOT EXISTS fruit_slots_free_spin_bet_cents BIGINT NOT NULL DEFAULT 1000 CHECK (fruit_slots_free_spin_bet_cents >= 0);
     ALTER TABLE users ADD COLUMN IF NOT EXISTS fruit_slots_pending_payout_cents BIGINT NOT NULL DEFAULT 0 CHECK (fruit_slots_pending_payout_cents >= 0);
+    ALTER TABLE game_history ADD COLUMN IF NOT EXISTS pocket INTEGER;
     ALTER TABLE game_history DROP CONSTRAINT IF EXISTS game_history_stake_cents_check;
     ALTER TABLE game_history ADD CONSTRAINT game_history_stake_cents_check CHECK (stake_cents >= 0);
     CREATE TABLE IF NOT EXISTS balance_ledger (
