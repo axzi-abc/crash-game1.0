@@ -23,3 +23,4 @@ body{margin:0;background:radial-gradient(ellipse at 50% -10%,#34245a 0,transpare
 .account-bottom a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#a69ab9;text-decoration:none;font-size:18px}.account-bottom a span{font-size:9px}.account-bottom a.active{color:#d5c1ff}
 @media(min-width:700px){.account-shell{padding-bottom:30px}.account-bottom{display:none}}
 .cash-wallet{margin-top:10px}.cash-wallet strong{color:#d9c9ee}.cash-wallet small{color:#9589a9;font-size:9px;line-height:1.4}
+#adminBottomLink[hidden]{display:none!important}
