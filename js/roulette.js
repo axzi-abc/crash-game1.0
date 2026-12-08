@@ -48,8 +48,6 @@ async function spin(){
  try{
   const r=await playRouletteOnServer(bet()*100,choice);
   balance=r.balanceCents;
-  // Update the visible strip as soon as the server confirms the pocket; do not wait for wheel animation.
-  addRouletteResult(r);
   render();
   const index=Math.max(0,order.indexOf(Number(r.pocket))),step=360/order.length;
   const target=currentRotation+360*7+((360-(index*step+currentRotation%360))%360);
@@ -59,6 +57,8 @@ async function spin(){
    {transform:"rotate("+target+"deg)",offset:1}
   ],{duration:8600,fill:"forwards"});
   await animation.finished;wheel.classList.remove("is-spinning");currentRotation=target;wheel.style.transform="rotate("+currentRotation+"deg)";animation.cancel();
+  // Publish the result to history only after the wheel has fully stopped.
+  addRouletteResult(r);
   balance=r.balanceCents;
   const winColor=r.color==="red"?"red":r.color==="black"?"black":"green";
   const glow=wheel.querySelector(".wheel-winning-sector");
