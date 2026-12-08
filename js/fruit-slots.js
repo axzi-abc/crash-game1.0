@@ -20,6 +20,7 @@ const assets = {
   scatter: "./assets/fruits/chest.svg"
 };
 const symbolIds = Object.keys(assets);
+const MAX_STAKE = 10000000 * 100;
 let stake = 1000;
 let balance = 0;
 let freeSpins = 0;
@@ -65,7 +66,8 @@ function renderGrid(grid) {
 
 function update() {
   $("fruitBalance").textContent = fmt(balance) + " ₵";
-  $("fruitStakeValue").textContent = fmt(stake) + " ₵";
+  $("fruitStakeInput").value = (stake / 100).toString();
+  $("fruitStakeInput").max = Math.min(MAX_STAKE / 100, Math.floor(balance / 100));
   $("fruitFreeSpins").textContent = String(freeSpins);
   $("fruitSpin").textContent = busy
     ? "БАРАБАНЫ ВРАЩАЮТСЯ…"
@@ -77,7 +79,7 @@ function update() {
   $("fruitAutoCountValue").textContent = $("fruitAutoCount").value + " ВРАЩЕНИЙ";
   $("fruitAutoStart").textContent = autoRunning ? "АВТОСТАВКА ИДЁТ…" : "ЗАПУСТИТЬ АВТОСТАВКУ";
   $("fruitMinus").disabled = busy || stake <= 1000;
-  $("fruitPlus").disabled = busy || stake >= 100000000;
+  $("fruitPlus").disabled = busy || stake >= MAX_STAKE;
   $("fruitMax").disabled = busy || buyingBonus || balance < 1000;
   document.querySelectorAll("[data-bonus-price]").forEach(button => {
     button.disabled = busy || buyingBonus || freeSpins > 0 || balance < Number(button.dataset.bonusPrice);
@@ -333,20 +335,21 @@ async function init() {
 }
 
 $("fruitSpin").addEventListener("click", spin);
+$("fruitStakeInput").addEventListener("change", () => { stake = Math.max(1000, Math.min(MAX_STAKE, Math.floor(Number($("fruitStakeInput").value || 10) * 100))); update(); });
 document.querySelectorAll("[data-bonus-price]").forEach(button => button.addEventListener("click", () => buyBonus(Number(button.dataset.bonusPrice))));
 $("fruitAutoCount").addEventListener("input", () => { $("fruitAutoCountValue").textContent = $("fruitAutoCount").value + " ВРАЩЕНИЙ"; });
 $("fruitAutoStart").addEventListener("click", () => runSpins(Number($("fruitAutoCount").value)));
 $("fruitAutoStop").addEventListener("click", () => { if (autoRunning) { stopAutoRequested = true; $("fruitMessage").textContent = "ОСТАНОВКА ПОСЛЕ ТЕКУЩЕГО БОНУСА…"; } });
 $("fruitMinus").addEventListener("click", () => { stake = Math.max(1000, stake - 1000); update(); });
-$("fruitPlus").addEventListener("click", () => { stake = Math.min(100000000, stake + 1000); update(); });
+$("fruitPlus").addEventListener("click", () => { stake = Math.min(MAX_STAKE, stake + 1000); update(); });
 document.querySelectorAll("[data-fruit-step]").forEach(button => {
   button.addEventListener("click", () => {
-    stake = Math.max(1000, Math.min(100000000, stake + Number(button.dataset.fruitStep)));
+    stake = Math.max(1000, Math.min(MAX_STAKE, stake + Number(button.dataset.fruitStep)));
     update();
   });
 });
 $("fruitMax").addEventListener("click", () => {
-  stake = Math.max(1000, Math.floor(balance / 1000) * 1000);
+  stake = Math.max(1000, Math.min(MAX_STAKE, Math.floor(balance / 100) * 100));
   update();
 });
 
