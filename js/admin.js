@@ -1,7 +1,7 @@
 import {accountApi} from "./game-account.js";
 const $=id=>document.getElementById(id);
 const fmt=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
-let searchTimer;
+let searchTimer;\nlet isOwner=false;\nlet delegatedAdminIds=new Set();
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
 async function boot(){
  if(!window.Telegram?.WebApp?.initData){$("adminDenied").hidden=false;return;}
@@ -25,9 +25,54 @@ async function searchUsers(q){
    const pills=el("div","wallet-pills");
    pills.append(el("span","","VIRTUAL "+fmt(u.virtualBalanceCents)+" ₵"),el("span","","CASH "+fmt(u.cashBalanceCents)+" ед."));
    const choose=el("button","","Выбрать");choose.type="button";choose.addEventListener("click",()=>{$("targetId").value=u.telegramId;$("wallet").focus();});
-   card.append(title,pills,choose);root.append(card);
+   card.append(title,pills,choose);
+   if(isOwner){
+    const access=el("button","admin-grant",delegatedAdminIds.has(u.telegramId)?"АДМИН":"Выдать доступ");
+    access.type="button";access.disabled=delegatedAdminIds.has(u.telegramId)||u.telegramId===String(window.Telegram?.WebApp?.initDataUnsafe?.user?.id||"");
+    if(!access.disabled)access.addEventListener("click",()=>grantAdminAccess(u));
+    card.append(access);
+   }
+   root.append(card);
   });
  }catch(e){$("usersList").textContent=e.message;}
+}
+async function loadAdminAccess(){
+ const root=$("adminAccessList");
+ try{
+  const data=await accountApi("/api/admin/access");
+  delegatedAdminIds=new Set(data.items.map(item=>item.telegramId));
+  root.replaceChildren();
+  if(!data.items.length){root.append(el("div","empty","Дополнительных администраторов пока нет"));return;}
+  data.items.forEach(item=>{
+   const card=el("div","user-card"),title=el("div");
+   title.append(el("b","",item.firstName||item.username||"Игрок"),el("small","","@"+(item.username||"—")+" · ID "+item.telegramId));
+   const revoke=el("button","admin-revoke","Отозвать");revoke.type="button";
+   revoke.addEventListener("click",()=>revokeAdminAccess(item));
+   card.append(title,revoke);root.append(card);
+  });
+ }catch(error){root.textContent=error.message;}
+}
+async function grantAdminAccess(user){
+ const status=$("adminAccessStatus");
+ if(!isOwner)return;
+ if(!window.confirm("Выдать пользователю "+(user.firstName||user.username||user.telegramId)+" доступ к админке?"))return;
+ status.textContent="Выдаём доступ…";
+ try{
+  await accountApi("/api/admin/access",{method:"POST",body:JSON.stringify({telegramId:user.telegramId})});
+  status.textContent="Доступ администратора выдан.";
+  await Promise.all([loadAdminAccess(),searchUsers($("userSearch").value.trim())]);
+ }catch(error){status.textContent=error.message;}
+}
+async function revokeAdminAccess(user){
+ const status=$("adminAccessStatus");
+ if(!isOwner)return;
+ if(!window.confirm("Отозвать доступ администратора у пользователя "+user.telegramId+"?"))return;
+ status.textContent="Отзываем доступ…";
+ try{
+  await accountApi("/api/admin/access/"+encodeURIComponent(user.telegramId),{method:"DELETE"});
+  status.textContent="Доступ отозван.";
+  await Promise.all([loadAdminAccess(),searchUsers($("userSearch").value.trim())]);
+ }catch(error){status.textContent=error.message;}
 }
 async function loadLedger(){
  const root=$("ledgerList");
