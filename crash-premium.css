@@ -232,3 +232,23 @@ footer b{color:#d9bc8b}
  .bet-panel>.bet-control{margin-top:7px!important}.crash-cashout-list{margin-top:7px}.crash-auto-row{margin-top:7px;padding:6px 8px}
 }
 @media(max-width:390px){.chart-wrap{aspect-ratio:1.7/1!important}.crash-cashout-list .cashout-box strong{font-size:15px}.crash-header-balance{padding:5px 6px}}
+
+/* Independent controls for both Crash bets */
+.crash-bet-slots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.crash-bet-slot{min-width:0;padding:12px;border:1px solid #665080;border-radius:14px;background:linear-gradient(155deg,#211831,#130f20)}
+.slot-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:#f0e5ff;font:700 10px var(--mono);letter-spacing:.8px}
+.slot-heading span{color:#aa9bbd;font:500 9px var(--mono)}
+.crash-bet-slot>label{display:block;margin-bottom:7px;color:#c4b5d8;font-size:11px}
+.crash-bet-slot .amount-box{height:43px;grid-template-columns:32px minmax(0,1fr) 18px 32px}
+.crash-bet-slot .amount-box input{min-width:0;font-size:15px}
+.crash-bet-slot .amount-box button{font-size:16px}
+.crash-bet-slot .quick-bets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:7px}
+.crash-bet-slot .quick-bets button{height:27px;padding:0 2px;font-size:9px}
+.slot-options{display:grid;grid-template-columns:1fr 1fr;gap:9px 5px;margin-top:12px;align-items:center}
+.slot-options label{display:flex;align-items:center;gap:5px;color:#cbbbe0;font-size:10px;white-space:nowrap}
+.slot-options input[type=checkbox]{accent-color:#c5a1f2;width:14px;height:14px;margin:0}
+.auto-multiplier{grid-column:2;display:flex;align-items:center;gap:5px;justify-self:start}
+.auto-multiplier input{width:64px;height:29px;padding:3px 6px;border:1px solid #70588f;border-radius:7px;background:#100c1b;color:#f4eaff;font:600 12px var(--mono)}
+.auto-multiplier span{color:#e8c994;font-size:11px}
+@media(max-width:680px){.crash-bet-slots{gap:8px}.crash-bet-slot{padding:9px}.slot-heading{font-size:9px}.slot-options{gap:8px 3px}.slot-options label{font-size:9px}.auto-multiplier input{width:56px}}
+@media(max-width:360px){.crash-bet-slots{grid-template-columns:1fr}.crash-bet-slot{padding:12px}}
