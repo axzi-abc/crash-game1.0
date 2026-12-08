@@ -746,3 +746,5 @@ body{
 /* Remove ALL text badges printed over game preview artwork */
 .game-card .card-art .card-index,
 .game-card .card-art .art-caption{display:none!important;visibility:hidden!important}
+
+#adminMenuLink[hidden]{display:none!important}
