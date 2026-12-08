@@ -65,7 +65,6 @@ async function spin(){
   glow.classList.add("visible");wheel.classList.add("win-"+winColor);$("rouletteResult").classList.add("win-"+winColor);
   $("rouletteResult").textContent=r.pocket+" · "+(r.color==="red"?"КРАСНОЕ":r.color==="black"?"ЧЁРНОЕ":"ZERO");
   $("rouletteMessage").textContent=r.win?"ПОБЕДА · ВЫПЛАТА "+fmt(r.payoutCents)+" ₵":"СТАВКА НЕ СЫГРАЛА · "+fmt(r.stakeCents)+" ₵";
-  await new Promise(resolve=>setTimeout(resolve,1500));
   return true;
  }catch(e){$("rouletteMessage").textContent=e.message;await refresh();return false;}
  finally{$("rouletteWheel").classList.remove("is-spinning");busy=false;render();}
