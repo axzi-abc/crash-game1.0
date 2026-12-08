@@ -9,7 +9,7 @@ export class GameUI{
   this.initSceneAtmosphere();this.animateCrashCurve();
   ["countdown","tick","start","crash","bet","cashout","balance-reset","balance","pending"].forEach(t=>engine.addEventListener(t,e=>this.render(t,e.detail)));
   engine.addEventListener("error",e=>{el("playButtonSub").textContent=e.detail.message;});
-  this.bind();this.render("init",engine.snapshot());
+  this.autoRoundPlaced=-1;this.bind();this.render("init",engine.snapshot());
  }
 
  initSceneAtmosphere(){
@@ -39,14 +39,15 @@ export class GameUI{
   el("maxBet").addEventListener("click",()=>{this.betInput.value=Math.floor(this.engine.balance/100);this.render("input",this.engine.snapshot());});
   document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>this.changeBet(Number(b.dataset.add)*100)));
   this.betInput.addEventListener("change",()=>{this.betInput.value=this.normalizedBet();this.render("input",this.engine.snapshot());});
-  el("playButton").addEventListener("click",()=>{
-   if(this.engine.phase===Phase.RUNNING)this.engine.cashOut();
-   else this.engine.placeBet(this.normalizedBet()*100,Math.max(0,this.engine.deadline-performance.now()));
-  });
+  el("playButton").addEventListener("click",()=>this.handleBetAction(1));
+  el("playButton2").addEventListener("click",()=>this.handleBetAction(2));
+  el("autoBetToggle").addEventListener("change",()=>{this.autoRoundPlaced=-1;if(el("autoBetToggle").checked&&this.engine.phase===Phase.COUNTDOWN)this.tryAutoBet();});
   el("soundToggle").addEventListener("click",()=>el("soundToggle").classList.toggle("active"));
  }
  normalizedBet(){const n=Math.floor(Number(this.betInput.value)||10);return Math.max(10,Math.min(n,Math.floor(this.engine.balance/100)));}
  changeBet(delta){const current=Math.max(10,Number(this.betInput.value)||10);this.betInput.value=Math.max(10,Math.min(current+delta/100,Math.floor(this.engine.balance/100)));this.render("input",this.engine.snapshot());}
+ handleBetAction(slot){if(this.engine.phase===Phase.RUNNING)this.engine.cashOut(slot);else this.engine.placeBet(this.normalizedBet()*100,Math.max(0,this.engine.deadline-performance.now()));}
+ tryAutoBet(){if(!el("autoBetToggle")?.checked||this.engine.phase!==Phase.COUNTDOWN||this.engine.bets.length||this.autoRoundPlaced===this.engine.round||!this.engine.accountReady)return;this.autoRoundPlaced=this.engine.round;this.engine.placeBet(this.normalizedBet()*100,Math.max(0,this.engine.deadline-performance.now()));}
  render(type,s){
   el("balance").innerHTML=formatCoins(s.balance)+' <small>₵</small>';
   el("roundId").textContent="РАУНД #"+String(s.round).padStart(3,"0");
@@ -62,45 +63,26 @@ export class GameUI{
   pill.innerHTML='<i></i> '+(running?"РАУНД ИДЁТ":crashed?"КРАШ":"ПОДГОТОВКА");
   el("multiplier").innerHTML=(s.multiplier||1).toFixed(2)+'<span>x</span>';
   el("multiplier").classList.toggle("busted",crashed);
-  const button=el("playButton"),title=el("playButtonTitle"),sub=el("playButtonSub");
-  if(running){
-   if(bet&&!bet.cashedOut){
-    button.disabled=!!s.pending;button.classList.add("cashout");
-    title.textContent=s.pending?"ОБРАБОТКА…":"ЗАБРАТЬ "+formatCoins(payoutCents(bet.stake,s.multiplier))+" ₵";
-    sub.textContent="Нажмите, чтобы зафиксировать выигрыш";
-   }else{
-    button.disabled=true;button.classList.remove("cashout");
-    title.textContent=bet?.cashedOut?"ВЫИГРЫШ ЗАФИКСИРОВАН":"РАУНД УЖЕ ИДЁТ";
-    sub.textContent=bet?.cashedOut?"Ожидайте следующий раунд":"Войти можно только до старта";
-   }
-   el("cashoutAmount").textContent=bet&&!bet.cashedOut?formatCoins(payoutCents(bet.stake,s.multiplier))+" ₵":bet?.cashedOut?formatCoins(bet.payout)+" ₵":"—";
-   el("cashoutHint").textContent=bet?.cashedOut?"Выплата зачислена на баланс":bet?"Сумма растёт вместе с множителем":"Ставки в этом раунде нет";
-   el("arenaMessage").textContent="РАУНД В ПРОЦЕССЕ · ЗАБЕРИТЕ ВЫИГРЫШ ВОВРЕМЯ";
-   el("countdownText").textContent="Множитель растёт";el("countdownValue").textContent="LIVE";
-   el("countdownBar").style.width="100%";el("countdownBar").parentElement.classList.add("active");
-   this.drawCurve(s.multiplier,false);
-  }else if(crashed){
-   button.disabled=true;button.classList.remove("cashout");title.textContent="РАУНД ЗАВЕРШЁН";sub.textContent="Следующий раунд скоро";
-   el("cashoutAmount").textContent=bet?.cashedOut?formatCoins(bet.payout)+" ₵":"0.00 ₵";
-   el("cashoutHint").textContent=bet?.cashedOut?"Выплата зачислена на баланс":"Ставка потеряна";
-   el("arenaMessage").textContent=bet&&!bet.cashedOut?"ВАША СТАВКА СГОРЕЛА":"КРАШ";
-   el("countdownText").textContent="Подготовка следующего раунда";el("countdownValue").textContent="—";
-   el("countdownBar").style.width="0%";el("countdownBar").parentElement.classList.remove("active");
-   this.drawCurve(s.multiplier,true);
-  }else{
-   button.disabled=!!bet||!!s.pending||!s.accountReady||s.balance<1000;button.classList.remove("cashout");
-   title.textContent=s.pending?"ОБРАБОТКА…":!s.accountReady?"ПОДКЛЮЧЕНИЕ…":bet?"ВЫ УЖЕ В РАУНДЕ":s.balance<1000?"НЕДОСТАТОЧНО МОНЕТ":"УЧАСТВОВАТЬ";
-   sub.textContent=bet?"Ставка принята · ждём старт":"Сделайте ставку до начала раунда";
-   el("cashoutAmount").textContent=bet?formatCoins(bet.stake)+" ₵":"—";
-   el("cashoutHint").textContent=bet?"Ставка принята":"Войдите в раунд, чтобы играть";
-   el("arenaMessage").textContent=bet?"СТАВКА ПРИНЯТА · ПРИГОТОВЬТЕСЬ":"СЛЕДУЮЩИЙ РАУНД СКОРО";
-   const left=Math.max(0,s.deadline-performance.now()),pct=Math.max(0,Math.min(100,(1-left/7000)*100));
-   el("countdownText").textContent="Новый раунд через "+(left/1000).toFixed(1)+" сек";
-   el("countdownValue").textContent=(left/1000).toFixed(1);el("countdownBar").style.width=pct+"%";
-   el("countdownBar").parentElement.classList.add("active");this.drawCurve(1,false);
-  }
-  el("betSummary").textContent=formatCoins((Number(this.betInput.value)||10)*100)+" ₵";
-  el("potentialWin").textContent=running&&bet&&!bet.cashedOut?formatCoins(payoutCents(bet.stake,s.multiplier))+" ₵":formatCoins((Number(this.betInput.value)||10)*100)+" ₵";
+  const bets=s.bets||[],getBet=slot=>bets.find(b=>b.slot===slot),formatPayout=slot=>{const b=getBet(slot);return b?payoutCents(b.stake,m):0;};
+  const paintButton=slot=>{
+   const button=el(slot===1?"playButton":"playButton2"),title=el(slot===1?"playButtonTitle":"playButtonTitle2"),sub=el(slot===1?"playButtonSub":"playButtonSub2"),b=getBet(slot);
+   button.classList.toggle("cashout",running&&!!b&&!b.cashedOut);
+   if(running){button.disabled=!!s.pending||!b||b.cashedOut;title.textContent=s.pending&&b&&!b.cashedOut?"ОБРАБОТКА…":b&&!b.cashedOut?"ВЫВЕСТИ "+formatCoins(formatPayout(slot))+" ₵":b?.cashedOut?"ВЫВЕДЕНО":"НЕТ СТАВКИ";sub.textContent=b?.cashedOut?"Зафиксировано на "+Number(b.at||0).toFixed(2)+"x":b?"Забрать эту ставку отдельно":"Ставки нет";}
+   else if(crashed){button.disabled=true;title.textContent=b?.cashedOut?"ВЫИГРЫШ ЗАФИКСИРОВАН":"РАУНД ЗАВЕРШЁН";sub.textContent=b?.cashedOut?Number(b.at||0).toFixed(2)+"x · выплата зачислена":"Следующий раунд скоро";}
+   else{button.disabled=!!b||!!s.pending||!s.accountReady||s.balance<1000||bets.length>=2;title.textContent=s.pending?"ОБРАБОТКА…":b?"СТАВКА ПРИНЯТА":!s.accountReady?"ПОДКЛЮЧЕНИЕ…":s.balance<1000?"НЕДОСТАТОЧНО":"СТАВКА "+slot;sub.textContent=b?formatCoins(b.stake)+" ₵ · ждём старт":slot===2&&bets.length===0?"Можно добавить вторую ставку":"Войти до начала раунда";}
+  };
+  paintButton(1);paintButton(2);
+  const b1=getBet(1),b2=getBet(2);
+  el("cashoutAmount").textContent=b1?(b1.cashedOut?formatCoins(b1.payout):running?formatCoins(formatPayout(1)):formatCoins(b1.stake))+" ₵":"—";
+  el("cashoutHint").textContent=b1?.cashedOut?"Вывод на "+Number(b1.at||0).toFixed(2)+"x":b1?"Ожидает вывода":"Ставка 1 не размещена";
+  el("cashoutAmount2").textContent=b2?(b2.cashedOut?formatCoins(b2.payout):running?formatCoins(formatPayout(2)):formatCoins(b2.stake))+" ₵":"—";
+  el("cashoutHint2").textContent=b2?.cashedOut?"Вывод на "+Number(b2.at||0).toFixed(2)+"x":b2?"Ожидает вывода":"Ставка 2 не размещена";
+  el("arenaMessage").textContent=running?"РАУНД В ПРОЦЕССЕ · ВЫВОДИТЕ СТАВКИ ОТДЕЛЬНО":crashed?"КРАШ · РАУНД ЗАВЕРШЁН":bets.length?"СТАВКА ПРИНЯТА · МОЖНО ДОБАВИТЬ ВТОРУЮ":"СЛЕДУЮЩИЙ РАУНД СКОРО";
+  if(running){el("countdownText").textContent="Множитель растёт";el("countdownValue").textContent="LIVE";el("countdownBar").style.width="100%";el("countdownBar").parentElement.classList.add("active");this.drawCurve(s.multiplier,false);}
+  else if(crashed){el("countdownText").textContent="Подготовка следующего раунда";el("countdownValue").textContent="—";el("countdownBar").style.width="0%";el("countdownBar").parentElement.classList.remove("active");this.drawCurve(s.multiplier,true);}
+  else{const left=Math.max(0,s.deadline-performance.now()),pct=Math.max(0,Math.min(100,(1-left/7000)*100));el("countdownText").textContent="Новый раунд через "+(left/1000).toFixed(1)+" сек";el("countdownValue").textContent=(left/1000).toFixed(1);el("countdownBar").style.width=pct+"%";el("countdownBar").parentElement.classList.add("active");this.drawCurve(1,false);if(type==="countdown")this.tryAutoBet();}
+  el("betSummary").textContent=formatCoins(bets.reduce((n,b)=>n+b.stake,0)||((Number(this.betInput.value)||10)*100))+" ₵";
+  el("potentialWin").textContent=running?formatCoins(bets.filter(b=>!b.cashedOut).reduce((n,b)=>n+payoutCents(b.stake,m),0))+" ₵":formatCoins((Number(this.betInput.value)||10)*100)+" ₵";
   this.betInput.max=Math.floor(s.balance/100);
   if(type==="crash"||type==="init"||type==="balance-reset")this.renderHistory(s.history||[]);
  }
