@@ -39,7 +39,7 @@ function renderModel(){
 }
 function render(){
  $("altrBalance").innerHTML=fmtCoins(balanceCents)+' <small>₵</small>';
- $("altrStake").max=String(Math.max(10,Math.floor(balanceCents/100)));
+ $("altrStake").max=String(Math.max(10,Math.min(10000000,Math.floor(balanceCents/100))));
  $("altrSpin").disabled=!ready||busy||stake()*100>balanceCents;
  $("altrSpinLabel").textContent=busy?"SPINNING":"SPIN";
  document.querySelectorAll("[data-stake]").forEach(b=>b.classList.toggle("active",Number(b.dataset.stake)===stake()));
@@ -96,9 +96,9 @@ async function spin(){
 $("altrSpin").addEventListener("click",()=>{if(autoEnabled)stopAuto();spin();});
 $("altrAuto").addEventListener("click",toggleAuto);
 $("altrMinus").addEventListener("click",()=>{$("altrStake").value=String(Math.max(10,stake()-10));render();});
-$("altrPlus").addEventListener("click",()=>{$("altrStake").value=String(Math.min(Math.floor(balanceCents/100),stake()+10));render();});
+$("altrPlus").addEventListener("click",()=>{$("altrStake").value=String(Math.min(10000000,Math.floor(balanceCents/100),stake()+10));render();});
 $("altrStake").addEventListener("input",render);$("altrStake").addEventListener("change",render);
-document.querySelectorAll("[data-stake]").forEach(b=>b.addEventListener("click",()=>{$("altrStake").value=String(Math.min(Math.floor(balanceCents/100),Number(b.dataset.stake)));render();}));
+document.querySelectorAll("[data-stake]").forEach(b=>b.addEventListener("click",()=>{$("altrStake").value=String(Math.min(10000000,Math.floor(balanceCents/100),Number(b.dataset.stake)));render();}));
 const tg=window.Telegram?.WebApp;if(tg?.initData){tg.ready();tg.expand();}
 preloadModels();
 const savedModel=Number(localStorage.getItem("altr-selected-model"));if(Number.isInteger(savedModel)&&savedModel>0&&savedModel<=22)selectedModel=savedModel;
