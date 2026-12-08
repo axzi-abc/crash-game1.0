@@ -200,3 +200,35 @@ footer b{color:#d9bc8b}
 }
 @keyframes chestMicroBobMobile{0%,100%{transform:translate(-50%,-50%) translateY(-1px) scaleY(1.006)}50%{transform:translate(-50%,-50%) translateY(1px) scaleY(1.02)}}
 @media(prefers-reduced-motion:reduce){.arena.is-running #crashScene #riderActiveImage,.arena.is-running #crashScene #riderChestLayer{animation:none!important}}
+
+/* Compact CRASH controls and two independent cash-outs */
+.crash-header-balance{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #55436f;border-radius:10px;background:linear-gradient(145deg,#292139,#171320);white-space:nowrap}
+.crash-header-balance>span{color:#a99abb;font:8px var(--mono);letter-spacing:1px}
+.crash-header-balance .balance-value{margin:0;color:#f5efff;font:700 12px var(--mono)}
+.crash-header-balance .balance-value small{font-size:9px;color:#d5c4ed}
+.bet-panel{margin-top:0!important;padding:14px!important}
+.crash-bet-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.crash-bet-actions .play-button{height:52px!important;min-height:52px!important;margin:0!important;padding:5px 7px!important;font-size:11px!important;letter-spacing:.5px!important}
+.crash-bet-actions .play-button small{display:block;font-size:8px;letter-spacing:0;margin-top:3px}
+.second-bet-button{background:linear-gradient(110deg,#604c86,#9072b9)!important;color:#fff!important;border-color:#bca2df!important}
+.crash-auto-row{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 10px;border:1px solid #51406a;border-radius:10px;background:#1a1527;color:#d7c8e9;font:9px var(--mono);letter-spacing:.5px}
+.crash-auto-row label{font-weight:800}.crash-auto-row input{width:16px;height:16px;accent-color:#b995ed;margin:0}.crash-auto-row span{margin-left:auto;color:#9487a8;font:9px system-ui}
+.crash-cashout-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.crash-cashout-list .cashout-box{padding:9px 10px;min-width:0}
+.crash-cashout-list .cashout-box>span{font-size:7px;letter-spacing:.7px}
+.crash-cashout-list .cashout-box strong{font-size:17px}
+.crash-cashout-list .cashout-box small{font-size:8px}
+.bet-panel>.bet-control{margin-top:10px!important}.bet-panel>.bet-control label{margin-bottom:5px}
+.bet-panel .amount-box{height:42px}.bet-panel .amount-box input{font-size:18px}
+.bet-panel .quick-bets{margin-top:6px;gap:5px}.bet-panel .quick-bets button{height:29px;font-size:9px}
+.bet-panel .bet-summary{margin-top:9px;padding:8px 0}.bet-panel .rules-note{display:none}
+@media(max-width:680px){
+ .topbar{height:54px!important}.top-actions{gap:6px}.crash-header-balance{padding:6px 8px;gap:5px}
+ .crash-header-balance>span{font-size:7px}.crash-header-balance .balance-value{font-size:10px}
+ .game-layout{padding-top:8px!important;gap:8px!important}.chart-wrap{aspect-ratio:1.55/1!important}
+ .arena-top{height:36px!important}.countdown-wrap{padding:7px 11px 9px!important}
+ .history-panel{padding:9px 11px!important}.bet-panel{padding:10px!important}
+ .crash-bet-actions{margin-top:0}.crash-bet-actions .play-button{height:44px!important;min-height:44px!important;font-size:10px!important}
+ .bet-panel>.bet-control{margin-top:7px!important}.crash-cashout-list{margin-top:7px}.crash-auto-row{margin-top:7px;padding:6px 8px}
+}
+@media(max-width:390px){.chart-wrap{aspect-ratio:1.7/1!important}.crash-cashout-list .cashout-box strong{font-size:15px}.crash-header-balance{padding:5px 6px}}
