@@ -7,6 +7,7 @@ const symbols={
  scatter:"./assets/gems/diamond.svg?v=3"
 };
 const symbolIds=Object.keys(symbols);
+const MAX_STAKE=10000000*100;
 let stake=1000,balance=0,freeSpins=0,busy=false,autoRunning=false,stopAutoRequested=false,buyingBonus=false;
 const fmt=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -33,7 +34,7 @@ async function refreshBalance(){
 }
 function update(){
  $("slotsBalance").textContent=fmt(balance)+" ₵";
- $("stakeValue").textContent=fmt(stake)+" ₵";
+ $("stakeInput").value=(stake/100).toString();$("stakeInput").max=Math.min(MAX_STAKE/100,Math.floor(balance/100));
  $("freeSpins").textContent=String(freeSpins);
  $("spin").textContent=busy?(freeSpins>0?"БОНУСНЫЕ ВРАЩЕНИЯ…":"БАРАБАНЫ ВРАЩАЮТСЯ…"):freeSpins>0?"БЕСПЛАТНЫЕ ВРАЩЕНИЯ · "+freeSpins:"КРУТИТЬ БАРАБАНЫ";
  $("spin").disabled=busy||buyingBonus||autoRunning||(!freeSpins&&stake>balance);
@@ -44,7 +45,7 @@ function update(){
  $("autoCount").disabled=busy||buyingBonus;
  $("autoCountValue").textContent=$("autoCount").value;
  $("minus").disabled=busy||stake<=1000;
- $("plus").disabled=busy||stake>=100000000;
+ $("plus").disabled=busy||stake>=MAX_STAKE;
  $("max").disabled=busy||buyingBonus||balance<1000;
  document.querySelectorAll("[data-step]").forEach(b=>b.disabled=busy);
  document.querySelectorAll("[data-bonus-price]").forEach(b=>b.disabled=busy||buyingBonus||freeSpins>0||balance<Number(b.dataset.bonusPrice));
@@ -216,10 +217,11 @@ async function buyBonus(priceCents){
  }
 }
 $("spin").addEventListener("click",()=>runSpins(null));
+$("stakeInput").addEventListener("change",()=>{stake=Math.max(1000,Math.min(MAX_STAKE,Math.floor(Number($("stakeInput").value||10)*100)));update();});
 $("minus").addEventListener("click",()=>{stake=Math.max(1000,stake-1000);update();});
-$("plus").addEventListener("click",()=>{stake=Math.min(100000000,stake+1000);update();});
-document.querySelectorAll("[data-step]").forEach(b=>b.addEventListener("click",()=>{stake=Math.max(1000,Math.min(100000000,stake+Number(b.dataset.step)));update();}));
-$("max").addEventListener("click",()=>{stake=Math.max(1000,Math.floor(balance/1000)*1000);update();});
+$("plus").addEventListener("click",()=>{stake=Math.min(MAX_STAKE,stake+1000);update();});
+document.querySelectorAll("[data-step]").forEach(b=>b.addEventListener("click",()=>{stake=Math.max(1000,Math.min(MAX_STAKE,stake+Number(b.dataset.step)));update();}));
+$("max").addEventListener("click",()=>{stake=Math.max(1000,Math.min(MAX_STAKE,Math.floor(balance/100)*100));update();});
 $("autoSpin").addEventListener("click",()=>{
  if(autoRunning){stopAutoRequested=true;$("winMessage").textContent="ОСТАНОВКА ПОСЛЕ ТЕКУЩЕГО БОНУСА…";return;}
  runSpins(Number($("autoCount").value)||10);
