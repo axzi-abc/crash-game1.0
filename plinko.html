@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="./styles.css?v=18">
   <link rel="stylesheet" href="./design-system.css?v=18">
   <link rel="stylesheet" href="./arcade-premium.css?v=18">
-  <link rel="stylesheet" href="./plinko.css?v=40">
+  <link rel="stylesheet" href="./plinko.css?v=41">
 </head>
 <body class="plinko-page">
   <div class="app-shell plinko-shell">
@@ -26,14 +26,6 @@
     </header>
 
     <main class="plinko-main">
-      <section class="dice-top balance-card" aria-label="Игровой баланс">
-        <div class="balance-copy">
-          <span class="muted-label">ВАШ БАЛАНС</span>
-          <strong class="balance-value" id="balance">— <small>₽</small></strong>
-        </div>
-        <a class="balance-add" href="./account.html" aria-label="Открыть личный кабинет">+</a>
-      </section>
-
       <section class="plinko-layout">
         <section class="plinko-stage" aria-label="Игровое поле Plinko">
           <div class="plinko-head">
@@ -43,7 +35,7 @@
             </div>
             <div class="stage-actions">
               <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Включить звук"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="m17 9 5 6m0-6-5 6"/></svg><span>ЗВУК ВЫКЛ</span></button>
-              <div class="stage-status" id="plinkoStatus"><i></i><span id="plinkoStatusText">ГОТОВ К ЗАПУСКУ</span></div>
+              <div class="stage-status balance-inline" id="plinkoStatus" aria-label="Текущий баланс"><span class="balance-value" id="balance">— <small>₽</small></span><a class="balance-add" href="./account.html" aria-label="Открыть личный кабинет">+</a></div>
             </div>
           </div>
 
@@ -165,10 +157,10 @@
   </div>
 
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script type="module" src="./js/plinko.js?v=44"></script>
+  <script type="module" src="./js/plinko.js?v=45"></script>
   <script>
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=64", { updateViaCache: "none" })
+      navigator.serviceWorker.register("./sw.js?v=65", { updateViaCache: "none" })
         .then(registration => registration.update())
         .catch(() => {});
     }
