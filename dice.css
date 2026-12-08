@@ -905,3 +905,146 @@
   .dice-aurora:before{opacity:.7}
   .dice-aurora:after,.dice-aurora i{opacity:.35}
 }
+
+
+/* DICE — replace sharp streaks with a soft atmospheric arena.
+   No meteor rods, cross-shaped stars or hard orbital outlines. */
+.dice-page{
+  background:
+    radial-gradient(ellipse at 18% 12%,rgba(91,67,145,.19),transparent 36%),
+    radial-gradient(ellipse at 86% 54%,rgba(46,83,135,.13),transparent 38%),
+    radial-gradient(ellipse at 50% 100%,rgba(100,62,132,.12),transparent 44%),
+    #080a12!important;
+}
+.dice-page .dice-rain{display:none!important}
+.dice-stage{
+  background:
+    radial-gradient(ellipse 42% 34% at 17% 23%,rgba(111,75,174,.29),transparent 76%),
+    radial-gradient(ellipse 39% 31% at 84% 21%,rgba(67,100,170,.23),transparent 78%),
+    radial-gradient(ellipse 52% 38% at 75% 82%,rgba(137,77,151,.17),transparent 78%),
+    radial-gradient(ellipse 48% 35% at 20% 85%,rgba(51,89,145,.17),transparent 78%),
+    radial-gradient(ellipse at 50% 50%,rgba(27,25,48,.24),transparent 65%),
+    linear-gradient(145deg,#11111d 0%,#090b16 48%,#100e1c 100%)!important;
+}
+.dice-stage:before{
+  inset:-8%!important;opacity:.72!important;filter:none!important;
+  background:
+    radial-gradient(ellipse 36% 23% at 20% 35%,rgba(159,112,219,.15),transparent 78%),
+    radial-gradient(ellipse 40% 25% at 78% 39%,rgba(94,128,203,.13),transparent 78%),
+    radial-gradient(ellipse 49% 29% at 52% 78%,rgba(157,98,173,.12),transparent 80%),
+    radial-gradient(1.5px 1.5px at 12% 18%,rgba(255,255,255,.62),transparent 100%),
+    radial-gradient(1px 1px at 28% 71%,rgba(224,211,255,.52),transparent 100%),
+    radial-gradient(1.5px 1.5px at 86% 26%,rgba(255,239,222,.56),transparent 100%),
+    radial-gradient(1px 1px at 91% 76%,rgba(210,197,255,.52),transparent 100%);
+  animation:dice-nebula-drift 29s ease-in-out infinite alternate!important;
+}
+.dice-stage:after{
+  width:min(78%,450px)!important;height:120px!important;top:69%!important;
+  border:0!important;border-radius:50%!important;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(139,105,192,.25),rgba(75,65,112,.12) 42%,transparent 73%),
+    radial-gradient(ellipse at 50% 60%,rgba(68,95,156,.12),transparent 70%)!important;
+  box-shadow:0 0 38px rgba(131,101,186,.14),0 25px 56px rgba(0,0,0,.42)!important;
+  filter:blur(3px)!important;
+  animation:dice-arena-breathe 8s ease-in-out infinite!important;
+}
+.dice-stars{z-index:2!important}
+.dice-stars i{
+  width:max(1.5px,var(--ss))!important;height:max(1.5px,var(--ss))!important;
+  background:#f7f2ff!important;border-radius:50%!important;opacity:0!important;
+  box-shadow:0 0 5px 1px rgba(229,215,255,.78),0 0 13px 3px rgba(160,126,220,.35)!important;
+  animation:dice-star-twinkle var(--sd) ease-in-out var(--delay) infinite!important;
+}
+.dice-stars i:nth-child(5n):before,.dice-stars i:nth-child(5n):after{content:none!important;display:none!important}
+
+/* Diffused aurora: broad, translucent colour clouds instead of outlined rings. */
+.dice-aurora{z-index:1!important;opacity:1!important}
+.dice-aurora:before{
+  left:50%!important;top:48%!important;width:118%!important;height:96%!important;
+  transform:translate(-50%,-50%)!important;filter:blur(23px)!important;opacity:.8!important;
+  background:
+    radial-gradient(ellipse 42% 30% at 25% 44%,rgba(135,91,201,.24),transparent 78%),
+    radial-gradient(ellipse 45% 28% at 76% 38%,rgba(77,119,190,.20),transparent 78%),
+    radial-gradient(ellipse 52% 31% at 54% 76%,rgba(157,96,173,.16),transparent 80%)!important;
+  animation:dice-cloud-breathe 17s ease-in-out infinite alternate!important;
+}
+.dice-aurora:after{
+  left:50%!important;top:57%!important;width:106%!important;height:70%!important;
+  transform:translate(-50%,-50%) rotate(-7deg)!important;
+  border:0!important;border-radius:50%!important;filter:blur(19px)!important;
+  background:
+    radial-gradient(ellipse 48% 25% at 36% 52%,rgba(116,91,186,.16),transparent 78%),
+    radial-gradient(ellipse 48% 26% at 70% 48%,rgba(79,116,181,.14),transparent 80%)!important;
+  box-shadow:none!important;opacity:.78!important;
+  animation:dice-cloud-drift 21s ease-in-out infinite alternate!important;
+}
+.dice-aurora i{
+  left:50%!important;top:54%!important;width:112%!important;height:64%!important;
+  border:0!important;border-radius:50%!important;filter:blur(18px)!important;
+  background:radial-gradient(ellipse at 50% 50%,rgba(119,91,178,.12),transparent 72%)!important;
+  box-shadow:none!important;opacity:.55!important;
+  animation:dice-cloud-drift 18s ease-in-out infinite alternate!important;
+}
+.dice-aurora i:nth-child(2){
+  width:94%!important;height:58%!important;
+  background:radial-gradient(ellipse at 52% 48%,rgba(74,119,183,.12),transparent 73%)!important;
+  animation-delay:-6s!important;animation-duration:23s!important;opacity:.48!important;
+}
+.dice-aurora i:nth-child(3){
+  width:80%!important;height:48%!important;
+  background:radial-gradient(ellipse at 45% 55%,rgba(174,112,185,.11),transparent 74%)!important;
+  animation-delay:-10s!important;animation-duration:19s!important;opacity:.42!important;
+}
+@keyframes dice-cloud-breathe{
+  0%{transform:translate(-52%,-49%) scale(.94);opacity:.62}
+  100%{transform:translate(-48%,-51%) scale(1.08);opacity:.92}
+}
+@keyframes dice-cloud-drift{
+  0%{translate:-1.5% 1%;scale:.96}
+  100%{translate:1.5% -1%;scale:1.05}
+}
+
+/* During a throw, soft energy waves expand behind the cube — not thin streaks. */
+.dice-motion-trails{
+  z-index:0!important;top:51%!important;left:50%!important;width:122%!important;height:104%!important;
+  opacity:0!important;filter:blur(2px)!important;mix-blend-mode:screen!important;
+}
+.dice-motion-trails i,
+.dice-motion-trails i:nth-child(2),
+.dice-motion-trails i:nth-child(3){
+  left:50%!important;top:50%!important;width:100%!important;height:76%!important;
+  border:0!important;border-radius:50%!important;
+  background:
+    radial-gradient(ellipse 46% 27% at 38% 48%,rgba(143,111,205,.18),transparent 78%),
+    radial-gradient(ellipse 44% 25% at 72% 54%,rgba(80,125,190,.15),transparent 80%)!important;
+  box-shadow:none!important;filter:blur(15px)!important;opacity:0;
+}
+.dice-motion-trails i:after{content:none!important;display:none!important}
+.dice-motion-trails i:nth-child(2){
+  width:88%!important;height:66%!important;
+  background:radial-gradient(ellipse at 50% 50%,rgba(97,133,203,.14),transparent 75%)!important;
+}
+.dice-motion-trails i:nth-child(3){
+  width:76%!important;height:56%!important;
+  background:radial-gradient(ellipse at 50% 50%,rgba(173,112,192,.13),transparent 76%)!important;
+}
+.dice-stage.dice-rolling .dice-motion-trails{opacity:1!important}
+.dice-stage.dice-rolling .dice-motion-trails i{
+  animation:dice-soft-wave 1.35s ease-out infinite!important;
+}
+.dice-stage.dice-rolling .dice-motion-trails i:nth-child(2){animation-delay:-.45s!important}
+.dice-stage.dice-rolling .dice-motion-trails i:nth-child(3){animation-delay:-.9s!important}
+@keyframes dice-soft-wave{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.68)}
+  30%{opacity:.72}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.22)}
+}
+.dice-stage.dice-charging:after,.dice-stage.dice-rolling:after{
+  border:0!important;
+  box-shadow:0 0 44px rgba(138,109,197,.22),0 24px 54px rgba(0,0,0,.42)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .dice-page .dice-rain{display:none!important}
+  .dice-stage:before,.dice-stage:after,.dice-aurora:before,.dice-aurora:after,.dice-aurora i,.dice-motion-trails i{animation:none!important}
+  .dice-aurora:before{opacity:.72!important}
+}
