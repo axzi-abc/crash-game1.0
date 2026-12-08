@@ -1284,3 +1284,28 @@ body.plinko-page{background-repeat:no-repeat!important;background-attachment:fix
  filter:none!important;
 }
 .plinko-board:after{opacity:.08!important}
+
+/* Compact balance integrated into the Plinko game header */
+.plinko-main>.dice-top.balance-card{display:none!important}
+.plinko-head .stage-status.balance-inline{
+  min-height:34px;padding:3px 5px 3px 12px;gap:8px;
+  border-color:#57466f;border-radius:20px;
+  background:linear-gradient(145deg,#292139,#171320);
+  box-shadow:inset 0 1px #ffffff18,0 4px 12px #0005;
+}
+.plinko-head .balance-value{
+  display:block;margin:0;color:#f5efff;
+  font:700 13px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;
+}
+.plinko-head .balance-value small{color:#d5c4ed;font-size:10px}
+.plinko-head .balance-add{
+  width:25px;height:25px;flex:0 0 25px;border-radius:50%;
+  border-color:#8265a8;background:linear-gradient(145deg,#65478e,#352449);
+  color:#f1e5ff;font:500 19px/1 system-ui,sans-serif;
+  box-shadow:inset 0 1px #ffffff30,0 2px 6px #0006;
+}
+@media(max-width:520px){
+ .plinko-head .stage-status.balance-inline{min-height:31px;padding:2px 4px 2px 9px;gap:6px}
+ .plinko-head .balance-value{font-size:12px}
+ .plinko-head .balance-add{width:23px;height:23px;flex-basis:23px;font-size:17px}
+}
