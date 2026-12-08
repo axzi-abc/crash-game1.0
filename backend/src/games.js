@@ -112,23 +112,23 @@ export async function playRoulette(telegramId, input) {
  });
 }
 
-// Published demo odds: 40% EXP; 2.6% for multipliers above 3x.
+// Published demo odds: 40% EXP; remaining probability redistributed toward all multipliers.
 const ALTR_OUTCOMES = [
-  { type: "exp", multiplier: 0, weight: 460000 },
-  { type: "multiplier", multiplier: 1.01, weight: 140000 },
-  { type: "multiplier", multiplier: 1.05, weight: 100000 },
-  { type: "multiplier", multiplier: 1.1, weight: 70000 },
-  { type: "multiplier", multiplier: 1.25, weight: 55000 },
-  { type: "multiplier", multiplier: 1.5, weight: 45000 },
-  { type: "multiplier", multiplier: 2, weight: 40000 },
-  { type: "multiplier", multiplier: 3, weight: 20000 },
-  { type: "multiplier", multiplier: 5, weight: 25000 },
-  { type: "multiplier", multiplier: 7.5, weight: 12000 },
-  { type: "multiplier", multiplier: 10, weight: 8000 },
-  { type: "multiplier", multiplier: 15, weight: 5000 },
-  { type: "multiplier", multiplier: 25, weight: 3000 },
-  { type: "multiplier", multiplier: 50, weight: 1500 },
-  { type: "multiplier", multiplier: 100, weight: 500 }
+  { type: "exp", multiplier: 0, weight: 400000 },
+  { type: "multiplier", multiplier: 1.01, weight: 100000 },
+  { type: "multiplier", multiplier: 1.05, weight: 80000 },
+  { type: "multiplier", multiplier: 1.1, weight: 103158 },
+  { type: "multiplier", multiplier: 1.25, weight: 81053 },
+  { type: "multiplier", multiplier: 1.5, weight: 66316 },
+  { type: "multiplier", multiplier: 2, weight: 58947 },
+  { type: "multiplier", multiplier: 3, weight: 29474 },
+  { type: "multiplier", multiplier: 5, weight: 36842 },
+  { type: "multiplier", multiplier: 7.5, weight: 17684 },
+  { type: "multiplier", multiplier: 10, weight: 11789 },
+  { type: "multiplier", multiplier: 15, weight: 7368 },
+  { type: "multiplier", multiplier: 25, weight: 4421 },
+  { type: "multiplier", multiplier: 50, weight: 2211 },
+  { type: "multiplier", multiplier: 100, weight: 737 }
 ];
 const ALTR_TOTAL_WEIGHT = ALTR_OUTCOMES.reduce((sum, item) => sum + item.weight, 0);
 
