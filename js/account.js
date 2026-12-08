@@ -25,7 +25,7 @@ async function loadHistory(reset=false){
  finally{busy=false;$("loadMore").disabled=false;}
 }
 async function refresh(){
- try{const user=await accountApi("/api/me");$("accountBalance").textContent=fmt(user.balanceCents)+" ₵";$("cashBalance").textContent=fmt(user.cashBalanceCents);const adminLink=$("adminBottomLink");if(adminLink)adminLink.hidden=!user.isAdmin;$("profileName").textContent=user.firstName||user.username||"Игрок ARCADE";$("profileUsername").textContent=user.username?"@"+user.username:"Telegram ID · "+user.id;$("profileAvatar").textContent=(user.firstName||user.username||"A").trim().charAt(0).toUpperCase();await loadHistory(true);}
+ try{const user=await accountApi("/api/me");const adminLink=$("adminBottomLink");if(adminLink)adminLink.hidden=!Boolean(user.isAdmin);$("accountBalance").textContent=fmt(user.balanceCents)+" ₵";$("cashBalance").textContent=fmt(user.cashBalanceCents);$("profileName").textContent=user.firstName||user.username||"Игрок ARCADE";$("profileUsername").textContent=user.username?"@"+user.username:"Telegram ID · "+user.id;$("profileAvatar").textContent=(user.firstName||user.username||"A").trim().charAt(0).toUpperCase();await loadHistory(true);}
  catch(e){$("accountBalance").textContent="Нет соединения";$("historyList").textContent=e.message;}
 }
 document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));renderHistory();}));
