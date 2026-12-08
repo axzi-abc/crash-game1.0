@@ -1,5 +1,5 @@
 import {crashPoint,multiplierAt,payoutCents,HOUSE_EDGE} from "./math.js";
-import {hasTelegramAccount,loadServerBalance,placeCrashBetOnServer,getCrashStateFromServer,cashOutCrashOnServer} from "./game-account.js";
+import {hasTelegramAccount,loadServerBalance,placeCrashBetOnServer,getCrashStateFromServer,cashOutCrashOnServer} from "./game-account.js?v=3";
 export const Phase=Object.freeze({COUNTDOWN:"countdown",RUNNING:"running",CRASHED:"crashed"});
 export class CrashEngine extends EventTarget{
  constructor({countdownMs=7000,growthRate=.000075,edge=HOUSE_EDGE,random=Math.random}={}){
