@@ -121,11 +121,8 @@ async function spinOnce(isBonus=false){
  try{
   const result=await accountApi("/api/games/slots/spin",{method:"POST",body:JSON.stringify({stakeCents:stake})});
   for(let reel=0;reel<cols.length;reel++){
-   await wait(335);
+   await wait(430);
    const col=cols[reel];
-   col.classList.remove("rolling");
-   col.classList.add("braking");
-   await wait(95);
    clearInterval(timers[reel]);
    renderColumn(col,result.grid,reel);
    col.classList.remove("braking");
@@ -142,7 +139,6 @@ async function spinOnce(isBonus=false){
     update();
    }
   }
-  await wait(500);
   return result;
  }catch(error){
   timers.forEach(clearInterval);
@@ -156,7 +152,7 @@ async function playBonusSeries(){
  $("bonusSpinResult").hidden=false;
  while(freeSpins>0){
   $("winMessage").textContent="БОНУС · ОСТАЛОСЬ "+freeSpins+" ВРАЩЕНИЙ";
-  await wait(850);
+  await wait(950);
   const result=await spinOnce(true);
   spinNumber++;
   const payout=Number(result.payoutCents||0);
