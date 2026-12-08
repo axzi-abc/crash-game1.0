@@ -96,9 +96,9 @@ export class CrashEngine extends EventTarget{
    if(this.pending)return;
    this.balance=state.balanceCents;
    if(!state.bet){
-    if(this.bet&&!this.bet.cashedOut){
+    if(this.bets.some(b=>!b.cashedOut)){
      if(state.outcome==="loss"){this.multiplier=state.multiplier||this.multiplier;this.crashAt=state.multiplier||this.multiplier;this.endRound();}
-     else{this.bet=null;this.serverCrashActive=false;this.emit("balance");}
+     else{this.serverCrashActive=false;this.emit("balance");}
     }
     return;
    }
