@@ -34,8 +34,8 @@ export const playDiceOnServer = (stakeCents) =>
 export const placeCrashBetOnServer = (stakeCents, startsInMs) =>
   accountApi("/api/games/crash/bet", { method: "POST", body: JSON.stringify({ stakeCents, startsInMs }) });
 export const getCrashStateFromServer = () => accountApi("/api/games/crash/status");
-export const cashOutCrashOnServer = () =>
-  accountApi("/api/games/crash/cashout", { method: "POST", body: "{}" });
+export const cashOutCrashOnServer = (slot = 1) =>
+  accountApi("/api/games/crash/cashout", { method: "POST", body: JSON.stringify({ slot }) });
 
 export const playRouletteOnServer = (stakeCents, choice) =>
   accountApi("/api/games/roulette/play", { method: "POST", body: JSON.stringify({ stakeCents, choice }) });
