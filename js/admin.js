@@ -10,7 +10,9 @@ async function boot(){
  window.Telegram.WebApp.ready();window.Telegram.WebApp.expand();
  try{
   const me=await accountApi("/api/me");if(!me.isAdmin)throw new Error("forbidden");
+  isOwner=Boolean(me.isOwner);
   $("adminApp").hidden=false;
+  if(isOwner){$("adminAccessSection").hidden=false;await loadAdminAccess();}
   const stats=await accountApi("/api/admin/overview");
   $("usersTotal").textContent=stats.users;$("gamesTotal").textContent=stats.games;$("ledgerTotal").textContent=stats.ledgerEntries;
   await Promise.all([searchUsers(""),loadLedger()]);
