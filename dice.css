@@ -1083,3 +1083,67 @@
 @media(prefers-reduced-motion:reduce){
   .dice-page::before{animation:none!important;opacity:.68}
 }
+
+
+/* DICE page backdrop v2 — richer nebula depth and fine star field.
+   Decorative layer stays behind all game panels; no rods or hard geometry. */
+.dice-page{
+  background-color:#080811!important;
+  background-image:
+    radial-gradient(ellipse 52rem 36rem at 5% 13%,rgba(128,82,190,.34),transparent 72%),
+    radial-gradient(ellipse 46rem 33rem at 96% 28%,rgba(61,104,181,.27),transparent 73%),
+    radial-gradient(ellipse 38rem 28rem at 71% 86%,rgba(151,76,166,.24),transparent 74%),
+    radial-gradient(ellipse 30rem 24rem at 25% 72%,rgba(58,99,160,.2),transparent 76%),
+    radial-gradient(ellipse 70rem 30rem at 50% 48%,rgba(39,31,68,.22),transparent 78%),
+    linear-gradient(132deg,#090914 0%,#0d0b1b 34%,#090d19 68%,#100a19 100%)!important;
+}
+.dice-page::before{
+  inset:-24%!important;
+  background:
+    radial-gradient(ellipse 28% 22% at 15% 23%,rgba(170,111,220,.25),transparent 78%),
+    radial-gradient(ellipse 32% 24% at 82% 25%,rgba(90,133,218,.22),transparent 78%),
+    radial-gradient(ellipse 27% 26% at 70% 78%,rgba(184,101,190,.2),transparent 80%),
+    radial-gradient(ellipse 31% 21% at 28% 83%,rgba(78,128,194,.18),transparent 80%),
+    radial-gradient(ellipse 18% 17% at 52% 47%,rgba(139,101,190,.12),transparent 82%);
+  filter:blur(34px)!important;
+  opacity:.92!important;
+  animation:dice-page-haze-v2 24s ease-in-out infinite alternate!important;
+}
+.dice-page::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.64;
+  background-image:
+    radial-gradient(1.5px 1.5px at 7% 14%,rgba(255,255,255,.82) 45%,transparent 100%),
+    radial-gradient(1px 1px at 14% 63%,rgba(221,210,255,.75) 45%,transparent 100%),
+    radial-gradient(2px 2px at 22% 34%,rgba(255,255,255,.7) 45%,transparent 100%),
+    radial-gradient(1px 1px at 31% 11%,rgba(202,218,255,.72) 45%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 38% 79%,rgba(255,255,255,.66) 45%,transparent 100%),
+    radial-gradient(1px 1px at 47% 25%,rgba(231,215,255,.76) 45%,transparent 100%),
+    radial-gradient(2px 2px at 56% 68%,rgba(255,255,255,.7) 45%,transparent 100%),
+    radial-gradient(1px 1px at 64% 16%,rgba(213,226,255,.76) 45%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 73% 48%,rgba(255,255,255,.7) 45%,transparent 100%),
+    radial-gradient(1px 1px at 82% 83%,rgba(226,213,255,.75) 45%,transparent 100%),
+    radial-gradient(2px 2px at 91% 19%,rgba(255,255,255,.72) 45%,transparent 100%),
+    radial-gradient(1px 1px at 96% 61%,rgba(207,222,255,.7) 45%,transparent 100%),
+    radial-gradient(1px 1px at 4% 91%,rgba(255,255,255,.62) 45%,transparent 100%),
+    radial-gradient(1px 1px at 42% 47%,rgba(255,255,255,.48) 45%,transparent 100%),
+    radial-gradient(1px 1px at 68% 94%,rgba(255,255,255,.55) 45%,transparent 100%);
+  animation:dice-page-stars 13s ease-in-out infinite alternate;
+}
+@keyframes dice-page-haze-v2{
+  0%{transform:translate3d(-1.5%,-1%,0) scale(.96);filter:blur(36px);opacity:.72}
+  100%{transform:translate3d(1.5%,1%,0) scale(1.06);filter:blur(31px);opacity:1}
+}
+@keyframes dice-page-stars{
+  0%{opacity:.42;transform:translateY(0)}
+  100%{opacity:.78;transform:translateY(-.35%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .dice-page::before,.dice-page::after{animation:none!important}
+  .dice-page::before{opacity:.9!important}
+  .dice-page::after{opacity:.62!important}
+}
