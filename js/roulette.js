@@ -16,7 +16,8 @@ async function renderRouletteHistory(){
   items.forEach(item=>{const tile=document.createElement("span");tile.className="roulette-history-tile "+rouletteColor(item.pocket);tile.textContent=String(item.pocket);tile.title="Выпало "+item.pocket;host.append(tile);});
  }catch{host.innerHTML='<span class="roulette-history-empty">ИСТОРИЯ НЕДОСТУПНА</span>';}
 }
-\nfunction buildWheel(){
+
+function buildWheel(){
  const wheel=$("rouletteWheel"),numbers=wheel.querySelector(".wheel-numbers"),step=360/order.length;
  const stops=order.map((n,i)=>{
   const c=n===0?"#075b40":red.has(n)?(i%2?"#8e243c":"#a32a45"):(i%2?"#0c1019":"#171923");
