@@ -67,7 +67,7 @@ export class GameUI{
    const toggle=el("autoCashoutToggle"+slot),input=el("autoCashoutMultiplier"+slot),bet=(s.bets||[]).find(b=>b.slot===slot);
    if(!toggle?.checked||!bet||bet.cashedOut||this.autoCashoutTriggered[slot])continue;
    const target=Math.max(1.01,Math.min(10000,Number(input.value)||2));
-   if(Number(s.multiplier)>=target){this.autoCashoutTriggered[slot]=true;void this.engine.cashOut(slot);break;}
+   if(Number(s.multiplier)>=target){this.autoCashoutTriggered[slot]=true;void this.engine.cashOut(slot,target);break;}
   }
  }
  render(type,s){
