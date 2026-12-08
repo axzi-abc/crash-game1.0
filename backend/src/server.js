@@ -139,7 +139,7 @@ app.get("/api/history", telegramUser, async (req, res, next) => {
   try {
     const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 20));
     const result = await pool.query(
-      `SELECT id, game, stake_cents, payout_cents, multiplier, outcome, created_at
+      `SELECT id, game, stake_cents, payout_cents, multiplier, outcome, pocket, created_at
        FROM game_history WHERE telegram_id = $1
        ORDER BY created_at DESC LIMIT $2`,
       [String(req.telegramUser.id), limit]
@@ -147,7 +147,7 @@ app.get("/api/history", telegramUser, async (req, res, next) => {
     res.json({ items: result.rows.map((row) => ({
       id: row.id, game: row.game, stakeCents: Number(row.stake_cents),
       payoutCents: Number(row.payout_cents), multiplier: row.multiplier,
-      outcome: row.outcome, createdAt: row.created_at
+      outcome: row.outcome, pocket: row.pocket === null ? null : Number(row.pocket), createdAt: row.created_at
     })) });
   } catch (error) { next(error); }
 });
