@@ -67,7 +67,11 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4
 .fruit-buy-note{margin:10px 0 0}
 @media(max-width:390px){.fruit-buy-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-</head>
+<style>
+.fruit-stake-control input{width:min(54%,190px);min-width:0;border:1px solid #a477b9;border-radius:10px;background:#241a37;color:#fff;text-align:center;font:800 16px ui-monospace,monospace;padding:8px 4px;appearance:textfield}.fruit-stake-control input::-webkit-inner-spin-button,.fruit-stake-control input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+@media(max-width:760px){.fruit-hero{display:none}.fruit-shell{padding-top:env(safe-area-inset-top)}.fruit-machine{margin-top:8px;padding:10px}.fruit-reels{gap:4px}.fruit-cell{min-height:clamp(48px,9vh,70px)}.fruit-controls{margin-top:8px;padding:10px;gap:7px}.fruit-spin{min-height:42px}.fruit-stake-head{margin:0}.fruit-stake-control{margin:0;min-height:40px}.fruit-quick{margin:0;gap:5px}.fruit-quick button{min-height:30px;padding:4px}.fruit-buy-bonus{margin:0;padding:8px}.fruit-buy-head{margin-bottom:5px}.fruit-buy-option{padding:6px 3px}.fruit-buy-note,.fruit-auto p,.fruit-hint,.fruit-glossary{display:none}.fruit-auto{padding:8px;margin:0}.fruit-auto-slider{margin:5px 0}.fruit-auto-actions button{min-height:36px}}
+.fruit-stake-control input{font-size:16px!important}
+</style></head>
 <body>
 <main class="fruit-shell">
 <header class="fruit-head">
@@ -89,7 +93,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4
 </section>
 <section class="fruit-controls">
 <div class="fruit-stake-head"><span>СТАВКА ЗА ВРАЩЕНИЕ</span><b>VIRTUAL ₵</b></div>
-<div class="fruit-stake-control"><button id="fruitMinus" aria-label="Уменьшить ставку">−</button><strong id="fruitStakeValue">10,00 ₵</strong><button id="fruitPlus" aria-label="Увеличить ставку">+</button></div>
+<div class="fruit-stake-control"><button id="fruitMinus" aria-label="Уменьшить ставку">−</button><input id="fruitStakeInput" type="number" min="10" max="10000000" step="1" value="10" inputmode="decimal" enterkeyhint="done" aria-label="Сумма ставки"><button id="fruitPlus" aria-label="Увеличить ставку">+</button></div>
 <div class="fruit-quick">
 <button data-fruit-step="-1000">−10</button><button data-fruit-step="-100">−1</button><button data-fruit-step="100">+1</button><button data-fruit-step="1000">+10</button><button id="fruitMax">MAX</button>
 </div>
@@ -121,6 +125,6 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4
 </main>
 <div class="fruit-bonus-overlay" id="fruitBonusOverlay" aria-hidden="true"><div class="fruit-bonus-fruits" id="fruitBonusFruitField"></div><div class="fruit-bonus-title">БОНУС!<small>5 БЕСПЛАТНЫХ ВРАЩЕНИЙ</small></div></div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script type="module" src="./js/fruit-slots.js?v=23"></script>
+<script type="module" src="./js/fruit-slots.js?v=24"></script>
 <script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=100",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));</script>
 </body></html>
