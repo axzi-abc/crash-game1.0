@@ -5,8 +5,9 @@ let balance=0,choice="red",busy=false,ready=false,currentRotation=0,autoRunning=
 const rouletteHistory=[];
 const order=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
 const red=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+const MAX_STAKE=10000000;
 const fmt=n=>(n/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
-const bet=()=>Math.max(10,Math.floor(Number($("betInput").value)||10));
+const bet=()=>Math.max(10,Math.min(MAX_STAKE,Math.floor(Number($("betInput").value)||10)));
 const rouletteColor=n=>n===0?"green":red.has(n)?"red":"black";
 function renderRouletteHistory(){
  const host=$("rouletteHistoryTiles");if(!host)return;
@@ -40,7 +41,7 @@ function buildWheel(){
   numbers.append(span);
  });
 }
-function render(){$("balance").innerHTML=fmt(balance)+' <small>₵</small>';$("betInput").max=Math.floor(balance/100);$("spinButton").disabled=!ready||busy||autoRunning||balance<1000||bet()*100>balance;const a=$("autoRoulette");if(a){a.textContent=autoRunning?"ОСТАНОВИТЬ · "+autoRemaining:"АВТОСТАВКА";a.classList.toggle("active",autoRunning);a.disabled=!autoRunning&&(!ready||bet()*100>balance);}if($("autoRouletteCountValue"))$("autoRouletteCountValue").textContent=$("autoRouletteCount").value;}
+function render(){$("balance").innerHTML=fmt(balance)+' <small>₵</small>';$("betInput").max=Math.min(MAX_STAKE,Math.floor(balance/100));$("spinButton").disabled=!ready||busy||autoRunning||balance<1000||bet()*100>balance;const a=$("autoRoulette");if(a){a.textContent=autoRunning?"ОСТАНОВИТЬ · "+autoRemaining:"АВТОСТАВКА";a.classList.toggle("active",autoRunning);a.disabled=!autoRunning&&(!ready||bet()*100>balance);}if($("autoRouletteCountValue"))$("autoRouletteCountValue").textContent=$("autoRouletteCount").value;}
 async function refresh(){try{const b=await loadServerBalance();if(b===null)throw new Error("Откройте игру через Telegram-бота.");balance=b;ready=true;render();$("rouletteMessage").textContent="Баланс синхронизирован.";}catch(e){$("rouletteMessage").textContent=e.message;}}
 async function spin(){
  if(!ready||busy||bet()*100>balance)return false;
@@ -90,7 +91,7 @@ async function runAutoRoulette(){
 document.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>{if(busy)return;choice=b.dataset.choice;document.querySelectorAll("[data-choice]").forEach(x=>x.classList.toggle("selected",x===b));}));
 $("spinButton").addEventListener("click",spin);$("autoRoulette").addEventListener("click",runAutoRoulette);$("autoRouletteCount").addEventListener("input",render);
 $("minusBet").addEventListener("click",()=>{$("betInput").value=Math.max(10,bet()-10);render();});
-$("plusBet").addEventListener("click",()=>{$("betInput").value=Math.min(Math.floor(balance/100),bet()+10);render();});
-document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{$("betInput").value=Math.max(10,Math.min(Math.floor(balance/100),bet()+Number(b.dataset.add)));render();}));
-$("maxBet").addEventListener("click",()=>{$("betInput").value=Math.floor(balance/100);render();});$("betInput").addEventListener("change",render);
+$("plusBet").addEventListener("click",()=>{$("betInput").value=Math.min(MAX_STAKE,Math.floor(balance/100),bet()+10);render();});
+document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{$("betInput").value=Math.max(10,Math.min(MAX_STAKE,Math.floor(balance/100),bet()+Number(b.dataset.add)));render();}));
+$("maxBet").addEventListener("click",()=>{$("betInput").value=Math.min(MAX_STAKE,Math.floor(balance/100));render();});$("betInput").addEventListener("change",render);
 requestAnimationFrame(()=>{buildWheel();requestAnimationFrame(buildWheel);});window.addEventListener("resize",buildWheel);renderRouletteHistory();render();refresh();
