@@ -1,7 +1,9 @@
 import {accountApi} from "./game-account.js";
 const $=id=>document.getElementById(id);
 const fmt=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
-let searchTimer;\nlet isOwner=false;\nlet delegatedAdminIds=new Set();
+let searchTimer;
+let isOwner=false;
+let delegatedAdminIds=new Set();
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
 async function boot(){
  if(!window.Telegram?.WebApp?.initData){$("adminDenied").hidden=false;return;}
