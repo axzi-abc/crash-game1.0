@@ -121,7 +121,7 @@ app.get("/api/games/crash/status", telegramUser, async (req, res, next) => {
 
 app.post("/api/games/crash/cashout", telegramUser, async (req, res, next) => {
   try {
-    const result = await cashOutCrash(req.telegramUser.id);
+    const result = await cashOutCrash(req.telegramUser.id, req.body || {});
     res.json(result);
   } catch (error) { next(error); }
 });
