@@ -260,7 +260,7 @@ app.post("/api/admin/balances/adjust", telegramUser, requireAdmin, async (req, r
   const amountCents = Number(req.body?.amountCents);
   const reason = String(req.body?.reason || "").trim().slice(0, 240);
   if (!/^\d{5,20}$/.test(telegramId) || !["virtual","cash"].includes(wallet) ||
-      !Number.isSafeInteger(amountCents) || amountCents === 0 || Math.abs(amountCents) > 1000000000 ||
+      !Number.isSafeInteger(amountCents) || amountCents === 0 || Math.abs(amountCents) > 100000000000 ||
       !reason) return res.status(400).json({ error: "Проверьте ID, тип баланса, сумму и причину операции." });
   const column = wallet === "virtual" ? "balance_cents" : "cash_balance_cents";
   const client = await pool.connect();
