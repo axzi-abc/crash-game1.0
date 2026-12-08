@@ -568,6 +568,6 @@
 .dog-slots-page .dog-reels.spinning .reel-col.rolling,
 .dog-slots-page .reel-col.rolling{
  animation:dogReelRoll .09s linear infinite!important;
- filter:blur(1.7px) brightness(1.13)!important
+ filter:none!important
 }
 @keyframes dogReelRoll{0%{transform:translateY(-12px)}50%{transform:translateY(12px)}100%{transform:translateY(-12px)}}
