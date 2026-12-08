@@ -1048,3 +1048,38 @@
   .dice-stage:before,.dice-stage:after,.dice-aurora:before,.dice-aurora:after,.dice-aurora i,.dice-motion-trails i{animation:none!important}
   .dice-aurora:before{opacity:.72!important}
 }
+
+
+/* DICE — атмосферный фон страницы под игровыми карточками.
+   Внутренние поверхности карточек и 3D-сцена не затрагиваются. */
+.dice-page{
+  background-color:#080912!important;
+  background-image:
+    radial-gradient(ellipse 46rem 34rem at 4% 17%,rgba(111,77,174,.25),transparent 76%),
+    radial-gradient(ellipse 42rem 31rem at 97% 33%,rgba(69,91,157,.19),transparent 75%),
+    radial-gradient(ellipse 54rem 32rem at 55% 103%,rgba(119,70,148,.18),transparent 76%),
+    radial-gradient(ellipse 34rem 28rem at 49% 53%,rgba(42,38,72,.18),transparent 80%),
+    linear-gradient(145deg,#090a13 0%,#080b14 48%,#0b0914 100%)!important;
+}
+.dice-page::before{
+  content:"";
+  position:fixed;
+  inset:-18%;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 25% 28% at 19% 25%,rgba(133,96,194,.19),transparent 78%),
+    radial-gradient(ellipse 29% 24% at 81% 38%,rgba(82,111,179,.16),transparent 78%),
+    radial-gradient(ellipse 22% 30% at 57% 84%,rgba(146,88,158,.13),transparent 80%);
+  filter:blur(48px);
+  opacity:.72;
+  transform:translate3d(0,0,0);
+  animation:dice-page-haze 32s ease-in-out infinite alternate;
+}
+@keyframes dice-page-haze{
+  0%{transform:translate3d(-1.2%,-.6%,0) scale(.98);opacity:.58}
+  100%{transform:translate3d(1.2%,.8%,0) scale(1.04);opacity:.82}
+}
+@media(prefers-reduced-motion:reduce){
+  .dice-page::before{animation:none!important;opacity:.68}
+}
