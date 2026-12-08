@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#100b19">
 <title>GEM SLOTS — ARCADE</title>
 <link rel="stylesheet" href="./design-system.css?v=31">
-<link rel="stylesheet" href="./slots.css?v=35">
+<link rel="stylesheet" href="./slots.css?v=36">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="./arcade-premium.css?v=31">
 </head>
@@ -88,7 +88,7 @@
     <div class="stake-head dog-stake-head"><span>СТАВКА ЗА ВРАЩЕНИЕ</span><b>VIRTUAL ₵</b></div>
     <div class="stake-control dog-stake-control">
       <button id="minus" aria-label="Уменьшить ставку">−</button>
-      <strong id="stakeValue">10,00 ₵</strong>
+      <input id="stakeInput" type="number" min="10" max="10000000" step="1" value="10" inputmode="decimal" enterkeyhint="done" aria-label="Сумма ставки">
       <button id="plus" aria-label="Увеличить ставку">+</button>
     </div>
     <div class="quick dog-quick">
@@ -144,7 +144,7 @@
 </main>
 
 <div class="dog-bonus-overlay" id="dogBonusOverlay" aria-hidden="true"><div class="dog-bonus-particles" id="dogBonusParticles"></div><div class="dog-bonus-title" id="dogBonusTitle">БОНУС!<small>10 БЕСПЛАТНЫХ ВРАЩЕНИЙ</small></div></div>
-<script type="module" src="./js/slots.js?v=37"></script>
+<script type="module" src="./js/slots.js?v=38"></script>
 <script>
 if("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
