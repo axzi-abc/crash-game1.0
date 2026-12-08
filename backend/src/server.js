@@ -87,14 +87,14 @@ app.get("/health", (_req, res) => res.json({ ok: true, service: "arcade-api" }))
 app.post("/api/auth/telegram", telegramUser, async (req, res, next) => {
   try {
     const user = await ensureUser(req.telegramUser);
-    res.json({ user: { id: String(user.telegram_id), username: user.username, firstName: user.first_name, balanceCents: Number(user.balance_cents), cashBalanceCents: Number(user.cash_balance_cents), freeSpins: Number(user.slots_free_spins || 0), fruitFreeSpins: Number(user.fruit_slots_free_spins || 0), isAdmin: String(req.telegramUser.id) === String(process.env.ADMIN_TELEGRAM_ID) } });
+    res.json({ user: { id: String(user.telegram_id), username: user.username, firstName: user.first_name, balanceCents: Number(user.balance_cents), cashBalanceCents: Number(user.cash_balance_cents), freeSpins: Number(user.slots_free_spins || 0), fruitFreeSpins: Number(user.fruit_slots_free_spins || 0), isAdmin: await hasAdminAccess(req.telegramUser.id), isOwner: isOwner(req.telegramUser.id) } });
   } catch (error) { next(error); }
 });
 
 app.get("/api/me", telegramUser, async (req, res, next) => {
   try {
     const user = await ensureUser(req.telegramUser);
-    res.json({ id: String(user.telegram_id), username: user.username, firstName: user.first_name, balanceCents: Number(user.balance_cents), cashBalanceCents: Number(user.cash_balance_cents), freeSpins: Number(user.slots_free_spins || 0), fruitFreeSpins: Number(user.fruit_slots_free_spins || 0), isAdmin: String(req.telegramUser.id) === String(process.env.ADMIN_TELEGRAM_ID) });
+    res.json({ id: String(user.telegram_id), username: user.username, firstName: user.first_name, balanceCents: Number(user.balance_cents), cashBalanceCents: Number(user.cash_balance_cents), freeSpins: Number(user.slots_free_spins || 0), fruitFreeSpins: Number(user.fruit_slots_free_spins || 0), isAdmin: await hasAdminAccess(req.telegramUser.id), isOwner: isOwner(req.telegramUser.id) });
   } catch (error) { next(error); }
 });
 
@@ -167,12 +167,66 @@ app.get("/api/leaderboard", async (_req, res, next) => {
 });
 
 
-function requireAdmin(req, res, next) {
-  if (!process.env.ADMIN_TELEGRAM_ID || String(req.telegramUser.id) !== String(process.env.ADMIN_TELEGRAM_ID)) {
-    return res.status(403).json({ error: "Admin access required" });
-  }
+function isOwner(telegramId) {
+  return Boolean(process.env.ADMIN_TELEGRAM_ID) && String(telegramId) === String(process.env.ADMIN_TELEGRAM_ID);
+}
+async function hasAdminAccess(telegramId) {
+  if (isOwner(telegramId)) return true;
+  const result = await pool.query("SELECT 1 FROM admin_access WHERE telegram_id = $1", [String(telegramId)]);
+  return result.rowCount > 0;
+}
+async function requireAdmin(req, res, next) {
+  try {
+    if (!(await hasAdminAccess(req.telegramUser.id))) return res.status(403).json({ error: "Admin access required" });
+    next();
+  } catch (error) { next(error); }
+}
+function requireOwner(req, res, next) {
+  if (!isOwner(req.telegramUser.id)) return res.status(403).json({ error: "Owner access required" });
   next();
 }
+app.get("/api/admin/access", telegramUser, requireAdmin, requireOwner, async (_req, res, next) => {
+  try {
+    const result = await pool.query(
+      `SELECT a.telegram_id, u.username, u.first_name, a.granted_at
+       FROM admin_access a JOIN users u ON u.telegram_id = a.telegram_id
+       ORDER BY a.granted_at DESC`
+    );
+    res.json({ items: result.rows.map(row => ({
+      telegramId: String(row.telegram_id), username: row.username, firstName: row.first_name, grantedAt: row.granted_at
+    })) });
+  } catch (error) { next(error); }
+});
+app.post("/api/admin/access", telegramUser, requireAdmin, requireOwner, async (req, res, next) => {
+  try {
+    const telegramId = String(req.body?.telegramId || "").trim();
+    if (!/^\\d{5,20}$/.test(telegramId)) return res.status(400).json({ error: "Некорректный Telegram ID." });
+    if (isOwner(telegramId)) return res.status(400).json({ error: "Владелец уже имеет полный доступ." });
+    const result = await pool.query(
+      `INSERT INTO admin_access (telegram_id, granted_by)
+       SELECT telegram_id, $2 FROM users WHERE telegram_id = $1
+       ON CONFLICT (telegram_id) DO NOTHING
+       RETURNING telegram_id`,
+      [telegramId, String(req.telegramUser.id)]
+    );
+    if (!result.rowCount) {
+      const exists = await pool.query("SELECT 1 FROM users WHERE telegram_id = $1", [telegramId]);
+      if (!exists.rowCount) return res.status(404).json({ error: "Пользователь не найден. Он должен хотя бы один раз открыть приложение." });
+      return res.status(409).json({ error: "У этого пользователя уже есть доступ администратора." });
+    }
+    res.json({ ok: true, telegramId });
+  } catch (error) { next(error); }
+});
+app.delete("/api/admin/access/:telegramId", telegramUser, requireAdmin, requireOwner, async (req, res, next) => {
+  try {
+    const telegramId = String(req.params.telegramId || "").trim();
+    if (!/^\\d{5,20}$/.test(telegramId)) return res.status(400).json({ error: "Некорректный Telegram ID." });
+    const result = await pool.query("DELETE FROM admin_access WHERE telegram_id = $1 RETURNING telegram_id", [telegramId]);
+    if (!result.rowCount) return res.status(404).json({ error: "Выданный доступ не найден." });
+    res.json({ ok: true, telegramId });
+  } catch (error) { next(error); }
+});
+
 app.get("/api/admin/overview", telegramUser, requireAdmin, async (_req, res, next) => {
   try {
     const [users, games, ledger] = await Promise.all([
