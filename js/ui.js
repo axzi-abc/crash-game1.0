@@ -36,9 +36,9 @@ export class GameUI{
  bind(){
   this.autoRoundPlaced={1:-1,2:-1};this.autoCashoutTriggered={1:false,2:false};
   const inputFor=slot=>el(slot===1?"betInput":"betInput2");
-  const normalizedBet=slot=>{const n=Math.floor(Number(inputFor(slot).value)||10);return Math.max(10,Math.min(n,Math.floor(this.engine.balance/100)));};
-  const changeBet=(slot,delta)=>{const input=inputFor(slot),current=Math.max(10,Number(input.value)||10);input.value=Math.max(10,Math.min(current+delta/100,Math.floor(this.engine.balance/100)));this.render("input",this.engine.snapshot());};
-  ["minusBet","plusBet","minusBet2","plusBet2","maxBet","maxBet2"].forEach(id=>el(id).addEventListener("click",()=>{const slot=id.endsWith("2")?2:1;if(id.startsWith("minus"))changeBet(slot,-1000);else if(id.startsWith("plus"))changeBet(slot,1000);else inputFor(slot).value=Math.floor(this.engine.balance/100);this.render("input",this.engine.snapshot());}));
+  const normalizedBet=slot=>{const n=Math.floor(Number(inputFor(slot).value)||10);return Math.max(10,Math.min(n,10000000,Math.floor(this.engine.balance/100)));};
+  const changeBet=(slot,delta)=>{const input=inputFor(slot),current=Math.max(10,Number(input.value)||10);input.value=Math.max(10,Math.min(current+delta/100,10000000,Math.floor(this.engine.balance/100)));this.render("input",this.engine.snapshot());};
+  ["minusBet","plusBet","minusBet2","plusBet2","maxBet","maxBet2"].forEach(id=>el(id).addEventListener("click",()=>{const slot=id.endsWith("2")?2:1;if(id.startsWith("minus"))changeBet(slot,-1000);else if(id.startsWith("plus"))changeBet(slot,1000);else inputFor(slot).value=Math.min(10000000,Math.floor(this.engine.balance/100));this.render("input",this.engine.snapshot());}));
   document.querySelectorAll("[data-add]").forEach(button=>button.addEventListener("click",()=>changeBet(Number(button.dataset.slot||1),Number(button.dataset.add)*100)));
   [1,2].forEach(slot=>inputFor(slot).addEventListener("change",()=>{inputFor(slot).value=normalizedBet(slot);this.render("input",this.engine.snapshot());}));
   el("playButton").addEventListener("click",()=>this.handleBetAction(1,normalizedBet(1)));
@@ -106,7 +106,7 @@ export class GameUI{
   else{const left=Math.max(0,s.deadline-performance.now()),pct=Math.max(0,Math.min(100,(1-left/7000)*100));el("countdownText").textContent="Новый раунд через "+(left/1000).toFixed(1)+" сек";el("countdownValue").textContent=(left/1000).toFixed(1);el("countdownBar").style.width=pct+"%";el("countdownBar").parentElement.classList.add("active");this.drawCurve(1,false);if(type==="countdown"){this.autoCashoutTriggered={1:false,2:false};this.tryAutoBet(1);this.tryAutoBet(2);}else if(type==="bet"){this.tryAutoBet(1);this.tryAutoBet(2);}}
   el("betSummary").textContent=formatCoins(bets.reduce((n,b)=>n+b.stake,0)||((Number(this.betInput.value)||10)*100))+" ₵";
   el("potentialWin").textContent=running?formatCoins(bets.filter(b=>!b.cashedOut).reduce((n,b)=>n+payoutCents(b.stake,m),0))+" ₵":formatCoins((Number(this.betInput.value)||10)*100)+" ₵";
-  this.betInput.max=Math.floor(s.balance/100);el("betInput2").max=Math.floor(s.balance/100);
+  this.betInput.max=Math.min(10000000,Math.floor(s.balance/100));el("betInput2").max=Math.min(10000000,Math.floor(s.balance/100));
   if(type==="crash"||type==="init"||type==="balance-reset")this.renderHistory(s.history||[]);
  }
  animateCrashCurve(){
