@@ -882,3 +882,15 @@
 @media(prefers-reduced-motion:reduce){
   .roulette-ambient:before{animation:none!important}
 }
+
+/* Compact recent roulette results strip */
+.roulette-history-bar{position:absolute;z-index:6;top:15px;left:16px;right:16px;min-height:34px;display:flex;align-items:center;gap:10px;overflow:hidden}
+.roulette-history-label{flex:0 0 auto;color:#c7b9df;font:700 9px var(--mono);letter-spacing:1.35px}
+.roulette-history-tiles{min-width:0;display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 5px}
+.roulette-history-tiles::-webkit-scrollbar{display:none}
+.roulette-history-tile{flex:0 0 29px;width:29px;height:29px;display:grid;place-items:center;border:1px solid #ffffff35;border-radius:7px;color:#fff;font:800 12px var(--mono);font-variant-numeric:tabular-nums;box-shadow:inset 0 1px #ffffff25,0 3px 8px #0007}
+.roulette-history-tile.red{background:linear-gradient(145deg,#c23a58,#711d35);border-color:#e66a83}
+.roulette-history-tile.black{background:linear-gradient(145deg,#343541,#090a10);border-color:#777482}
+.roulette-history-tile.green{background:linear-gradient(145deg,#16845c,#075039);border-color:#45c894}
+.roulette-history-empty{color:#817891;font:8px var(--mono);letter-spacing:.8px;white-space:nowrap}
+@media(max-width:390px){.roulette-history-bar{top:12px;left:12px;right:12px;gap:7px}.roulette-history-tile{flex-basis:26px;width:26px;height:27px;font-size:11px}}
