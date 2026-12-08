@@ -252,3 +252,8 @@ footer b{color:#d9bc8b}
 .auto-multiplier span{color:#e8c994;font-size:11px}
 @media(max-width:680px){.crash-bet-slots{gap:8px}.crash-bet-slot{padding:9px}.slot-heading{font-size:9px}.slot-options{gap:8px 3px}.slot-options label{font-size:9px}.auto-multiplier input{width:56px}}
 @media(max-width:360px){.crash-bet-slots{grid-template-columns:1fr}.crash-bet-slot{padding:12px}}
+
+/* Keep the multiplier away from the rider on every screen size. */
+.multiplier-display{left:22px!important;right:auto!important;top:22px!important}
+@media(max-width:680px){.multiplier-display{left:15px!important;right:auto!important;top:15px!important}}
+@media(max-width:380px){.multiplier-display{left:12px!important;right:auto!important;top:12px!important}}
