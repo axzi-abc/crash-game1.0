@@ -56,7 +56,7 @@ function setStatus(message){
 function render(){
  $("balance").innerHTML=fmt(balance)+' <small>₽</small>';
  $("betInput").min=String(minTotal());
- $("betInput").max=String(Math.min(1000000,Math.floor(balance/100)));
+ $("betInput").max=String(Math.min(10000000,Math.floor(balance/100)));
  $("dropButton").disabled=!ready||busy||autoRunning||balance<bet()*100||bet()*100>balance;
  document.querySelectorAll("[data-bet]").forEach(button=>button.classList.toggle("active",Number(button.dataset.bet)===bet()));
  $("perBallNote").textContent=ballCount+" "+(ballCount===1?"шарик":ballCount<5?"шарика":"шариков")+" · "+fmt((bet()*100)/ballCount)+" ₽ на каждый";
