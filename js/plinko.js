@@ -158,7 +158,7 @@ async function animateRound(balls){
  const promise=new Promise(resolve=>{
   const frame=now=>{
    if(!last)last=now;
-   const frameDt=clamp((now-last)/1000,0,.025);last=now;elapsed+=frameDt;
+   const frameDt=clamp((now-last)/1000,0,.05);last=now;elapsed+=frameDt;
    acc+=frameDt;
    while(acc>=subDt){
     for(const s of states){
