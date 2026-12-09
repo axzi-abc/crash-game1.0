@@ -32,7 +32,7 @@ export const refreshAccount = () => accountApi("/api/me");
 export const playDiceOnServer = (stakeCents) =>
   accountApi("/api/games/dice/play", { method: "POST", body: JSON.stringify({ stakeCents }) });
 export const placeCrashBetOnServer = (stakeCents, startsInMs) =>
-  accountApi("/api/games/crash/bet", { method: "POST", body: JSON.stringify({ stakeCents, startsInMs }) });
+  accountApi("/api/games/crash/bet", { method: "POST", body: JSON.stringify({ stakeCents, startsInMs }), signal: AbortSignal.timeout(12000) });
 export const getCrashStateFromServer = () => accountApi("/api/games/crash/status");
 export const cashOutCrashOnServer = (slot = 1, targetMultiplier = null) =>
   accountApi("/api/games/crash/cashout", { method: "POST", body: JSON.stringify({ slot, targetMultiplier }) });
