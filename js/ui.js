@@ -49,7 +49,7 @@ export class GameUI{
   });
   el("soundToggle").addEventListener("click",()=>el("soundToggle").classList.toggle("active"));
  }
- handleBetAction(slot,stake){if(this.engine.phase===Phase.RUNNING)this.engine.cashOut(slot);else this.engine.placeBet(stake*100,Math.max(0,this.engine.deadline-performance.now()));}
+ async handleBetAction(slot,stake){if(this.engine.pending)return false;if(this.engine.phase===Phase.RUNNING)return this.engine.cashOut(slot);return this.engine.placeBet(stake*100,Math.max(0,this.engine.deadline-performance.now()));}
  tryAutoBet(slot){
   const toggle=el(slot===1?"autoBetToggle":"autoBetToggle2");
   if(!toggle?.checked||this.engine.phase!==Phase.COUNTDOWN||this.autoRoundPlaced[slot]===this.engine.round||!this.engine.accountReady)return;
