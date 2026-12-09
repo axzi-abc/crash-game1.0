@@ -2,7 +2,7 @@ import { loadAltrState, playAltrOnServer } from "./game-account.js";
 const $=id=>document.getElementById(id);
 const fmtCoins=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtMultiplier=v=>Number(v).toFixed(2).replace(/\.?0+$/,"");
-const VISUAL=[{type:"exp",label:"EXP",weight:400000},{type:"multiplier",value:1.01,weight:210000},{type:"multiplier",value:1.05,weight:150000},{type:"multiplier",value:1.1,weight:90000},{type:"multiplier",value:1.25,weight:60000},{type:"multiplier",value:1.5,weight:35000},{type:"multiplier",value:2,weight:20000},{type:"multiplier",value:3,weight:8000},{type:"multiplier",value:5,weight:15000},{type:"multiplier",value:7.5,weight:6000},{type:"multiplier",value:10,weight:3000},{type:"multiplier",value:15,weight:1500},{type:"multiplier",value:25,weight:700},{type:"multiplier",value:50,weight:400},{type:"multiplier",value:100,weight:400}];
+const VISUAL=[{type:"exp",label:"EXP",weight:545456},{type:"multiplier",value:1.01,weight:100000},{type:"multiplier",value:1.05,weight:80000},{type:"multiplier",value:1.1,weight:83211},{type:"multiplier",value:1.25,weight:65199},{type:"multiplier",value:1.5,weight:53099},{type:"multiplier",value:2,weight:46766},{type:"multiplier",value:3,weight:22955},{type:"multiplier",value:5,weight:27654},{type:"multiplier",value:7.5,weight:12676},{type:"multiplier",value:10,weight:8067},{type:"multiplier",value:15,weight:351},{type:"multiplier",value:25,weight:20},{type:"multiplier",value:50,weight:1},{type:"multiplier",value:100,weight:1}];
 const TOTAL=VISUAL.reduce((s,o)=>s+o.weight,0),WINNER=63;
 let balanceCents=0,totalExp=0,busy=false,ready=false,currentModel=0,selectedModel=1,autoEnabled=false,autoTimer=null,winBannerTimer=null,winCountFrame=null;
 function stake(){return Math.max(10,Math.min(1000000,Math.floor(Number($("altrStake").value)||10)));}
@@ -51,7 +51,13 @@ function makeReel(result){
  const win=result.type==="exp"?{type:"exp",label:"EXP"}:{type:"multiplier",value:Number(result.multiplier),label:fmtMultiplier(result.multiplier)+"x"};
  for(let i=0;i<81;i++){
   const o=i===WINNER?win:drawVisual(),item=document.createElement("div");item.className="altr-reel-item";
-  if(o.type==="exp")item.classList.add("is-exp");if(o.type==="multiplier"&&o.value>10)item.classList.add("is-high");if(i===WINNER)item.classList.add("is-winner");
+  if(o.type==="exp")item.classList.add("is-exp");
+  if(o.type==="multiplier"){
+   if(o.value<=1.5)item.classList.add("is-low");
+   else if(o.value<=4)item.classList.add("is-mid");
+   else if(o.value<=30)item.classList.add("is-high");
+   else item.classList.add("is-epic");
+  }
   const val=document.createElement("span");val.textContent=o.label||(o.type==="exp"?"EXP":fmtMultiplier(o.value)+"x");
   const cap=document.createElement("small");cap.textContent=o.type==="exp"?"+10 EXP":"MULTIPLIER";item.append(val,cap);track.append(item);
  }
@@ -85,7 +91,9 @@ async function spin(){
  try{
   const result=await playAltrOnServer(amount*100);
   balanceCents=Number(result.balanceCents)||0;totalExp=Number(result.totalExp)||0;
-  await animate(makeReel(result));
+  const winner=makeReel(result);
+  await animate(winner);
+  winner.classList.add("is-winner");
   if(result.type==="exp"){message("EXP +10 · СТАВКА СГОРЕЛА","exp");$("altrSpinStatus").textContent="EXP +10";}
   else{message("ВЫПЛАТА "+fmtCoins(result.payoutCents)+" ₵ · "+fmtMultiplier(result.multiplier)+"x","win");$("altrSpinStatus").textContent=fmtMultiplier(result.multiplier)+"x";if(Number(result.payoutCents)>Number(result.stakeCents))showWinBanner(result.payoutCents,result.multiplier);}
   try{window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred(result.type==="exp"?"warning":"success");}catch{}
