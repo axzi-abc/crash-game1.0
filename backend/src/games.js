@@ -1,7 +1,7 @@
 import { randomInt } from "node:crypto";
 import { pool } from "./db.js";
 
-const EDGE = 0.03;
+const EDGE = 0.12;
 const GROWTH_RATE = 0.000075;
 const MAX_MULTIPLIER = 10000;
 const MIN_STAKE = 1000;
@@ -53,7 +53,7 @@ async function settleCrashLoss(client,telegramId,game){
  await client.query("DELETE FROM active_crash_games WHERE telegram_id=$1",[String(telegramId)]);
 }
 export async function playDice(telegramId,input){
- const stake=validateStake(input.stakeCents),PAYOUT_MULTIPLIERS={4:1.25,5:1.5,6:1.75};
+ const stake=validateStake(input.stakeCents),PAYOUT_MULTIPLIERS={4:1.47,5:1.76,6:2.05};
  return transaction(telegramId,async(client,user)=>{const roll=randomInt(1,7),multiplier=PAYOUT_MULTIPLIERS[roll]||0,win=multiplier>0,payout=win?Math.round(stake*multiplier):0;if(stake>Number(user.balance_cents))fail(409,"Недостаточно средств.");const updated=await client.query("UPDATE users SET balance_cents=balance_cents-$2+$3 WHERE telegram_id=$1 RETURNING balance_cents",[String(telegramId),stake,payout]);await client.query("INSERT INTO game_history (telegram_id,game,stake_cents,payout_cents,multiplier,outcome) VALUES ($1,'dice',$2,$3,$4,$5)",[String(telegramId),stake,payout,multiplier,win?"win":"loss"]);return {roll,win,stakeCents:stake,payoutCents:payout,creditedPayoutCents:payout,multiplier,balanceCents:Number(updated.rows[0].balance_cents)};});
 }
 export async function placeCrashBet(telegramId,input){
@@ -105,7 +105,7 @@ export async function playRoulette(telegramId, input) {
  return transaction(telegramId,async(client,user)=>{
   if(stake>Number(user.balance_cents)) fail(409,"Недостаточно средств.");
   const pocket=randomInt(0,37), color=pocket===0?"green":ROULETTE_RED.has(pocket)?"red":"black";
-  const win=color===choice, multiplier=choice==="green"?36:2, payout=win?stake*multiplier:0;
+  const win=color===choice, multiplier=choice==="green"?32.2666666667:1.8088888889, payout=win?Math.floor(stake*multiplier):0;
   const updated=await client.query("UPDATE users SET balance_cents=balance_cents-$2+$3 WHERE telegram_id=$1 RETURNING balance_cents",[String(telegramId),stake,payout]);
   await client.query("INSERT INTO game_history (telegram_id,game,stake_cents,payout_cents,multiplier,outcome,pocket) VALUES ($1,'roulette',$2,$3,$4,$5,$6)",[String(telegramId),stake,payout,win?multiplier:0,win?"win":"loss",pocket]);
   return {pocket,color,choice,win,stakeCents:stake,payoutCents:payout,multiplier:win?multiplier:0,balanceCents:Number(updated.rows[0].balance_cents)};
@@ -114,7 +114,7 @@ export async function playRoulette(telegramId, input) {
 
 // Published demo odds: 40% EXP; remaining probability redistributed toward all multipliers.
 const ALTR_OUTCOMES = [
-  { type: "exp", multiplier: 0, weight: 500000 },
+  { type: "exp", multiplier: 0, weight: 545456 },
   { type: "multiplier", multiplier: 1.01, weight: 100000 },
   { type: "multiplier", multiplier: 1.05, weight: 80000 },
   { type: "multiplier", multiplier: 1.1, weight: 83211 },
@@ -175,7 +175,7 @@ export async function playAltr(telegramId, input) {
   });
 }
 
-const PLINKO_MULTIPLIERS={low:[3.7,1.5,1.1,.9,.8,.9,1.1,1.5,3.7],medium:[10,2.7,1.35,.68,.38,.68,1.35,2.7,10],high:[18,4,1.4,.35,.15,.35,1.4,4,18]};
+const PLINKO_MULTIPLIERS={low:[3.336813,1.352762,.992026,.811657,.721473,.811657,.992026,1.352762,3.336813],medium:[9.326047,2.518033,1.259016,.634171,.35439,.634171,1.259016,2.518033,9.326047],high:[17.777466,3.950548,1.382692,.345673,.148146,.345673,1.382692,3.950548,17.777466]};
 const PLINKO_BALL_COUNTS=new Set([1,3,5,10]);
 export async function playPlinko(telegramId,input) {
  const stake=validateStake(input.stakeCents),risk=String(input.risk||"medium");
@@ -209,20 +209,21 @@ export async function playPlinko(telegramId,input) {
 
 
 const SLOT_SYMBOLS = [
-  // Scatter is slightly rarer than Fruit Slots: 1.8% per cell versus 2%.
-  { id: "corgi", weight: 235, pay: [0.10,1.6,4,9,18] },
-  { id: "husky", weight: 200, pay: [0.10,2.0,4.7,10.5,21] },
-  { id: "golden", weight: 180, pay: [0.10,2.4,5.4,12,24] },
-  { id: "shiba", weight: 160, pay: [0.10,2.5,6,13.5,27] },
-  { id: "bulldog", weight: 140, pay: [0.10,3.0,6.7,16,32] },
-  { id: "wild", weight: 75, pay: [0,0,5,15,40] },
-  { id: "scatter", weight: 18, pay: [0,0,0,0,0] }
+  // Scatter weight doubled; symbol probabilities are normalized by the exact total.
+  { id: "corgi", weight: 235, pay: [0.070963,1.135406,2.838516,6.386661,12.773322] },
+  { id: "husky", weight: 200, pay: [0.070963,1.419258,3.335256,7.451104,14.902209] },
+  { id: "golden", weight: 180, pay: [0.070963,1.703110,3.831997,8.515548,17.031096] },
+  { id: "shiba", weight: 160, pay: [0.070963,1.774072,4.257774,9.579991,19.159983] },
+  { id: "bulldog", weight: 140, pay: [0.070963,2.128887,4.754514,11.354064,22.708128] },
+  { id: "wild", weight: 75, pay: [0,0,3.548145,10.644435,28.385159] },
+  { id: "scatter", weight: 36, pay: [0,0,0,0,0] }
 ];
 const SLOT_LINES = [[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2]];
 function weightedSlotSymbol() {
-  let roll = randomInt(0, 1000);
+  const total = SLOT_SYMBOLS.reduce((sum, item) => sum + item.weight, 0);
+  let roll = randomInt(0, total);
   for (const item of SLOT_SYMBOLS) { roll -= item.weight; if (roll < 0) return item.id; }
-  return "corgi";
+  return SLOT_SYMBOLS[0].id;
 }
 export async function buySlotsBonus(telegramId, input) {
   const priceCents = Number(input.priceCents);
@@ -301,14 +302,14 @@ export async function playSlots(telegramId, input) {
 
 
 const FRUIT_SLOT_SYMBOLS = [
-  { id: "apple", weight: 21, pay: [0.05, 0.7, 1.8, 4, 9] },
-  { id: "lemon", weight: 19, pay: [0.05, 0.8, 2, 4.5, 10] },
-  { id: "grapes", weight: 16, pay: [0.05, 0.9, 2.2, 5, 11] },
-  { id: "cherries", weight: 14, pay: [0.05, 1, 2.5, 5.5, 12] },
-  { id: "watermelon", weight: 11, pay: [0.05, 1.1, 2.8, 6, 13] },
-  { id: "pineapple", weight: 10, pay: [0.05, 1.15, 3, 6.5, 14] },
-  { id: "wild", weight: 7, pay: [0, 0, 1.8, 5, 12] },
-  { id: "scatter", weight: 2, pay: [0, 0, 0, 0, 0] }
+  { id: "apple", weight: 21, pay: [0.104045,1.456635,3.745633,8.323629,18.728166] },
+  { id: "lemon", weight: 19, pay: [0.104045,1.664726,4.161815,9.364083,20.809073] },
+  { id: "grapes", weight: 16, pay: [0.104045,1.872817,4.577996,10.404537,22.889980] },
+  { id: "cherries", weight: 14, pay: [0.104045,2.080907,5.202268,11.444990,24.970888] },
+  { id: "watermelon", weight: 11, pay: [0.104045,2.288998,5.826540,12.485444,27.051795] },
+  { id: "pineapple", weight: 10, pay: [0.104045,2.393043,6.242722,13.525897,29.132702] },
+  { id: "wild", weight: 7, pay: [0,0,3.745633,10.404537,24.970888] },
+  { id: "scatter", weight: 4, pay: [0,0,0,0,0] }
 ];
 const FRUIT_SLOT_LINES = [[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2]];
 function weightedFruitSlotSymbol() {
