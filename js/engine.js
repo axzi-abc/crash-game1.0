@@ -61,7 +61,7 @@ export class CrashEngine extends EventTarget{
   }catch(error){
    try{
     const state=await getCrashStateFromServer();this.balance=state.balanceCents;
-    if(state.bet){const b=state.bet;this.bets=(state.bets||[b]).map(x=>({slot:x.slot||1,stake:x.stakeCents,cashedOut:!!x.cashedOut,payout:x.payoutCents||0,at:x.cashoutMultiplier||0}));this.bet=this.bets[0]||null;this.crashAt=Infinity;this.serverCrashActive=true;if(b.phase==="running"){this.phase=Phase.RUNNING;this.startedAt=performance.now()-b.elapsedMs;}else{this.phase=Phase.COUNTDOWN;this.deadline=performance.now()+Math.max(0,b.startsAt-Date.now());}this.pending=false;this.emit("bet",{stake:stakeCents,slot});return true;}
+    if(state.bet){const b=state.bet,serverBets=state.bets||[b];this.bets=serverBets.map(x=>({slot:x.slot||1,stake:x.stakeCents,cashedOut:!!x.cashedOut,payout:x.payoutCents||0,at:x.cashoutMultiplier||0}));this.bet=this.bets[0]||null;this.crashAt=Infinity;this.serverCrashActive=true;if(b.phase==="running"){this.phase=Phase.RUNNING;this.startedAt=performance.now()-b.elapsedMs;}else{this.phase=Phase.COUNTDOWN;this.deadline=performance.now()+Math.max(0,b.startsAt-Date.now());}this.pending=false;if(serverBets.some(x=>Number(x.slot||1)===slot)){this.emit("bet",{stake:stakeCents,slot});return true;}this.emit("balance");}
     if(state.outcome==="loss"){this.multiplier=state.multiplier;this.crashAt=state.multiplier;this.pending=false;this.endRound();return false;}
    }catch{}
    this.pending=false;this.emit("error",{message:error.message});this.emit("pending");return false;
