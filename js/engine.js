@@ -58,7 +58,14 @@ export class CrashEngine extends EventTarget{
    if(remaining<=0){this.phase=Phase.RUNNING;this.startedAt=performance.now()-Math.max(0,-remaining);}
    else{this.phase=Phase.COUNTDOWN;this.deadline=performance.now()+remaining;}
    this.pending=false;this.emit("bet",{stake:stakeCents,slot:item.slot});return true;
-  }catch(error){this.pending=false;this.emit("error",{message:error.message});this.emit("pending");return false;}
+  }catch(error){
+   try{
+    const state=await getCrashStateFromServer();this.balance=state.balanceCents;
+    if(state.bet){const b=state.bet;this.bets=(state.bets||[b]).map(x=>({slot:x.slot||1,stake:x.stakeCents,cashedOut:!!x.cashedOut,payout:x.payoutCents||0,at:x.cashoutMultiplier||0}));this.bet=this.bets[0]||null;this.crashAt=Infinity;this.serverCrashActive=true;if(b.phase==="running"){this.phase=Phase.RUNNING;this.startedAt=performance.now()-b.elapsedMs;}else{this.phase=Phase.COUNTDOWN;this.deadline=performance.now()+Math.max(0,b.startsAt-Date.now());}this.pending=false;this.emit("bet",{stake:stakeCents,slot:result?.slot||slot});return true;}
+    if(state.outcome==="loss"){this.multiplier=state.multiplier;this.crashAt=state.multiplier;this.pending=false;this.endRound();return false;}
+   }catch{}
+   this.pending=false;this.emit("error",{message:error.message});this.emit("pending");return false;
+  }
  }
  async cashOut(slot=1,targetMultiplier=null){
   const target=this.bets.find(b=>b.slot===slot);
@@ -89,7 +96,7 @@ export class CrashEngine extends EventTarget{
   }
  }
  async pollServer(){
-  if(!this.serverMode||!this.bets.some(b=>!b.cashedOut)||this.pending||this.polling||Date.now()-this.lastServerPoll<600)return;
+  if(!this.serverMode||!this.bets.some(b=>!b.cashedOut)||this.pending||this.polling||Date.now()-this.lastServerPoll<220)return;
   this.polling=true;this.lastServerPoll=Date.now();
   try{
    const state=await getCrashStateFromServer();
@@ -102,7 +109,7 @@ export class CrashEngine extends EventTarget{
     }
     return;
    }
-   const b=state.bet;this.bets=(state.bets||[b]).map(x=>({slot:x.slot||1,stake:x.stakeCents,cashedOut:!!x.cashedOut,payout:x.payoutCents||0,at:x.cashoutMultiplier||0}));this.bet=this.bets[0]||null;this.multiplier=b.multiplier;
+   const b=state.bet;this.bets=(state.bets||[b]).map(x=>({slot:x.slot||1,stake:x.stakeCents,cashedOut:!!x.cashedOut,payout:x.payoutCents||0,at:x.cashoutMultiplier||0}));this.bet=this.bets[0]||null;this.multiplier=b.multiplier;if(b.phase==="running")this.startedAt=performance.now()-b.elapsedMs;
    if(b.phase==="running"&&this.phase!==Phase.RUNNING){this.phase=Phase.RUNNING;this.startedAt=performance.now()-b.elapsedMs;this.emit("start");}
    else if(b.phase==="countdown"&&this.phase!==Phase.COUNTDOWN){this.phase=Phase.COUNTDOWN;this.deadline=performance.now()+Math.max(0,b.startsAt-Date.now());this.emit("countdown");}
    this.emit("tick",{elapsed:b.elapsedMs});
