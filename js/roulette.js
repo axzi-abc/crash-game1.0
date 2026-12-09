@@ -48,8 +48,6 @@ async function spin(){
  busy=true;render();$("rouletteWheel").classList.remove("win-red","win-black","win-green");$("rouletteWheel").classList.add("is-spinning");$("rouletteWheel").querySelector(".wheel-winning-sector")?.classList.remove("visible");$("rouletteResult").classList.remove("win-red","win-black","win-green");$("rouletteResult").textContent="КОЛЕСО ВРАЩАЕТСЯ";$("rouletteMessage").textContent="Определяем результат…";
  try{
   const r=await playRouletteOnServer(bet()*100,choice);
-  balance=r.balanceCents;
-  render();
   const index=Math.max(0,order.indexOf(Number(r.pocket))),step=360/order.length;
   const target=currentRotation+360*7+((360-(index*step+currentRotation%360))%360);
   const wheel=$("rouletteWheel"),animation=wheel.animate([
