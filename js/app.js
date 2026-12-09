@@ -4,7 +4,7 @@ import {GameUI} from "./ui.js?v=4";
 const engine = new CrashEngine({
   countdownMs: 7000,
   growthRate: .000075,
-  edge: .03,
+  edge: .12,
   random: () => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296
 });
 
