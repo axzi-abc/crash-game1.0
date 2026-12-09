@@ -209,14 +209,14 @@ export async function playPlinko(telegramId,input) {
 
 
 const SLOT_SYMBOLS = [
-  // Scatter weight doubled; symbol probabilities are normalized by the exact total.
-  { id: "corgi", weight: 235, pay: [0.070963,1.135406,2.838516,6.386661,12.773322] },
-  { id: "husky", weight: 200, pay: [0.070963,1.419258,3.335256,7.451104,14.902209] },
-  { id: "golden", weight: 180, pay: [0.070963,1.703110,3.831997,8.515548,17.031096] },
-  { id: "shiba", weight: 160, pay: [0.070963,1.774072,4.257774,9.579991,19.159983] },
-  { id: "bulldog", weight: 140, pay: [0.070963,2.128887,4.754514,11.354064,22.708128] },
-  { id: "wild", weight: 75, pay: [0,0,3.548145,10.644435,28.385159] },
-  { id: "scatter", weight: 36, pay: [0,0,0,0,0] }
+  // Scatter chance doubled from the original effective 1% to exactly 2% per cell.
+  { id: "corgi", weight: 233, pay: [0.075689,1.211019,3.027548,6.811984,13.623968] },
+  { id: "husky", weight: 198, pay: [0.075689,1.513774,3.557369,7.947315,15.894629] },
+  { id: "golden", weight: 178, pay: [0.075689,1.816529,4.087190,9.082645,18.165291] },
+  { id: "shiba", weight: 158, pay: [0.075689,1.892218,4.541323,10.217976,20.435952] },
+  { id: "bulldog", weight: 139, pay: [0.075689,2.270661,5.071144,12.110194,24.220387] },
+  { id: "wild", weight: 74, pay: [0,0,3.784436,11.353307,30.275484] },
+  { id: "scatter", weight: 20, pay: [0,0,0,0,0] }
 ];
 const SLOT_LINES = [[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2]];
 function weightedSlotSymbol() {
