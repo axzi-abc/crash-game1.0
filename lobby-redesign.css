@@ -748,3 +748,24 @@ body{
 .game-card .card-art .art-caption{display:none!important;visibility:hidden!important}
 
 #adminMenuLink[hidden]{display:none!important}
+
+
+/* COIN FLIP — default emblem, ALTR x DICE palette */
+.coin-card{--tile-accent:#d8c6ff;--card-accent:#d8c6ff;--card-glow:#a987ec55}
+.coin-card .card-art{
+ background:
+  radial-gradient(circle at 50% 48%,#d9c8ff22 0 16%,transparent 17%),
+  radial-gradient(circle at 50% 48%,transparent 0 28%,#c9b2f655 28.5% 29%,transparent 29.5%),
+  radial-gradient(circle at 50% 48%,transparent 0 42%,#c9b2f633 42.5% 43%,transparent 43.5%),
+  linear-gradient(145deg,#2c2340,#100d1c)!important;
+}
+.coin-card-mark{
+ position:relative;z-index:2;width:76px;height:76px;display:grid;place-items:center;
+ border:3px double #e6d6ff;border-radius:50%;
+ background:radial-gradient(circle at 35% 25%,#fff4d8,#c5a873 38%,#594632 100%);
+ color:#352843;font:900 57px Georgia,serif;
+ box-shadow:0 12px 30px #0009,0 0 32px #c5a6ff55,inset 0 0 0 4px #6b553b;
+ text-shadow:0 2px 0 #f7e8c4;
+}
+.coin-card .card-copy h3{color:#e4d7ff}
+.coin-card .card-arrow{color:#d8c6ff!important}
