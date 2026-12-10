@@ -13,29 +13,40 @@ function markWinning(cells){const root=$("sakuraBoard");cells.forEach(index=>roo
 async function animateCascade(nextGrid,cleared){
  const root=$("sakuraBoard"),old=[...root.children],gone=new Set(cleared),gap=parseFloat(getComputedStyle(root).rowGap)||5;
  const pitch=(old[0]?.getBoundingClientRect().height||42)+gap,items=[],placed=Array.from({length:6},()=>Array(6).fill(null));
+ let longest=0,latestDelay=0;
  root.replaceChildren();
  for(let c=0;c<6;c++){
   const survivors=[];
   for(let r=5;r>=0;r--){const index=r*6+c;if(!gone.has(index))survivors.push({node:old[index],from:r});}
   const fresh=6-survivors.length;
   survivors.forEach((item,i)=>{
-   const to=5-i,node=item.node;
+   const to=5-i,node=item.node, distance=item.from-to;
    node.classList.remove("winning","evaporating");
    node.style.gridRow=String(to+1);node.style.gridColumn=String(c+1);
-   node.style.transition="none";node.style.transform=`translateY(${(item.from-to)*pitch}px)`;
-   node.style.opacity="1";node.classList.add("rolling");items.push(node);placed[to][c]=node;
+   node.style.transition="none";node.style.transform=`translate3d(0,${distance*pitch}px,0)`;
+   node.style.opacity="1";node.classList.add("rolling");
+   node.dataset.travel=String(distance);node.dataset.delay="0";
+   longest=Math.max(longest,760+distance*145);items.push(node);placed[to][c]=node;
   });
   for(let r=0;r<fresh;r++){
-   const node=cellNode(nextGrid[r][c]);node.style.gridRow=String(r+1);node.style.gridColumn=String(c+1);
-   node.style.transition="none";node.style.transform=`translateY(${-(r+1)*pitch}px)`;node.style.opacity=".35";node.style.setProperty("--drop-delay",`${r*85}ms`);
+   const node=cellNode(nextGrid[r][c]),delay=r*62+c*14,distance=r+1;
+   node.style.gridRow=String(r+1);node.style.gridColumn=String(c+1);
+   node.style.transition="none";node.style.transform=`translate3d(0,${-distance*pitch}px,0) scale(.96)`;node.style.opacity=".2";
+   node.dataset.travel=String(distance);node.dataset.delay=String(delay);
+   latestDelay=Math.max(latestDelay,delay);longest=Math.max(longest,760+distance*145);
    node.classList.add("rolling","entering");items.push(node);placed[r][c]=node;
   }
  }
  placed.forEach(row=>row.forEach(node=>root.append(node)));
  void root.offsetHeight;
- requestAnimationFrame(()=>items.forEach(node=>{node.style.transition=`transform 1180ms cubic-bezier(.18,.82,.22,1.12) ${node.classList.contains("entering")?node.style.getPropertyValue("--drop-delay"):"0ms"}, opacity 650ms ease-out ${node.classList.contains("entering")?node.style.getPropertyValue("--drop-delay"):"0ms"}`;node.style.transform="translateY(0)";node.style.opacity="1"}));
- await wait(1580);
- items.forEach(node=>{node.classList.remove("rolling","entering");node.style.transition="";node.style.transform="";node.style.opacity=""});
+ requestAnimationFrame(()=>items.forEach(node=>{
+  const distance=Number(node.dataset.travel||1),delay=Number(node.dataset.delay||0);
+  const duration=Math.min(1480,760+distance*145);
+  node.style.transition=`transform ${duration}ms cubic-bezier(.22,.68,.18,1) ${delay}ms, opacity ${Math.min(820,duration*.72)}ms cubic-bezier(.2,.7,.25,1) ${delay}ms`;
+  node.style.transform="translate3d(0,0,0) scale(1)";node.style.opacity="1";
+ }));
+ await wait(longest+latestDelay+110);
+ items.forEach(node=>{node.classList.remove("rolling","entering");node.style.transition="";node.style.transform="";node.style.opacity="";delete node.dataset.travel;delete node.dataset.delay});
 }
 async function reveal(result){
  render(result.initialGrid);
