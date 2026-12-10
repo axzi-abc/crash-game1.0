@@ -4,7 +4,7 @@ import helmet from "helmet";
 import { pool, initializeDatabase } from "./db.js";
 import { verifyTelegramInitData } from "./telegram-auth.js";
 import { startBot, stopBot } from "./bot.js";
-import { playDice, placeCrashBet, getCrashState, cashOutCrash, playRoulette, playPlinko, playSlots, buySlotsBonus, playFruitSlots, buyFruitSlotsBonus, playSakuraSlots, buySakuraSlotsBonus, getAltrState, playAltr } from "./games.js";
+import { playDice, placeCrashBet, getCrashState, cashOutCrash, playRoulette, playPlinko, playSlots, buySlotsBonus, playFruitSlots, buyFruitSlotsBonus, playSakuraSlots, buySakuraSlotsBonus, getAltrState, playAltr, playCoinFlip } from "./games.js";
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
@@ -96,6 +96,11 @@ app.get("/api/me", telegramUser, async (req, res, next) => {
     const user = await ensureUser(req.telegramUser);
     res.json({ id: String(user.telegram_id), username: user.username, firstName: user.first_name, balanceCents: Number(user.balance_cents), cashBalanceCents: Number(user.cash_balance_cents), freeSpins: Number(user.slots_free_spins || 0), fruitFreeSpins: Number(user.fruit_slots_free_spins || 0), sakuraFreeSpins: Number(user.sakura_slots_free_spins || 0), isAdmin: await hasAdminAccess(req.telegramUser.id), isOwner: isOwner(req.telegramUser.id) });
   } catch (error) { next(error); }
+});
+
+app.post("/api/games/coin-flip/play", telegramUser, async (req, res, next) => {
+  try { res.json(await playCoinFlip(req.telegramUser.id, req.body || {})); }
+  catch (error) { next(error); }
 });
 
 app.post("/api/games/dice/play", telegramUser, async (req, res, next) => {
