@@ -109,3 +109,36 @@ body:has(.bike-arena){background:radial-gradient(ellipse at 48% -18%,#173b68 0,t
 #policeCar{left:7%;bottom:14%;width:36%;height:31%;max-width:none;max-height:31%;object-fit:contain;object-position:center bottom}
 #bikeRider{right:7%;bottom:10%;width:31%;height:45%;max-width:none;max-height:45%;object-fit:contain;object-position:center bottom}
 @media(max-width:680px){.bike-scene{background-size:100% 100%!important}#policeCar{left:7%;bottom:14%;width:36%;height:29%;max-height:29%}#bikeRider{right:7%;bottom:10%;width:31%;height:42%;max-height:42%}}
+
+/* Fit both complete vehicles inside the arena; leave a visible gap. */
+.bike-chase{overflow:hidden}
+#policeCar{
+ left:5%!important;right:auto!important;bottom:13%!important;
+ width:31%!important;height:30%!important;max-width:31%!important;max-height:30%!important;
+ object-fit:contain!important;object-position:center bottom!important;
+}
+#bikeRider{
+ left:auto!important;right:13%!important;bottom:9%!important;
+ width:25%!important;height:40%!important;max-width:25%!important;max-height:40%!important;
+ object-fit:contain!important;object-position:center bottom!important;
+}
+/* The scenery scrolls horizontally during a live chase, while vehicles stay in frame. */
+.bike-scene{
+ background-color:#78c6e8!important;
+ background-image:url("./assets/lucky-bike-road-scene.svg?v=1")!important;
+ background-repeat:repeat-x!important;
+ background-position:0 50%!important;
+ background-size:auto 100%!important;
+}
+.bike-arena.is-running .bike-scene{
+ animation:bikeBackgroundScroll 12s linear infinite;
+}
+@keyframes bikeBackgroundScroll{
+ from{background-position:0 50%}
+ to{background-position:-1200px 50%}
+}
+@media(max-width:680px){
+ #policeCar{left:4%!important;bottom:13%!important;width:31%!important;height:28%!important;max-width:31%!important;max-height:28%!important}
+ #bikeRider{right:12%!important;bottom:9%!important;width:25%!important;height:38%!important;max-width:25%!important;max-height:38%!important}
+}
+@media(prefers-reduced-motion:reduce){.bike-arena.is-running .bike-scene{animation:none!important}}
