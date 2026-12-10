@@ -77,7 +77,7 @@ async function playSeries(target=null){
  }catch(e){$("sakuraMessage").textContent=e.message||"Ошибка запуска"}
  finally{busy=false;autoRunning=false;stopRequested=false;update()}
 }
-async function buyBonus(price){if(busy||buying||freeSpins>0)return;buying=true;update();try{const r=await accountApi("/api/games/sakura-slots/buy-bonus",{method:"POST",body:JSON.stringify({priceCents:price})});balance=Number(r.balanceCents||0);freeSpins=Number(r.freeSpins||0);$("sakuraMessage").textContent="HANAMI BONUS АКТИВИРОВАН · 5 КАСКАДОВ";}catch(e){$("sakuraMessage").textContent=e.message||"Не удалось купить бонус";await refresh().catch(()=>{});buying=false;update();return}buying=false;update();await playSeries(null)}
+async function buyBonus(price){if(busy||buying||freeSpins>0)return;buying=true;update();try{const r=await accountApi("/api/games/sakura-slots/buy-bonus",{method:"POST",body:JSON.stringify({priceCents:price})});balance=Number(r.balanceCents||0);freeSpins=Number(r.freeSpins||0);$("sakuraMessage").textContent="HANAMI BONUS АКТИВИРОВАН · 5 КАСКАДОВ";}catch(e){$("sakuraMessage").textContent=e.message||"Не удалось купить бонус";await refresh().catch(()=>{});buying=false;update();return}await showBonus();buying=false;update();await playSeries(null)}
 $("sakuraSpin").addEventListener("click",()=>playSeries(null));
 $("sakuraStake").addEventListener("change",()=>{stake=Math.max(1000,Math.min(1000000000,Math.floor(Number($("sakuraStake").value||10)*100)));update()});
 $("sakuraMinus").addEventListener("click",()=>{stake=Math.max(1000,stake-1000);update()});$("sakuraPlus").addEventListener("click",()=>{stake=Math.min(1000000000,stake+1000);update()});
