@@ -62,13 +62,14 @@ async function reveal(result){
  if(result.awardedFreeSpins>0) await showBonus();
  return result;
 }
-async function showBonus(){const o=$("sakuraBonusOverlay");o.classList.add("show");await wait(1900);o.classList.remove("show");await wait(320)}
+async function showBonus(){const o=$("sakuraBonusOverlay");o.classList.add("show");await wait(2200);o.classList.remove("show");await wait(420)}
+async function showBonusResult(sum,played){const o=$("sakuraBonusResultOverlay");$("sakuraBonusResultAmount").textContent=fmt(sum)+" ₵";$("sakuraBonusResultSpins").textContent=played+" ИЗ 5 БОНУСНЫХ ИГР";$("sakuraBonusResultCaption").textContent=sum>0?"НАГРАДА ЗА ЦЕПОЧКУ HANAMI":"СЕРИЯ ЗАВЕРШЕНА";o.classList.add("show");await wait(4200);o.classList.remove("show");await wait(450)}
 async function spinOnce(){const result=await accountApi("/api/games/sakura-slots/spin",{method:"POST",body:JSON.stringify({stakeCents:stake})});return reveal(result)}
 async function playSeries(target=null){
  if(busy)return;busy=true;autoRunning=target!==null;stopRequested=false;update();
  try{await refresh()}catch(e){$("sakuraMessage").textContent=e.message||"Не удалось загрузить баланс";busy=false;autoRunning=false;update();return}
  const paidTarget=target===null?(freeSpins>0?0:1):target;let paidDone=0;
- const bonusRun=async()=>{let sum=0;while(freeSpins>0){$("sakuraMessage").textContent="HANAMI BONUS · ОСТАЛОСЬ "+freeSpins;await wait(645);const r=await spinOnce();sum+=Number(r.payoutCents||0)}$("sakuraMessage").textContent="ИТОГ БОНУСА · +"+fmt(sum)+" ₵";$("sakuraMessage").classList.add("is-win")};
+ const bonusRun=async()=>{let sum=0,played=0;while(freeSpins>0){$("sakuraMessage").textContent="HANAMI BONUS · ОСТАЛОСЬ "+freeSpins;await wait(700);const r=await spinOnce();sum+=Number(r.payoutCents||0);played++}await showBonusResult(sum,played)};
  try{
   if(freeSpins>0)await bonusRun();
   while(paidDone<paidTarget){if(autoRunning&&stopRequested)break;if(stake>balance){$("sakuraMessage").textContent="АВТОИГРА ОСТАНОВЛЕНА · НЕДОСТАТОЧНО МОНЕТ";break}if(paidDone>0)await wait(645);const r=await spinOnce();paidDone++;if(r.awardedFreeSpins>0)await bonusRun()}
