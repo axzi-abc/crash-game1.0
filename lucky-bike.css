@@ -48,7 +48,7 @@ body:has(.bike-arena){background:radial-gradient(ellipse at 48% -18%,#173b68 0,t
   background-color:#168bdc!important;
   background-image:
     linear-gradient(180deg,#168bdc 0%,#83d4ff 46%,transparent 47%),
-    url("./assets/lucky-bike-road.avif")!important;
+    url("./assets/lucky-bike-road.avif?v=original-20261210")!important;
   background-repeat:no-repeat,repeat-x!important;
   background-position:center top,center bottom!important;
   background-size:100% 100%,auto 43%!important;
