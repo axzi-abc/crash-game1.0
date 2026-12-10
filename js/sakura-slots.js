@@ -27,14 +27,14 @@ async function animateCascade(nextGrid,cleared){
   });
   for(let r=0;r<fresh;r++){
    const node=cellNode(nextGrid[r][c]);node.style.gridRow=String(r+1);node.style.gridColumn=String(c+1);
-   node.style.transition="none";node.style.transform=`translateY(${-(fresh-r)*pitch}px)`;node.style.opacity=".45";
+   node.style.transition="none";node.style.transform=`translateY(${-(r+1)*pitch}px)`;node.style.opacity=".35";node.style.setProperty("--drop-delay",`${r*85}ms`);
    node.classList.add("rolling","entering");items.push(node);placed[r][c]=node;
   }
  }
  placed.forEach(row=>row.forEach(node=>root.append(node)));
  void root.offsetHeight;
- requestAnimationFrame(()=>items.forEach(node=>{node.style.transition="transform 1120ms cubic-bezier(.16,.78,.22,1.08), opacity 620ms ease-out";node.style.transform="translateY(0)";node.style.opacity="1"}));
- await wait(1180);
+ requestAnimationFrame(()=>items.forEach(node=>{node.style.transition=`transform 1180ms cubic-bezier(.18,.82,.22,1.12) ${node.classList.contains("entering")?node.style.getPropertyValue("--drop-delay"):"0ms"}, opacity 650ms ease-out ${node.classList.contains("entering")?node.style.getPropertyValue("--drop-delay"):"0ms"}`;node.style.transform="translateY(0)";node.style.opacity="1"}));
+ await wait(1580);
  items.forEach(node=>{node.classList.remove("rolling","entering");node.style.transition="";node.style.transform="";node.style.opacity=""});
 }
 async function reveal(result){
