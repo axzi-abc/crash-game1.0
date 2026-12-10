@@ -1,4 +1,4 @@
-import {CrashEngine} from "./engine.js?v=3";
+import {CrashEngine} from "./engine.js?v=4";
 import {GameUI} from "./ui.js?v=5";
 
 const engine = new CrashEngine({

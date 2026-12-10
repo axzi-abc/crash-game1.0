@@ -1,4 +1,4 @@
-import {CrashEngine,Phase} from "./engine.js?v=3";
+import {CrashEngine,Phase} from "./engine.js?v=4";
 import {formatCoins,payoutCents} from "./math.js";
 const $=id=>document.getElementById(id);
 const engine=new CrashEngine({countdownMs:7000,growthRate:.000075,edge:.12,random:()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296});
