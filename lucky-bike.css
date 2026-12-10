@@ -14,7 +14,7 @@ body:has(.bike-arena){background:radial-gradient(ellipse at 48% -18%,#173b68 0,t
 .bike-scene{position:relative;aspect-ratio:1.58/1;height:auto;min-height:280px;max-height:490px;overflow:hidden;isolation:isolate;background:linear-gradient(#168bdc 0%,#8dd7ff 46%,#d2e7e9 47%,#6b8150 58%,#594b37 59%,#31291f 100%)}
 .bike-sky{position:absolute;inset:0 0 38%;background:linear-gradient(180deg,#138de5,#8bd9ff);z-index:0}
 .bike-road{position:absolute;left:0;right:0;bottom:0;height:39%;background:linear-gradient(180deg,#96734a,#5a412b 38%,#30271e);z-index:1}
-.bike-road:before{content:"";position:absolute;inset:0;background-image:url("./assets/lucky-bike-road.avif");background-repeat:repeat-x;background-size:auto 100%;background-position:0 50%;animation:none;filter:saturate(1.05)}
+.bike-road:before{content:"";position:absolute;inset:0;background-image:url("./assets/lucky-bike-road.svg");background-repeat:repeat-x;background-size:auto 100%;background-position:0 50%;animation:none;filter:saturate(1.05)}
 .bike-road-lines{position:absolute;left:0;right:0;bottom:7%;height:4px;z-index:2;background:repeating-linear-gradient(90deg,#e6d3a6 0 42px,transparent 42px 95px);opacity:.5;animation:none}
 .bike-chase{position:absolute;z-index:3;inset:0;pointer-events:none}
 .bike-chase img{position:absolute;display:block;object-fit:contain;filter:drop-shadow(0 10px 12px #10141b99);will-change:transform}
