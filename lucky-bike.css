@@ -99,3 +99,13 @@ body:has(.bike-arena){background:radial-gradient(ellipse at 48% -18%,#173b68 0,t
   #policeCar{left:0;bottom:13%;width:52%;height:36%;max-height:36%}
   #bikeRider{right:0;bottom:8%;width:43%;height:56%;max-height:56%}
 }
+
+/* Custom horizontal road backdrop; supplied panorama intentionally removed. */
+.bike-scene{background:#78c6e8 url("./assets/lucky-bike-road-scene.svg?v=1") center center/100% 100% no-repeat!important}
+.bike-scene .bike-sky,.bike-scene .bike-road,.bike-scene .bike-road-lines{display:none!important}
+.bike-road:before{content:none!important;background:none!important}
+.bike-chase{position:absolute;inset:0;z-index:4;pointer-events:none}
+.bike-chase img{position:absolute;display:block;object-fit:contain;filter:drop-shadow(0 7px 7px #10141b99);background:transparent}
+#policeCar{left:7%;bottom:14%;width:36%;height:31%;max-width:none;max-height:31%;object-fit:contain;object-position:center bottom}
+#bikeRider{right:7%;bottom:10%;width:31%;height:45%;max-width:none;max-height:45%;object-fit:contain;object-position:center bottom}
+@media(max-width:680px){.bike-scene{background-size:100% 100%!important}#policeCar{left:7%;bottom:14%;width:36%;height:29%;max-height:29%}#bikeRider{right:7%;bottom:10%;width:31%;height:42%;max-height:42%}}
