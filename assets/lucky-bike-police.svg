@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390">
+<defs><linearGradient id="paint" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#e7edf1"/><stop offset="1" stop-color="#9eabb6"/></linearGradient><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#34495b"/><stop offset="1" stop-color="#101c29"/></linearGradient><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#1975d1"/><stop offset="1" stop-color="#073e83"/></linearGradient><filter id="sh"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<ellipse cx="455" cy="346" rx="380" ry="26" fill="#10151b" opacity=".38" filter="url(#sh)"/>
+<path d="M65 269l23-83q10-33 47-49l170-55q31-12 73-12h243q55 0 91 34l99 91 31 16q24 12 24 40v51H50v-22q0-11 15-11Z" fill="url(#paint)" stroke="#566574" stroke-width="7" stroke-linejoin="round"/>
+<path d="M303 91q25-9 58-9h251q36 0 61 24l80 79H225Z" fill="url(#glass)" stroke="#75899a" stroke-width="8" stroke-linejoin="round"/>
+<path d="M494 85v101M678 105l65 80" stroke="#90a5b6" stroke-width="6"/>
+<path d="M71 220q210-29 402-20t390 9l68 34-8 38H55Z" fill="url(#blue)"/>
+<path d="M77 233q220-28 402-17t390 10" stroke="#dceeff" stroke-width="7" opacity=".9" fill="none"/>
+<path d="M347 226h235" stroke="#f4f8fc" stroke-width="5" opacity=".8"/>
+<text x="468" y="257" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="26" font-weight="800" letter-spacing="2">ДОРОЖНЫЙ КОНТРОЛЬ</text>
+<path d="M434 268l20-20 20 20-20 20Z" fill="none" stroke="#d9edff" stroke-width="4"/>
+<rect x="364" y="44" width="170" height="22" rx="10" fill="#273747" stroke="#dce7f0" stroke-width="4"/>
+<rect x="370" y="27" width="78" height="20" rx="8" fill="#147cf1" stroke="#dbeafe" stroke-width="3"/><rect x="450" y="27" width="78" height="20" rx="8" fill="#ef4453" stroke="#fee2e2" stroke-width="3"/>
+<path d="M57 253h45v25H50Z" fill="#fffcdd" stroke="#697888" stroke-width="4"/><path d="M830 247h36v25h-39Z" fill="#eaf7ff" stroke="#64748b" stroke-width="4"/>
+<path d="M60 293h770" stroke="#6f7e8b" stroke-width="7"/>
+<g><circle cx="235" cy="296" r="70" fill="#17212b" stroke="#687887" stroke-width="9"/><circle cx="235" cy="296" r="35" fill="#cbd5df" stroke="#536272" stroke-width="7"/><circle cx="235" cy="296" r="12" fill="#64748b"/><circle cx="700" cy="296" r="70" fill="#17212b" stroke="#687887" stroke-width="9"/><circle cx="700" cy="296" r="35" fill="#cbd5df" stroke="#536272" stroke-width="7"/><circle cx="700" cy="296" r="12" fill="#64748b"/></g>
+<path d="M171 296h128M235 232v128M636 296h128M700 232v128" stroke="#71808e" stroke-width="6"/>
+<path d="M100 176l145-47" stroke="#fff" stroke-width="7" opacity=".8"/>
+</svg>
