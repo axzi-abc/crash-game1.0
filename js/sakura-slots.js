@@ -1,6 +1,6 @@
 import { accountApi } from "./game-account.js";
 const $=id=>document.getElementById(id);
-const symbols={sakura:{icon:"🌸",name:"桜"},fan:{icon:"扇",name:"Веер",kanji:true},koi:{icon:"鯉",name:"Кои",kanji:true},lantern:{icon:"🏮",name:"Фонарь"},crane:{icon:"鶴",name:"Журавль",kanji:true},mask:{icon:"狐",name:"Маска",kanji:true},torii:{icon:"⛩️",name:"Тории"},bonus:{icon:"福",name:"Бонус",kanji:true}};
+const symbols={sakura:{icon:"🌸",name:"桜"},fan:{icon:"扇",name:"Веер",kanji:true},koi:{icon:"鯉",name:"Кои",kanji:true},temari:{icon:"毬",name:"Тэмари",kanji:true},crane:{icon:"鶴",name:"Журавль",kanji:true},mask:{icon:"狐",name:"Маска",kanji:true},torii:{icon:"⛩️",name:"Тории"},bonus:{icon:"福",name:"Бонус",kanji:true}};
 let balance=0,stake=1000,freeSpins=0,busy=false,buying=false,autoRunning=false,stopRequested=false;
 const fmt=n=>(Number(n||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -9,6 +9,33 @@ function render(grid,fall=false){const root=$("sakuraBoard");root.replaceChildre
 function update(){ $("sakuraBalance").textContent=fmt(balance)+" ₵";$("sakuraStake").value=(stake/100).toString();$("sakuraStake").max=Math.max(10,Math.floor(balance/100));$("sakuraFreeSpins").textContent=String(freeSpins);$("sakuraSpin").textContent=busy?"СИМВОЛЫ ПАДАЮТ…":freeSpins>0?"БОНУСНЫЙ КАСКАД · "+freeSpins:"ЗАПУСТИТЬ КАСКАД";$("sakuraSpin").disabled=busy||buying||(!freeSpins&&stake>balance);$("sakuraAutoStart").disabled=busy||buying||(!freeSpins&&stake>balance);$("sakuraAutoStop").disabled=!autoRunning;$("sakuraAutoCount").disabled=busy||buying;$("sakuraAutoValue").textContent=$("sakuraAutoCount").value+" ИГР";$("sakuraAutoStart").textContent=autoRunning?"АВТОИГРА ИДЁТ…":"ЗАПУСТИТЬ АВТОИГРУ";$("sakuraMinus").disabled=busy||stake<=1000;$("sakuraPlus").disabled=busy||stake>=1000000000;$("sakuraMax").disabled=busy||balance<1000;document.querySelectorAll("[data-price]").forEach(b=>b.disabled=busy||buying||freeSpins>0||balance<Number(b.dataset.price))}
 async function refresh(){const me=await accountApi("/api/me");balance=Number(me.balanceCents||0);freeSpins=Number(me.sakuraFreeSpins||0);update()}
 function markWinning(cells){const root=$("sakuraBoard");cells.forEach(index=>root.children[index]?.classList.add("winning"))}
+
+async function animateCascade(nextGrid,cleared){
+ const root=$("sakuraBoard"),old=[...root.children],gone=new Set(cleared),gap=parseFloat(getComputedStyle(root).rowGap)||5;
+ const pitch=(old[0]?.getBoundingClientRect().height||42)+gap,items=[];
+ root.replaceChildren();
+ for(let c=0;c<6;c++){
+  const survivors=[];
+  for(let r=5;r>=0;r--){const index=r*6+c;if(!gone.has(index))survivors.push({node:old[index],from:r});}
+  const fresh=6-survivors.length;
+  survivors.forEach((item,i)=>{
+   const to=5-i,node=item.node;
+   node.classList.remove("winning","evaporating");
+   node.style.gridRow=String(to+1);node.style.gridColumn=String(c+1);
+   node.style.transition="none";node.style.transform=`translateY(${(item.from-to)*pitch}px)`;
+   node.style.opacity="1";node.classList.add("rolling");items.push(node);root.append(node);
+  });
+  for(let r=0;r<fresh;r++){
+   const node=cellNode(nextGrid[r][c]);node.style.gridRow=String(r+1);node.style.gridColumn=String(c+1);
+   node.style.transition="none";node.style.transform=`translateY(${-(fresh-r)*pitch}px)`;node.style.opacity=".45";
+   node.classList.add("rolling","entering");items.push(node);root.append(node);
+  }
+ }
+ void root.offsetHeight;
+ requestAnimationFrame(()=>items.forEach(node=>{node.style.transition="transform 1120ms cubic-bezier(.16,.78,.22,1.08), opacity 620ms ease-out";node.style.transform="translateY(0)";node.style.opacity="1"}));
+ await wait(1180);
+ items.forEach(node=>{node.classList.remove("rolling","entering");node.style.transition="";node.style.transform="";node.style.opacity=""});
+}
 async function reveal(result){
  render(result.initialGrid);
  let total=0;
@@ -20,8 +47,8 @@ async function reveal(result){
   $("sakuraCascades").textContent=String(step.cascade);
   $("sakuraWinAmount").textContent=fmt(step.payoutCents)+" ₵";
   $("sakuraMessage").textContent="🌸 "+step.groups.reduce((n,g)=>n+g.count,0)+" СИМВОЛОВ ИСПАРЯЮТСЯ";
-  await wait(645);
-  render(step.grid,true);
+  await wait(2300);
+  await animateCascade(step.grid,indices);
   total+=Number(step.payoutCents||0);
   await wait(645);
  }
