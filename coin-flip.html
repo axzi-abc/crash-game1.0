@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0913"><meta name="description" content="COIN FLIP — подбрось монету в ARCADE.">
+<title>COIN FLIP — ARCADE</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css?v=19"><link rel="stylesheet" href="./design-system.css?v=19"><link rel="stylesheet" href="./arcade-premium.css?v=20"><link rel="stylesheet" href="./coin-flip.css?v=1">
+</head>
+<body class="coin-page">
+<div class="coin-shell">
+<header class="coin-header"><a class="coin-back" href="./#games">← ВСЕ ИГРЫ</a><a class="coin-brand" href="./">ARCADE<span>.</span></a><div class="coin-balance"><small>БАЛАНС</small><strong id="coinBalance">— ₵</strong></div></header>
+<main class="coin-main">
+<section class="coin-intro"><span class="coin-eyebrow">PURE CHANCE · 50 / 50</span><h1>COIN <em>FLIP</em></h1><p>Выбери сторону. Сделай свайп вверх. Доверься моменту.</p></section>
+<section class="coin-arena" id="coinArena">
+<div class="coin-arena-grid" aria-hidden="true"></div><div class="coin-orbit coin-orbit-a"></div><div class="coin-orbit coin-orbit-b"></div><div class="coin-light"></div>
+<div class="coin-status" id="coinStatus">READY TO FLIP</div>
+<div class="coin-gesture-hint" id="coinHint"><span>↑</span><small>СВАЙПНИ ВВЕРХ</small></div>
+<div class="coin-object" id="coinSwipeTarget" role="button" tabindex="0" aria-label="Свайпните вверх, чтобы подбросить монету">
+<div class="coin-3d" id="coin3d"><div class="coin-face coin-heads"><span class="coin-face-ring"></span><strong>₵</strong><small>ARCADE</small></div><div class="coin-face coin-tails"><span class="coin-face-ring"></span><strong>✦</strong><small>FORTUNA</small></div><i class="coin-edge"></i></div></div>
+<div class="coin-shadow" id="coinShadow"></div>
+<div class="coin-result" id="coinResult" aria-live="polite">ВЫБЕРИ СТОРОНУ</div>
+<div class="coin-arena-bottom"><span>01</span><i></i><span>THE FLIP ARENA</span></div>
+</section>
+<section class="coin-controls">
+<div class="coin-choice-label">ТВОЙ ПРОГНОЗ</div>
+<div class="coin-choices"><button type="button" class="coin-choice selected" data-choice="heads"><span class="choice-symbol">₵</span><span><b>ОРЁЛ</b><small>HEADS</small></span></button><button type="button" class="coin-choice" data-choice="tails"><span class="choice-symbol">✦</span><span><b>РЕШКА</b><small>TAILS</small></span></button></div>
+<div class="coin-stake-head"><label for="coinStake">РАЗМЕР СТАВКИ</label><span>ВИРТУАЛЬНЫЕ ₵</span></div>
+<div class="coin-stake-row"><button type="button" id="coinMinus">−</button><input id="coinStake" type="number" min="10" step="1" value="10" inputmode="decimal"><button type="button" id="coinPlus">+</button></div>
+<div class="coin-quick"><button type="button" data-add="-100">−100</button><button type="button" data-add="-10">−10</button><button type="button" data-add="10">+10</button><button type="button" data-add="100">+100</button><button type="button" id="coinMax">MAX</button></div>
+<button type="button" class="coin-launch" id="coinLaunch" disabled><span>ПОДБРОСИТЬ МОНЕТУ</span><i>↑</i></button>
+<div class="coin-payout"><span>ВЫПЛАТА ПРИ ПОБЕДЕ</span><strong>1.90×</strong><small>50% ШАНС · ВЫПЛАТА ВКЛЮЧАЕТ СТАВКУ</small></div>
+<p class="coin-message" id="coinMessage">Подключаем игровой баланс…</p>
+</section>
+</main>
+<footer class="coin-footer"><span>COIN FLIP · ARCADE</span><span>ТОЛЬКО ВИРТУАЛЬНЫЕ МОНЕТЫ</span></footer>
+</div>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script type="module" src="./js/coin-flip.js?v=1"></script>
+<script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=1",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));</script>
+</body></html>
