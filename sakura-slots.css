@@ -101,7 +101,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
 
 /* Refined cascade glide: stable compositing and softer symbol settling */
 .sakura-cell.rolling{will-change:transform,opacity;backface-visibility:hidden;transform-origin:50% 50%}
-.sakura-cell.rolling .sakura-symbol{backface-visibility:hidden;transform-origin:50% 50%;animation:sakuraRollSymbol 1.28s cubic-bezier(.2,.68,.22,1) both}
+.sakura-cell.rolling .sakura-symbol{backface-visibility:hidden;transform-origin:50% 50%;animation:sakuraRollSymbol 1.9s cubic-bezier(.18,.7,.2,1) both}
 @keyframes sakuraRollSymbol{
  0%{transform:translate3d(0,-5px,0) rotate(-3deg) scale(.96);filter:blur(1.5px)}
  68%{transform:translate3d(0,1px,0) rotate(1deg) scale(1.015);filter:blur(0)}
