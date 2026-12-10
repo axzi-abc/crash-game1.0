@@ -412,7 +412,7 @@ const SAKURA_SYMBOLS = [
   { id: "sakura", weight: 21, value: 0.18 },
   { id: "fan", weight: 20, value: 0.22 },
   { id: "koi", weight: 17, value: 0.28 },
-  { id: "lantern", weight: 15, value: 0.34 },
+  { id: "temari", weight: 15, value: 0.34 },
   { id: "crane", weight: 12, value: 0.46 },
   { id: "mask", weight: 8, value: 0.62 },
   { id: "torii", weight: 4, value: 0.78 },
