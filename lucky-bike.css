@@ -1,0 +1,43 @@
+:root{--bike-blue:#1688ff;--bike-cyan:#69d5ff;--bike-red:#ff4d58}
+body:has(.bike-arena){background:radial-gradient(ellipse at 48% -18%,#173b68 0,transparent 48%),radial-gradient(ellipse at 100% 45%,#142b4b 0,transparent 42%),#090713}
+.bike-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;padding:24px 0 0}
+.bike-kicker{font:9px var(--mono);letter-spacing:2px;color:#75caff}
+.bike-heading h1{margin:7px 0 3px;font-size:clamp(27px,4vw,40px);font-weight:900;letter-spacing:-1.7px}
+.bike-heading h1 em{font-style:normal;color:#63baff;text-shadow:0 0 24px #1688ff66}
+.bike-heading p{margin:0;color:#9eb2c9;font-size:11px}
+.bike-mode-link{flex:none;padding:9px 12px;border:1px solid #39648b;border-radius:9px;color:#b9dfff;text-decoration:none;font:9px var(--mono);letter-spacing:.7px;background:#10233a}
+.game-layout{padding-top:17px}
+.bike-arena{border-color:#315c83!important;background:linear-gradient(145deg,#10233a,#0c1424)!important}
+.bike-arena .arena-top{background:linear-gradient(90deg,#ffffff08,transparent)}
+.bike-arena .status-pill.running{border-color:#3a9cdb;color:#c5edff;background:#123657}
+.bike-arena .status-pill.running i{background:#61c8ff;box-shadow:0 0 12px #61c8ff}
+.bike-scene{position:relative;aspect-ratio:1.58/1;height:auto;min-height:280px;max-height:490px;overflow:hidden;isolation:isolate;background:linear-gradient(#168bdc 0%,#8dd7ff 46%,#d2e7e9 47%,#6b8150 58%,#594b37 59%,#31291f 100%)}
+.bike-sky{position:absolute;inset:0 0 38%;background:linear-gradient(180deg,#138de5,#8bd9ff);z-index:0}
+.bike-road{position:absolute;left:0;right:0;bottom:0;height:39%;background:linear-gradient(180deg,#96734a,#5a412b 38%,#30271e);z-index:1}
+.bike-road:before{content:"";position:absolute;inset:0;background-image:url("./assets/lucky-bike-road.webp");background-repeat:repeat-x;background-size:auto 100%;background-position:0 50%;animation:roadMove 10s linear infinite;filter:saturate(1.05)}
+.bike-road-lines{position:absolute;left:0;right:0;bottom:7%;height:4px;z-index:2;background:repeating-linear-gradient(90deg,#e6d3a6 0 42px,transparent 42px 95px);opacity:.5;animation:laneMove .65s linear infinite}
+.bike-chase{position:absolute;z-index:3;inset:0;pointer-events:none}
+.bike-chase img{position:absolute;display:block;object-fit:contain;filter:drop-shadow(0 10px 12px #10141b99);will-change:transform}
+#policeCar{left:3%;bottom:23%;width:clamp(190px,34%,390px);height:auto;transform:translateX(var(--police-shift,0px));transition:filter .25s}
+#bikeRider{right:4%;bottom:13%;width:clamp(220px,39%,440px);height:auto;transform:translateX(var(--rider-shift,0px));filter:drop-shadow(0 13px 15px #10141bbb)}
+.bike-speed-lines{position:absolute;inset:42% 0 30%;z-index:4;opacity:0;pointer-events:none;background:repeating-linear-gradient(170deg,transparent 0 22px,#dff5ff55 23px 25px,transparent 26px 52px);transform:translateX(100%)}
+.bike-arena.is-running .bike-speed-lines{opacity:.34;animation:speedSweep .48s linear infinite}
+.bike-vignette{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(90deg,#07101c33,transparent 35%,transparent 72%,#07101c22),linear-gradient(0deg,#070d18a8,transparent 27%,transparent 80%,#07101c44)}
+.bike-scene .multiplier-display{z-index:7;top:17px;right:20px;font-size:clamp(46px,7vw,74px);color:#f5fbff;text-shadow:0 0 13px #67caff,0 0 35px #1688ffcc}
+.bike-scene .multiplier-display span{color:#8edbff}
+.bike-scene .arena-message{z-index:8;color:#f5fbff}
+.bike-arena.is-crashed .bike-scene{filter:saturate(.75) brightness(.78)}
+.bike-arena.is-crashed #bikeRider,.bike-arena.is-crashed #policeCar{animation:none!important}
+.bike-arena.is-crashed .bike-scene .multiplier-display{color:#ffe7eb;text-shadow:0 0 16px #ff445e,0 0 35px #ff254c}
+.bike-arena.is-crashed .bike-speed-lines{display:none}
+@keyframes roadMove{from{background-position:0 50%}to{background-position:-1200px 50%}}
+@keyframes laneMove{from{background-position:0 0}to{background-position:-137px 0}}
+@keyframes speedSweep{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.bike-arena.is-running #bikeRider{animation:riderBounce .42s ease-in-out infinite alternate}
+.bike-arena.is-running #policeCar{animation:policeBounce .52s ease-in-out infinite alternate}
+@keyframes riderBounce{from{translate:0 0}to{translate:0 -4px}}
+@keyframes policeBounce{from{translate:0 0}to{translate:0 -2px}}
+@media(max-width:850px){.bike-scene{aspect-ratio:1.35/1;min-height:250px}}
+@media(max-width:680px){.bike-heading{padding-top:17px;align-items:center}.bike-mode-link{font-size:7px;padding:8px}.bike-heading h1{font-size:28px}.bike-heading p{font-size:9px}.game-layout{padding-top:13px}.bike-scene{aspect-ratio:1.08/1;min-height:290px}.bike-road{height:36%}.bike-road:before{background-size:auto 100%}#policeCar{left:-3%;bottom:21%;width:45%}#bikeRider{right:-2%;bottom:11%;width:53%}.bike-scene .multiplier-display{top:13px;right:13px;font-size:clamp(43px,12vw,61px)}}
+@media(max-width:380px){.bike-scene{aspect-ratio:1/1;min-height:280px}.bike-heading h1{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.bike-road:before,.bike-road-lines,.bike-arena.is-running #bikeRider,.bike-arena.is-running #policeCar,.bike-arena.is-running .bike-speed-lines{animation:none!important}}
