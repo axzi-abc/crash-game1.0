@@ -142,3 +142,39 @@ body:has(.bike-arena){background:radial-gradient(ellipse at 48% -18%,#173b68 0,t
  #bikeRider{right:12%!important;bottom:9%!important;width:25%!important;height:38%!important;max-width:25%!important;max-height:38%!important}
 }
 @media(prefers-reduced-motion:reduce){.bike-arena.is-running .bike-scene{animation:none!important}}
+
+/* Move the bike inward so its front wheel/handlebar remain fully visible. */
+#bikeRider{
+ right:18%!important;
+ left:auto!important;
+}
+/* Dedicated scrolling scenery layer: avoids animating the whole arena and its UI. */
+.bike-scene{position:relative!important;overflow:hidden!important;isolation:isolate}
+.bike-scene::before{
+ content:""!important;
+ position:absolute!important;
+ inset:0 auto 0 0!important;
+ width:200%!important;
+ height:100%!important;
+ z-index:0!important;
+ pointer-events:none!important;
+ background-image:url("./assets/lucky-bike-road-scene.svg?v=1")!important;
+ background-repeat:repeat-x!important;
+ background-size:50% 100%!important;
+ background-position:left top!important;
+ animation:bikeRoadLoop 18s linear infinite!important;
+ will-change:transform;
+}
+.bike-arena.is-running .bike-scene::before{
+ animation-duration:8s!important;
+}
+.bike-chase{z-index:4!important}
+.bike-scene .multiplier-display{z-index:7!important}
+.bike-vignette{z-index:5!important}
+@keyframes bikeRoadLoop{
+ from{transform:translate3d(0,0,0)}
+ to{transform:translate3d(-50%,0,0)}
+}
+@media(max-width:680px){
+ #bikeRider{right:18%!important}
+}
