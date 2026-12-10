@@ -26,10 +26,10 @@ async function animateCascade(nextGrid,cleared){
    node.style.transition="none";node.style.transform=`translate3d(0,${distance*pitch}px,0)`;
    node.style.opacity="1";node.classList.add("rolling");
    node.dataset.travel=String(distance);node.dataset.delay="0";
-   longest=Math.max(longest,760+distance*145);items.push(node);placed[to][c]=node;
+   longest=Math.max(longest,Math.min(2350,1180+distance*210));items.push(node);placed[to][c]=node;
   });
   for(let r=0;r<fresh;r++){
-   const node=cellNode(nextGrid[r][c]),delay=r*62+c*14,distance=r+1;
+   const node=cellNode(nextGrid[r][c]),delay=r*78+c*18,distance=r+1;
    node.style.gridRow=String(r+1);node.style.gridColumn=String(c+1);
    node.style.transition="none";node.style.transform=`translate3d(0,${-distance*pitch}px,0) scale(.96)`;node.style.opacity=".2";
    node.dataset.travel=String(distance);node.dataset.delay=String(delay);
@@ -41,11 +41,11 @@ async function animateCascade(nextGrid,cleared){
  void root.offsetHeight;
  requestAnimationFrame(()=>items.forEach(node=>{
   const distance=Number(node.dataset.travel||1),delay=Number(node.dataset.delay||0);
-  const duration=Math.min(1480,760+distance*145);
+  const duration=Math.min(2350,1180+distance*210);
   node.style.transition=`transform ${duration}ms cubic-bezier(.22,.68,.18,1) ${delay}ms, opacity ${Math.min(820,duration*.72)}ms cubic-bezier(.2,.7,.25,1) ${delay}ms`;
   node.style.transform="translate3d(0,0,0) scale(1)";node.style.opacity="1";
  }));
- await wait(longest+latestDelay+110);
+ await wait(longest+latestDelay+180);
  items.forEach(node=>{node.classList.remove("rolling","entering");node.style.transition="";node.style.transform="";node.style.opacity="";delete node.dataset.travel;delete node.dataset.delay});
 }
 async function reveal(result){
