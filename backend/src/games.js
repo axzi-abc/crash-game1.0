@@ -409,14 +409,14 @@ export async function playFruitSlots(telegramId, input) {
 
 // SAKURA SLOTS — 6x6 adjacent-cluster cascade game.
 const SAKURA_SYMBOLS = [
-  { id: "sakura", weight: 23, value: 0.18 },
+  { id: "sakura", weight: 21, value: 0.18 },
   { id: "fan", weight: 20, value: 0.22 },
   { id: "koi", weight: 17, value: 0.28 },
   { id: "lantern", weight: 15, value: 0.34 },
   { id: "crane", weight: 12, value: 0.46 },
   { id: "mask", weight: 8, value: 0.62 },
-  { id: "wild", weight: 4, value: 0 },
-  { id: "bonus", weight: 1, value: 0 }
+  { id: "torii", weight: 4, value: 0.78 },
+  { id: "bonus", weight: 3, value: 0 }
 ];
 const SAKURA_TOTAL_WEIGHT = SAKURA_SYMBOLS.reduce((sum, item) => sum + item.weight, 0);
 const SAKURA_CLUSTER_MIN = 5;
