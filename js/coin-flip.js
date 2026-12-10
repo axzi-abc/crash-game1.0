@@ -1,4 +1,5 @@
-import { loadServerBalance, playCoinFlipOnServer } from "./game-account.js";
+let accountModule=null;
+async function getAccountModule(){if(!accountModule)accountModule=await import("./game-account.js");return accountModule;}
 const $=id=>document.getElementById(id);
 const fmt=n=>(Number(n||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -15,7 +16,7 @@ function render(){
  ["coinMinus","coinPlus","coinMax"].forEach(id=>$(id).disabled=busy);
  document.querySelectorAll("[data-add],.coin-choice").forEach(el=>el.disabled=busy);
 }
-async function refresh(){balance=await loadServerBalance();if(balance===null)throw new Error("Открой игру через Telegram Mini App.");ready=true;render();}
+async function refresh(){const api=await getAccountModule();balance=await api.loadServerBalance();if(balance===null)throw new Error("Открой игру через Telegram Mini App.");ready=true;render();}
 function setChoice(next){if(busy)return;choice=next;document.querySelectorAll(".coin-choice").forEach(b=>b.classList.toggle("selected",b.dataset.choice===choice));$("coinResult").textContent="ТВОЙ ПРОГНОЗ: "+(choice==="heads"?"ОРЁЛ":"РЕШКА");}
 async function flip(){
  if(!ready||busy||stake()*100>balance)return;
@@ -24,7 +25,7 @@ async function flip(){
  $("coinStatus").textContent="IN THE AIR";$("coinHint").classList.add("hidden");$("coinResult").textContent="МОНЕТА В ВОЗДУХЕ…";$("coinMessage").textContent="Подбрасываем…";
  const amount=stake()*100;
  try{
-  const result=await playCoinFlipOnServer(amount,choice);
+  const api=await getAccountModule();const result=await api.playCoinFlipOnServer(amount,choice);
   arena.classList.add("is-flipping");coin.style.setProperty("--final-face",result.side==="heads"?"0deg":"180deg");
   await wait(2400);
   arena.classList.remove("is-flipping");arena.classList.add(result.win?"is-win":"is-loss");target.classList.add("show-result");
