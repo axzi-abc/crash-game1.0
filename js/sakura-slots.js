@@ -12,7 +12,7 @@ function markWinning(cells){const root=$("sakuraBoard");cells.forEach(index=>roo
 
 async function animateCascade(nextGrid,cleared){
  const root=$("sakuraBoard"),old=[...root.children],gone=new Set(cleared),gap=parseFloat(getComputedStyle(root).rowGap)||5;
- const pitch=(old[0]?.getBoundingClientRect().height||42)+gap,items=[];
+ const pitch=(old[0]?.getBoundingClientRect().height||42)+gap,items=[],placed=Array.from({length:6},()=>Array(6).fill(null));
  root.replaceChildren();
  for(let c=0;c<6;c++){
   const survivors=[];
@@ -23,14 +23,15 @@ async function animateCascade(nextGrid,cleared){
    node.classList.remove("winning","evaporating");
    node.style.gridRow=String(to+1);node.style.gridColumn=String(c+1);
    node.style.transition="none";node.style.transform=`translateY(${(item.from-to)*pitch}px)`;
-   node.style.opacity="1";node.classList.add("rolling");items.push(node);root.append(node);
+   node.style.opacity="1";node.classList.add("rolling");items.push(node);placed[to][c]=node;
   });
   for(let r=0;r<fresh;r++){
    const node=cellNode(nextGrid[r][c]);node.style.gridRow=String(r+1);node.style.gridColumn=String(c+1);
    node.style.transition="none";node.style.transform=`translateY(${-(fresh-r)*pitch}px)`;node.style.opacity=".45";
-   node.classList.add("rolling","entering");items.push(node);root.append(node);
+   node.classList.add("rolling","entering");items.push(node);placed[r][c]=node;
   }
  }
+ placed.forEach(row=>row.forEach(node=>root.append(node)));
  void root.offsetHeight;
  requestAnimationFrame(()=>items.forEach(node=>{node.style.transition="transform 1120ms cubic-bezier(.16,.78,.22,1.08), opacity 620ms ease-out";node.style.transform="translateY(0)";node.style.opacity="1"}));
  await wait(1180);
