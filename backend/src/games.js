@@ -405,3 +405,110 @@ export async function playFruitSlots(telegramId, input) {
     };
   });
 }
+
+
+// SAKURA SLOTS — 6x6 adjacent-cluster cascade game.
+const SAKURA_SYMBOLS = [
+  { id: "sakura", weight: 23, value: 0.18 },
+  { id: "fan", weight: 20, value: 0.22 },
+  { id: "koi", weight: 17, value: 0.28 },
+  { id: "lantern", weight: 15, value: 0.34 },
+  { id: "crane", weight: 12, value: 0.46 },
+  { id: "mask", weight: 8, value: 0.62 },
+  { id: "wild", weight: 4, value: 0 },
+  { id: "bonus", weight: 1, value: 0 }
+];
+const SAKURA_TOTAL_WEIGHT = SAKURA_SYMBOLS.reduce((sum, item) => sum + item.weight, 0);
+const SAKURA_CLUSTER_MIN = 5;
+function sakuraSymbol() {
+  let ticket = randomInt(0, SAKURA_TOTAL_WEIGHT);
+  for (const item of SAKURA_SYMBOLS) {
+    ticket -= item.weight;
+    if (ticket < 0) return item.id;
+  }
+  return "sakura";
+}
+function sakuraClusters(grid) {
+  const rows = 6, cols = 6, seen = new Set(), groups = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const id = grid[r][c], key = r * cols + c;
+    if (seen.has(key) || id === "wild" || id === "bonus") continue;
+    const stack = [[r,c]], cells = [];
+    seen.add(key);
+    while (stack.length) {
+      const [y,x] = stack.pop(); cells.push([y,x]);
+      for (let dy=-1; dy<=1; dy++) for (let dx=-1; dx<=1; dx++) {
+        if (!dy && !dx) continue;
+        const ny=y+dy,nx=x+dx,nk=ny*cols+nx;
+        if (ny<0||ny>=rows||nx<0||nx>=cols||seen.has(nk)) continue;
+        if (grid[ny][nx]===id) { seen.add(nk); stack.push([ny,nx]); }
+      }
+    }
+    if (cells.length >= SAKURA_CLUSTER_MIN) groups.push({symbol:id,cells,count:cells.length});
+  }
+  return groups;
+}
+function cascadeSakura(startGrid, spinStake) {
+  let grid = startGrid.map(row => [...row]), totalPayout = 0, cascade = 0;
+  const steps = [];
+  while (cascade < 12) {
+    const groups = sakuraClusters(grid);
+    if (!groups.length) break;
+    cascade++;
+    const cleared = new Set(groups.flatMap(group => group.cells.map(([r,c]) => r*6+c)));
+    const multiplier = Math.min(8, 1 + (cascade - 1) * 0.35);
+    const groupWins = groups.map(group => {
+      const base = SAKURA_SYMBOLS.find(item => item.id === group.symbol)?.value || 0;
+      const sizeFactor = group.count >= 12 ? 2.4 : group.count >= 9 ? 1.65 : group.count >= 7 ? 1.25 : 1;
+      const payoutCents = Math.floor(spinStake * base * sizeFactor * multiplier);
+      return { symbol: group.symbol, count: group.count, cells: group.cells, multiplier: base * sizeFactor * multiplier, payoutCents };
+    });
+    const stepPayout = groupWins.reduce((sum, win) => sum + win.payoutCents, 0);
+    totalPayout += stepPayout;
+    const next = Array.from({length:6},()=>Array(6).fill(null));
+    for (let c=0;c<6;c++) {
+      const survivors=[];
+      for(let r=5;r>=0;r--) if(!cleared.has(r*6+c)) survivors.push(grid[r][c]);
+      for(let r=5,i=0;r>=0;r--,i++) next[r][c]=i<survivors.length?survivors[i]:sakuraSymbol();
+    }
+    steps.push({cascade,groups:groupWins,cleared:[...cleared],grid:next.map(row=>[...row]),payoutCents:stepPayout,multiplier});
+    grid=next;
+  }
+  return {grid,steps,totalPayout,cascades:steps.length};
+}
+export async function buySakuraSlotsBonus(telegramId,input) {
+  const priceCents=Number(input.priceCents),allowedPrices=new Set([100000,200000,500000,800000]);
+  if(!allowedPrices.has(priceCents)) fail(400,"Выберите один из доступных пакетов бонуса.");
+  return transaction(telegramId,async(client,user)=>{
+    if(Number(user.sakura_slots_free_spins||0)>0) fail(409,"Сначала завершите текущую бонусную серию.");
+    if(priceCents>Number(user.balance_cents)) fail(409,"Недостаточно виртуальных монет для покупки бонуса.");
+    const spins=5,spinStakeCents=priceCents/spins;
+    const updated=await client.query(
+      "UPDATE users SET balance_cents=balance_cents-$2,sakura_slots_free_spins=$3,sakura_slots_free_spin_bet_cents=$4 WHERE telegram_id=$1 RETURNING balance_cents,sakura_slots_free_spins",
+      [String(telegramId),priceCents,spins,spinStakeCents]
+    );
+    return {purchased:true,bonusPriceCents:priceCents,freeSpins:Number(updated.rows[0].sakura_slots_free_spins),bonusSpinStakeCents:spinStakeCents,balanceCents:Number(updated.rows[0].balance_cents)};
+  });
+}
+export async function playSakuraSlots(telegramId,input) {
+  return transaction(telegramId,async(client,user)=>{
+    const freeBefore=Number(user.sakura_slots_free_spins||0),isFreeSpin=freeBefore>0;
+    const stake=isFreeSpin?0:validateStake(input.stakeCents);
+    if(!isFreeSpin&&stake>Number(user.balance_cents)) fail(409,"Недостаточно виртуальных монет.");
+    const spinStake=isFreeSpin?Number(user.sakura_slots_free_spin_bet_cents||1000):stake;
+    const initial=Array.from({length:6},()=>Array.from({length:6},sakuraSymbol));
+    const bonusCount=initial.flat().filter(id=>id==="bonus").length;
+    const cascade=cascadeSakura(initial,spinStake);
+    const awardedFreeSpins=!isFreeSpin&&bonusCount>=3?5:0;
+    const freeAfter=Math.max(0,freeBefore-(isFreeSpin?1:0))+awardedFreeSpins;
+    const updated=await client.query(
+      "UPDATE users SET balance_cents=balance_cents-$2+$3,sakura_slots_free_spins=$4,sakura_slots_free_spin_bet_cents=$5 WHERE telegram_id=$1 RETURNING balance_cents,sakura_slots_free_spins",
+      [String(telegramId),stake,cascade.totalPayout,freeAfter,awardedFreeSpins>0?stake:(freeAfter>0?spinStake:1000)]
+    );
+    await client.query(
+      "INSERT INTO game_history (telegram_id,game,stake_cents,payout_cents,multiplier,outcome) VALUES ($1,'sakura_slots',$2,$3,$4,$5)",
+      [String(telegramId),stake,cascade.totalPayout,spinStake>0?cascade.totalPayout/spinStake:0,cascade.totalPayout>0?"win":"loss"]
+    );
+    return {initialGrid:initial,grid:cascade.grid,steps:cascade.steps,cascades:cascade.cascades,bonusCount,awardedFreeSpins,freeSpins:Number(updated.rows[0].sakura_slots_free_spins),isFreeSpin,stakeCents:stake,payoutCents:cascade.totalPayout,multiplier:spinStake>0?cascade.totalPayout/spinStake:0,balanceCents:Number(updated.rows[0].balance_cents),bonusFinished:isFreeSpin&&freeAfter===0};
+  });
+}
