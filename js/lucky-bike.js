@@ -7,7 +7,7 @@ const inputFor=s=>$ (s===1?"betInput":"betInput2");
 const toggleFor=s=>$ (s===1?"autoBetToggle":"autoBetToggle2");
 const betValue=s=>Math.max(10,Math.min(10000000,Math.floor(Number(inputFor(s).value)||10),Math.floor(engine.balance/100)));
 function change(s,delta){inputFor(s).value=Math.max(10,Math.min(10000000,(Number(inputFor(s).value)||10)+delta,Math.floor(engine.balance/100)));render("input",engine.snapshot());}
-["minusBet","plusBet","minusBet2","plusBet2","maxBet","maxBet2"].forEach(id=>$(id).addEventListener("click",()=>{const s=id.endsWith("2")?2:1;if(id.startsWith("minus"))change(s,-10);else if(id.startsWith("plus"))change(s,10);else{inputFor(s).value=Math.max(10,Math.floor(engine.balance/100));render("input",engine.snapshot());}}));
+["minusBet","plusBet","minusBet2","plusBet2","maxBet","maxBet2"].forEach(id=>$(id).addEventListener("click",()=>{const s=id.endsWith("2")?2:1;if(id.startsWith("minus"))change(s,-10);else if(id.startsWith("plus"))change(s,10);else{inputFor(s).value=Math.max(10,Math.min(10000000,Math.floor(engine.balance/100)));render("input",engine.snapshot());}}));
 document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>change(Number(b.dataset.slot||1),Number(b.dataset.add))));
 [1,2].forEach(s=>{inputFor(s).addEventListener("change",()=>{inputFor(s).value=betValue(s);render("input",engine.snapshot());});$(s===1?"playButton":"playButton2").addEventListener("click",()=>action(s));toggleFor(s).addEventListener("change",()=>{autoPlaced[s]=-1;if(toggleFor(s).checked&&engine.phase===Phase.COUNTDOWN)tryAuto(s);});$("autoCashoutToggle"+s).addEventListener("change",()=>autoCashout[s]=false);});
 async function action(s){
