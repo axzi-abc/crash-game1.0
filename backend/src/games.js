@@ -52,6 +52,32 @@ async function settleCrashLoss(client,telegramId,game){
  for(let i=0;i<2;i++)if(stakes[i]>0&&!cashed[i])await client.query("INSERT INTO game_history (telegram_id,game,stake_cents,payout_cents,multiplier,outcome) VALUES ($1,'crash',$2,0,$3,'loss')",[String(telegramId),stakes[i],game.crash_at]);
  await client.query("DELETE FROM active_crash_games WHERE telegram_id=$1",[String(telegramId)]);
 }
+export async function playCoinFlip(telegramId, input) {
+  const stake = validateStake(input.stakeCents);
+  const choice = String(input.choice || "");
+  if (!["heads", "tails"].includes(choice)) fail(400, "Выберите орла или решку.");
+  return transaction(telegramId, async (client, user) => {
+    if (stake > Number(user.balance_cents)) fail(409, "Недостаточно виртуальных монет.");
+    const side = randomInt(0, 2) === 0 ? "heads" : "tails";
+    const win = side === choice;
+    // 50/50 outcome with a 1.90x gross payout (5% house edge).
+    const multiplier = win ? 1.9 : 0;
+    const payout = win ? Math.floor(stake * multiplier) : 0;
+    const updated = await client.query(
+      "UPDATE users SET balance_cents = balance_cents - $2 + $3 WHERE telegram_id = $1 RETURNING balance_cents",
+      [String(telegramId), stake, payout]
+    );
+    await client.query(
+      "INSERT INTO game_history (telegram_id, game, stake_cents, payout_cents, multiplier, outcome) VALUES ($1, 'coin_flip', $2, $3, $4, $5)",
+      [String(telegramId), stake, payout, multiplier, win ? "win" : "loss"]
+    );
+    return {
+      side, choice, win, stakeCents: stake, payoutCents: payout, multiplier,
+      balanceCents: Number(updated.rows[0].balance_cents)
+    };
+  });
+}
+
 export async function playDice(telegramId,input){
  const stake=validateStake(input.stakeCents),PAYOUT_MULTIPLIERS={4:1.47,5:1.76,6:2.05};
  return transaction(telegramId,async(client,user)=>{const roll=randomInt(1,7),multiplier=PAYOUT_MULTIPLIERS[roll]||0,win=multiplier>0,payout=win?Math.round(stake*multiplier):0;if(stake>Number(user.balance_cents))fail(409,"Недостаточно средств.");const updated=await client.query("UPDATE users SET balance_cents=balance_cents-$2+$3 WHERE telegram_id=$1 RETURNING balance_cents",[String(telegramId),stake,payout]);await client.query("INSERT INTO game_history (telegram_id,game,stake_cents,payout_cents,multiplier,outcome) VALUES ($1,'dice',$2,$3,$4,$5)",[String(telegramId),stake,payout,multiplier,win?"win":"loss"]);return {roll,win,stakeCents:stake,payoutCents:payout,creditedPayoutCents:payout,multiplier,balanceCents:Number(updated.rows[0].balance_cents)};});
