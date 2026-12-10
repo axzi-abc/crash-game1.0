@@ -31,6 +31,8 @@ export async function loadServerBalance() {
 export const refreshAccount = () => accountApi("/api/me");
 export const playDiceOnServer = (stakeCents) =>
   accountApi("/api/games/dice/play", { method: "POST", body: JSON.stringify({ stakeCents }) });
+export const playCoinFlipOnServer = (stakeCents, choice) =>
+  accountApi("/api/games/coin-flip/play", { method: "POST", body: JSON.stringify({ stakeCents, choice }) });
 export const placeCrashBetOnServer = (stakeCents, startsInMs) =>
   accountApi("/api/games/crash/bet", { method: "POST", body: JSON.stringify({ stakeCents, startsInMs }), signal: AbortSignal.timeout(12000) });
 export const getCrashStateFromServer = () => accountApi("/api/games/crash/status");
