@@ -7,22 +7,22 @@
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=19"><link rel="stylesheet" href="./design-system.css?v=19"><link rel="stylesheet" href="./arcade-premium.css?v=20"><link rel="stylesheet" href="./coin-flip.css?v=2">
+<link rel="stylesheet" href="./styles.css?v=19"><link rel="stylesheet" href="./design-system.css?v=19"><link rel="stylesheet" href="./arcade-premium.css?v=20"><link rel="stylesheet" href="./coin-flip.css?v=3">
 </head>
 <body class="coin-page">
 <div class="coin-shell">
 <header class="coin-header"><a class="coin-back" href="./#games">← ВСЕ ИГРЫ</a><a class="coin-brand" href="./">ARCADE<span>.</span></a><div class="coin-balance"><small>БАЛАНС</small><strong id="coinBalance">— ₵</strong></div></header>
 <main class="coin-main">
-<section class="coin-intro"><span class="coin-eyebrow">PURE CHANCE · 50 / 50</span><h1>COIN <em>FLIP</em></h1><p>Выбери сторону. Свайпни вправо. Доверься моменту.</p></section>
+<section class="coin-intro"><span class="coin-eyebrow">PURE CHANCE · 50 / 50</span><h1>COIN <em>FLIP</em></h1><p>Выбери сторону и нажми кнопку. Доверься моменту.</p></section>
 <section class="coin-arena" id="coinArena">
 <div class="coin-arena-grid" aria-hidden="true"></div><div class="coin-orbit coin-orbit-a"></div><div class="coin-orbit coin-orbit-b"></div><div class="coin-light"></div>
 <div class="coin-status" id="coinStatus">READY TO FLIP</div>
-<div class="coin-gesture-hint" id="coinHint"><span>→</span><small>СВАЙПНИ ВПРАВО</small></div>
-<div class="coin-object" id="coinSwipeTarget" role="button" tabindex="0" aria-label="Свайпните вправо, чтобы подбросить монету">
+
+<div class="coin-object" id="coinSwipeTarget" aria-hidden="true">
 <div class="coin-3d" id="coin3d"><div class="coin-face coin-heads"><span class="coin-face-ring"></span><strong>₵</strong><small>ARCADE</small></div><div class="coin-face coin-tails"><span class="coin-face-ring"></span><strong>✦</strong><small>FORTUNA</small></div><i class="coin-edge"></i></div></div>
 <div class="coin-shadow" id="coinShadow"></div>
 <div class="coin-result" id="coinResult" aria-live="polite">ВЫБЕРИ СТОРОНУ</div>
-<div class="coin-arena-bottom"><span>01</span><i></i><span>THE FLIP ARENA</span></div>
+
 </section>
 <section class="coin-controls">
 <div class="coin-choice-label">ТВОЙ ПРОГНОЗ</div>
