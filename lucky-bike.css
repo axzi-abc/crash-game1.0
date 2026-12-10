@@ -66,3 +66,36 @@ body:has(.bike-arena){background:radial-gradient(ellipse at 48% -18%,#173b68 0,t
 }
 
 .bike-road:before{content:none!important;background:none!important}
+
+
+/* Final scene proportions: original supplied art, restrained vehicle scale, full village backdrop. */
+.bike-scene{
+  background-color:#168bdc!important;
+  background-image:
+    linear-gradient(180deg,rgba(18,133,211,.08) 0%,rgba(119,205,245,.02) 38%,transparent 55%),
+    url("./assets/lucky-bike-road.avif?v=original-20261210")!important;
+  background-repeat:no-repeat,no-repeat!important;
+  background-position:center top,center bottom!important;
+  background-size:100% 100%,100% 72%!important;
+}
+.bike-scene .bike-sky,.bike-scene .bike-road{display:none!important}
+.bike-road:before{content:none!important;background:none!important}
+.bike-chase{position:absolute;inset:0;z-index:4;pointer-events:none}
+.bike-chase img{position:absolute;display:block;object-fit:contain;filter:drop-shadow(0 8px 8px #10141b88);background:transparent}
+#policeCar{
+  left:1%;bottom:13%;
+  width:52%;height:39%;
+  max-width:none;max-height:39%;
+  object-fit:contain;object-position:left bottom;
+}
+#bikeRider{
+  right:1%;bottom:8%;
+  width:43%;height:61%;
+  max-width:none;max-height:61%;
+  object-fit:contain;object-position:right bottom;
+}
+@media(max-width:680px){
+  .bike-scene{background-size:100% 100%,100% 72%!important}
+  #policeCar{left:0;bottom:13%;width:52%;height:36%;max-height:36%}
+  #bikeRider{right:0;bottom:8%;width:43%;height:56%;max-height:56%}
+}
