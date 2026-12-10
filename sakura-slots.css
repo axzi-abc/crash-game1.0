@@ -63,3 +63,37 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
 .sakura-result-seal{display:inline-block;margin-top:22px;padding:7px 15px;border:1px solid #d88c8a55;border-radius:99px;color:#e8b9b1;font:800 8px ui-monospace,monospace;letter-spacing:2px}
 @keyframes resultOrbit{to{transform:rotate(360deg)}}@keyframes resultRise{from{opacity:0;transform:translateY(35px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.sakura-result-overlay:before,.sakura-result-overlay:after,.sakura-result-card{animation:none}}
+
+
+/* Full-screen Hanami finale: the result itself fills the entire display */
+.sakura-result-overlay{
+ position:fixed;inset:0;z-index:10001;width:100%;height:100vh;height:100dvh;
+ min-height:100svh;padding:clamp(22px,6vh,64px) clamp(18px,5vw,42px);
+ display:grid;place-items:center;overflow:hidden;border:0;border-radius:0;
+ background:
+  radial-gradient(ellipse at 50% 42%,#79313eee 0%,#351923f5 38%,#100c11 78%,#070709 100%);
+}
+.sakura-result-overlay:before{width:min(125vw,900px);border-color:#f0b5aa33;box-shadow:0 0 0 28px #e8a7a30b,0 0 0 70px #e8a7a308,0 0 90px #d84a5520}
+.sakura-result-overlay:after{width:min(155vw,1100px);border-color:#e8a7a322}
+.sakura-result-card{
+ width:min(760px,100%);min-height:min(76dvh,760px);padding:clamp(34px,8vh,82px) clamp(22px,7vw,72px);
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ border:1px solid #efc3ae77;border-radius:clamp(20px,4vw,34px);
+ background:linear-gradient(155deg,#47232df2 0%,#21151df7 54%,#321923f5 100%);
+ box-shadow:0 35px 120px #000c,inset 0 1px #fff4,inset 0 0 65px #e85a6b22;
+}
+.sakura-result-card:before{inset:10px;border-radius:inherit;border-color:#f0c9bd35}
+.sakura-result-kicker{font-size:clamp(10px,1.8vw,14px);letter-spacing:clamp(2px,.5vw,5px)}
+.sakura-result-emblem{width:clamp(76px,13vw,112px);height:clamp(76px,13vw,112px);margin:clamp(20px,4vh,42px) auto clamp(20px,4vh,38px);font-size:clamp(38px,7vw,58px);box-shadow:0 0 0 10px #d85b641c,0 0 55px #e15a6a77}
+.sakura-result-card h2{font-size:clamp(42px,10vw,76px);line-height:.98;letter-spacing:2px}
+.sakura-result-card p{margin:clamp(24px,5vh,48px) 0 12px;font-size:clamp(10px,1.7vw,14px);letter-spacing:2px}
+.sakura-result-card>strong{font-size:clamp(48px,12vw,92px);line-height:1.05;text-shadow:0 0 35px #f4c18b99}
+.sakura-result-card>small{margin-top:clamp(18px,4vh,36px);font-size:clamp(10px,1.6vw,13px);letter-spacing:1.5px}
+.sakura-result-seal{margin-top:clamp(24px,5vh,46px);padding:10px 22px;font-size:10px;letter-spacing:3px}
+@media(max-height:650px){
+ .sakura-result-card{min-height:0;padding:20px 18px}
+ .sakura-result-emblem{margin:12px auto}
+ .sakura-result-card p{margin:14px 0 7px}
+ .sakura-result-card>small{margin-top:10px}
+ .sakura-result-seal{margin-top:14px}
+}
