@@ -1,9 +1,9 @@
-import {Phase} from "./engine.js?v=2";
+import {Phase} from "./engine.js?v=5";
 import {formatCoins,payoutCents} from "./math.js";
 const el=id=>document.getElementById(id);
 export class GameUI{
  constructor(engine){
-  this.engine=engine;this.betInput=el("betInput");this.crashSequenceRound=null;this.crashStartedAt=0;this.crashFallTimer=0;this.crashPhotoTimer=0;
+  this.engine=engine;this.betInput=el("betInput");this.crashSequenceRound=null;this.crashStartedAt=0;this.crashFallTimer=0;this.crashPhotoTimer=0;this.autoBetProcessing=false;this.autoBetRetryAt=0;
   el("riderActiveImage")?.addEventListener("error",()=>el("riderActiveImage")?.classList.add("asset-missing"),{once:true});
   el("riderCrashImage")?.addEventListener("error",()=>{el("riderCrashImage")?.classList.add("asset-missing");el("riderActiveImage")?.classList.add("is-visible");},{once:true});
   this.initSceneAtmosphere();this.animateCrashCurve();
@@ -44,22 +44,31 @@ export class GameUI{
   el("playButton").addEventListener("click",()=>this.handleBetAction(1,normalizedBet(1)));
   el("playButton2").addEventListener("click",()=>this.handleBetAction(2,normalizedBet(2)));
   [1,2].forEach(slot=>{
-   el(slot===1?"autoBetToggle":"autoBetToggle2").addEventListener("change",()=>{this.autoRoundPlaced[slot]=-1;if(el(slot===1?"autoBetToggle":"autoBetToggle2").checked&&this.engine.phase===Phase.COUNTDOWN)this.tryAutoBet(slot);});
+   el(slot===1?"autoBetToggle":"autoBetToggle2").addEventListener("change",()=>{this.autoRoundPlaced[slot]=-1;if(el(slot===1?"autoBetToggle":"autoBetToggle2").checked&&this.engine.phase===Phase.COUNTDOWN)void this.processAutoBets();});
    el("autoCashoutToggle"+slot).addEventListener("change",()=>{this.autoCashoutTriggered[slot]=false;});
   });
   el("soundToggle").addEventListener("click",()=>el("soundToggle").classList.toggle("active"));
  }
  async handleBetAction(slot,stake){if(this.engine.pending)return false;if(this.engine.phase===Phase.RUNNING)return this.engine.cashOut(slot);return this.engine.placeBet(stake*100,Math.max(0,this.engine.deadline-performance.now()));}
- tryAutoBet(slot){
-  const toggle=el(slot===1?"autoBetToggle":"autoBetToggle2");
-  if(!toggle?.checked||this.engine.phase!==Phase.COUNTDOWN||this.autoRoundPlaced[slot]===this.engine.round||!this.engine.accountReady)return;
-  const bets=this.engine.bets||[];
-  if(slot===1&&bets.some(b=>b.slot===1))return;
-  if(slot===2&&!bets.some(b=>b.slot===1))return;
-  if(bets.some(b=>b.slot===slot))return;
-  this.autoRoundPlaced[slot]=this.engine.round;
-  const amount=Math.max(10,Math.floor(Number(el(slot===1?"betInput":"betInput2").value)||10));
-  this.engine.placeBet(amount*100,Math.max(0,this.engine.deadline-performance.now()));
+ async processAutoBets(){
+  if(this.autoBetProcessing||this.engine.pending||this.engine.phase!==Phase.COUNTDOWN||!this.engine.accountReady||performance.now()<this.autoBetRetryAt)return;
+  this.autoBetProcessing=true;
+  try{
+   for(const slot of [1,2]){
+    if(this.engine.phase!==Phase.COUNTDOWN||this.engine.pending)break;
+    const toggle=el(slot===1?"autoBetToggle":"autoBetToggle2");
+    if(!toggle?.checked||this.autoRoundPlaced[slot]===this.engine.round)continue;
+    const bets=this.engine.bets||[];
+    if(bets.some(b=>b.slot===slot)){this.autoRoundPlaced[slot]=this.engine.round;continue;}
+    if(slot===2&&!bets.some(b=>b.slot===1))continue;
+    const amount=Math.max(10,Math.min(10000000,Math.floor(Number(el(slot===1?"betInput":"betInput2").value)||10),Math.floor(this.engine.balance/100)));
+    const stakeCents=amount*100;
+    if(stakeCents>this.engine.balance)break;
+    const accepted=await this.engine.placeBet(stakeCents,Math.max(0,this.engine.deadline-performance.now()));
+    if(accepted){this.autoRoundPlaced[slot]=this.engine.round;this.autoBetRetryAt=0;}
+    else{this.autoBetRetryAt=performance.now()+500;break;}
+   }
+  }finally{this.autoBetProcessing=false;}
  }
  checkAutoCashouts(s){
   if(s.phase!==Phase.RUNNING||s.pending)return;
@@ -103,7 +112,7 @@ export class GameUI{
   el("arenaMessage").textContent=running?"РАУНД В ПРОЦЕССЕ · ВЫВОДИТЕ СТАВКИ ОТДЕЛЬНО":crashed?"КРАШ · РАУНД ЗАВЕРШЁН":bets.length?"СТАВКА ПРИНЯТА · МОЖНО ДОБАВИТЬ ВТОРУЮ":"СЛЕДУЮЩИЙ РАУНД СКОРО";
   if(running){el("countdownText").textContent="Множитель растёт";el("countdownValue").textContent="LIVE";el("countdownBar").style.width="100%";el("countdownBar").parentElement.classList.add("active");this.drawCurve(s.multiplier,false);}
   else if(crashed){el("countdownText").textContent="Подготовка следующего раунда";el("countdownValue").textContent="—";el("countdownBar").style.width="0%";el("countdownBar").parentElement.classList.remove("active");this.drawCurve(s.multiplier,true);}
-  else{const left=Math.max(0,s.deadline-performance.now()),pct=Math.max(0,Math.min(100,(1-left/7000)*100));el("countdownText").textContent="Новый раунд через "+(left/1000).toFixed(1)+" сек";el("countdownValue").textContent=(left/1000).toFixed(1);el("countdownBar").style.width=pct+"%";el("countdownBar").parentElement.classList.add("active");this.drawCurve(1,false);if(type==="countdown"){this.autoCashoutTriggered={1:false,2:false};this.tryAutoBet(1);this.tryAutoBet(2);}else if(type==="bet"){this.tryAutoBet(1);this.tryAutoBet(2);}}
+  else{const left=Math.max(0,s.deadline-performance.now()),pct=Math.max(0,Math.min(100,(1-left/7000)*100));el("countdownText").textContent="Новый раунд через "+(left/1000).toFixed(1)+" сек";el("countdownValue").textContent=(left/1000).toFixed(1);el("countdownBar").style.width=pct+"%";el("countdownBar").parentElement.classList.add("active");this.drawCurve(1,false);if(type==="countdown")this.autoCashoutTriggered={1:false,2:false};if(type==="countdown"||type==="bet"||type==="tick")void this.processAutoBets();}
   el("betSummary").textContent=formatCoins(bets.reduce((n,b)=>n+b.stake,0)||((Number(this.betInput.value)||10)*100))+" ₵";
   el("potentialWin").textContent=running?formatCoins(bets.filter(b=>!b.cashedOut).reduce((n,b)=>n+payoutCents(b.stake,m),0))+" ₵":formatCoins((Number(this.betInput.value)||10)*100)+" ₵";
   this.betInput.max=Math.min(10000000,Math.floor(s.balance/100));el("betInput2").max=Math.min(10000000,Math.floor(s.balance/100));

@@ -178,3 +178,12 @@ body:has(.bike-arena){background:radial-gradient(ellipse at 48% -18%,#173b68 0,t
 @media(max-width:680px){
  #bikeRider{right:18%!important}
 }
+
+/* Longer scenery loop with the live chase moving 1.5x faster. */
+.bike-scene{animation:none!important}
+.bike-scene::before{
+ width:300%!important;
+ background-size:50% 100%!important;
+ animation-duration:12s!important;
+}
+.bike-arena.is-running .bike-scene::before{animation-duration:5.333333s!important}
