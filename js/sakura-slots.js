@@ -1,6 +1,6 @@
 import { accountApi } from "./game-account.js";
 const $=id=>document.getElementById(id);
-const symbols={sakura:{icon:"🌸",name:"桜"},fan:{icon:"扇",name:"Веер",kanji:true},koi:{icon:"鯉",name:"Кои",kanji:true},lantern:{icon:"🏮",name:"Фонарь"},crane:{icon:"鶴",name:"Журавль",kanji:true},mask:{icon:"狐",name:"Маска",kanji:true},wild:{icon:"龍",name:"Wild",kanji:true},bonus:{icon:"福",name:"Бонус",kanji:true}};
+const symbols={sakura:{icon:"🌸",name:"桜"},fan:{icon:"扇",name:"Веер",kanji:true},koi:{icon:"鯉",name:"Кои",kanji:true},lantern:{icon:"🏮",name:"Фонарь"},crane:{icon:"鶴",name:"Журавль",kanji:true},mask:{icon:"狐",name:"Маска",kanji:true},torii:{icon:"⛩️",name:"Тории"},bonus:{icon:"福",name:"Бонус",kanji:true}};
 let balance=0,stake=1000,freeSpins=0,busy=false,buying=false,autoRunning=false,stopRequested=false;
 const fmt=n=>(Number(n||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
