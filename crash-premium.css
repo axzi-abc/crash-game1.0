@@ -257,3 +257,17 @@ footer b{color:#d9bc8b}
 .multiplier-display{left:22px!important;right:auto!important;top:22px!important}
 @media(max-width:680px){.multiplier-display{left:15px!important;right:auto!important;top:15px!important}}
 @media(max-width:380px){.multiplier-display{left:12px!important;right:auto!important;top:12px!important}}
+
+/* Lucky Bike is a real game tile inside the Crash section, not a header shortcut. */
+.crash-mode-card-wrap{margin:14px 0 0}
+.crash-mode-card{position:relative;display:flex;align-items:center;gap:15px;min-height:88px;padding:12px 18px;overflow:hidden;text-decoration:none;border:1px solid #41658b;border-radius:17px;background:linear-gradient(110deg,#14243a 0%,#1d2340 58%,#241a37 100%);box-shadow:0 12px 30px #0004,inset 0 1px #ffffff15}
+.crash-mode-card:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 35%,#55b8ff16 100%);pointer-events:none}
+.crash-mode-card>img{width:94px;height:64px;object-fit:contain;object-position:center;filter:drop-shadow(0 5px 8px #0008)}
+.crash-mode-card-copy{display:flex;flex-direction:column;gap:4px;min-width:0;position:relative;z-index:1}
+.crash-mode-card-copy small{font:9px var(--mono);letter-spacing:1.5px;color:#7dcfff}
+.crash-mode-card-copy strong{font-size:20px;line-height:1;font-weight:900;color:#f7f4ff}
+.crash-mode-card-copy strong em{font-style:normal;color:#66baff}
+.crash-mode-card-copy>span{font-size:10px;color:#aab8cf}
+.crash-mode-card-arrow{margin-left:auto;position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid #6c8fb0;border-radius:10px;background:#ffffff0b;color:#d9edff;font-size:19px}
+.crash-mode-card:active{transform:scale(.99)}
+@media(max-width:680px){.crash-mode-card-wrap{margin:8px 0 0}.crash-mode-card{min-height:76px;padding:9px 12px;gap:10px}.crash-mode-card>img{width:76px;height:55px}.crash-mode-card-copy strong{font-size:17px}.crash-mode-card-copy>span{font-size:9px}}

@@ -86,12 +86,33 @@ export class CrashEngine extends EventTarget{
   }catch(error){
    this.pending=false;
    try{
-    const state=await getCrashStateFromServer();this.balance=state.balanceCents;
-    if(!state.bet&&this.bets.some(b=>!b.cashedOut)){
-     if(state.outcome==="loss"){this.multiplier=state.multiplier||this.multiplier;this.crashAt=state.multiplier||this.multiplier;this.endRound();}
-     else{this.serverCrashActive=false;this.emit("balance");}
+    const previousBalance=this.balance;
+    const state=await getCrashStateFromServer();
+    this.balance=state.balanceCents;
+    if(state.bet){
+     const serverBets=state.bets||[state.bet];
+     this.bets=serverBets.map(b=>({slot:b.slot||1,stake:b.stakeCents,cashedOut:!!b.cashedOut,payout:b.payoutCents||0,at:b.cashoutMultiplier||0}));
+     this.bet=this.bets[0]||null;
+     const confirmed=this.bets.find(b=>b.slot===slot);
+     this.serverCrashActive=this.bets.some(b=>!b.cashedOut);
+     if(confirmed?.cashedOut){
+      this.multiplier=confirmed.at||state.bet.multiplier||this.multiplier;
+      this.emit("cashout",{payout:confirmed.payout,multiplier:this.multiplier,reconciled:true});
+      return true;
+     }
+     this.emit("balance");
+    }else if(state.outcome==="loss"){
+     this.multiplier=state.multiplier||this.multiplier;this.crashAt=state.multiplier||this.multiplier;this.endRound();
+    }else{
+     const payout=Math.max(0,this.balance-previousBalance);
+     target.cashedOut=true;target.payout=payout;target.at=this.multiplier;
+     this.serverCrashActive=false;
+     this.emit("cashout",{payout,multiplier:this.multiplier,reconciled:true});
+     return true;
     }
-   }catch{}
+   }catch(syncError){
+    this.emit("error",{message:"Не удалось подтвердить результат вывода: "+syncError.message});
+   }
    this.emit("error",{message:error.message});this.emit("pending");return false;
   }
  }
