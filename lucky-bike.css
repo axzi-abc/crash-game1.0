@@ -42,11 +42,25 @@ body:has(.bike-arena){background:radial-gradient(ellipse at 48% -18%,#173b68 0,t
 @media(max-width:380px){.bike-scene{aspect-ratio:1/1;min-height:280px}.bike-heading h1{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.bike-road:before,.bike-road-lines,.bike-arena.is-running #bikeRider,.bike-arena.is-running #policeCar,.bike-arena.is-running .bike-speed-lines{animation:none!important}}
 
-/* Lucky Bike: stable vector scene, no broken raster assets. */
-.bike-scene{background:#75b9dc url("./assets/lucky-bike-village.svg") center center/100% 100% no-repeat!important}
+
+/* Use the exact supplied Lucky Bike artwork (raster originals), not substitute SVG drawings. */
+.bike-scene{
+  background-color:#168bdc!important;
+  background-image:
+    linear-gradient(180deg,#168bdc 0%,#83d4ff 46%,transparent 47%),
+    url("./assets/lucky-bike-road.avif")!important;
+  background-repeat:no-repeat,repeat-x!important;
+  background-position:center top,center bottom!important;
+  background-size:100% 100%,auto 43%!important;
+}
 .bike-scene .bike-sky,.bike-scene .bike-road{display:none!important}
-.bike-scene .bike-road-lines{z-index:2;bottom:7%;opacity:.28}
-.bike-chase{z-index:4}
-#policeCar{left:-2%;bottom:16%;width:48%;max-width:430px;height:auto;object-fit:contain;filter:drop-shadow(0 13px 10px #10141b99)}
-#bikeRider{right:-1%;bottom:9%;width:54%;max-width:480px;height:auto;object-fit:contain;filter:drop-shadow(0 15px 13px #10141bbb)}
-@media(max-width:680px){#policeCar{left:-7%;bottom:16%;width:53%}#bikeRider{right:-5%;bottom:8%;width:58%}}
+.bike-scene .bike-road-lines{z-index:2;bottom:7%;opacity:.22}
+.bike-chase{position:absolute;inset:0;z-index:4;pointer-events:none}
+.bike-chase img{position:absolute;display:block;object-fit:contain;filter:drop-shadow(0 12px 10px #10141b99);background:transparent}
+#policeCar{left:-2%;bottom:16%;width:48%;max-width:520px;height:auto;object-fit:contain}
+#bikeRider{right:-2%;bottom:8%;width:53%;max-width:540px;height:auto;object-fit:contain}
+@media(max-width:680px){
+  .bike-scene{background-size:100% 100%,auto 39%!important}
+  #policeCar{left:-7%;bottom:16%;width:53%}
+  #bikeRider{right:-5%;bottom:8%;width:58%}
+}
