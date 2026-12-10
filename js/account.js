@@ -1,7 +1,7 @@
 import {accountApi,loadServerBalance} from "./game-account.js";
 const $=id=>document.getElementById(id);
 const fmt=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
-const names={crash:"CRASH",roulette:"РУЛЕТКА",dice:"КУБИК",plinko:"ПЛИНКО",slots:"DOG SLOTS"};
+const names={crash:"CRASH",roulette:"РУЛЕТКА",dice:"КУБИК",plinko:"ПЛИНКО",slots:"GEM SLOTS",fruit_slots:"FRUIT SLOTS",sakura_slots:"SAKURA SPIN"};
 let allItems=[],limit=20,filter="all",busy=false;
 function renderHistory(){
  const list=$("historyList"),items=filter==="all"?allItems:allItems.filter(x=>x.game===filter);
