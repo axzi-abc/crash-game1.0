@@ -31,3 +31,17 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
 .sakura-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#6e2835ee,#140e11f7 65%,#070708fa);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;overflow:hidden}.sakura-overlay.show{opacity:1;visibility:visible}.sakura-overlay-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff0ec;text-shadow:0 4px 20px #000;font-weight:1000}.sakura-overlay-copy small{font-size:11px;letter-spacing:3px;color:#ffd2d0}.sakura-overlay-copy strong{margin:13px 0;font:1000 clamp(58px,18vw,100px) serif;color:#fff3ef;text-shadow:0 4px 0 #922b39,0 0 30px #f46c7c99}.sakura-overlay-copy span{font-size:10px;letter-spacing:2px}.sakura-overlay-petals{position:absolute;inset:0;background-image:radial-gradient(ellipse 8px 4px at 10% 20%,#f7b6c0 0 65%,transparent 70%),radial-gradient(ellipse 8px 4px at 70% 30%,#e98d9b 0 65%,transparent 70%),radial-gradient(ellipse 8px 4px at 40% 75%,#ffd5d6 0 65%,transparent 70%);background-size:120px 160px,170px 190px,200px 220px;animation:petalDrift 5s linear infinite}@keyframes petalDrift{from{transform:translateY(-10%) rotate(0)}to{transform:translateY(18%) rotate(35deg)}}
 @media(max-width:390px){.sakura-shell{padding-left:10px;padding-right:10px}.sakura-machine{padding:9px}.sakura-board{gap:3px;padding:5px}.sakura-cell{border-radius:6px}.sakura-symbol{font-size:clamp(18px,5.8vw,25px)}.sakura-controls{padding:10px}.sakura-buy{padding:8px}}
 @media(prefers-reduced-motion:reduce){.sakura-cell.winning,.sakura-overlay-petals{animation:none}}
+
+/* SAKURA CASCADE: long readable win reveal + continuous gravity glide */
+.sakura-cell.winning{
+ z-index:3;border:2px solid #fff0c8;
+ background:radial-gradient(circle,#9d303c 0,#3b171d 72%);
+ box-shadow:inset 0 0 22px #ff687888,0 0 0 2px #ffb9a255,0 0 20px #ff596b;
+ animation:sakuraTargetPulse .72s ease-in-out infinite alternate;
+}
+.sakura-cell.winning .sakura-symbol{filter:brightness(1.45) drop-shadow(0 0 9px #fff0bd);transform:scale(1.12)}
+@keyframes sakuraTargetPulse{from{filter:brightness(1);transform:scale(.97)}to{filter:brightness(1.55);transform:scale(1.035)}}
+.sakura-cell.rolling{will-change:transform,opacity;z-index:2}
+.sakura-cell.entering{filter:drop-shadow(0 0 7px #f4a1a8)}
+.sakura-cell.rolling .sakura-symbol{animation:sakuraRollSymbol 1.12s cubic-bezier(.16,.78,.22,1.08) both}
+@keyframes sakuraRollSymbol{0%{transform:translateY(-9px) rotate(-7deg);filter:blur(2px)}72%{transform:translateY(2px) rotate(2deg);filter:blur(0)}100%{transform:translateY(0) rotate(0)}}
