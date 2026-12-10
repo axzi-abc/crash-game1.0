@@ -64,3 +64,5 @@ body:has(.bike-arena){background:radial-gradient(ellipse at 48% -18%,#173b68 0,t
   #policeCar{left:-7%;bottom:16%;width:53%}
   #bikeRider{right:-5%;bottom:8%;width:58%}
 }
+
+.bike-road:before{content:none!important;background:none!important}
