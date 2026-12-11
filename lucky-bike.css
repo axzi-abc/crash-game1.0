@@ -280,17 +280,25 @@ body:has(.bike-arena){background:radial-gradient(ellipse at 48% -18%,#173b68 0,t
 }
 
 
-/* The capture screen only blurs the playfield; the title itself has no panel. */
-.bike-arena.is-crashed .bike-scene{filter:none!important}
+
+
+/* Full-screen Wasted-style capture overlay, centered over the Telegram viewport. */
 .bike-caught-overlay{
+ position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;
  background:transparent!important;
- -webkit-backdrop-filter:blur(8px);
- backdrop-filter:blur(8px);
+ -webkit-backdrop-filter:grayscale(1) blur(7px);
+ backdrop-filter:grayscale(1) blur(7px);
 }
-.bike-caught-overlay:before,.bike-caught-overlay:after{display:none!important}
+.bike-caught-overlay[hidden]{display:none!important}
+.bike-caught-band{
+ width:100%;min-height:clamp(150px,30vh,280px);
+ display:grid;place-items:center;padding:14px 0;
+ background:rgba(7,7,8,.64);
+ box-shadow:0 1px 0 #ffffff17,inset 0 1px 0 #ffffff17;
+}
 .bike-caught-title{
- display:block;width:min(88%,760px);height:auto;max-height:76%;object-fit:contain;
- filter:drop-shadow(0 8px 18px #0008);
+ display:block;width:min(86vw,900px);max-height:70vh;height:auto;
+ object-fit:contain;filter:drop-shadow(0 7px 12px #0009);
  animation:caughtTitleIn .44s cubic-bezier(.16,.8,.2,1) both;
 }
 @media(prefers-reduced-motion:reduce){.bike-caught-overlay,.bike-caught-title{animation:none!important}}
