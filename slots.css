@@ -584,3 +584,8 @@
 .dog-guide>.dog-symbol-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .dog-guide>.dog-guide-notes{display:block;margin-top:12px;padding-top:9px;border-top:1px solid #ffffff17}
 @media(max-width:390px){.dog-reels{gap:4px;padding:5px}.dog-reels .reel-col{gap:4px}}
+
+/* GEM guide: remove the decorative kicker block that inherited the paytable tile style. */
+.dog-slots-page .dog-guide-title{display:block;margin:0 0 12px;padding:0;border:0;background:none;aspect-ratio:auto;min-height:0;color:#dedbff;font-size:10px;letter-spacing:1.35px;line-height:1.35}
+.dog-slots-page .dog-guide>.dog-symbol-grid{margin-top:0}
+.dog-slots-page .dog-guide>.dog-guide-notes{display:block}

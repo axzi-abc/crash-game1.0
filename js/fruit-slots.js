@@ -359,9 +359,6 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && !b
 renderGrid([
   ["apple", "cherries", "watermelon", "cherries", "watermelon"],
   ["lemon", "apple", "lemon", "pineapple", "scatter"],
-  ["grapes", "pineapple", "grapes", "wild", "grapes"],
-  ["cherries", "lemon", "apple", "watermelon", "pineapple"],
-  ["watermelon", "grapes", "cherries", "apple", "lemon"],
-  ["pineapple", "scatter", "lemon", "grapes", "cherries"]
+  ["grapes", "pineapple", "grapes", "wild", "grapes"]
 ]);
 init();
