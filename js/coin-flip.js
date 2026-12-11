@@ -18,7 +18,7 @@ function render(){
 }
 async function refresh(){const api=await getAccountModule();balance=await api.loadServerBalance();if(balance===null)throw new Error("Открой игру через Telegram Mini App.");ready=true;render();}
 function setChoice(next){if(busy)return;choice=next;document.querySelectorAll(".coin-choice").forEach(b=>b.classList.toggle("selected",b.dataset.choice===choice));$("coinResult").textContent="ТВОЙ ПРОГНОЗ: "+(choice==="heads"?"ОРЁЛ":"РЕШКА");}
-function visualTurns(){const values=new Uint32Array(1);crypto.getRandomValues(values);return 7+(values[0]%4);}
+function visualTurns(){return 10;}
 async function flip(){
  if(!ready||busy||stake()*100>balance)return;
  busy=true;render();
