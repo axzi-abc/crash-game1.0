@@ -1369,3 +1369,42 @@ body.plinko-page{background-repeat:no-repeat!important;background-attachment:fix
  .plinko-page .plinko-outline .frame-diffuse{stroke-width:14;opacity:.34;filter:blur(7px)}
  .plinko-page .plinko-outline .frame-halo{stroke-width:8;opacity:.25;filter:blur(2px)}
 }
+
+/* Neon light: bright core, colored bloom and a soft reflection under the board. */
+.plinko-page .plinko-stage{
+ background:
+  radial-gradient(ellipse at 18% 72%,#ee20e82b,transparent 36%),
+  radial-gradient(ellipse at 82% 72%,#535dff35,transparent 38%),
+  linear-gradient(180deg,#07051370,#10072080 60%,#0b0615ab),
+  url("./assets/plinko-aura.svg?v=2") center 48% / cover no-repeat,
+  #100b21!important;
+ background-blend-mode:screen,screen,normal,normal,normal!important;
+}
+.plinko-page .plinko-board:before{
+ background:
+  radial-gradient(ellipse 42% 18% at 24% 94%,#fa35ef54,transparent 76%),
+  radial-gradient(ellipse 42% 18% at 76% 94%,#5f74ff59,transparent 76%),
+  radial-gradient(ellipse at 50% 40%,#10091fd9 0%,#10091f80 58%,transparent 84%)!important;
+}
+.plinko-page .plinko-outline .frame-diffuse{
+ stroke:url(#plinkoFlow);stroke-width:26;opacity:.5;filter:blur(13px)!important;
+}
+.plinko-page .plinko-outline .frame-halo{
+ stroke:#f042f4;stroke-width:12;opacity:.52;filter:blur(6px)!important;
+}
+.plinko-page .plinko-outline .frame-glow{
+ stroke:url(#plinkoFlow);stroke-width:4;opacity:.95;
+ filter:drop-shadow(0 0 5px #f738f1)!important;
+}
+.plinko-page .plinko-outline .frame-base{
+ stroke:#f96cff;stroke-width:2.4;opacity:1;
+}
+.plinko-page .plinko-outline .frame-flow{
+ stroke:#fff5ff;stroke-width:1.05;opacity:1;stroke-dasharray:none;
+ filter:none!important;animation:none!important;
+}
+@media(max-width:680px){
+ .plinko-page .plinko-outline .frame-diffuse{stroke-width:20;opacity:.44;filter:blur(10px)!important}
+ .plinko-page .plinko-outline .frame-halo{stroke-width:10;filter:blur(5px)!important}
+ .plinko-page .plinko-outline .frame-glow{filter:none!important;stroke-width:4}
+}
