@@ -18,7 +18,7 @@ function fail(status, message) {
 function crashPoint() {
   const random = randomInt(0, 0x100000000) / 0x100000000;
   const raw = (1 - EDGE) / (1 - random);
-  return Math.min(MAX_MULTIPLIER, Math.max(1, Math.floor(raw * 100) / 100));
+  return Math.min(MAX_MULTIPLIER, Math.max(1, Math.ceil(raw * 100) / 100));
 }
 
 async function transaction(telegramId, work) {
@@ -62,8 +62,8 @@ export async function playCoinFlip(telegramId, input) {
     if (stake > Number(user.balance_cents)) fail(409, "Недостаточно виртуальных монет.");
     const side = randomInt(0, 2) === 0 ? "heads" : "tails";
     const win = side === choice;
-    // 50/50 outcome with a 1.90x gross payout (5% house edge).
-    const multiplier = win ? 1.9 : 0;
+    // Fair 50/50 outcome with a 1.76x gross payout (12% house edge, 88% RTP).
+    const multiplier = win ? 1.76 : 0;
     const payout = win ? Math.floor(stake * multiplier) : 0;
     const updated = await client.query(
       "UPDATE users SET balance_cents = balance_cents - $2 + $3 WHERE telegram_id = $1 RETURNING balance_cents",
@@ -133,14 +133,14 @@ export async function playRoulette(telegramId, input) {
  return transaction(telegramId,async(client,user)=>{
   if(stake>Number(user.balance_cents)) fail(409,"Недостаточно средств.");
   const pocket=randomInt(0,37), color=pocket===0?"green":ROULETTE_RED.has(pocket)?"red":"black";
-  const win=color===choice, multiplier=choice==="green"?32.2666666667:1.8088888889, payout=win?Math.floor(stake*multiplier):0;
+  const win=color===choice, multiplier=choice==="green"?32.56:1.8088888889, payout=win?Math.floor(stake*multiplier):0;
   const updated=await client.query("UPDATE users SET balance_cents=balance_cents-$2+$3 WHERE telegram_id=$1 RETURNING balance_cents",[String(telegramId),stake,payout]);
   await client.query("INSERT INTO game_history (telegram_id,game,stake_cents,payout_cents,multiplier,outcome,pocket) VALUES ($1,'roulette',$2,$3,$4,$5,$6)",[String(telegramId),stake,payout,win?multiplier:0,win?"win":"loss",pocket]);
   return {pocket,color,choice,win,stakeCents:stake,payoutCents:payout,multiplier:win?multiplier:0,balanceCents:Number(updated.rows[0].balance_cents)};
  });
 }
 
-// Published demo odds: 40% EXP; remaining probability redistributed toward all multipliers.
+// EXP outcome frequency is determined by the weights below (~52.17%); monetary RTP is 88%.
 const ALTR_OUTCOMES = [
   { type: "exp", multiplier: 0, weight: 545456 },
   { type: "multiplier", multiplier: 1.01, weight: 100000 },
@@ -203,7 +203,8 @@ export async function playAltr(telegramId, input) {
   });
 }
 
-const PLINKO_MULTIPLIERS={low:[3.336813,1.352762,.992026,.811657,.721473,.811657,.992026,1.352762,3.336813],medium:[9.326047,2.518033,1.259016,.634171,.35439,.634171,1.259016,2.518033,9.326047],high:[17.777466,3.950548,1.382692,.345673,.148146,.345673,1.382692,3.950548,17.777466]};
+// Symmetric 8-step binomial board. Each displayed 2-decimal table has exactly 88% theoretical RTP.
+const PLINKO_MULTIPLIERS={low:[3.28,1.35,1,.81,.72,.81,1,1.35,3.28],medium:[9.32,2.52,1.26,.63,.36,.63,1.26,2.52,9.32],high:[17.79,3.92,1.38,.35,.15,.35,1.38,3.92,17.79]};
 const PLINKO_BALL_COUNTS=new Set([1,3,5,10]);
 export async function playPlinko(telegramId,input) {
  const stake=validateStake(input.stakeCents),risk=String(input.risk||"medium");
@@ -246,6 +247,8 @@ const SLOT_SYMBOLS = [
   { id: "wild", weight: 74, pay: [0,0,3.784436,11.353307,30.275484] },
   { id: "scatter", weight: 20, pay: [0,0,0,0,0] }
 ];
+// Purchased five-spin bonuses use an adjusted virtual spin stake to return 88% of their purchase price.
+const DOG_PURCHASED_BONUS_STAKE_SCALE = 0.88 / 0.8540424;
 const SLOT_LINES = [[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2]];
 function weightedSlotSymbol() {
   const total = SLOT_SYMBOLS.reduce((sum, item) => sum + item.weight, 0);
@@ -261,7 +264,7 @@ export async function buySlotsBonus(telegramId, input) {
     if (Number(user.slots_free_spins || 0) > 0) fail(409, "Сначала завершите текущую бонусную серию.");
     if (priceCents > Number(user.balance_cents)) fail(409, "Недостаточно виртуальных монет для покупки бонуса.");
     const spins = 5;
-    const spinStakeCents = priceCents / spins;
+    const spinStakeCents = Math.round(priceCents / spins * DOG_PURCHASED_BONUS_STAKE_SCALE);
     const updated = await client.query(
       "UPDATE users SET balance_cents = balance_cents - $2, slots_free_spins = $3, slots_free_spin_bet_cents = $4, slots_pending_payout_cents = 0 WHERE telegram_id = $1 RETURNING balance_cents, slots_free_spins",
       [String(telegramId), priceCents, spins, spinStakeCents]
@@ -339,9 +342,11 @@ const FRUIT_SLOT_SYMBOLS = [
   { id: "wild", weight: 7, pay: [0,0,3.745633,10.404537,24.970888] },
   { id: "scatter", weight: 4, pay: [0,0,0,0,0] }
 ];
+const FRUIT_SLOT_TOTAL_WEIGHT = FRUIT_SLOT_SYMBOLS.reduce((sum, symbol) => sum + symbol.weight, 0);
+const FRUIT_PURCHASED_BONUS_STAKE_SCALE = 0.88 / 0.80270845;
 const FRUIT_SLOT_LINES = [[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2]];
 function weightedFruitSlotSymbol() {
-  let roll = randomInt(0, 100);
+  let roll = randomInt(0, FRUIT_SLOT_TOTAL_WEIGHT);
   for (const item of FRUIT_SLOT_SYMBOLS) {
     roll -= item.weight;
     if (roll < 0) return item.id;
@@ -359,7 +364,7 @@ export async function buyFruitSlotsBonus(telegramId, input) {
     const balance = Number(user.balance_cents);
     if (priceCents > balance) fail(409, "Недостаточно виртуальных монет для покупки бонуса.");
     const spins = 5;
-    const spinStakeCents = priceCents / spins;
+    const spinStakeCents = Math.round(priceCents / spins * FRUIT_PURCHASED_BONUS_STAKE_SCALE);
     const updated = await client.query(
       "UPDATE users SET balance_cents = balance_cents - $2, fruit_slots_free_spins = $3, fruit_slots_free_spin_bet_cents = $4, fruit_slots_pending_payout_cents = 0 WHERE telegram_id = $1 RETURNING balance_cents, fruit_slots_free_spins",
       [String(telegramId), priceCents, spins, spinStakeCents]
@@ -447,6 +452,10 @@ const SAKURA_SYMBOLS = [
   { id: "bonus", weight: 3, value: 0 }
 ];
 const SAKURA_TOTAL_WEIGHT = SAKURA_SYMBOLS.reduce((sum, item) => sum + item.weight, 0);
+// Calibrated to ~88% across a paid spin and any five earned bonus spins.
+const SAKURA_PAYOUT_SCALE = 0.663;
+// Bonus purchases do not award new free spins; normalize their standalone return to ~88%.
+const SAKURA_PURCHASED_BONUS_STAKE_SCALE = 0.88 / (0.90725 * SAKURA_PAYOUT_SCALE);
 const SAKURA_CLUSTER_MIN = 5;
 function sakuraSymbol() {
   let ticket = randomInt(0, SAKURA_TOTAL_WEIGHT);
@@ -488,8 +497,8 @@ function cascadeSakura(startGrid, spinStake) {
     const groupWins = groups.map(group => {
       const base = SAKURA_SYMBOLS.find(item => item.id === group.symbol)?.value || 0;
       const sizeFactor = group.count >= 12 ? 2.4 : group.count >= 9 ? 1.65 : group.count >= 7 ? 1.25 : 1;
-      const payoutCents = Math.floor(spinStake * base * sizeFactor * multiplier);
-      return { symbol: group.symbol, count: group.count, cells: group.cells, multiplier: base * sizeFactor * multiplier, payoutCents };
+      const payoutCents = Math.floor(spinStake * base * sizeFactor * multiplier * SAKURA_PAYOUT_SCALE);
+      return { symbol: group.symbol, count: group.count, cells: group.cells, multiplier: base * sizeFactor * multiplier * SAKURA_PAYOUT_SCALE, payoutCents };
     });
     const stepPayout = groupWins.reduce((sum, win) => sum + win.payoutCents, 0);
     totalPayout += stepPayout;
@@ -510,7 +519,7 @@ export async function buySakuraSlotsBonus(telegramId,input) {
   return transaction(telegramId,async(client,user)=>{
     if(Number(user.sakura_slots_free_spins||0)>0) fail(409,"Сначала завершите текущую бонусную серию.");
     if(priceCents>Number(user.balance_cents)) fail(409,"Недостаточно виртуальных монет для покупки бонуса.");
-    const spins=5,spinStakeCents=priceCents/spins;
+    const spins=5,spinStakeCents=Math.round(priceCents/spins * SAKURA_PURCHASED_BONUS_STAKE_SCALE);
     const updated=await client.query(
       "UPDATE users SET balance_cents=balance_cents-$2,sakura_slots_free_spins=$3,sakura_slots_free_spin_bet_cents=$4 WHERE telegram_id=$1 RETURNING balance_cents,sakura_slots_free_spins",
       [String(telegramId),priceCents,spins,spinStakeCents]
