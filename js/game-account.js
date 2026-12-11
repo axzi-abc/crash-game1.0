@@ -31,8 +31,27 @@ export async function loadServerBalance() {
 export const refreshAccount = () => accountApi("/api/me");
 export const playDiceOnServer = (stakeCents) =>
   accountApi("/api/games/dice/play", { method: "POST", body: JSON.stringify({ stakeCents }) });
-export const playCoinFlipOnServer = (stakeCents, choice) =>
-  accountApi("/api/games/coin-flip/play", { method: "POST", body: JSON.stringify({ stakeCents, choice }) });
+export async function playCoinFlipOnServer(stakeCents, choice) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 12000);
+  try {
+    return await accountApi("/api/games/coin-flip/play", {
+      method: "POST",
+      body: JSON.stringify({ stakeCents, choice }),
+      signal: controller.signal
+    });
+  } catch (error) {
+    if (error?.name === "AbortError") {
+      throw new Error("Сервер не подтвердил результат за 12 секунд. Проверь баланс и историю перед повторной ставкой.");
+    }
+    if (error instanceof TypeError) {
+      throw new Error("Не удалось связаться с игровым сервером. Проверь соединение и баланс перед повторной ставкой.");
+    }
+    throw error;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
 export const placeCrashBetOnServer = (stakeCents, startsInMs) =>
   accountApi("/api/games/crash/bet", { method: "POST", body: JSON.stringify({ stakeCents, startsInMs }), signal: AbortSignal.timeout(12000) });
 export const getCrashStateFromServer = () => accountApi("/api/games/crash/status");
