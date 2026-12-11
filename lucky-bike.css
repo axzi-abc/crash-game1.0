@@ -282,16 +282,25 @@ body:has(.bike-arena){background:radial-gradient(ellipse at 48% -18%,#173b68 0,t
 
 
 
-/* Full-screen Wasted-style capture overlay, centered over the Telegram viewport. */
+
+/* Keep the crash treatment attached to the full Telegram screen. */
+body.bike-caught-active .app-shell{
+ filter:grayscale(1) blur(15px) brightness(.78);
+ transform:scale(1.015);
+ transform-origin:center;
+ transition:filter .22s ease,transform .22s ease;
+}
 .bike-caught-overlay{
  position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;
- background:transparent!important;
- -webkit-backdrop-filter:grayscale(1) blur(7px);
- backdrop-filter:grayscale(1) blur(7px);
+ background:rgba(8,8,9,.12)!important;
+ -webkit-backdrop-filter:grayscale(1) blur(15px);
+ backdrop-filter:grayscale(1) blur(15px);
+ pointer-events:none;animation:caughtScreenIn .35s ease both;
 }
 .bike-caught-overlay[hidden]{display:none!important}
+.bike-caught-overlay:before,.bike-caught-overlay:after{content:none!important}
 .bike-caught-band{
- width:100%;min-height:clamp(150px,30vh,280px);
+ position:relative;z-index:1;width:100%;min-height:clamp(150px,30vh,280px);
  display:grid;place-items:center;padding:14px 0;
  background:rgba(7,7,8,.64);
  box-shadow:0 1px 0 #ffffff17,inset 0 1px 0 #ffffff17;
@@ -301,4 +310,10 @@ body:has(.bike-arena){background:radial-gradient(ellipse at 48% -18%,#173b68 0,t
  object-fit:contain;filter:drop-shadow(0 7px 12px #0009);
  animation:caughtTitleIn .44s cubic-bezier(.16,.8,.2,1) both;
 }
-@media(prefers-reduced-motion:reduce){.bike-caught-overlay,.bike-caught-title{animation:none!important}}
+@media(max-width:680px){
+ body.bike-caught-active .app-shell{filter:grayscale(1) blur(11px) brightness(.78)}
+ .bike-caught-overlay{-webkit-backdrop-filter:grayscale(1) blur(11px);backdrop-filter:grayscale(1) blur(11px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .bike-caught-overlay,.bike-caught-title,.app-shell{animation:none!important;transition:none!important}
+}
