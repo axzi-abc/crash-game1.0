@@ -773,3 +773,10 @@ body{
 /* Explicit previews for uploaded Coin Flip and MrMines artwork (override legacy !important backgrounds). */
 .coin-card .card-art{background-image:url("./assets/coin_flip_750x450.webp")!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important}
 .mines-card .card-art{background-image:url("./assets/mr_mines.webp")!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important}
+
+/* CRASH duo poster: SnowCrash left, Lucky Bike right. */
+.crash-card .card-art.crash-duo-preview{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;justify-items:stretch!important;gap:0!important;background:#130f20!important;background-image:none!important;isolation:isolate}
+.crash-card .crash-duo-preview img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;object-position:center}
+.crash-card .crash-duo-preview img:first-child{object-position:42% center}
+.crash-card .crash-duo-preview img:last-child{object-position:40% center}
+.crash-card .crash-duo-preview:before{z-index:2!important;pointer-events:none}
