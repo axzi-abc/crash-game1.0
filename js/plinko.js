@@ -113,13 +113,16 @@ async function refresh(){
  }
 }
 async function animateRound(balls){
+ if(!balls.length)return [];
  const board=$("plinkoBoard"),pegs=$("plinkoPegs"),slots=$("plinkoSlots");
  const boardRect=board.getBoundingClientRect(),width=board.clientWidth,height=board.clientHeight;
+ const fragment=document.createDocumentFragment();
  const nodes=balls.map((item,index)=>{
   const node=document.createElement("div");node.className="plinko-ball plinko-round-ball";
-  node.style.zIndex=String(7+index);node.style.opacity=index===0?"1":"0";board.append(node);
+  node.style.zIndex=String(7+index);node.style.opacity="0";fragment.append(node);
   return node;
  });
+ board.append(fragment);
  const radius=nodes[0].getBoundingClientRect().width/2||Math.max(10,Math.min(14,width*.027));
  const pegRows=[...pegs.children].map(row=>[...row.children].map(pin=>{
   const r=pin.getBoundingClientRect();return{x:r.left-boardRect.left+r.width/2,y:r.top-boardRect.top+r.height/2,r:r.width/2,node:pin};
@@ -133,7 +136,6 @@ async function animateRound(balls){
    done:false,launchDelay:index*.11,contacts:0,target:null,slotIndex:total};
  });
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
- const reducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false;
  const maxSpeed=240,gravity=440,subDt=1/120;
  const draw=(s,alpha)=>{const x=s.px+(s.x-s.px)*alpha,y=s.py+(s.y-s.py)*alpha,a=s.previousRotation+(s.rotation-s.previousRotation)*alpha;s.node.style.transform=ballPose(x,y,a,1);};
  const pulse=pin=>{
@@ -173,6 +175,15 @@ async function animateRound(balls){
      const ax=clamp((aimX-s.x)*12-s.vx*5,-520,520);
      s.vx=clamp(s.vx+ax*subDt,-100,100);
      s.vy=clamp(s.vy+gravity*subDt,-90,maxSpeed);
+     if(!target.pin){
+      // Give the ball time to reach the selected slot without snapping sideways.
+      const distance=Math.abs(target.x-s.x);
+      const remaining=Math.max(0,target.y-s.y);
+      if(distance>radius*.45){
+       s.vy=Math.min(s.vy,Math.max(20,remaining*1.6));
+       s.vx=clamp(s.vx+(target.x-s.x)*8*subDt,-135,135);
+      }
+     }
      s.x+=s.vx*subDt;s.y+=s.vy*subDt;
      s.rotation+=s.vx*subDt*1.6;
      if(s.x<radius+3){s.x=radius+3;s.vx=Math.abs(s.vx)*.35;}
@@ -194,8 +205,10 @@ async function animateRound(balls){
        // A late frame or neighbouring collision can bypass a peg.
        s.row++;s.target=null;
       }
-     }else if(s.y>=target.y){
-      s.y=target.y;s.done=true;s.node.style.opacity="0";impactFeedback("medium");
+     }else if(s.y>=target.y&&Math.abs(s.x-target.x)<=radius*.6){
+      s.done=true;s.node.style.opacity="0";impactFeedback("medium");
+     }else if(!target.pin&&s.y>target.y-radius*.15){
+      s.y=target.y-radius*.15;s.vy=0;
      }
     }
     acc-=subDt;
@@ -220,6 +233,7 @@ async function animateRound(balls){
  }finally{
   if(raf)cancelAnimationFrame(raf);
   nodes.forEach(node=>node.remove());
+  if(Math.abs(board.clientWidth-lastBoardWidth)>1){buildBoard();updateRisk();}
  }
 }
 
