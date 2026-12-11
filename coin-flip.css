@@ -53,3 +53,65 @@
 }
 @media(max-width:600px){.coin-3d{width:130px;height:130px}.coin-face strong{font-size:55px}}
 @media(prefers-reduced-motion:reduce){.coin-arena.is-flipping .coin-3d,.coin-arena.is-flipping .coin-shadow{animation-duration:1.2s}}
+
+
+/* Final COIN FLIP palette: gold heads / royal violet tails */
+:root{--cf-violet:#9472cc;--cf-lilac:#d9c6ff}
+.coin-arena{
+ background:
+  radial-gradient(ellipse at 28% 58%,#a783e51b 0,transparent 34%),
+  radial-gradient(ellipse at 72% 54%,#e0b76622 0,transparent 36%),
+  radial-gradient(ellipse at 50% 100%,#b58a4420 0,transparent 56%),
+  linear-gradient(145deg,#211c29 0%,#11100f 58%,#090908 100%);
+}
+.coin-heads{
+ background:radial-gradient(circle at 30% 22%,#fff5cf 0,#f1d58f 23%,#c79a4e 58%,#75502a 100%);
+ border-color:#f6dfa7;
+ color:#4b3218;
+ box-shadow:inset 0 0 0 3px #684a27,inset 0 0 0 7px #fff0c966,inset 0 0 30px #fff7,0 0 0 2px #e6c58e,0 0 30px #d7b16d66;
+}
+.coin-heads .coin-face-ring{border-color:#765329bb}
+.coin-heads:after{border-color:#fff0c9cc}
+.coin-tails{
+ background:radial-gradient(circle at 30% 22%,#f0e5ff 0,#c6a9ee 23%,#8c68c5 58%,#483064 100%);
+ border-color:#eadbff;
+ color:#302044;
+ box-shadow:inset 0 0 0 3px #39264f,inset 0 0 0 7px #e6d5ff66,inset 0 0 30px #fff7,0 0 0 2px #b99be8,0 0 32px #9d7bd766;
+}
+.coin-tails .coin-face-ring{border-color:#593f80cc}
+.coin-tails:after{border-color:#f0e5ffcc}
+.coin-face strong{z-index:1;text-shadow:0 2px 0 #fff8,0 5px 12px #50391c66}
+.coin-edge{
+ border:6px solid #b18b52;
+ box-shadow:0 0 0 2px #d6c0f1,0 0 0 4px #50336f,0 0 18px #aa85dd66;
+}
+.coin-arena.is-heads-result .coin-light{background:#e8bd68;opacity:.5}
+.coin-arena.is-tails-result .coin-light{background:#a982e8;opacity:.58}
+.coin-arena.is-tails-result.is-win .coin-light{background:#b895ef;opacity:.7}
+.coin-arena.is-tails-result.is-loss .coin-light{background:#7956b0;opacity:.35}
+.coin-choice[data-choice="heads"] .choice-symbol{
+ border-color:#e0bb70;color:#f0d398;background:#c08f3d16;
+}
+.coin-choice[data-choice="tails"] .choice-symbol{
+ border-color:#b99be8;color:#d9c5ff;background:#9670cf22;
+}
+.coin-choice.selected[data-choice="heads"]{
+ border-color:#d6b36f;background:linear-gradient(110deg,#49371e,#241d13);
+ box-shadow:0 0 20px #c59b4a2b;
+}
+.coin-choice.selected[data-choice="tails"]{
+ border-color:#ad8cdd;background:linear-gradient(110deg,#3b2b55,#1a1424);
+ box-shadow:0 0 22px #9b78d744;
+}
+.coin-choice[data-choice="tails"] b{color:#e6d8ff}
+.coin-choice[data-choice="heads"] b{color:#f3dfb2}
+.coin-arena.use-waapi.is-flipping .coin-3d{animation:none!important}
+.coin-arena.use-waapi.is-flipping .coin-shadow{
+ width:78px;opacity:.2;filter:blur(19px);
+}
+.coin-arena.is-heads-result .coin-3d{filter:drop-shadow(0 0 18px #e8c27377)}
+.coin-arena.is-tails-result .coin-3d{filter:drop-shadow(0 0 20px #b18ae899)}
+@media(max-width:600px){
+ .coin-3d{width:130px;height:130px}
+ .coin-face strong{font-size:55px}
+}
