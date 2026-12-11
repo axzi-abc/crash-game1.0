@@ -54,8 +54,5 @@
  <path d="M15 776 26 724 37 776ZM41 778 53 717 65 778ZM75 779 84 737 93 779Z"/>
  <path d="M800 779 810 733 820 779ZM833 777 847 711 861 777ZM875 780 887 726 899 780Z"/>
 </g>
-<path d="M450 70 L95 820 L805 820 Z" fill="none" stroke="#9e62ff" stroke-width="42" opacity=".35" filter="url(#blur)"/>
-<path d="M450 70 L95 820 L805 820 Z" fill="none" stroke="#a978ff" stroke-width="14" opacity=".36" filter="url(#soft)"/>
-<path d="M450 70 L95 820 L805 820 Z" fill="none" stroke="#c89cff" stroke-width="3" opacity=".16"/>
 <rect width="900" height="1100" fill="url(#sky)" opacity=".14"/>
 </svg>

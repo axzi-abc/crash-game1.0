@@ -1130,7 +1130,7 @@ body.plinko-page{
  background-color:#08070f!important;
  background-image:
   linear-gradient(180deg,#08061166 0%,#09081788 46%,#080712b8 100%),
-  url("./assets/plinko-aura.svg?v=2"),
+  url("./assets/plinko-aura.svg?v=3"),
   radial-gradient(ellipse 70% 40% at 50% 0%,#9c43ff55 0%,transparent 72%),
   linear-gradient(180deg,#0d0a16 0%,#090811 48%,#07070d 100%)!important;
  background-size:cover,cover,auto,auto!important;
@@ -1185,7 +1185,7 @@ body.plinko-page .app-shell{position:relative;z-index:1}
 .plinko-board{
  background:
   linear-gradient(180deg,#08061155 0%,#09081766 60%,#08071288 100%),
-  url("./assets/plinko-aura.svg?v=2") center 48% / 100% 100% no-repeat,
+  url("./assets/plinko-aura.svg?v=3") center 48% / 100% 100% no-repeat,
   radial-gradient(ellipse at 50% 42%,#27183d 0%,#100d1c 58%,#08070f 100%)!important;
 }
 .plinko-board:before{
@@ -1204,7 +1204,7 @@ body.plinko-page{background-repeat:no-repeat!important;background-attachment:fix
 .plinko-stage{
  background:
   linear-gradient(180deg,#09071399 0%,#0a0817a8 42%,#080711c9 100%),
-  url("./assets/plinko-aura.svg?v=2") center 48% / cover no-repeat,
+  url("./assets/plinko-aura.svg?v=3") center 48% / cover no-repeat,
   radial-gradient(ellipse at 50% 35%,#3b1b5b 0%,#100c1b 70%)!important;
  background-blend-mode:normal,screen,normal!important;
 }
@@ -1266,7 +1266,7 @@ body.plinko-page{background-repeat:no-repeat!important;background-attachment:fix
 .plinko-stage{
  background:
   linear-gradient(180deg,#09071335 0%,#09081755 52%,#08071172 100%),
-  url("./assets/plinko-aura.svg?v=2") center 48% / cover no-repeat,
+  url("./assets/plinko-aura.svg?v=3") center 48% / cover no-repeat,
   radial-gradient(ellipse at 50% 35%,#3b1b5b 0%,#100c1b 70%)!important;
  background-blend-mode:normal,normal,normal!important;
 }
@@ -1325,7 +1325,7 @@ body.plinko-page{background-repeat:no-repeat!important;background-attachment:fix
   radial-gradient(ellipse at 12% 25%,#18bbff33,transparent 38%),
   radial-gradient(ellipse at 88% 40%,#d640f544,transparent 40%),
   linear-gradient(180deg,#100b2670,#090715b8),
-  url("./assets/plinko-aura.svg?v=2") center 48% / cover no-repeat,
+  url("./assets/plinko-aura.svg?v=3") center 48% / cover no-repeat,
   #100b21!important;
  background-blend-mode:screen,screen,normal,normal,normal!important;
  border-color:#8960cf!important;
@@ -1376,7 +1376,7 @@ body.plinko-page{background-repeat:no-repeat!important;background-attachment:fix
   radial-gradient(ellipse at 18% 72%,#ee20e82b,transparent 36%),
   radial-gradient(ellipse at 82% 72%,#535dff35,transparent 38%),
   linear-gradient(180deg,#07051370,#10072080 60%,#0b0615ab),
-  url("./assets/plinko-aura.svg?v=2") center 48% / cover no-repeat,
+  url("./assets/plinko-aura.svg?v=3") center 48% / cover no-repeat,
   #100b21!important;
  background-blend-mode:screen,screen,normal,normal,normal!important;
 }
@@ -1407,4 +1407,25 @@ body.plinko-page{background-repeat:no-repeat!important;background-attachment:fix
  .plinko-page .plinko-outline .frame-diffuse{stroke-width:20;opacity:.44;filter:blur(10px)!important}
  .plinko-page .plinko-outline .frame-halo{stroke-width:10;filter:blur(5px)!important}
  .plinko-page .plinko-outline .frame-glow{filter:none!important;stroke-width:4}
+}
+
+/* The bloom is a blurred fine line with a wide falloff, not a second border. */
+.plinko-page .plinko-outline .frame-diffuse{
+ stroke:url(#plinkoFlow);stroke-width:3;opacity:.75;
+ filter:url(#plinkoSoftLight)!important;animation:none!important;
+}
+.plinko-page .plinko-outline .frame-halo{
+ stroke:#e634f6;stroke-width:3;opacity:.38;
+ filter:blur(8px)!important;animation:none!important;
+}
+.plinko-page .plinko-outline .frame-glow{
+ stroke:#f450f2;stroke-width:2;opacity:.7;
+ filter:blur(3px)!important;animation:none!important;
+}
+.plinko-page .plinko-outline .frame-base{
+ stroke:#ef50f8;stroke-width:1.5;opacity:.9;filter:none!important;
+}
+.plinko-page .plinko-outline .frame-flow{
+ stroke:#fff0ff;stroke-width:.8;opacity:.95;
+ stroke-dasharray:none;filter:none!important;animation:none!important;
 }
