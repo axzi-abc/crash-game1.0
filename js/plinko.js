@@ -127,14 +127,14 @@ async function animateRound(balls){
  const slotRects=[...slots.children].map(slot=>{const r=slot.getBoundingClientRect();return{x:r.left-boardRect.left+r.width/2,y:r.top-boardRect.top+r.height/2};});
  const states=balls.map((item,index)=>{
   const path=item.path.map(v=>Number(v)===1?1:0),prefix=[];
-  let total=0;for(let i=0;i<path.length;i++){total+=path[i];prefix.push(total);}
+  let total=0;for(let i=0;i<path.length;i++){prefix.push(total);total+=path[i];}
   return{node:nodes[index],path,prefix,row:0,rights:0,
    x:width/2,y:height*.035,px:width/2,py:height*.035,rotation:0,previousRotation:0,vx:0,vy:0,age:0,launched:false,
-   done:false,launchDelay:index*.075,contacts:0,target:null};
+   done:false,launchDelay:index*.11,contacts:0,target:null,slotIndex:total};
  });
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
  const reducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false;
- const maxSpeed=125,gravity=265,subDt=1/180;
+ const maxSpeed=260,gravity=500,subDt=1/120;
  const draw=(s,alpha)=>{const x=s.px+(s.x-s.px)*alpha,y=s.py+(s.y-s.py)*alpha,a=s.previousRotation+(s.rotation-s.previousRotation)*alpha;s.node.style.transform=ballPose(x,y,a,1);};
  const pulse=pin=>{
   if(!pin||pin.classList.contains("is-near"))return;
@@ -151,7 +151,7 @@ async function animateRound(balls){
     return{x:pin.x-dx,y:pin.y-Math.sqrt(Math.max(0,contactR*contactR-dx*dx)),pin,side};
    }
   }
-  const slot=slotRects[clamp(s.rights,0,slotRects.length-1)]||{x:width/2,y:height-28};
+  const slot=slotRects[clamp(s.slotIndex,0,slotRects.length-1)]||{x:width/2,y:height-28};
   return{x:slot.x,y:Math.min(height-radius-2,slot.y+radius*.15),pin:null,side:0};
  };
  let raf=0,last=0,acc=0,elapsed=0;
@@ -168,34 +168,34 @@ async function animateRound(balls){
      if(s.age<s.launchDelay)continue;
      if(!s.launched){s.launched=true;s.node.style.opacity="1";}
      const target=s.target||(s.target=targetFor(s));
-     const ax=clamp((target.x-s.x)*5.4-s.vx*6.2,-420,420);
-     s.vx=clamp(s.vx+ax*subDt,-82,82);
-     s.vy=clamp(s.vy+gravity*subDt,0,maxSpeed);
+     // A gentle guide follows the server's chosen path; contact response uses the peg normal.
+     const aimX=target.pin?target.pin.x-target.side*(radius+target.pin.r)*.35:target.x;
+     const ax=clamp((aimX-s.x)*9-s.vx*4,-650,650);
+     s.vx=clamp(s.vx+ax*subDt,-120,120);
+     s.vy=clamp(s.vy+gravity*subDt,-90,maxSpeed);
      s.x+=s.vx*subDt;s.y+=s.vy*subDt;
-     s.rotation+=s.vx*subDt*1.25;
-     if(s.x<radius+3){s.x=radius+3;s.vx=Math.abs(s.vx)*.18;}
-     if(s.x>width-radius-3){s.x=width-radius-3;s.vx=-Math.abs(s.vx)*.18;}
-     if(target.pin&&s.y>=target.y){
-      s.x=target.x;s.y=target.y;
-      const microJitter=Math.sin((s.row+1)*12.9898+s.launchDelay*37.7)*.4;
-      s.vx=clamp(s.vx*.42+target.side*16+microJitter*.08,-23,23);
-      s.vy=clamp(s.vy*.42+18,15,34);
-      pulse(target.pin.node);if(s.contacts===0)impactFeedback("light");s.row++;s.target=null;s.contacts++;
-     }else if(!target.pin&&s.y>=target.y){
-      s.x=target.x;s.y=target.y;s.vx*=.15;s.vy=0;s.done=true;s.node.style.opacity="0";impactFeedback("medium");
-     }
-    }
-    // Soft, inelastic sphere-to-sphere contacts prevent overlap without injecting energy.
-    for(let i=0;i<states.length;i++)for(let j=i+1;j<states.length;j++){
-     const a=states[i],b=states[j];if(a.done||b.done||!a.launched||!b.launched)continue;
-     let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),min=radius*2+1;
-     if(d>0&&d<min){
-      const nx=dx/d,ny=dy/d,overlap=min-d;
-      a.x-=nx*overlap*.5;a.y-=ny*overlap*.5;b.x+=nx*overlap*.5;b.y+=ny*overlap*.5;
-      const rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
-      if(rel<0){const impulse=-(1+.12)*rel*.5;a.vx-=impulse*nx;a.vy-=impulse*ny;b.vx+=impulse*nx;b.vy+=impulse*ny;}
-      a.vx=clamp(a.vx,-maxSpeed*.72,maxSpeed*.72);a.vy=clamp(a.vy,0,maxSpeed);
-      b.vx=clamp(b.vx,-maxSpeed*.72,maxSpeed*.72);b.vy=clamp(b.vy,0,maxSpeed);
+     s.rotation+=s.vx*subDt*1.6;
+     if(s.x<radius+3){s.x=radius+3;s.vx=Math.abs(s.vx)*.35;}
+     if(s.x>width-radius-3){s.x=width-radius-3;s.vx=-Math.abs(s.vx)*.35;}
+     if(target.pin){
+      const pin=target.pin, contact=radius+pin.r;
+      const dx=s.x-pin.x,dy=s.y-pin.y,dist=Math.hypot(dx,dy);
+      if(dist<contact && s.y<=pin.y+contact*.5){
+       const nx=dist>0?dx/dist:-target.side*.35;
+       const ny=dist>0?dy/dist:-.94;
+       s.x=pin.x+nx*contact;s.y=pin.y+ny*contact;
+       const normalSpeed=s.vx*nx+s.vy*ny;
+       if(normalSpeed<0){s.vx-=1.35*normalSpeed*nx;s.vy-=1.35*normalSpeed*ny;}
+       s.vx+=target.side*35;
+       s.vy=Math.max(-65,s.vy);
+       pulse(pin.node);if(s.contacts===0)impactFeedback("light");
+       s.row++;s.target=null;s.contacts++;
+      }else if(s.y>pin.y+contact){
+       // A late frame or neighbouring collision can bypass a peg.
+       s.row++;s.target=null;
+      }
+     }else if(s.y>=target.y){
+      s.x=target.x;s.y=target.y;s.done=true;s.node.style.opacity="0";impactFeedback("medium");
      }
     }
     acc-=subDt;
@@ -204,7 +204,7 @@ async function animateRound(balls){
    if(states.every(s=>s.done)){resolve();return;}
    // A conservative recovery path for extreme slow frames; it still lands in the server-selected slot.
    if(elapsed>18){
-    states.forEach(s=>{if(!s.done){const slot=slotRects[clamp(s.rights,0,slotRects.length-1)]||{x:width/2,y:height-25};s.x=slot.x;s.y=Math.min(height-radius-2,slot.y+radius*.15);s.done=true;s.node.style.opacity="0";}});
+    states.forEach(s=>{if(!s.done){const slot=slotRects[clamp(s.slotIndex,0,slotRects.length-1)]||{x:width/2,y:height-25};s.x=slot.x;s.y=Math.min(height-radius-2,slot.y+radius*.15);s.done=true;s.node.style.opacity="0";}});
     resolve();return;
    }
    raf=requestAnimationFrame(frame);
@@ -213,7 +213,7 @@ async function animateRound(balls){
  });
  try{
   await promise;
-  const landed=states.map(s=>s.rights);
+  const landed=states.map(s=>s.slotIndex);
   const hits=new Set(landed);
   [...slots.children].forEach((slot,index)=>{slot.classList.toggle("hit",hits.has(index));slot.classList.toggle("landed",hits.has(index));});
   return landed;
