@@ -48,7 +48,7 @@ function makeCell(symbol, row) {
 
 function renderColumn(column, grid, reelIndex) {
   column.replaceChildren();
-  for (let row = 0; row < 6; row++) {
+  for (let row = 0; row < 3; row++) {
     column.append(makeCell(grid[row][reelIndex], row));
   }
 }

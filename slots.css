@@ -572,16 +572,15 @@
 }
 @keyframes dogReelRoll{0%{transform:translateY(-12px)}50%{transform:translateY(12px)}100%{transform:translateY(-12px)}}
 
-/* GEM SLOTS — 5 columns × 6 rows */
-.dog-reels{grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:5px;padding:6px}
-.dog-reels .reel-col{grid-template-rows:repeat(6,minmax(0,1fr));gap:5px;min-width:0}
-.dog-reels .reel-col i{width:100%;height:auto;min-height:0;aspect-ratio:1;padding:2px;display:grid;place-items:center}
+
+/* GEM SLOTS — restore original 5×3 board and correct the guide layout */
+.dog-reels{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:7px}
+.dog-reels .reel-col{grid-template-rows:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
+.dog-reels .reel-col i{width:100%;height:clamp(64px,18vw,88px);min-height:0;aspect-ratio:auto;padding:2px;display:grid;place-items:center}
 .dog-reels .reel-col i img{display:block;width:94%;height:94%;object-fit:contain}
-.dog-reels-frame{padding:8px}
-.dog-payline{top:0;bottom:0;height:auto;background:repeating-linear-gradient(to bottom,transparent 0 calc(16.666% - 1px),#d9c8ff 16.666%,transparent calc(16.666% + 1px));opacity:.22}
-.dog-stake-control{grid-template-columns:52px minmax(0,1fr) 52px;gap:8px}
-.dog-stake-control button,.dog-stake-control input{height:46px;min-height:46px;box-sizing:border-box}
-.dog-stake-control input{width:100%;min-width:0;text-align:center;padding:0 8px}
-.dog-quick{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
-.dog-quick button{height:40px;min-height:40px;padding:0 4px;display:grid;place-items:center;font-size:clamp(9px,2.7vw,11px);white-space:nowrap}
-@media(max-width:390px){.dog-reels{gap:3px;padding:4px}.dog-reels .reel-col{gap:3px}.dog-stake-control{grid-template-columns:46px minmax(0,1fr) 46px;gap:6px}.dog-quick{gap:5px}.dog-quick button{height:38px;min-height:38px}}
+.dog-reels-frame{padding:9px}
+.dog-payline{left:8px;right:8px;top:50%;bottom:auto;height:1px;background:#d9d3ff;box-shadow:0 0 12px #a99aff;opacity:.5}
+.dog-guide>.dog-guide-heading{display:flex;grid-template-columns:none;align-items:center;justify-content:space-between}
+.dog-guide>.dog-symbol-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.dog-guide>.dog-guide-notes{display:block;margin-top:12px;padding-top:9px;border-top:1px solid #ffffff17}
+@media(max-width:390px){.dog-reels{gap:4px;padding:5px}.dog-reels .reel-col{gap:4px}}

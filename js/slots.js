@@ -23,7 +23,7 @@ function renderCell(cell,id){
 }
 function renderColumn(col,grid,reel){
  const cells=[...col.children];
- for(let row=0;row<6;row++)renderCell(cells[row],grid[row][reel]);
+ for(let row=0;row<3;row++)renderCell(cells[row],grid[row][reel]);
 }
 async function refreshBalance(){
  const me=await accountApi("/api/me");
