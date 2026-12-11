@@ -1,52 +1,37 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090713"><meta name="description" content="Crash — игра с виртуальными монетами.">
-<title>CRASH — поймай множитель</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./design-system.css?v=18"><link rel="stylesheet" href="./styles.css?v=18">
- <link rel="stylesheet" href="./arcade-premium.css?v=32"><link rel="stylesheet" href="./crash-premium.css?v=27">
+<meta name="theme-color" content="#090713"><meta name="description" content="Выберите режим CRASH: SnowCrash или Lucky Bike.">
+<title>CRASH — выбор игры | ARCADE</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./lobby-redesign.css?v=14">
 <style>
-/* Preview tiles: visual-only override, original game links and logic retained. */
-.crash-mode-card-wrap .crash-mode-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.crash-mode-cards .crash-mode-card{display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;min-height:0;padding:8px;overflow:hidden;border:1px solid #594477;border-radius:19px;background:linear-gradient(155deg,#21182f,#100c18);box-shadow:0 14px 34px #0007;color:#f7f3ff;text-decoration:none}
-.crash-mode-cards .crash-mode-card:after{pointer-events:none}
-.crash-mode-cards .crash-mode-card-preview{display:block;position:relative;inset:auto;width:100%;height:auto;aspect-ratio:5/3;min-height:0;margin:0;overflow:hidden;border-radius:12px;background:#151020}
-.crash-mode-cards .crash-mode-card-preview img{display:block;position:static;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;filter:none;transform:none}
-.crash-mode-cards .crash-mode-card-badge{position:absolute;z-index:2;top:17px;left:17px;right:auto;bottom:auto;margin:0;padding:5px 8px;border-radius:7px;background:#130e20bb;color:#f1eaff;font-size:9px}
-.crash-mode-cards .crash-mode-card-copy{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:13px 9px 9px;width:100%;min-width:0;position:relative;inset:auto;transform:none}
-.crash-mode-cards .crash-mode-card-copy small{font-size:9px;color:#c9b4ff}
-.crash-mode-cards .crash-mode-card-copy strong{font-size:clamp(14px,2.3vw,20px);line-height:1.15}
-.crash-mode-cards .crash-mode-card-copy>span{font-size:10px;line-height:1.5;color:#b5a8c6}
-.crash-mode-cards .crash-mode-card-arrow{position:absolute;right:15px;bottom:15px;margin:0;width:25px;height:25px;font-size:17px}
-@media(max-width:480px){.crash-mode-card-wrap .crash-mode-cards{gap:9px}.crash-mode-cards .crash-mode-card{padding:6px;border-radius:14px}.crash-mode-cards .crash-mode-card-preview{border-radius:9px}.crash-mode-cards .crash-mode-card-badge{top:12px;left:12px;font-size:7px}.crash-mode-cards .crash-mode-card-copy{padding:10px 5px 7px}.crash-mode-cards .crash-mode-card-copy strong{font-size:13px}.crash-mode-cards .crash-mode-card-copy>span{font-size:8px}.crash-mode-cards .crash-mode-card-arrow{right:10px;bottom:10px}}
-</style></head><body><div class="app-shell">
-<header class="topbar"><a class="brand" href="./"><span class="brand-icon">↗</span><span>ARCADE<span class="brand-dot">.</span></span></a><div class="top-actions"><a class="back-link" href="./">← ВСЕ ИГРЫ</a><div class="crash-header-balance"><span>БАЛАНС</span><strong class="balance-value" id="balance">— <small>₵</small></strong></div><button class="sound-btn" id="soundToggle" aria-label="Звук">♫</button></div></header>
-<main>
-<section class="crash-mode-card-wrap" aria-label="Игры Crash">
-<div class="crash-mode-cards">
-<a class="crash-mode-card crash-mode-card-current" href="#crashGame" aria-current="page">
- <span class="crash-mode-card-preview crash-mode-card-preview-girl"><img src="./assets/crash-rider.png" alt="" aria-hidden="true"></span>
- <span class="crash-mode-card-badge">ТЕКУЩАЯ ИГРА</span>
- <span class="crash-mode-card-copy"><small>CRASH MODE / 01</small><strong>CLASSIC <em>CRASH</em></strong><span>Заезд с девушкой на подъёмнике</span></span>
- <span class="crash-mode-card-arrow" aria-hidden="true">↓</span>
-</a>
-<a class="crash-mode-card crash-mode-card-bike" href="./lucky-bike.html">
- <span class="crash-mode-card-preview crash-mode-card-preview-bike"><img src="./assets/lucky_bike.webp" alt="" aria-hidden="true"></span>
- <span class="crash-mode-card-badge">ОТКРЫТЬ ИГРУ</span>
- <span class="crash-mode-card-copy"><small>CRASH MODE / 02</small><strong>LUCKY <em>BIKE</em></strong><span>Побег на байке</span></span>
- <span class="crash-mode-card-arrow" aria-hidden="true">↗</span>
-</a>
-</div>
-</section>
-<section class="game-layout"><div class="game-column">
-
-<section class="arena" id="crashGame" aria-live="polite"><div class="arena-top"><span class="round-id" id="roundId">РАУНД #001</span><span class="status-pill" id="statusPill"><i></i> ПОДГОТОВКА</span></div>
-<div class="chart-wrap" id="crashScene"><div class="crash-landscape" aria-hidden="true"><span class="landscape-normal"></span><span class="landscape-mirror"></span></div><img id="riderActiveImage" class="crash-scene-image is-visible" src="./assets/crash-rider.png" alt="Сноубордистка на кресельном подъёмнике" fetchpriority="high"><img id="riderChestLayer" class="crash-chest-layer" src="./assets/crash-rider.png" alt="" aria-hidden="true"><img id="riderCrashImage" class="crash-scene-image" src="./assets/crash-snowboarder-fallen.webp" alt="Сноубордистка после падения в снег" loading="eager"><canvas class="crash-curve" id="crashCurve" aria-hidden="true"></canvas><img id="crashFallScene" class="crash-fall-scene" src="./assets/crash-fall-scene.png" alt="Сноубордистка и сломанное кресло на снегу" loading="eager"><div class="crash-effects" aria-hidden="true"><div class="crash-burst cable-burst"><i style="--dx:-36px;--dy:-24px"></i><i style="--dx:-18px;--dy:-42px"></i><i style="--dx:0px;--dy:-50px"></i><i style="--dx:22px;--dy:-40px"></i><i style="--dx:42px;--dy:-18px"></i><i style="--dx:38px;--dy:18px"></i><i style="--dx:16px;--dy:38px"></i><i style="--dx:-22px;--dy:32px"></i><i style="--dx:-42px;--dy:10px"></i></div><div class="crash-burst snow-burst"><i style="--dx:-70px;--dy:-32px"></i><i style="--dx:-48px;--dy:-64px"></i><i style="--dx:-20px;--dy:-82px"></i><i style="--dx:18px;--dy:-74px"></i><i style="--dx:50px;--dy:-58px"></i><i style="--dx:76px;--dy:-25px"></i><i style="--dx:64px;--dy:16px"></i><i style="--dx:-55px;--dy:22px"></i></div></div><div class="scene-vignette" aria-hidden="true"></div><div class="multiplier-display" id="multiplier">1.00<span>x</span></div><div class="arena-message" id="arenaMessage">СЛЕДУЮЩИЙ РАУНД СКОРО</div></div>
-<div class="countdown-wrap"><div class="countdown-meta"><span id="countdownText">Новый раунд через 7.0 сек</span><span id="countdownValue">7.0</span></div><div class="countdown-track"><div id="countdownBar"></div></div></div></section>
-<section class="history-panel"><div class="panel-heading"><span>ПОСЛЕДНИЕ РАУНДЫ</span><span class="history-note">История множителей</span></div><div class="history-list" id="history"><span class="history-empty">Пока нет завершённых раундов</span></div></section>
-</div><aside class="bet-panel"><div class="panel-title"><span>ВАША СТАВКА</span><span class="virtual-label">ВИРТУАЛЬНЫЕ ₵</span></div>
-<div class="crash-bet-actions"><button class="play-button" id="playButton" disabled><span id="playButtonTitle">СТАВКА 1</span><small id="playButtonSub">Войти в раунд</small></button><button class="play-button second-bet-button" id="playButton2" disabled><span id="playButtonTitle2">СТАВКА 2</span><small id="playButtonSub2">Дополнительная ставка</small></button></div><div class="crash-bet-slots"><section class="crash-bet-slot"><div class="slot-heading"><b>СТАВКА 1</b><span>Основная</span></div><label for="betInput">Сумма ставки</label><div class="amount-box"><button id="minusBet" aria-label="Уменьшить ставку 1">−</button><input id="betInput" type="number" min="10" max="10000000" step="1" value="100" inputmode="numeric"><span>₵</span><button id="plusBet" aria-label="Увеличить ставку 1">+</button></div><div class="quick-bets"><button data-add="-100" data-slot="1">−100</button><button data-add="-10" data-slot="1">−10</button><button data-add="10" data-slot="1">+10</button><button data-add="100" data-slot="1">+100</button><button id="maxBet">MAX</button></div><div class="slot-options"><label><input id="autoBetToggle" type="checkbox"> Автоставка</label><label><input id="autoCashoutToggle1" type="checkbox"> Автовывод</label><div class="auto-multiplier"><input id="autoCashoutMultiplier1" type="number" min="1.01" max="10000" step="0.01" value="2.00"><span>x</span></div></div></section><section class="crash-bet-slot"><div class="slot-heading"><b>СТАВКА 2</b><span>Дополнительная</span></div><label for="betInput2">Сумма ставки</label><div class="amount-box"><button id="minusBet2" aria-label="Уменьшить ставку 2">−</button><input id="betInput2" type="number" min="10" max="10000000" step="1" value="100" inputmode="numeric"><span>₵</span><button id="plusBet2" aria-label="Увеличить ставку 2">+</button></div><div class="quick-bets"><button data-add="-100" data-slot="2">−100</button><button data-add="-10" data-slot="2">−10</button><button data-add="10" data-slot="2">+10</button><button data-add="100" data-slot="2">+100</button><button id="maxBet2">MAX</button></div><div class="slot-options"><label><input id="autoBetToggle2" type="checkbox"> Автоставка</label><label><input id="autoCashoutToggle2" type="checkbox"> Автовывод</label><div class="auto-multiplier"><input id="autoCashoutMultiplier2" type="number" min="1.01" max="10000" step="0.01" value="2.00"><span>x</span></div></div></section></div>
-<div class="bet-summary"><div><span>Ставка</span><strong id="betSummary">100.00 ₵</strong></div><div><span>Возможная выплата</span><strong id="potentialWin">100.00 ₵</strong></div></div>
-<div class="crash-cashout-list"><div class="cashout-box"><span>СТАВКА 1 · ВЫВОД</span><strong id="cashoutAmount">—</strong><small id="cashoutHint">Сделайте ставку до начала раунда</small></div><div class="cashout-box second-cashout"><span>СТАВКА 2 · ВЫВОД</span><strong id="cashoutAmount2">—</strong><small id="cashoutHint2">Дополнительная ставка</small></div></div>
-<div class="rules-note"><span class="info-icon">i</span><p>Раунд заканчивается на случайном множителе. Заберите выплату до краша — иначе ставка сгорает. Игра использует только виртуальные монеты.</p></div></aside></section></main>
-<footer><span>CRASH <b>·</b> виртуальная игра</span><span>House edge: 3% <b>·</b> результат каждого раунда случаен</span></footer>
-</div><script src="https://telegram.org/js/telegram-web-app.js"></script><script type="module" src="./js/app.js?v=26"></script></body></html>
+.crash-select{width:min(1120px,calc(100% - 32px));margin:0 auto;min-height:100vh;padding:24px 0 60px}
+.crash-select-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 22px;border-bottom:1px solid #ffffff20}
+.crash-select-header a{color:#e6d7ff;text-decoration:none;font-size:13px;font-weight:700}
+.crash-select-header .select-brand{font-size:20px;letter-spacing:2px;font-weight:800}
+.crash-select-header .select-brand b{color:#b89cf3}
+.crash-select-heading{padding:42px 0 22px}
+.crash-select-heading small{font:10px "DM Mono",monospace;letter-spacing:2px;color:#c5a9fa}
+.crash-select-heading h1{font-size:clamp(32px,5vw,52px);margin:10px 0 8px;line-height:1.1}
+.crash-select-heading p{color:#b7a9c8;font-size:14px;margin:0}
+.crash-select-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.crash-select-tile{min-width:0;display:block;padding:9px;border:1px solid #594477;border-radius:20px;background:linear-gradient(155deg,#21182f,#100c18);color:#fff;text-decoration:none;box-shadow:0 14px 34px #0007;transition:transform .2s,border-color .2s}
+.crash-select-tile:hover{transform:translateY(-3px);border-color:#b99aef}
+.crash-select-preview{position:relative;display:block;aspect-ratio:5/3;overflow:hidden;border-radius:13px;background:#171125}
+.crash-select-preview img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.crash-select-copy{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:16px 10px 12px}
+.crash-select-copy strong{font-size:clamp(17px,2.4vw,25px);letter-spacing:.04em}
+.crash-select-copy p{margin:5px 0 0;font-size:12px;color:#b8accb}
+.crash-select-copy .arrow{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid #8065ac;border-radius:11px;color:#e3cfff;font-size:21px}
+.crash-select-footer{margin-top:24px;color:#8f82a5;font-size:11px}
+@media(max-width:600px){.crash-select{width:calc(100% - 26px);padding-top:12px}.crash-select-heading{padding:27px 0 17px}.crash-select-heading p{font-size:12px}.crash-select-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.crash-select-tile{padding:6px;border-radius:14px}.crash-select-preview{border-radius:9px;aspect-ratio:4/3}.crash-select-copy{padding:11px 5px 8px}.crash-select-copy strong{font-size:13px}.crash-select-copy p{font-size:9px;line-height:1.4}.crash-select-copy .arrow{width:26px;height:26px;font-size:16px}}
+</style></head>
+<body><main class="crash-select">
+<header class="crash-select-header"><a href="./" aria-label="На главную">← ВСЕ ИГРЫ</a><a href="./" class="select-brand">ARCADE<b>.</b></a></header>
+<section class="crash-select-heading"><small>CRASH / SELECT MODE</small><h1>Выбери свой CRASH</h1><p>Два разных режима. Выбери игру, чтобы начать.</p></section>
+<section class="crash-select-grid" aria-label="Режимы Crash">
+<a class="crash-select-tile" href="./snowcrash.html"><span class="crash-select-preview"><img src="./assets/crash-preview.webp" alt="SnowCrash — девушка на фоне снежных гор"></span><span class="crash-select-copy"><span><strong>SnowCrash</strong><p>Снежный заезд на подъёмнике</p></span><span class="arrow" aria-hidden="true">↗</span></span></a>
+<a class="crash-select-tile" href="./lucky-bike.html"><span class="crash-select-preview"><img src="./assets/lucky_bike.webp" alt="Lucky Bike — мотоциклист"></span><span class="crash-select-copy"><span><strong>Lucky Bike</strong><p>Побег на байке</p></span><span class="arrow" aria-hidden="true">↗</span></span></a>
+</section><p class="crash-select-footer">ARCADE · Только виртуальные монеты</p>
+</main><script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=87",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));}</script></body></html>
