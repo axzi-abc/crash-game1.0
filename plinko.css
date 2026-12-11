@@ -1309,3 +1309,11 @@ body.plinko-page{background-repeat:no-repeat!important;background-attachment:fix
  .plinko-head .balance-value{font-size:12px}
  .plinko-head .balance-add{width:23px;height:23px;flex-basis:23px;font-size:17px}
 }
+
+/* Limit moving paint and shadows on small devices. */
+.plinko-round-ball{will-change:transform;contain:layout style paint}
+@media(max-width:680px){
+ .plinko-round-ball{filter:none!important;box-shadow:inset 2px 2px 4px #fff,inset -3px -3px 5px #091321,0 1px 5px #000b!important}
+ .plinko-round-ball:before,.plinko-round-ball:after{filter:none!important}
+ .peg-row i.is-near{animation:none!important}
+}

@@ -115,12 +115,12 @@ async function refresh(){
 async function animateRound(balls){
  const board=$("plinkoBoard"),pegs=$("plinkoPegs"),slots=$("plinkoSlots");
  const boardRect=board.getBoundingClientRect(),width=board.clientWidth,height=board.clientHeight;
- const radius=Math.max(10,Math.min(14,width*.027));
  const nodes=balls.map((item,index)=>{
   const node=document.createElement("div");node.className="plinko-ball plinko-round-ball";
   node.style.zIndex=String(7+index);node.style.opacity=index===0?"1":"0";board.append(node);
   return node;
  });
+ const radius=nodes[0].getBoundingClientRect().width/2||Math.max(10,Math.min(14,width*.027));
  const pegRows=[...pegs.children].map(row=>[...row.children].map(pin=>{
   const r=pin.getBoundingClientRect();return{x:r.left-boardRect.left+r.width/2,y:r.top-boardRect.top+r.height/2,r:r.width/2,node:pin};
  }));
@@ -134,10 +134,10 @@ async function animateRound(balls){
  });
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
  const reducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false;
- const maxSpeed=260,gravity=500,subDt=1/120;
+ const maxSpeed=240,gravity=440,subDt=1/120;
  const draw=(s,alpha)=>{const x=s.px+(s.x-s.px)*alpha,y=s.py+(s.y-s.py)*alpha,a=s.previousRotation+(s.rotation-s.previousRotation)*alpha;s.node.style.transform=ballPose(x,y,a,1);};
  const pulse=pin=>{
-  if(!pin||pin.classList.contains("is-near"))return;
+  if(balls.length>3||!pin||pin.classList.contains("is-near"))return;
   pin.classList.add("is-near");
   window.setTimeout(()=>pin.classList.remove("is-near"),220);
  };
@@ -158,8 +158,8 @@ async function animateRound(balls){
  const promise=new Promise(resolve=>{
   const frame=now=>{
    if(!last)last=now;
-   const frameDt=clamp((now-last)/1000,0,.05);last=now;elapsed+=frameDt;
-   acc+=frameDt;
+   const frameDt=clamp((now-last)/1000,0,.033);last=now;elapsed+=frameDt;
+   acc=Math.min(acc+frameDt,subDt*4);
    while(acc>=subDt){
     for(const s of states){
      if(s.done)continue;
@@ -169,9 +169,9 @@ async function animateRound(balls){
      if(!s.launched){s.launched=true;s.node.style.opacity="1";}
      const target=s.target||(s.target=targetFor(s));
      // A gentle guide follows the server's chosen path; contact response uses the peg normal.
-     const aimX=target.pin?target.pin.x-target.side*(radius+target.pin.r)*.35:target.x;
-     const ax=clamp((aimX-s.x)*9-s.vx*4,-650,650);
-     s.vx=clamp(s.vx+ax*subDt,-120,120);
+     const aimX=target.pin?target.pin.x-target.side*(radius+target.pin.r)*.38:target.x;
+     const ax=clamp((aimX-s.x)*12-s.vx*5,-520,520);
+     s.vx=clamp(s.vx+ax*subDt,-100,100);
      s.vy=clamp(s.vy+gravity*subDt,-90,maxSpeed);
      s.x+=s.vx*subDt;s.y+=s.vy*subDt;
      s.rotation+=s.vx*subDt*1.6;
@@ -185,8 +185,8 @@ async function animateRound(balls){
        const ny=dist>0?dy/dist:-.94;
        s.x=pin.x+nx*contact;s.y=pin.y+ny*contact;
        const normalSpeed=s.vx*nx+s.vy*ny;
-       if(normalSpeed<0){s.vx-=1.35*normalSpeed*nx;s.vy-=1.35*normalSpeed*ny;}
-       s.vx+=target.side*35;
+       if(normalSpeed<0){s.vx-=1.24*normalSpeed*nx;s.vy-=1.24*normalSpeed*ny;}
+       s.vx+=target.side*25;
        s.vy=Math.max(-65,s.vy);
        pulse(pin.node);if(s.contacts===0)impactFeedback("light");
        s.row++;s.target=null;s.contacts++;
@@ -195,12 +195,12 @@ async function animateRound(balls){
        s.row++;s.target=null;
       }
      }else if(s.y>=target.y){
-      s.x=target.x;s.y=target.y;s.done=true;s.node.style.opacity="0";impactFeedback("medium");
+      s.y=target.y;s.done=true;s.node.style.opacity="0";impactFeedback("medium");
      }
     }
     acc-=subDt;
    }
-   const interpolation=Math.min(1,acc/subDt);states.forEach(s=>draw(s,interpolation));
+   const interpolation=Math.min(1,acc/subDt);for(const s of states){if(s.launched&&!s.done)draw(s,interpolation);}
    if(states.every(s=>s.done)){resolve();return;}
    // A conservative recovery path for extreme slow frames; it still lands in the server-selected slot.
    if(elapsed>18){
