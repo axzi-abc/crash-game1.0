@@ -238,14 +238,14 @@ export async function playPlinko(telegramId,input) {
 
 
 const SLOT_SYMBOLS = [
-  // Scatter chance doubled from the original effective 1% to exactly 2% per cell.
+  // Scatter weight is reduced for the 6-row board to keep the overall bonus trigger rate close to the former 5x3 grid.
   { id: "corgi", weight: 233, pay: [0.075689,1.211019,3.027548,6.811984,13.623968] },
   { id: "husky", weight: 198, pay: [0.075689,1.513774,3.557369,7.947315,15.894629] },
   { id: "golden", weight: 178, pay: [0.075689,1.816529,4.087190,9.082645,18.165291] },
   { id: "shiba", weight: 158, pay: [0.075689,1.892218,4.541323,10.217976,20.435952] },
   { id: "bulldog", weight: 139, pay: [0.075689,2.270661,5.071144,12.110194,24.220387] },
   { id: "wild", weight: 74, pay: [0,0,3.784436,11.353307,30.275484] },
-  { id: "scatter", weight: 20, pay: [0,0,0,0,0] }
+  { id: "scatter", weight: 10, pay: [0,0,0,0,0] }
 ];
 // Purchased five-spin bonuses use an adjusted virtual spin stake to return 88% of their purchase price.
 const DOG_PURCHASED_BONUS_STAKE_SCALE = 0.88 / 0.8540424;
@@ -339,7 +339,7 @@ const FRUIT_SLOT_SYMBOLS = [
   { id: "watermelon", weight: 11, pay: [0.104045,2.288998,5.826540,12.485444,27.051795] },
   { id: "pineapple", weight: 10, pay: [0.104045,2.393043,6.242722,13.525897,29.132702] },
   { id: "wild", weight: 7, pay: [0,0,3.745633,10.404537,24.970888] },
-  { id: "scatter", weight: 4, pay: [0,0,0,0,0] }
+  { id: "scatter", weight: 2, pay: [0,0,0,0,0] }
 ];
 const FRUIT_SLOT_TOTAL_WEIGHT = FRUIT_SLOT_SYMBOLS.reduce((sum, symbol) => sum + symbol.weight, 0);
 const FRUIT_PURCHASED_BONUS_STAKE_SCALE = 0.88 / 0.80270845;
