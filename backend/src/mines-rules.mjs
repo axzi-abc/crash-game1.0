@@ -5,15 +5,21 @@ function requireValue(condition, message, status = 400) {
   throw Object.assign(new Error(message), { status });
 }
 
-// Hundredths of the gross multiplier: 97% divided by the probability of survival.
+// Exact combinatorial survival probability, without rounding away house edge.
+function survivalFraction(bombs, opened) {
+  let wins = 1n, outcomes = 1n;
+  for (let i = 0; i < opened; i++) {
+    wins *= BigInt(CELLS - bombs - i);
+    outcomes *= BigInt(CELLS - i);
+  }
+  return { wins, outcomes };
+}
+
+// Hundredths of a gross multiplier: 88% divided by survival probability.
 export function odds(bombs, opened) {
   if (!opened) return 100;
-  let numerator = 97n, denominator = 1n;
-  for (let i = 0; i < opened; i++) {
-    numerator *= BigInt(CELLS - i);
-    denominator *= BigInt(CELLS - bombs - i);
-  }
-  return Number(numerator / denominator);
+  const {wins, outcomes} = survivalFraction(bombs, opened);
+  return 88 * Number(outcomes) / Number(wins);
 }
 
 export function startBoard({stakeCents, bombs}, balance, id, randomInt) {
@@ -51,6 +57,9 @@ export function publicBoard(board) {
   const {mines, ...view} = board;
   const multiplier = odds(board.bombs, board.opened.length);
   const payoutCents = board.phase !== "lost" && board.opened.length
-    ? Number(BigInt(board.stakeCents) * BigInt(multiplier) / 100n) : 0;
+    ? (() => {
+        const {wins, outcomes} = survivalFraction(board.bombs, board.opened.length);
+        return Number(BigInt(board.stakeCents) * 88n * outcomes / (100n * wins));
+      })() : 0;
   return {...view, multiplier, payoutCents, ...(board.phase === "active" ? {} : {mines})};
 }
