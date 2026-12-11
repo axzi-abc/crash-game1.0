@@ -4,7 +4,7 @@ import { CELLS, odds, startBoard, move, publicBoard } from "../backend/src/mines
 const $ = id => document.getElementById(id);
 const money = new Intl.NumberFormat("ru-RU", {maximumFractionDigits:2});
 const coins = cents => money.format(cents / 100) + " ₵";
-const factor = value => (value / 100).toLocaleString("ru-RU", {maximumFractionDigits:2}) + "×";
+const factor = value => (value / 100).toLocaleString("ru-RU", {minimumFractionDigits:2,maximumFractionDigits:4}) + "×";
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const live = hasTelegramAccount();
 const demoKey = "arcade.mrmines.demo.v1";
