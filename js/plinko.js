@@ -4,9 +4,9 @@ const $=id=>document.getElementById(id);
 let balance=0,risk="medium",busy=false,ready=false,lastBoardWidth=0;
 let ballCount=1,autoRunning=false,autoStopRequested=false,autoRoundsLeft=0;
 const tables={
- low:[3.7,1.5,1.1,.9,.8,.9,1.1,1.5,3.7],
- medium:[10,2.7,1.35,.68,.38,.68,1.35,2.7,10],
- high:[18,4,1.4,.35,.15,.35,1.4,4,18]
+ low:[3.28,1.35,1,.81,.72,.81,1,1.35,3.28],
+ medium:[9.32,2.52,1.26,.63,.36,.63,1.26,2.52,9.32],
+ high:[17.79,3.92,1.38,.35,.15,.35,1.38,3.92,17.79]
 };
 const riskNames={low:"НИЗКИЙ",medium:"СРЕДНИЙ",high:"ВЫСОКИЙ"};
 const fmt=n=>(n/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
