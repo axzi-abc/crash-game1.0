@@ -121,7 +121,14 @@ function tone(freq, end) {
   gain.gain.setValueAtTime(.055,t); gain.gain.exponentialRampToValueAtTime(.001,t+.2);
   osc.connect(gain); gain.connect(audio.destination); osc.start(t); osc.stop(t+.21);
 }
-async function effect(i, lost) {
+let effectTimer;
+function clearEffect() {
+  clearTimeout(effectTimer);
+  $("field").classList.remove("blast","ripple");
+  for (const cell of cells) cell.classList.remove("origin");
+}
+function effect(i, lost) {
+  clearEffect();
   tone(lost ? 175 : 510, lost ? 42 : 790);
   if (!$("motion").checked || document.hidden) return;
   const field = $("field"), x = i%5, y = Math.floor(i/5);
@@ -138,16 +145,16 @@ async function effect(i, lost) {
   }
   cells[i].classList.add("origin");
   field.classList.add(lost ? "blast" : "ripple");
-  await sleep(lost ? 900 : 1000);
-  field.classList.remove("blast","ripple"); cells[i].classList.remove("origin");
+  effectTimer = setTimeout(clearEffect, lost ? 900 : 1000);
 }
 async function start() {
+  clearEffect();
   await request("start",{stakeCents:stake(),bombs:count()}); announce(); paint();
 }
 async function pick(i) {
   if (!active() || board.opened.includes(i)) return;
   await request("pick",{cell:i}); paint(); announce();
-  await effect(i,board.phase === "lost");
+  effect(i,board.phase === "lost");
 }
 async function collect() {
   await request("cashout"); tone(460,920); announce(); paint();
@@ -169,7 +176,7 @@ $("run").onclick = async () => {
       }
       if (active()) await collect();
       status("Авто · "+round+(total ? "/"+total : "")+" · "+$("status").textContent);
-      if (!stopping && (!total || round < total)) await sleep(500);
+      if (!stopping && (!total || round < total)) await sleep(80);
     }
   } catch (error) { await recover(error); }
   finally {auto = false; stopping = false; paint();}

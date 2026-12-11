@@ -156,8 +156,10 @@ async function animateRound(balls){
   const slot=slotRects[clamp(s.slotIndex,0,slotRects.length-1)]||{x:width/2,y:height-28};
   return{x:slot.x,y:Math.min(height-radius-2,slot.y+radius*.15),pin:null,side:0};
  };
- let raf=0,last=0,acc=0,elapsed=0;
+ let raf=0,last=0,acc=0,elapsed=0,watchdog;
  const promise=new Promise(resolve=>{
+  // Settlement already exists on the server. A background tab or stalled animation must not hide it.
+  watchdog=setTimeout(resolve,12000);
   const frame=now=>{
    if(!last)last=now;
    const frameDt=clamp((now-last)/1000,0,.033);last=now;elapsed+=frameDt;
@@ -205,7 +207,7 @@ async function animateRound(balls){
        // A late frame or neighbouring collision can bypass a peg.
        s.row++;s.target=null;
       }
-     }else if(s.y>=target.y&&Math.abs(s.x-target.x)<=radius*.6){
+     }else if(s.y>=target.y-radius*.2&&Math.abs(s.x-target.x)<=radius*.6){
       s.done=true;s.node.style.opacity="0";impactFeedback("medium");
      }else if(!target.pin&&s.y>target.y-radius*.15){
       s.y=target.y-radius*.15;s.vy=0;
@@ -231,6 +233,7 @@ async function animateRound(balls){
   [...slots.children].forEach((slot,index)=>{slot.classList.toggle("hit",hits.has(index));slot.classList.toggle("landed",hits.has(index));});
   return landed;
  }finally{
+  clearTimeout(watchdog);
   if(raf)cancelAnimationFrame(raf);
   nodes.forEach(node=>node.remove());
   if(Math.abs(board.clientWidth-lastBoardWidth)>1){buildBoard();updateRisk();}
@@ -325,11 +328,12 @@ async function playRound(stakeRubles,count){
  try{
   const result=await playPlinkoOnServer(stakeCents,risk,count);
   balance=result.balanceCents;
-  await animateRound(result.balls);
+  try { await animateRound(result.balls); } catch (error) { console.warn("Plinko animation failed", error); }
+  render();
   $("plinkoResult").textContent=count+" ШАР. · "+Number(result.multiplier).toFixed(2)+"x · ВЫПЛАТА "+fmt(result.payoutCents)+" ₽";
-  setStatus("РАУНД ЗАВЕРШЁН");
+  setStatus(result.payoutCents>result.stakeCents?"ВЫИГРЫШ":result.payoutCents<result.stakeCents?"ПРОИГРЫШ":"ВОЗВРАТ СТАВКИ");
   await showWinPopup(result);
-  await loadHistory();
+  void loadHistory();
   return result;
  }catch(error){
   await refresh();
