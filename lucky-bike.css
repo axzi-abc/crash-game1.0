@@ -194,10 +194,87 @@ body:has(.bike-arena){background:radial-gradient(ellipse at 48% -18%,#173b68 0,t
 .bike-scene::before{
  content:""!important;position:absolute!important;inset:0 auto 0 0!important;
  width:200%!important;height:100%!important;z-index:0!important;pointer-events:none!important;
- background-image:url("./assets/lucky-bike-road-seamless.svg?v=2")!important;
+ background-image:url("./assets/lucky-bike-road-seamless.svg?v=3")!important;
  background-repeat:repeat-x!important;background-size:50% 100%!important;background-position:left top!important;
  transform:translate3d(0,0,0);animation:bikeRoadSeamless 8s linear infinite!important;
  will-change:transform;
 }
 .bike-arena.is-running .bike-scene::before{animation-duration:5.333333s!important}
 @keyframes bikeRoadSeamless{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+
+/* Seamless background travel and an abrupt, readable capture sequence. */
+.bike-arena.is-crashed .bike-scene::before{animation-play-state:paused!important}
+.bike-arena.is-crashed .bike-speed-lines{opacity:0!important;animation:none!important}
+.bike-arena.is-crashed .bike-scene .multiplier-display{z-index:8}
+.bike-arena.is-crashed #bikeRider{animation:bikeAbruptStop .28s cubic-bezier(.08,.72,.16,1) both!important}
+.bike-loose-wheel{
+ position:absolute;z-index:6;right:18%;bottom:13%;width:clamp(34px,7.5%,66px);aspect-ratio:1;
+ display:block;border:4px solid #111820;border-radius:50%;opacity:0;
+ background:
+  radial-gradient(circle,#dce5ec 0 7%,#71808e 8% 12%,transparent 13%),
+  repeating-conic-gradient(#c0ccd4 0 3deg,#465260 3deg 24deg,#121a24 24deg 27deg),
+  radial-gradient(circle,transparent 0 55%,#111820 56% 100%);
+ box-shadow:inset 0 0 0 2px #788590,0 5px 10px #0009;
+}
+.bike-loose-wheel i{position:absolute;inset:39%;border-radius:50%;background:#c9d2d9;box-shadow:0 0 0 2px #3c4650}
+.bike-arena.is-crashed .bike-loose-wheel{animation:bikeWheelDetach .9s cubic-bezier(.16,.72,.25,1) .02s forwards}
+@keyframes bikeAbruptStop{
+ 0%{transform:translate(0,0) rotate(0)}
+ 38%{transform:translate(-9px,7px) rotate(-5deg)}
+ 100%{transform:translate(-6px,5px) rotate(-3deg)}
+}
+@keyframes bikeWheelDetach{
+ 0%{opacity:0;transform:translate(0,0) rotate(0) scale(.66)}
+ 12%{opacity:1}
+ 62%{opacity:1;transform:translate(-72px,31px) rotate(520deg) scale(1.05)}
+ 100%{opacity:1;transform:translate(-105px,55px) rotate(900deg) scale(.92)}
+}
+.bike-caught-overlay{
+ position:absolute;inset:0;z-index:15;display:grid;place-items:center;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 48%,#10131c65 0%,#080b15b8 72%),linear-gradient(135deg,#0a101dcc,#14101bcc);
+ pointer-events:none;animation:caughtScreenIn .42s cubic-bezier(.18,.76,.22,1) both;
+}
+.bike-caught-overlay[hidden]{display:none!important}
+.bike-caught-overlay:before,.bike-caught-overlay:after{
+ content:"";position:absolute;left:-10%;right:-10%;height:4px;background:#f5d875;box-shadow:0 0 20px #ffc84499;transform:rotate(-5deg)
+}
+.bike-caught-overlay:before{top:26%}
+.bike-caught-overlay:after{bottom:25%}
+.bike-caught-overlay span{
+ position:relative;display:block;padding:4px 12px 12px;
+ color:#f8f6e8;font-family:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;
+ font-size:clamp(56px,13vw,132px);font-weight:900;letter-spacing:-.04em;line-height:.9;
+ text-align:center;white-space:nowrap;transform:skew(-5deg) rotate(-3deg);
+ -webkit-text-stroke:2px #17131b;
+ text-shadow:4px 5px 0 #11131a,8px 9px 0 #bc293e,0 0 24px #ffcd5955;
+ filter:drop-shadow(0 12px 18px #000b);
+}
+.bike-caught-overlay span:before{
+ content:attr(data-shadow);position:absolute;inset:0;color:#ffdf71;z-index:-1;
+}
+@keyframes caughtScreenIn{
+ 0%{opacity:0}
+ 100%{opacity:1}
+}
+.bike-caught-overlay span{animation:caughtTitleIn .44s cubic-bezier(.16,.8,.2,1) both}
+@keyframes caughtTitleIn{
+ 0%{opacity:0;transform:translateY(-16px) scale(1.28) skew(-7deg) rotate(-5deg)}
+ 70%{opacity:1;transform:translateY(2px) scale(.96) skew(-5deg) rotate(-2deg)}
+ 100%{opacity:1;transform:translateY(0) scale(1) skew(-5deg) rotate(-3deg)}
+}
+@media(max-width:680px){
+ .bike-loose-wheel{right:18%;bottom:13%;width:10%}
+ .bike-arena.is-crashed .bike-loose-wheel{animation-name:bikeWheelDetachMobile}
+ .bike-caught-overlay span{-webkit-text-stroke:1.5px #17131b}
+}
+@keyframes bikeWheelDetachMobile{
+ 0%{opacity:0;transform:translate(0,0) rotate(0) scale(.66)}
+ 12%{opacity:1}
+ 62%{opacity:1;transform:translate(-48px,24px) rotate(520deg) scale(1.05)}
+ 100%{opacity:1;transform:translate(-72px,38px) rotate(900deg) scale(.92)}
+}
+@media(prefers-reduced-motion:reduce){
+ .bike-arena.is-crashed #bikeRider,.bike-arena.is-crashed .bike-loose-wheel{animation-duration:.01ms!important}
+ .bike-caught-overlay,.bike-caught-overlay span{animation:none!important}
+}

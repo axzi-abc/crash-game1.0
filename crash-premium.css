@@ -271,3 +271,38 @@ footer b{color:#d9bc8b}
 .crash-mode-card-arrow{margin-left:auto;position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid #6c8fb0;border-radius:10px;background:#ffffff0b;color:#d9edff;font-size:19px}
 .crash-mode-card:active{transform:scale(.99)}
 @media(max-width:680px){.crash-mode-card-wrap{margin:8px 0 0}.crash-mode-card{min-height:76px;padding:9px 12px;gap:10px}.crash-mode-card>img{width:76px;height:55px}.crash-mode-card-copy strong{font-size:17px}.crash-mode-card-copy>span{font-size:9px}}
+
+
+/* Two game cards for the Crash section. The image nodes make future previews easy to replace. */
+.crash-mode-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.crash-mode-card-wrap{margin:14px 0 0}
+.crash-mode-cards .crash-mode-card{
+ min-height:158px;position:relative;display:flex;align-items:flex-end;overflow:hidden;
+ padding:0;border:1px solid #41658b;border-radius:17px;
+ background:linear-gradient(145deg,#17263a,#0e1624);text-decoration:none;
+ box-shadow:0 12px 30px #0005,inset 0 1px #ffffff18;
+ transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.crash-mode-card-preview{position:absolute;inset:0;display:block;overflow:hidden;background:#101b2c}
+.crash-mode-card-preview:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070d19f2 0%,#09101a9c 44%,#07101b12 100%),linear-gradient(90deg,#06101a66,transparent 74%)}
+.crash-mode-card-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.88);transition:transform .45s ease,filter .3s ease}
+.crash-mode-card-preview-girl img{object-position:center 36%}
+.crash-mode-card-preview-bike{background:#83c8e3 url("./assets/lucky-bike-road-seamless.svg?v=3") center/cover no-repeat}
+.crash-mode-card-preview-bike img{inset:auto 2% 2% auto;width:58%;height:92%;object-fit:contain;object-position:right bottom;filter:drop-shadow(0 10px 12px #0009)}
+.crash-mode-card-badge{position:absolute;z-index:2;top:11px;left:12px;padding:5px 8px;border:1px solid #ffffff46;border-radius:20px;background:#0b1528b8;color:#f5f7ff;font:8px var(--mono);letter-spacing:1px}
+.crash-mode-cards .crash-mode-card-copy{position:relative;z-index:2;display:flex;flex-direction:column;gap:4px;min-width:0;padding:16px 48px 14px 15px}
+.crash-mode-cards .crash-mode-card-copy small{color:#8ed4ff;font:9px var(--mono);letter-spacing:1.5px}
+.crash-mode-cards .crash-mode-card-copy strong{color:#fff;font-size:clamp(16px,2.4vw,22px);font-weight:900;line-height:1;text-shadow:0 2px 9px #000b}
+.crash-mode-cards .crash-mode-card-copy strong em{color:#6dc4ff;font-style:normal}
+.crash-mode-cards .crash-mode-card-copy>span{color:#d0d9e8;font-size:10px;text-shadow:0 1px 5px #000}
+.crash-mode-cards .crash-mode-card-arrow{position:absolute;z-index:2;right:12px;bottom:13px;margin:0}
+.crash-mode-card-current{border-color:#7c9fbd!important}
+.crash-mode-card-current .crash-mode-card-preview:after{background:linear-gradient(0deg,#09121df2,#09121d8e 45%,#07101b14),linear-gradient(90deg,#09101a44,transparent)}
+.crash-mode-cards .crash-mode-card:hover{transform:translateY(-2px);border-color:#9bdcff;box-shadow:0 16px 34px #0007,0 0 22px #55b8ff16}
+.crash-mode-cards .crash-mode-card:hover .crash-mode-card-preview img{transform:scale(1.045);filter:saturate(1.05)}
+@media(max-width:680px){
+ .crash-mode-card-wrap{margin:9px 0 0}
+ .crash-mode-cards{grid-template-columns:1fr;gap:9px}
+ .crash-mode-cards .crash-mode-card{min-height:130px}
+ .crash-mode-cards .crash-mode-card-copy{padding:13px 44px 12px 13px}
+}
