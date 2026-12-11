@@ -769,3 +769,7 @@ body{
 }
 .coin-card .card-copy h3{color:#e4d7ff}
 .coin-card .card-arrow{color:#d8c6ff!important}
+
+/* Explicit previews for uploaded Coin Flip and MrMines artwork (override legacy !important backgrounds). */
+.coin-card .card-art{background-image:url("./assets/coin_flip_750x450.webp")!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important}
+.mines-card .card-art{background-image:url("./assets/mr_mines.webp")!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important}
