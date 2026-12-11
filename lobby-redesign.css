@@ -780,3 +780,9 @@ body{
 .crash-card .crash-duo-preview img:first-child{object-position:42% center}
 .crash-card .crash-duo-preview img:last-child{object-position:40% center}
 .crash-card .crash-duo-preview:before{z-index:2!important;pointer-events:none}
+
+/* Show the entire Lucky Bike artwork without cropping, and one shared CRASH label. */
+.crash-card .card-art.crash-duo-preview{position:relative!important;overflow:hidden!important}
+.crash-card .crash-duo-preview img:last-of-type{object-fit:contain!important;object-position:center center!important;background:#151023}
+.crash-card .crash-duo-preview .crash-duo-title{position:absolute;z-index:5;left:50%;bottom:10px;transform:translateX(-50%);pointer-events:none;color:#fff;font:900 clamp(18px,3vw,30px) Manrope,sans-serif;letter-spacing:.13em;text-shadow:0 3px 12px #000,0 0 16px #000,0 0 24px #7d49db}
+@media(max-width:760px){.crash-card .crash-duo-preview .crash-duo-title{font-size:clamp(15px,4vw,23px);bottom:7px}}
