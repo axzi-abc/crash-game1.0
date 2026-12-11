@@ -11,7 +11,7 @@ const live = hasTelegramAccount();
 let best=0;
 try { best=Math.max(0,Math.min(FLOORS,Number(localStorage.getItem(bestKey))||0)) } catch {}
 let state={phase:"idle",mode:"normal",floor:0,roundId:null,history:[],earnedCents:0,balanceCents:null,dailyEarnedCents:0,dailyLimitCents:150000};
-let pending=false, demo=false, demoRows=[], autoTimer=0, version=0;
+let pending=false, demo=false, practice=false, demoRows=[], autoTimer=0, version=0;
 
 function icon(symbol){
  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
@@ -55,7 +55,7 @@ function updateControls(){
  $("floorLabel").textContent="ЭТАЖ "+state.floor+" / "+FLOORS;
  $("progressLabel").textContent=Math.round(100*state.floor/FLOORS)+"%";
  $("progressBar").style.width=(100*state.floor/FLOORS)+"%";
- $("modeTag").textContent=demo?"ДЕМО · БЕЗ НАГРАД":active?"РАУНД АКТИВЕН":"TOWERS · INFERNO";
+ $("modeTag").textContent=demo?"АВТОДЕМО · БЕЗ НАГРАД":practice?"ТРЕНИРОВКА · БЕЗ НАГРАД":active?"РАУНД АКТИВЕН":"TOWERS · INFERNO";
  $("difficulty").disabled=active||lock;
  $("start").disabled=active||lock;
  $("start").querySelector(".primary-label").textContent=state.phase==="idle"?"Начать раунд":"Новый раунд";
@@ -133,15 +133,15 @@ function apply(next){
  render();
 }
 async function recover(message){
- if(demo)return;
+ if(demo||practice)return;
  try {const actual=await accountApi("/api/games/towers/state");apply(actual);status(message+" Состояние синхронизировано с сервером.")}catch{status(message+" Попробуй обновить страницу.")}
 }
 async function begin(demonstration=false){
  if(pending||state.phase==="playing")return;
- pending=true;stopAuto();resetEffects();demo=demonstration;const mode=$("difficulty").value;
+ pending=true;stopAuto();resetEffects();demo=demonstration;practice=!live;const mode=$("difficulty").value;
  try{
-  if(demo||!live){
-   demo=true;demoRows=makeDemoRows(mode);
+  if(demo||practice){
+   demoRows=makeDemoRows(mode);
    state={phase:"playing",mode,floor:0,roundId:null,history:[],earnedCents:0,balanceCents:state.balanceCents,dailyEarnedCents:state.dailyEarnedCents,dailyLimitCents:150000};
    status(live?"Авто-демонстрация. Общий баланс не меняется.":"Демо вне Telegram. Для общего баланса открой ARCADE через бота.");
   }else{
@@ -159,7 +159,7 @@ async function choose(floor,column){
  activeRow?.children[column+1]?.classList.add("checking");
  try{
   let next;
-  if(demo){
+  if(demo||practice){
    const safe=demoRows[floor].safe;
    const success=safe.includes(column);
    next={...state,history:[...state.history,{floor,selected:column,safeColumns:safe,success}],
@@ -191,7 +191,7 @@ async function finish(){
  if(pending||state.phase!=="playing")return;
  pending=true;stopAuto();
  try{
-  if(demo)state.phase="finished";
+  if(demo||practice)state.phase="finished";
   else apply(await accountApi("/api/games/towers/finish",{method:"POST",body:JSON.stringify({roundId:state.roundId})}));
   status(demo?"Демонстрация остановлена.":"Раунд завершён. Начисленные очки сохранены в общем балансе.");
  }catch(e){await recover(e.message||"Не удалось завершить.")}
@@ -210,4 +210,4 @@ async function init(){
  finally{pending=false;render()}
 }
 init();
-if("serviceWorker"in navigator){navigator.serviceWorker.register("./sw.js?v=92",{updateViaCache:"none"}).catch(()=>{})}
+if("serviceWorker"in navigator){navigator.serviceWorker.register("./sw.js?v=93",{updateViaCache:"none"}).catch(()=>{})}
