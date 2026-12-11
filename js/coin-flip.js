@@ -1,4 +1,4 @@
-import {runCoinPhysics} from "./coin-flip-physics.js?v=1";
+import {runCoinPhysics} from "./coin-flip-physics.js?v=2";
 let accountModule=null;
 async function getAccountModule(){if(!accountModule)accountModule=await import("./game-account.js?v=4");return accountModule;}
 const $=id=>document.getElementById(id);
@@ -17,9 +17,9 @@ function render(){
 async function refresh(){const api=await getAccountModule();balance=await api.loadServerBalance();if(balance===null)throw new Error("Открой игру через Telegram Mini App.");ready=true;render();}
 function setChoice(next){if(busy)return;choice=next;document.querySelectorAll(".coin-choice").forEach(b=>b.classList.toggle("selected",b.dataset.choice===choice));$("coinResult").textContent="ТВОЙ ПРОГНОЗ: "+(choice==="heads"?"ОРЁЛ":"РЕШКА");}
 function buildCoinModel(){
- const coin=$("coin3d");if(coin.dataset.modelBuilt==="1")return;
+ const coin=$("coin3d");if(coin.dataset.modelBuilt==="1")return;const faceEl=coin.querySelector(".coin-face"),radius=(faceEl?.offsetWidth||150)/2-.5;
  const rim=document.createElement("div");rim.className="coin-rim";rim.setAttribute("aria-hidden","true");
- for(let i=0;i<72;i++){const segment=document.createElement("i");segment.className="coin-rim-segment";segment.style.transform=`translate(-50%,-50%) rotateZ(${i*5}deg) translateY(-75px) rotateX(90deg)`;rim.append(segment);}
+ for(let i=0;i<72;i++){const segment=document.createElement("i");segment.className="coin-rim-segment";segment.style.transform=`translate(-50%,-50%) rotateZ(${i*5}deg) translateY(-${radius}px) rotateX(90deg)`;rim.append(segment);}
  coin.prepend(rim);coin.dataset.modelBuilt="1";
 }
 function animateNumber(element,from,to,duration=1250){
