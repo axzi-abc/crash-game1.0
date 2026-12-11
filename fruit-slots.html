@@ -53,6 +53,20 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4
 .fruit-glossary p{margin:7px 0;color:#c7c9df;font-size:9px;line-height:1.5}.fruit-glossary b{color:#fff1c2}
 @media(min-width:480px){.fruit-cell{min-height:82px}}
 @media(prefers-reduced-motion:reduce){.fruit-cell img,.fruit-reel.rolling{animation:none}}
+
+/* FRUIT SLOTS — 5 columns × 6 rows, balanced stake controls */
+.fruit-reels{grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:5px;padding:7px}
+.fruit-reel{grid-template-rows:repeat(6,minmax(0,1fr));gap:5px;min-width:0}
+.fruit-cell{width:100%;min-width:0;min-height:0;aspect-ratio:1;padding:2px;border-radius:8px}
+.fruit-cell img{width:94%;height:94%;object-fit:contain}
+.fruit-stake-control{grid-template-columns:52px minmax(0,1fr) 52px;gap:8px}
+.fruit-stake-control button,.fruit-stake-control input{width:100%;height:46px;min-height:46px;box-sizing:border-box}
+.fruit-stake-control input{min-width:0;padding:0 8px;text-align:center}
+.fruit-quick{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.fruit-quick button{height:40px;min-height:40px;padding:0 4px;display:grid;place-items:center;font-size:clamp(9px,2.7vw,11px);white-space:nowrap}
+@media(max-width:760px){.fruit-reels{gap:4px;padding:6px}.fruit-reel{gap:4px}.fruit-cell{border-radius:7px}.fruit-stake-control{grid-template-columns:46px minmax(0,1fr) 46px;gap:6px}.fruit-quick{gap:5px}.fruit-quick button{height:38px;min-height:38px}}
+@media(max-width:390px){.fruit-reels{gap:3px;padding:5px}.fruit-reel{gap:3px}.fruit-cell{border-radius:6px}.fruit-stake-control{grid-template-columns:44px minmax(0,1fr) 44px}.fruit-quick button{font-size:9px}}
+
 </style>
 <style>
 .fruit-buy-bonus{margin:18px 0;padding:16px;border:1px solid rgba(255,190,75,.25);border-radius:18px;background:linear-gradient(145deg,rgba(255,176,58,.10),rgba(22,18,35,.76));box-shadow:inset 0 1px rgba(255,255,255,.05)}
@@ -82,7 +96,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4
 <section class="fruit-hero"><div class="fruit-kicker">COLORFUL SPIN · HAPPY WINS</div><h1>FRUIT SLOTS</h1><p>Мультяшные фрукты, сочные цвета и яркие комбинации</p></section>
 <section class="fruit-machine">
 <div class="machine-label"><span>★ FRUIT PARTY ★</span><span>5 REELS · 5 LINES</span></div>
-<div class="fruit-reels" id="fruitReels" aria-label="Пять барабанов по три символа"></div>
+<div class="fruit-reels" id="fruitReels" aria-label="Игровое поле: пять столбцов по шесть символов"></div>
 <div class="fruit-bonus-spin-result" id="fruitBonusSpinResult" aria-live="polite" hidden><span>БОНУСНОЕ ВРАЩЕНИЕ 1 / 5</span><strong>+0 ₵</strong></div>
 <div class="fruit-win" id="fruitMessage" aria-live="polite">СОБИРАЙ СОЧНЫЕ КОМБИНАЦИИ!</div>
 <div class="fruit-info">
@@ -119,12 +133,12 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4
 <h2>КОРОТКО О СИМВОЛАХ</h2>
 <p><b>WILD — корона:</b> заменяет обычные фрукты в выигрышной комбинации.</p>
 <p><b>SCATTER — сундук:</b> 3 символа запускают 5 бесплатных вращений. Бонус не повторяется внутри серии.</p>
-<p><b>Линии:</b> совпадения считаются слева направо по 5 фиксированным линиям.</p>
+<p><b>Линии:</b> совпадения считаются слева направо по 6 горизонтальным линиям.</p>
 <p><b>Выплата:</b> множитель применяется к ставке одной линии. Все результаты рассчитываются сервером.</p>
 </section>
 </main>
 <div class="fruit-bonus-overlay" id="fruitBonusOverlay" aria-hidden="true"><div class="fruit-bonus-fruits" id="fruitBonusFruitField"></div><div class="fruit-bonus-title">БОНУС!<small>5 БЕСПЛАТНЫХ ВРАЩЕНИЙ</small></div></div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script type="module" src="./js/fruit-slots.js?v=24"></script>
+<script type="module" src="./js/fruit-slots.js?v=25"></script>
 <script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=100",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));</script>
 </body></html>

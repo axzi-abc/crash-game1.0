@@ -48,7 +48,7 @@ function makeCell(symbol, row) {
 
 function renderColumn(column, grid, reelIndex) {
   column.replaceChildren();
-  for (let row = 0; row < 3; row++) {
+  for (let row = 0; row < 6; row++) {
     column.append(makeCell(grid[row][reelIndex], row));
   }
 }
@@ -359,6 +359,9 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && !b
 renderGrid([
   ["apple", "cherries", "watermelon", "cherries", "watermelon"],
   ["lemon", "apple", "lemon", "pineapple", "scatter"],
-  ["grapes", "pineapple", "grapes", "wild", "grapes"]
+  ["grapes", "pineapple", "grapes", "wild", "grapes"],
+  ["cherries", "lemon", "apple", "watermelon", "pineapple"],
+  ["watermelon", "grapes", "cherries", "apple", "lemon"],
+  ["pineapple", "scatter", "lemon", "grapes", "cherries"]
 ]);
 init();

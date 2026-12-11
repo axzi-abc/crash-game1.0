@@ -249,7 +249,7 @@ const SLOT_SYMBOLS = [
 ];
 // Purchased five-spin bonuses use an adjusted virtual spin stake to return 88% of their purchase price.
 const DOG_PURCHASED_BONUS_STAKE_SCALE = 0.88 / 0.8540424;
-const SLOT_LINES = [[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2]];
+const SLOT_LINES = [[0,0,0,0,0],[1,1,1,1,1],[2,2,2,2,2],[3,3,3,3,3],[4,4,4,4,4],[5,5,5,5,5]];
 function weightedSlotSymbol() {
   const total = SLOT_SYMBOLS.reduce((sum, item) => sum + item.weight, 0);
   let roll = randomInt(0, total);
@@ -280,9 +280,8 @@ export async function playSlots(telegramId, input) {
     const freeBefore = Number(user.slots_free_spins || 0);
     const isFreeSpin = freeBefore > 0;
     const stake = isFreeSpin ? 0 : validateStake(input.stakeCents);
-    if (!isFreeSpin && stake % SLOT_LINES.length !== 0) fail(400, "Ставка должна делиться на 5 линий без остатка.");
     if (!isFreeSpin && stake > Number(user.balance_cents)) fail(409, "Недостаточно виртуальных монет.");
-    const grid = Array.from({ length: 3 }, () => Array.from({ length: 5 }, weightedSlotSymbol));
+    const grid = Array.from({ length: 6 }, () => Array.from({ length: 5 }, weightedSlotSymbol));
     const freeSpinStake = Number(user.slots_free_spin_bet_cents || 1000);
     const spinStake = isFreeSpin ? freeSpinStake : stake;
     const perLine = spinStake / SLOT_LINES.length;
@@ -344,7 +343,7 @@ const FRUIT_SLOT_SYMBOLS = [
 ];
 const FRUIT_SLOT_TOTAL_WEIGHT = FRUIT_SLOT_SYMBOLS.reduce((sum, symbol) => sum + symbol.weight, 0);
 const FRUIT_PURCHASED_BONUS_STAKE_SCALE = 0.88 / 0.80270845;
-const FRUIT_SLOT_LINES = [[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2]];
+const FRUIT_SLOT_LINES = [[0,0,0,0,0],[1,1,1,1,1],[2,2,2,2,2],[3,3,3,3,3],[4,4,4,4,4],[5,5,5,5,5]];
 function weightedFruitSlotSymbol() {
   let roll = randomInt(0, FRUIT_SLOT_TOTAL_WEIGHT);
   for (const item of FRUIT_SLOT_SYMBOLS) {
@@ -384,10 +383,9 @@ export async function playFruitSlots(telegramId, input) {
     const freeBefore = Number(user.fruit_slots_free_spins || 0);
     const isFreeSpin = freeBefore > 0;
     const stake = isFreeSpin ? 0 : validateStake(input.stakeCents);
-    if (!isFreeSpin && stake % FRUIT_SLOT_LINES.length !== 0) fail(400, "Ставка должна делиться на 5 линий без остатка.");
     if (!isFreeSpin && stake > Number(user.balance_cents)) fail(409, "Недостаточно виртуальных монет.");
 
-    const grid = Array.from({ length: 3 }, () => Array.from({ length: 5 }, weightedFruitSlotSymbol));
+    const grid = Array.from({ length: 6 }, () => Array.from({ length: 5 }, weightedFruitSlotSymbol));
     const spinStake = isFreeSpin ? Number(user.fruit_slots_free_spin_bet_cents || 1000) : stake;
     const perLine = spinStake / FRUIT_SLOT_LINES.length;
     const wins = [];
