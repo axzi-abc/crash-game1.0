@@ -16,7 +16,11 @@ export async function accountApi(path, options = {}) {
     }
   });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || "Ошибка сервера");
+  if (!response.ok) {
+    const error = new Error(data.error || `Ошибка сервера (HTTP ${response.status})`);
+    error.status = response.status;
+    throw error;
+  }
   return data;
 }
 
