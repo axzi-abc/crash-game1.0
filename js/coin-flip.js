@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id);
 const fmt=n=>(Number(n||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let balance=0,ready=false,busy=false,choice="heads";
-const minStake=10,maxStake=10000000,FLIP_DURATION=3200;
+const minStake=10,maxStake=10000000,FLIP_DURATION=matchMedia("(prefers-reduced-motion: reduce)").matches?1200:3200;
 function stake(){return Math.max(minStake,Math.min(maxStake,Math.floor(Number($("coinStake").value)||minStake)));}
 function render(){
  $("coinBalance").textContent=fmt(balance)+" ₵";
