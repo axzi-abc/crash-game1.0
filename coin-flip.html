@@ -7,7 +7,7 @@
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=19"><link rel="stylesheet" href="./design-system.css?v=19"><link rel="stylesheet" href="./arcade-premium.css?v=20"><link rel="stylesheet" href="./coin-flip.css?v=5">
+<link rel="stylesheet" href="./styles.css?v=19"><link rel="stylesheet" href="./design-system.css?v=19"><link rel="stylesheet" href="./arcade-premium.css?v=20"><link rel="stylesheet" href="./coin-flip.css?v=6">
 </head>
 <body class="coin-page">
 <div class="coin-shell">
@@ -19,9 +19,9 @@
 <div class="coin-status" id="coinStatus">READY TO FLIP</div>
 
 <div class="coin-object" id="coinSwipeTarget" aria-hidden="true">
-<div class="coin-3d" id="coin3d"><div class="coin-face coin-heads"><span class="coin-face-ring"></span><strong>₵</strong><small>ARCADE</small></div><div class="coin-face coin-tails"><span class="coin-face-ring"></span><strong>✦</strong><small>FORTUNA</small></div><i class="coin-edge"></i></div></div>
+<div class="coin-3d" id="coin3d" role="img" aria-label="Трёхмерная монета: золотой орёл и фиолетовая решка"><div class="coin-face coin-face-front coin-heads"><span class="coin-face-ring"></span><span class="coin-face-inner-ring"></span><strong>₵</strong><small>ARCADE · HEADS</small><b class="coin-face-star">✦</b></div><div class="coin-face coin-face-back coin-tails"><span class="coin-face-ring"></span><span class="coin-face-inner-ring"></span><strong>✦</strong><small>ARCADE · TAILS</small><b class="coin-face-star">✧</b></div></div></div>
 <div class="coin-shadow" id="coinShadow"></div>
-<div class="coin-result" id="coinResult" aria-live="polite">ВЫБЕРИ СТОРОНУ</div>
+<div class="coin-result" id="coinResult" aria-live="polite">ВЫБЕРИ СТОРОНУ</div><div class="coin-win" id="coinWin" hidden aria-live="polite"><span class="coin-win-kicker" id="coinWinCaption">ВЫПЛАТА ЗАЧИСЛЕНА</span><strong class="coin-win-title" id="coinWinTitle">ПОБЕДА!</strong><b class="coin-win-amount" id="coinWinAmount">0,00 ₵</b><span class="coin-win-delta" id="coinWinDelta">+0,00 ₵</span></div><div class="coin-confetti" id="coinConfetti" aria-hidden="true"></div>
 
 </section>
 <section class="coin-controls">
@@ -37,6 +37,6 @@
 </main>
 <footer class="coin-footer"><span>COIN FLIP · ARCADE</span><span>ТОЛЬКО ВИРТУАЛЬНЫЕ МОНЕТЫ</span></footer>
 </div>
-<script src="https://telegram.org/js/telegram-web-app.js"></script><script type="module" src="./js/coin-flip.js?v=9"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script type="module" src="./js/coin-flip.js?v=10"></script>
 <script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=1",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));</script>
 </body></html>

@@ -1,117 +1,47 @@
-:root{color-scheme:dark;--cf-bg:#0b0b0a;--cf-panel:#191714;--cf-line:#51432d;--cf-violet:#c7a46a;--cf-lilac:#f0dfbd;--cf-gold:#e6c58e;--cf-text:#f7f2e8;--cf-muted:#aaa397;--cf-mono:"DM Mono",ui-monospace,monospace}
-*{box-sizing:border-box}body.coin-page{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -14%,#4a3922 0,transparent 43%),radial-gradient(ellipse at 90% 58%,#292219 0,transparent 35%),var(--cf-bg);color:var(--cf-text);font-family:Manrope,system-ui,sans-serif}
-.coin-shell{width:min(850px,calc(100% - 34px));margin:auto;padding-bottom:24px}.coin-header{height:68px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid #ffffff16}.coin-back{color:#d4c6ad;text-decoration:none;font:9px var(--cf-mono);letter-spacing:1px}.coin-brand{color:#f8f1e4;text-decoration:none;font-weight:900;letter-spacing:2px;font-size:15px}.coin-brand span{color:var(--cf-lilac)}.coin-balance{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:3px}.coin-balance small{font:8px var(--cf-mono);letter-spacing:1px;color:#a79c86}.coin-balance strong{font:12px var(--cf-mono);color:#eddfc4}
-.coin-main{padding:24px 0}.coin-intro{text-align:center;margin:0 auto 17px}.coin-eyebrow{font:9px var(--cf-mono);letter-spacing:2.5px;color:#d7b77e}.coin-intro h1{margin:8px 0 5px;font-size:clamp(35px,8vw,54px);line-height:1;font-weight:900;letter-spacing:-2px}.coin-intro h1 em{font-style:normal;color:var(--cf-lilac)}.coin-intro p{margin:8px 0 0;color:#b9b1a2;font-size:11px}
- .coin-arena{height:clamp(340px,64vw,470px);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #9b794477;border-radius:24px;background:radial-gradient(ellipse at 50% 53%,#b58c4a22,transparent 38%),radial-gradient(ellipse at 50% 100%,#9b76332b,transparent 52%),linear-gradient(145deg,#24211a,#10100e 72%);box-shadow:0 24px 70px #0009,inset 0 1px #fff2;isolation:isolate;touch-action:pan-y}
-.coin-arena:before{content:"";position:absolute;inset:8px;border:1px solid #e6d3ad18;border-radius:18px;pointer-events:none}.coin-arena-grid{position:absolute;inset:0;opacity:.22;background-image:linear-gradient(#e4c78c12 1px,transparent 1px),linear-gradient(90deg,#e4c78c12 1px,transparent 1px);background-size:35px 35px;mask-image:radial-gradient(ellipse,#000,transparent 75%)}
-.coin-orbit{position:absolute;left:50%;top:50%;border:1px solid #d9bd8525;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}.coin-orbit-a{width:260px;height:260px;box-shadow:0 0 60px #c49b5422,inset 0 0 35px #c49b5411}.coin-orbit-b{width:330px;height:330px;border-style:dashed;opacity:.55;animation:coinOrbit 38s linear infinite}.coin-light{position:absolute;width:190px;height:190px;border-radius:50%;background:#c7a46a;filter:blur(75px);opacity:.2;transition:opacity .4s,transform .4s}
-.coin-status{position:absolute;top:24px;left:0;right:0;text-align:center;color:#d7c6a5;font:9px var(--cf-mono);letter-spacing:2px}.coin-object{position:relative;z-index:3;width:150px;height:150px;display:grid;place-items:center;cursor:default;perspective:900px;touch-action:auto;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 24px 25px #0009)}.coin-3d{position:relative;width:140px;height:140px;border-radius:50%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.2,1);}.coin-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;border:5px double #f1dba9;border-radius:50%;backface-visibility:hidden;background:radial-gradient(circle at 34% 25%,#fff0c9 0,#c9a96b 28%,#85633b 65%,#4c382b 100%);box-shadow:inset 0 0 0 4px #61482e,inset 0 0 24px #fff5,0 0 0 3px #d4b77c,0 0 28px #d3b17b66;color:#362746}.coin-face:after{content:"";position:absolute;inset:12px;border:1px solid #f8e6b5aa;border-radius:50%}.coin-face strong{z-index:1;font:900 58px Georgia,serif;text-shadow:0 2px #f6e5bc66}.coin-face small{z-index:1;margin-top:3px;font:8px var(--cf-mono);letter-spacing:2px}.coin-face-ring{position:absolute;inset:19px;border:1px dashed #634b32aa;border-radius:50%}.coin-tails{transform:rotateY(180deg);background:radial-gradient(circle at 34% 25%,#e8e1ff 0,#a997d0 30%,#65558e 68%,#382c55 100%);border-color:#e1d5ff;color:#261c3b;box-shadow:inset 0 0 0 4px #51432d,inset 0 0 24px #fff6,0 0 0 3px #b8a2e8,0 0 28px #a88be966}.coin-tails .coin-face-ring{border-color:#43365eaa}.coin-edge{position:absolute;inset:0;border:5px solid #b39157;border-radius:50%;transform:translateZ(-4px);box-shadow:0 0 0 2px #60472d}
-.coin-shadow{position:absolute;z-index:1;left:50%;top:66%;width:145px;height:24px;border-radius:50%;background:#000;filter:blur(15px);opacity:.42;transform:translateX(-50%);transition:width .5s,opacity .5s,filter .5s}
-.coin-result{position:absolute;z-index:4;bottom:19px;left:0;right:0;text-align:center;color:#e2d5bb;font:900 10px var(--cf-mono);letter-spacing:2px}
-.coin-controls{margin-top:14px;padding:17px;border:1px solid #554271;border-radius:18px;background:linear-gradient(145deg,#211a30,#12101b);box-shadow:0 16px 38px #0006,inset 0 1px #fff1}.coin-choice-label,.coin-stake-head{display:flex;justify-content:space-between;color:#d1c3a6;font:8px var(--cf-mono);letter-spacing:1.4px}.coin-choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:9px 0 17px}.coin-choice{display:flex;align-items:center;gap:11px;padding:10px 12px;border:1px solid #ffffff23;border-radius:12px;background:#0d0b15;color:#f5efff;text-align:left}.coin-choice.selected{border-color:#d3b276;background:linear-gradient(110deg,#44351f,#211d15);box-shadow:0 0 20px #9b79d522}.choice-symbol{width:36px;height:36px;display:grid;place-items:center;border:1px solid #d7bd8588;border-radius:50%;color:#f0dfbd;font:22px Georgia}.coin-choice b,.coin-choice small{display:block}.coin-choice b{font-size:10px;letter-spacing:1px}.coin-choice small{margin-top:3px;color:#b2a58f;font:7px var(--cf-mono);letter-spacing:1px}
-.coin-stake-head{margin-bottom:8px}.coin-stake-head span{color:#a98bdc}.coin-stake-row{display:grid;grid-template-columns:46px 1fr 46px;gap:8px}.coin-stake-row button{height:39px;border:1px solid #65502e;border-radius:9px;background:#2b261b;color:#eee4ff;font-size:20px}.coin-stake-row input{width:100%;min-width:0;border:1px solid #65502e;border-radius:9px;background:#0d0b15;color:#fff;text-align:center;font:700 14px var(--cf-mono);appearance:textfield}.coin-stake-row input::-webkit-inner-spin-button,.coin-stake-row input::-webkit-outer-spin-button{-webkit-appearance:none}.coin-quick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:7px}.coin-quick button{padding:8px 2px;border:1px solid #ffffff20;border-radius:8px;background:#ffffff09;color:#e7d8ba;font:9px var(--cf-mono)}.coin-launch{width:100%;height:48px;display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:0 16px;border:1px solid #d5c1ff;border-radius:11px;background:linear-gradient(105deg,#b18b50,#ead7ae 58%,#c29b5d);color:#21172f;font-size:11px;font-weight:900;letter-spacing:1px;box-shadow:0 8px 24px #b18b5044}.coin-launch i{font-style:normal;font-size:22px}.coin-launch:disabled{opacity:.42}.coin-launch.is-busy{filter:saturate(.6)}
-.coin-payout{display:flex;align-items:center;gap:9px;margin-top:14px;padding-top:12px;border-top:1px solid #ffffff17}.coin-payout span{color:#aaa08d;font:8px var(--cf-mono);letter-spacing:1px}.coin-payout strong{margin-left:auto;color:#e8d6ff;font:900 18px var(--cf-mono)}.coin-payout small{color:#9c927e;font:7px var(--cf-mono);letter-spacing:.5px}.coin-message{min-height:17px;margin:12px 0 0;text-align:center;color:#c9bea9;font-size:9px;line-height:1.5}.coin-footer{display:flex;justify-content:space-between;gap:12px;padding-top:15px;border-top:1px solid #ffffff12;color:#99917f;font:7px var(--cf-mono);letter-spacing:1px}
-.coin-arena.is-flipping .coin-3d{animation:coinToss 2.4s cubic-bezier(.16,.76,.2,1) forwards}.coin-arena.is-flipping .coin-shadow{width:75px;opacity:.16;filter:blur(20px)}.coin-arena.is-flipping .coin-light{opacity:.52;transform:scale(1.45)}.coin-arena.is-win .coin-light{opacity:.48;background:#d6b16c}.coin-arena.is-loss .coin-light{opacity:.22;background:#8d7449}.coin-arena.is-win .coin-3d{filter:drop-shadow(0 0 18px #f0d7a499)}.coin-arena.is-loss .coin-3d{filter:drop-shadow(0 0 12px #9a805777)}
-@keyframes coinToss{0%{transform:translateY(0) rotateY(0) rotateX(0) rotateZ(0) scale(1)}16%{transform:translateY(-132px) rotateY(720deg) rotateX(12deg) rotateZ(22deg) scale(1.1)}48%{transform:translateY(-164px) rotateY(1800deg) rotateX(28deg) rotateZ(-15deg) scale(1.13)}72%{transform:translateY(-78px) rotateY(2520deg) rotateX(52deg) rotateZ(8deg) scale(1.07)}90%{transform:translateY(-8px) rotateY(2880deg) rotateX(72deg) rotateZ(0) scale(1.02)}100%{transform:translateY(0) rotateY(var(--final-face,0deg)) rotateX(72deg) rotateZ(0) scale(1)}}
-@keyframes coinOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
-@media(max-width:600px){.coin-shell{width:calc(100% - 22px)}.coin-header{height:60px}.coin-main{padding:19px 0}.coin-arena{height:390px;border-radius:20px}.coin-controls{padding:13px}.coin-object{width:130px;height:130px}.coin-3d{width:122px;height:122px}.coin-face strong{font-size:50px}.coin-orbit-a{width:220px;height:220px}.coin-orbit-b{width:290px;height:290px}.coin-result{bottom:18px}.coin-payout{flex-wrap:wrap}.coin-payout small{width:100%}.coin-footer{font-size:6px}}
-@media(prefers-reduced-motion:reduce){.coin-orbit-b{animation:none}.coin-arena.is-flipping .coin-3d{animation-duration:.5s}}
 
-
-/* COIN FLIP — cinematic physical toss */
-.coin-arena{perspective:1100px;background:radial-gradient(ellipse at 50% 62%,#d1a85b25 0,transparent 34%),radial-gradient(ellipse at 50% 100%,#b58a4420 0,transparent 56%),linear-gradient(145deg,#282219 0%,#11100e 58%,#090908 100%)}
-.coin-arena:after{content:"";position:absolute;left:50%;top:52%;width:min(68%,390px);aspect-ratio:1;border:1px solid #d6b77b18;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 22px #d6b77b08,0 0 0 48px #d6b77b05,inset 0 0 70px #d6b77b0b;pointer-events:none}
-.coin-object{z-index:3;filter:drop-shadow(0 26px 22px #000b);transform-style:preserve-3d}
-.coin-3d{width:148px;height:148px;will-change:transform;transform-style:preserve-3d;backface-visibility:visible}
-.coin-face{border-width:6px;box-shadow:inset 0 0 0 3px #60472d,inset 0 0 0 7px #e9d39b66,inset 0 0 30px #fff6,0 0 0 2px #e6c58e,0 0 30px #d7b16d55}
-.coin-heads{background:radial-gradient(circle at 31% 23%,#fff4d4 0,#e4c78d 23%,#b58b4f 58%,#62462c 100%)}
-.coin-tails{background:radial-gradient(circle at 31% 23%,#fff1c8 0,#d9bd80 23%,#987343 58%,#503923 100%);border-color:#f0d9a3;color:#352719;box-shadow:inset 0 0 0 3px #60472d,inset 0 0 0 7px #f4dfae66,inset 0 0 30px #fff6,0 0 0 2px #e6c58e,0 0 30px #d7b16d55}
-.coin-tails .coin-face-ring{border-color:#654c2b}
-.coin-face strong{font-size:62px;text-shadow:0 2px 0 #fff7,0 5px 12px #50391c66}
-.coin-edge{border:6px solid #a98249;box-shadow:0 0 0 2px #f3dba0,0 0 0 4px #5b4026}
-.coin-shadow{top:68%;width:150px;height:28px;background:radial-gradient(ellipse,#000 0%,#0009 48%,transparent 75%);filter:blur(13px);opacity:.55}
-.coin-arena.is-flipping .coin-3d{animation:coinCinematicToss 3.2s cubic-bezier(.12,.72,.16,1) forwards}
-.coin-arena.is-flipping .coin-shadow{animation:coinShadowToss 3.2s cubic-bezier(.12,.72,.16,1) forwards}
-.coin-arena.is-flipping .coin-light{opacity:.62;transform:scale(1.7)}
-.coin-arena.is-win .coin-3d{filter:drop-shadow(0 0 22px #f2d69a99)}
-.coin-arena.is-loss .coin-3d{filter:drop-shadow(0 0 13px #b58b4d66)}
-@keyframes coinCinematicToss{
-  0%{transform:translate3d(0,0,0) rotateY(0deg) rotateX(0deg) rotateZ(0deg) scale(1)}
-  10%{transform:translate3d(-5px,-54px,24px) rotateY(250deg) rotateX(13deg) rotateZ(-8deg) scale(1.08)}
-  25%{transform:translate3d(7px,-139px,48px) rotateY(850deg) rotateX(-15deg) rotateZ(12deg) scale(1.16)}
-  43%{transform:translate3d(-4px,-166px,55px) rotateY(1550deg) rotateX(12deg) rotateZ(-9deg) scale(1.19)}
-  60%{transform:translate3d(5px,-123px,42px) rotateY(2250deg) rotateX(-10deg) rotateZ(7deg) scale(1.15)}
-  76%{transform:translate3d(-2px,-62px,22px) rotateY(2850deg) rotateX(7deg) rotateZ(-4deg) scale(1.08)}
-  88%{transform:translate3d(1px,-13px,5px) rotateY(3300deg) rotateX(-3deg) rotateZ(2deg) scale(1.025)}
-  95%{transform:translate3d(0,-3px,0) rotateY(3500deg) rotateX(1deg) rotateZ(-1deg) scale(1.008)}
-  100%{transform:translate3d(0,0,0) rotateY(var(--spin-end,2880deg)) rotateX(0deg) rotateZ(0deg) scale(1)}
-}
-@keyframes coinShadowToss{
-  0%,100%{transform:translateX(-50%) scale(1);opacity:.5;filter:blur(13px)}
-  25%,43%{transform:translateX(-50%) scale(.58);opacity:.19;filter:blur(20px)}
-  76%{transform:translateX(-50%) scale(.78);opacity:.3;filter:blur(16px)}
-}
-@media(max-width:600px){.coin-3d{width:130px;height:130px}.coin-face strong{font-size:55px}}
-@media(prefers-reduced-motion:reduce){.coin-arena.is-flipping .coin-3d,.coin-arena.is-flipping .coin-shadow{animation-duration:1.2s}}
-
-
-/* Final COIN FLIP palette: gold heads / royal violet tails */
-:root{--cf-violet:#9472cc;--cf-lilac:#d9c6ff}
-.coin-arena{
- background:
-  radial-gradient(ellipse at 28% 58%,#a783e51b 0,transparent 34%),
-  radial-gradient(ellipse at 72% 54%,#e0b76622 0,transparent 36%),
-  radial-gradient(ellipse at 50% 100%,#b58a4420 0,transparent 56%),
-  linear-gradient(145deg,#211c29 0%,#11100f 58%,#090908 100%);
-}
-.coin-heads{
- background:radial-gradient(circle at 30% 22%,#fff5cf 0,#f1d58f 23%,#c79a4e 58%,#75502a 100%);
- border-color:#f6dfa7;
- color:#4b3218;
- box-shadow:inset 0 0 0 3px #684a27,inset 0 0 0 7px #fff0c966,inset 0 0 30px #fff7,0 0 0 2px #e6c58e,0 0 30px #d7b16d66;
-}
-.coin-heads .coin-face-ring{border-color:#765329bb}
-.coin-heads:after{border-color:#fff0c9cc}
-.coin-tails{
- background:radial-gradient(circle at 30% 22%,#f0e5ff 0,#c6a9ee 23%,#8c68c5 58%,#483064 100%);
- border-color:#eadbff;
- color:#302044;
- box-shadow:inset 0 0 0 3px #39264f,inset 0 0 0 7px #e6d5ff66,inset 0 0 30px #fff7,0 0 0 2px #b99be8,0 0 32px #9d7bd766;
-}
-.coin-tails .coin-face-ring{border-color:#593f80cc}
-.coin-tails:after{border-color:#f0e5ffcc}
-.coin-face strong{z-index:1;text-shadow:0 2px 0 #fff8,0 5px 12px #50391c66}
-.coin-edge{
- border:6px solid #b18b52;
- box-shadow:0 0 0 2px #d6c0f1,0 0 0 4px #50336f,0 0 18px #aa85dd66;
-}
-.coin-arena.is-heads-result .coin-light{background:#e8bd68;opacity:.5}
-.coin-arena.is-tails-result .coin-light{background:#a982e8;opacity:.58}
-.coin-arena.is-tails-result.is-win .coin-light{background:#b895ef;opacity:.7}
-.coin-arena.is-tails-result.is-loss .coin-light{background:#7956b0;opacity:.35}
-.coin-choice[data-choice="heads"] .choice-symbol{
- border-color:#e0bb70;color:#f0d398;background:#c08f3d16;
-}
-.coin-choice[data-choice="tails"] .choice-symbol{
- border-color:#b99be8;color:#d9c5ff;background:#9670cf22;
-}
-.coin-choice.selected[data-choice="heads"]{
- border-color:#d6b36f;background:linear-gradient(110deg,#49371e,#241d13);
- box-shadow:0 0 20px #c59b4a2b;
-}
-.coin-choice.selected[data-choice="tails"]{
- border-color:#ad8cdd;background:linear-gradient(110deg,#3b2b55,#1a1424);
- box-shadow:0 0 22px #9b78d744;
-}
-.coin-choice[data-choice="tails"] b{color:#e6d8ff}
-.coin-choice[data-choice="heads"] b{color:#f3dfb2}
-.coin-arena.use-waapi.is-flipping .coin-3d{animation:none!important}
-.coin-arena.use-waapi.is-flipping .coin-shadow{
- width:78px;opacity:.2;filter:blur(19px);
-}
-.coin-arena.is-heads-result .coin-3d{filter:drop-shadow(0 0 18px #e8c27377)}
-.coin-arena.is-tails-result .coin-3d{filter:drop-shadow(0 0 20px #b18ae899)}
-@media(max-width:600px){
- .coin-3d{width:130px;height:130px}
- .coin-face strong{font-size:55px}
-}
+/* COIN FLIP 3D model, rigid-body motion, and win presentation */
+.coin-arena{perspective:1200px;background:radial-gradient(ellipse at 50% 62%,#8d6acb28 0,transparent 30%),radial-gradient(ellipse at 75% 42%,#e0b76620 0,transparent 31%),radial-gradient(ellipse at 25% 35%,#8b6bc41b 0,transparent 32%),linear-gradient(145deg,#211b2c 0%,#11101a 52%,#09090e 100%);overflow:hidden}
+.coin-arena:after{content:"";position:absolute;left:50%;top:51%;width:min(72%,410px);aspect-ratio:1;border:1px solid #c6a9ee24;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 24px #b99be80a,0 0 0 55px #b99be806,inset 0 0 85px #9e7bd30b;pointer-events:none}
+.coin-arena-grid{opacity:.16;background-image:linear-gradient(#c6a9ee16 1px,transparent 1px),linear-gradient(90deg,#c6a9ee16 1px,transparent 1px);mask-image:radial-gradient(ellipse,#000,transparent 74%)}
+.coin-object{width:180px;height:180px;perspective:1200px;filter:drop-shadow(0 26px 26px #000b);z-index:3}
+.coin-3d{position:relative;width:156px;height:156px;transform-style:preserve-3d;will-change:transform;transition:none!important}
+.coin-face{position:absolute;inset:0;width:150px;height:150px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;backface-visibility:hidden;border:5px solid #f5dfb2}
+.coin-face-front{transform:translateZ(7px)}
+.coin-face-back{transform:rotateX(180deg) translateZ(7px)}
+.coin-heads{background:radial-gradient(circle at 30% 21%,#fff8d9 0,#f1d58f 21%,#c99748 55%,#6b4724 100%);color:#4b3017;border-color:#f7e3ae;box-shadow:inset 0 0 0 3px #755127,inset 0 0 0 8px #fff0c966,inset 0 0 34px #fff7,0 0 0 2px #e6c58e,0 0 25px #e4bd6c77}
+.coin-tails{background:radial-gradient(circle at 30% 21%,#f7efff 0,#d0b8f4 21%,#906bc8 56%,#3b285b 100%);color:#332047;border-color:#eadfff;box-shadow:inset 0 0 0 3px #50366f,inset 0 0 0 8px #f0e5ff66,inset 0 0 34px #fff7,0 0 0 2px #b99be8,0 0 28px #a37bdc88}
+.coin-face:after{content:"";position:absolute;inset:12px;border:1px solid #fff9;border-radius:50%;pointer-events:none}
+.coin-face-ring{position:absolute;inset:19px;border:2px solid currentColor;border-radius:50%;opacity:.48}
+.coin-face-inner-ring{position:absolute;inset:25px;border:1px dashed currentColor;border-radius:50%;opacity:.55}
+.coin-face strong{z-index:2;font:900 66px Georgia,serif;text-shadow:0 2px 0 #fff8,0 7px 12px #35204755}
+.coin-face small{z-index:2;margin-top:3px;font:7px "DM Mono",monospace;letter-spacing:1.6px}
+.coin-face-star{position:absolute;top:17px;right:27px;font:16px Georgia;opacity:.8}
+.coin-rim{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.coin-rim-segment{position:absolute;left:50%;top:50%;width:7px;height:14px;border-radius:1px;background:linear-gradient(90deg,#76502a,#f3d48b 38%,#fff0c3 52%,#9b6b32);box-shadow:0 0 2px #fff8;backface-visibility:visible}
+.coin-shadow{top:68%;width:156px;height:26px;background:radial-gradient(ellipse,#000 0%,#0009 48%,transparent 75%);filter:blur(15px);opacity:.5}
+.coin-arena.is-flipping .coin-shadow{animation:coinShadowFloat 3.5s ease-in-out infinite alternate}
+@keyframes coinShadowFloat{from{transform:translateX(-50%) scale(1.05);opacity:.42}to{transform:translateX(-50%) scale(.55);opacity:.18}}
+.coin-arena.is-heads-result .coin-3d{filter:drop-shadow(0 0 22px #e8c27399)}
+.coin-arena.is-tails-result .coin-3d{filter:drop-shadow(0 0 24px #b18ae8aa)}
+.coin-arena.is-win .coin-light{background:#b89be8;opacity:.55;transform:scale(1.7)}
+.coin-arena.is-loss .coin-light{opacity:.2}
+.coin-win{position:absolute;z-index:7;left:50%;top:66%;width:min(310px,78%);padding:12px 18px 13px;display:flex;flex-direction:column;align-items:center;gap:3px;border:1px solid #d5bded88;border-radius:16px;background:linear-gradient(135deg,#21182eeb,#11101aee);box-shadow:0 14px 42px #0009,0 0 32px #9c79cf33;backdrop-filter:blur(12px);opacity:0;transform:translate(-50%,18px) scale(.92);transition:opacity .35s,transform .45s cubic-bezier(.16,.8,.2,1)}
+.coin-win[hidden]{display:none!important}.coin-win.is-visible{opacity:1;transform:translate(-50%,0) scale(1)}
+.coin-win-kicker{font:8px "DM Mono",monospace;letter-spacing:1.7px;color:#cbb6ee}
+.coin-win-title{font-size:15px;font-weight:900;letter-spacing:2px;color:#f4e8ff}
+.coin-win-amount{font:900 29px "DM Mono",monospace;color:#f2d89e;text-shadow:0 0 20px #e3c07866;font-variant-numeric:tabular-nums}
+.coin-win-delta{font:800 11px "DM Mono",monospace;color:#c7a8f0}
+.coin-confetti{position:absolute;z-index:8;inset:0;overflow:hidden;pointer-events:none}
+.coin-confetti-piece{position:absolute;top:-18px;width:7px;height:12px;border-radius:2px;opacity:0;animation:coinConfettiFall var(--duration) cubic-bezier(.2,.7,.25,1) var(--delay) forwards}
+@keyframes coinConfettiFall{0%{opacity:0;transform:translate3d(0,-12px,0) rotate(0)}12%{opacity:1}100%{opacity:0;transform:translate3d(var(--fall-x),500px,0) rotate(var(--spin))}}
+.coin-arena.celebrate .coin-orbit-a{box-shadow:0 0 70px #c5a1f066,inset 0 0 45px #c5a1f033}
+.coin-choice[data-choice="heads"] .choice-symbol{border-color:#e0bb70;color:#f0d398;background:#c08f3d16}
+.coin-choice[data-choice="tails"] .choice-symbol{border-color:#b99be8;color:#d9c5ff;background:#9670cf22}
+.coin-choice.selected[data-choice="heads"]{border-color:#d6b36f;background:linear-gradient(110deg,#49371e,#241d13);box-shadow:0 0 20px #c59b4a2b}
+.coin-choice.selected[data-choice="tails"]{border-color:#ad8cdd;background:linear-gradient(110deg,#3b2b55,#1a1424);box-shadow:0 0 22px #9b78d744}
+.coin-choice[data-choice="tails"] b{color:#e6d8ff}.coin-choice[data-choice="heads"] b{color:#f3dfb2}
+.coin-controls{background:linear-gradient(145deg,#211a30,#12101b);border-color:#554271}
+.coin-launch{background:linear-gradient(105deg,#b18b50,#ead7ae 58%,#c29b5d);border-color:#e4d2ad;color:#21172f}
+.coin-arena.is-tails-result .coin-light{background:#a982e8;opacity:.6}
+@media(max-width:600px){.coin-object{width:150px;height:150px}.coin-3d{width:136px;height:136px}.coin-face{width:130px;height:130px}.coin-rim-segment{height:13px}.coin-win{top:67%;padding:10px 14px}.coin-win-amount{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.coin-arena.is-flipping .coin-shadow{animation:none}.coin-confetti-piece{animation-duration:.5s}}
