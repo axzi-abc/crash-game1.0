@@ -99,5 +99,17 @@ export async function initializeDatabase() {
     ALTER TABLE active_crash_games ADD COLUMN IF NOT EXISTS payout2_cents BIGINT NOT NULL DEFAULT 0;
     ALTER TABLE active_crash_games ADD COLUMN IF NOT EXISTS cashout1_multiplier NUMERIC(12, 2);
     ALTER TABLE active_crash_games ADD COLUMN IF NOT EXISTS cashout2_multiplier NUMERIC(12, 2);
+    CREATE TABLE IF NOT EXISTS towers_rounds (
+      telegram_id BIGINT PRIMARY KEY REFERENCES users(telegram_id) ON DELETE CASCADE,
+      id UUID NOT NULL,mode TEXT NOT NULL CHECK(mode IN ('easy','normal','hard')),
+      rows JSONB NOT NULL,floor INTEGER NOT NULL DEFAULT 0 CHECK(floor BETWEEN 0 AND 9),
+      phase TEXT NOT NULL CHECK(phase IN ('playing','won','lost','finished')),
+      earned_cents BIGINT NOT NULL DEFAULT 0,updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE TABLE IF NOT EXISTS towers_rewards (
+      telegram_id BIGINT NOT NULL REFERENCES users(telegram_id) ON DELETE CASCADE,
+      reward_day DATE NOT NULL, earned_cents BIGINT NOT NULL DEFAULT 0,
+      PRIMARY KEY(telegram_id,reward_day)
+    );
   `);
 }

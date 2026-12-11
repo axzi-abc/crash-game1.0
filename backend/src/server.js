@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import helmet from "helmet";
 import { pool, initializeDatabase } from "./db.js";
+import {towerState,towerStart,towerPick,towerFinish} from "./towers.js";
 import { verifyTelegramInitData } from "./telegram-auth.js";
 import { startBot, stopBot } from "./bot.js";
 import { handleMines, playDice, placeCrashBet, getCrashState, cashOutCrash, playRoulette, playPlinko, playSlots, buySlotsBonus, playFruitSlots, buyFruitSlotsBonus, playSakuraSlots, buySakuraSlotsBonus, getAltrState, playAltr, playCoinFlip } from "./games.js";
@@ -98,6 +99,11 @@ app.get("/api/me", telegramUser, async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
+// Towers is a free arcade: no wager; each correct tile can earn shared virtual coins.
+app.get("/api/games/towers/state",telegramUser,async(req,res,next)=>{try{await ensureUser(req.telegramUser);res.json(await towerState(req.telegramUser.id))}catch(e){next(e)}});
+for(const [action,handler] of [["start",towerStart],["pick",towerPick],["finish",towerFinish]]){
+  app.post("/api/games/towers/"+action,telegramUser,async(req,res,next)=>{try{await ensureUser(req.telegramUser);res.json(await handler(req.telegramUser.id,req.body||{}))}catch(e){next(e)}});
+}
 app.post("/api/games/coin-flip/play", telegramUser, async (req, res, next) => {
   try { res.json(await playCoinFlip(req.telegramUser.id, req.body || {})); }
   catch (error) { next(error); }
