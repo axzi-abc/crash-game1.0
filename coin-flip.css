@@ -16,3 +16,40 @@
 @keyframes coinOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @media(max-width:600px){.coin-shell{width:calc(100% - 22px)}.coin-header{height:60px}.coin-main{padding:19px 0}.coin-arena{height:390px;border-radius:20px}.coin-controls{padding:13px}.coin-object{width:130px;height:130px}.coin-3d{width:122px;height:122px}.coin-face strong{font-size:50px}.coin-orbit-a{width:220px;height:220px}.coin-orbit-b{width:290px;height:290px}.coin-result{bottom:18px}.coin-payout{flex-wrap:wrap}.coin-payout small{width:100%}.coin-footer{font-size:6px}}
 @media(prefers-reduced-motion:reduce){.coin-orbit-b{animation:none}.coin-arena.is-flipping .coin-3d{animation-duration:.5s}}
+
+
+/* COIN FLIP — cinematic physical toss */
+.coin-arena{perspective:1100px;background:radial-gradient(ellipse at 50% 62%,#d1a85b25 0,transparent 34%),radial-gradient(ellipse at 50% 100%,#b58a4420 0,transparent 56%),linear-gradient(145deg,#282219 0%,#11100e 58%,#090908 100%)}
+.coin-arena:after{content:"";position:absolute;left:50%;top:52%;width:min(68%,390px);aspect-ratio:1;border:1px solid #d6b77b18;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 22px #d6b77b08,0 0 0 48px #d6b77b05,inset 0 0 70px #d6b77b0b;pointer-events:none}
+.coin-object{z-index:3;filter:drop-shadow(0 26px 22px #000b);transform-style:preserve-3d}
+.coin-3d{width:148px;height:148px;will-change:transform;transform-style:preserve-3d;backface-visibility:visible}
+.coin-face{border-width:6px;box-shadow:inset 0 0 0 3px #60472d,inset 0 0 0 7px #e9d39b66,inset 0 0 30px #fff6,0 0 0 2px #e6c58e,0 0 30px #d7b16d55}
+.coin-heads{background:radial-gradient(circle at 31% 23%,#fff4d4 0,#e4c78d 23%,#b58b4f 58%,#62462c 100%)}
+.coin-tails{background:radial-gradient(circle at 31% 23%,#fff1c8 0,#d9bd80 23%,#987343 58%,#503923 100%);border-color:#f0d9a3;color:#352719;box-shadow:inset 0 0 0 3px #60472d,inset 0 0 0 7px #f4dfae66,inset 0 0 30px #fff6,0 0 0 2px #e6c58e,0 0 30px #d7b16d55}
+.coin-tails .coin-face-ring{border-color:#654c2b}
+.coin-face strong{font-size:62px;text-shadow:0 2px 0 #fff7,0 5px 12px #50391c66}
+.coin-edge{border:6px solid #a98249;box-shadow:0 0 0 2px #f3dba0,0 0 0 4px #5b4026}
+.coin-shadow{top:68%;width:150px;height:28px;background:radial-gradient(ellipse,#000 0%,#0009 48%,transparent 75%);filter:blur(13px);opacity:.55}
+.coin-arena.is-flipping .coin-3d{animation:coinCinematicToss 3.2s cubic-bezier(.12,.72,.16,1) forwards}
+.coin-arena.is-flipping .coin-shadow{animation:coinShadowToss 3.2s cubic-bezier(.12,.72,.16,1) forwards}
+.coin-arena.is-flipping .coin-light{opacity:.62;transform:scale(1.7)}
+.coin-arena.is-win .coin-3d{filter:drop-shadow(0 0 22px #f2d69a99)}
+.coin-arena.is-loss .coin-3d{filter:drop-shadow(0 0 13px #b58b4d66)}
+@keyframes coinCinematicToss{
+  0%{transform:translate3d(0,0,0) rotateY(0deg) rotateX(0deg) rotateZ(0deg) scale(1)}
+  10%{transform:translate3d(-5px,-54px,24px) rotateY(250deg) rotateX(13deg) rotateZ(-8deg) scale(1.08)}
+  25%{transform:translate3d(7px,-139px,48px) rotateY(850deg) rotateX(-15deg) rotateZ(12deg) scale(1.16)}
+  43%{transform:translate3d(-4px,-166px,55px) rotateY(1550deg) rotateX(12deg) rotateZ(-9deg) scale(1.19)}
+  60%{transform:translate3d(5px,-123px,42px) rotateY(2250deg) rotateX(-10deg) rotateZ(7deg) scale(1.15)}
+  76%{transform:translate3d(-2px,-62px,22px) rotateY(2850deg) rotateX(7deg) rotateZ(-4deg) scale(1.08)}
+  88%{transform:translate3d(1px,-13px,5px) rotateY(3300deg) rotateX(-3deg) rotateZ(2deg) scale(1.025)}
+  95%{transform:translate3d(0,-3px,0) rotateY(3500deg) rotateX(1deg) rotateZ(-1deg) scale(1.008)}
+  100%{transform:translate3d(0,0,0) rotateY(var(--spin-end,2880deg)) rotateX(0deg) rotateZ(0deg) scale(1)}
+}
+@keyframes coinShadowToss{
+  0%,100%{transform:translateX(-50%) scale(1);opacity:.5;filter:blur(13px)}
+  25%,43%{transform:translateX(-50%) scale(.58);opacity:.19;filter:blur(20px)}
+  76%{transform:translateX(-50%) scale(.78);opacity:.3;filter:blur(16px)}
+}
+@media(max-width:600px){.coin-3d{width:130px;height:130px}.coin-face strong{font-size:55px}}
+@media(prefers-reduced-motion:reduce){.coin-arena.is-flipping .coin-3d,.coin-arena.is-flipping .coin-shadow{animation-duration:1.2s}}
