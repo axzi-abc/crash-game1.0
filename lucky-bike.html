@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#090713"><meta name="description" content="Lucky Bike — поймай множитель, пока мотоциклист уходит от преследования.">
 <title>LUCKY BIKE — ARCADE</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./design-system.css?v=18"><link rel="stylesheet" href="./styles.css?v=18"><link rel="stylesheet" href="./arcade-premium.css?v=32"><link rel="stylesheet" href="./crash-premium.css?v=25"><link rel="stylesheet" href="./lucky-bike.css?v=17">
+<link rel="stylesheet" href="./design-system.css?v=18"><link rel="stylesheet" href="./styles.css?v=18"><link rel="stylesheet" href="./arcade-premium.css?v=32"><link rel="stylesheet" href="./crash-premium.css?v=25"><link rel="stylesheet" href="./lucky-bike.css?v=18">
 </head>
 <body><div class="app-shell">
 <header class="topbar"><a class="brand" href="./"><span class="brand-icon">↗</span><span>ARCADE<span class="brand-dot">.</span></span></a><div class="top-actions"><a class="back-link" href="./crash.html">← CRASH</a><div class="crash-header-balance"><span>БАЛАНС</span><strong class="balance-value" id="balance">— <small>₵</small></strong></div><button class="sound-btn" id="soundToggle" aria-label="Звук">♫</button></div></header>
@@ -17,6 +17,7 @@
 <div class="bike-chase"><img id="policeCar" src="./assets/lucky-bike-police.avif?v=original-20261210" alt="Машина дорожного контроля"><img id="bikeRider" src="./assets/lucky-bike-rider.avif?v=original-20261210" alt="Мотоциклист на синем кроссовом мотоцикле"><span class="bike-loose-wheel" aria-hidden="true"><i></i></span></div>
 <div class="bike-speed-lines" aria-hidden="true"></div><div class="bike-vignette"></div>
 <div class="multiplier-display" id="multiplier">1.00<span>x</span></div><div class="arena-message" id="arenaMessage">СЛЕДУЮЩИЙ ЗАЕЗД СКОРО</div>
+<div class="bike-caught-overlay" id="bikeCaughtOverlay" role="alert" aria-label="ПОЙМАН" hidden><div class="bike-caught-band"><span class="bike-caught-title" aria-hidden="true">ПОЙМАН</span></div></div>
 </div>
 <div class="countdown-wrap"><div class="countdown-meta"><span id="countdownText">Новый заезд через 7.0 сек</span><span id="countdownValue">7.0</span></div><div class="countdown-track"><div id="countdownBar"></div></div></div></section>
 <section class="history-panel"><div class="panel-heading"><span>ПОСЛЕДНИЕ ЗАЕЗДЫ</span><span class="history-note">История множителей</span></div><div class="history-list" id="history"><span class="history-empty">Пока нет завершённых заездов</span></div></section>
@@ -30,4 +31,4 @@
 <div class="crash-cashout-list"><div class="cashout-box"><span>СТАВКА 1 · ВЫВОД</span><strong id="cashoutAmount">—</strong><small id="cashoutHint">Сделайте ставку до начала заезда</small></div><div class="cashout-box second-cashout"><span>СТАВКА 2 · ВЫВОД</span><strong id="cashoutAmount2">—</strong><small id="cashoutHint2">Дополнительная ставка</small></div></div>
 <div class="rules-note"><span class="info-icon">i</span><p>Коэффициент растёт, пока мотоциклист уходит от преследования. Заберите выплату до срыва заезда — иначе ставка сгорает. Используются виртуальные монеты.</p></div></aside></section></main>
 <footer><span>LUCKY BIKE <b>·</b> виртуальная игра</span><span>Результат раунда определяется игровым сервером</span></footer>
-</div><div class="bike-caught-overlay" id="bikeCaughtOverlay" role="alert" aria-label="ПОЙМАН" hidden><div class="bike-caught-band"><span class="bike-caught-title" aria-hidden="true">ПОЙМАН</span></div></div><script src="https://telegram.org/js/telegram-web-app.js"></script><script type="module" src="./js/lucky-bike.js?v=8"></script></body></html>
+</div><script src="https://telegram.org/js/telegram-web-app.js"></script><script type="module" src="./js/lucky-bike.js?v=9"></script></body></html>
