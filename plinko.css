@@ -1317,3 +1317,41 @@ body.plinko-page{background-repeat:no-repeat!important;background-attachment:fix
  .plinko-round-ball:before,.plinko-round-ball:after{filter:none!important}
  .peg-row i.is-near{animation:none!important}
 }
+
+
+/* Static neon layers avoid animating filters while balls are moving. */
+.plinko-page .plinko-stage{
+ background:
+  radial-gradient(ellipse at 12% 25%,#18bbff33,transparent 38%),
+  radial-gradient(ellipse at 88% 40%,#d640f544,transparent 40%),
+  linear-gradient(180deg,#100b2670,#090715b8),
+  url("./assets/plinko-aura.svg") center 48% / cover no-repeat,
+  #100b21!important;
+ background-blend-mode:screen,screen,normal,normal,normal!important;
+ border-color:#8960cf!important;
+ box-shadow:0 0 24px #984dff55,inset 0 0 32px #7341b122!important;
+}
+.plinko-page .plinko-board:before{
+ background:
+  radial-gradient(ellipse at 50% 42%,#100c23cc 0%,#100d2188 48%,transparent 78%),
+  linear-gradient(135deg,#29d6ff18,transparent 38%,#e649ff20)!important;
+}
+.plinko-page .plinko-outline{filter:none!important}
+.plinko-page .plinko-outline .frame-halo{
+ stroke:#a84bff;stroke-width:11;opacity:.13;animation:none;filter:none;
+}
+.plinko-page .plinko-outline .frame-glow{
+ stroke:#cc5dff;stroke-width:5.5;opacity:.45;
+ filter:drop-shadow(0 0 4px #a95bff)!important;animation:none!important;
+}
+.plinko-page .plinko-outline .frame-base{
+ stroke:#a65cff;stroke-width:3;opacity:.95;
+}
+.plinko-page .plinko-outline .frame-flow{
+ stroke:url(#plinkoFlow);stroke-width:1.6;stroke-dasharray:none;
+ opacity:1;filter:none!important;animation:none!important;
+}
+@media(max-width:680px){
+ .plinko-page .plinko-outline .frame-halo{stroke-width:8;opacity:.16}
+ .plinko-page .plinko-outline .frame-glow{filter:none!important;stroke-width:5;opacity:.5}
+}
