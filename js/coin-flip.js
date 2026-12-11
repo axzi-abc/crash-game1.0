@@ -39,6 +39,7 @@ async function flip(){
   arena.classList.add("is-flipping");
   const api=getAccountModule().then(module=>module.playCoinFlipOnServer(amount,choice));
   const result=await api;
+  coin.style.setProperty("--final-face",result.side==="heads"?"0deg":"180deg");
   if(!animationDone)await animationTimer;
   arena.classList.remove("is-flipping");
   arena.classList.add(result.win?"is-win":"is-loss");
