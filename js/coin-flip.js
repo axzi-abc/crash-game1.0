@@ -20,23 +20,43 @@ async function refresh(){const api=await getAccountModule();balance=await api.lo
 function setChoice(next){if(busy)return;choice=next;document.querySelectorAll(".coin-choice").forEach(b=>b.classList.toggle("selected",b.dataset.choice===choice));$("coinResult").textContent="ТВОЙ ПРОГНОЗ: "+(choice==="heads"?"ОРЁЛ":"РЕШКА");}
 async function flip(){
  if(!ready||busy||stake()*100>balance)return;
- busy=true;render();const arena=$("coinArena"),coin=$("coin3d"),target=$("coinSwipeTarget");
- arena.classList.remove("is-win","is-loss","is-flipping");target.classList.remove("show-result");
- $("coinStatus").textContent="IN THE AIR";$("coinResult").textContent="МОНЕТА В ВОЗДУХЕ…";$("coinMessage").textContent="Подбрасываем…";
+ busy=true;render();
+ const arena=$("coinArena"),coin=$("coin3d"),target=$("coinSwipeTarget");
  const amount=stake()*100;
+ arena.classList.remove("is-win","is-loss","is-flipping");
+ target.classList.remove("show-result");
+ coin.style.transition="none";
+ coin.style.transform="";
+ void coin.offsetWidth;
+ coin.style.transition="";
+ $("coinStatus").textContent="IN THE AIR";
+ $("coinResult").textContent="МОНЕТА В ВОЗДУХЕ…";
+ $("coinMessage").textContent="Подбрасываем…";
+ let animationDone=false;
+ const animationTimer=wait(2400).then(()=>{animationDone=true;});
  try{
-  const api=await getAccountModule();const result=await api.playCoinFlipOnServer(amount,choice);
-  arena.classList.add("is-flipping");coin.style.setProperty("--final-face",result.side==="heads"?"0deg":"180deg");
-  await wait(2400);
-  arena.classList.remove("is-flipping");arena.classList.add(result.win?"is-win":"is-loss");target.classList.add("show-result");
+  coin.style.setProperty("--final-face",choice==="heads"?"0deg":"180deg");
+  arena.classList.add("is-flipping");
+  const api=getAccountModule().then(module=>module.playCoinFlipOnServer(amount,choice));
+  const result=await api;
+  if(!animationDone)await animationTimer;
+  arena.classList.remove("is-flipping");
+  arena.classList.add(result.win?"is-win":"is-loss");
+  target.classList.add("show-result");
   coin.style.transform="rotateX(72deg) rotateY("+(result.side==="heads"?"0":"180")+"deg)";
   $("coinStatus").textContent=result.win?"PERFECT CALL":"NEXT TIME";
   $("coinResult").textContent=result.side==="heads"?"ОРЁЛ":"РЕШКА";
   $("coinMessage").textContent=result.win?"ПОБЕДА · ВЫПЛАТА "+fmt(result.payoutCents)+" ₵ · +"+fmt(result.payoutCents-result.stakeCents)+" ₵":"НЕ УГАДАЛ · −"+fmt(result.stakeCents)+" ₵";
   balance=Number(result.balanceCents)||0;
   try{window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred(result.win?"success":"error");}catch{}
- }catch(e){$("coinStatus").textContent="FLIP FAILED";$("coinMessage").textContent=e.message||"Не удалось подбросить монету.";try{await refresh()}catch{}}
- finally{busy=false;render();}
+ }catch(e){
+  if(!animationDone)await animationTimer;
+  arena.classList.remove("is-flipping");
+  coin.style.transform="";
+  $("coinStatus").textContent="FLIP FAILED";
+  $("coinMessage").textContent=e.message||"Не удалось подбросить монету.";
+  try{await refresh()}catch{}
+ }finally{busy=false;render();}
 }
 $("coinLaunch").addEventListener("click",flip);
 document.querySelectorAll(".coin-choice").forEach(b=>b.addEventListener("click",()=>setChoice(b.dataset.choice)));
