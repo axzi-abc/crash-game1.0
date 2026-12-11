@@ -1,22 +1,213 @@
-(()=>{"use strict";
-const $=id=>document.getElementById(id),FLOORS=9,COLS=3,KEY="arcade.towers.practice.v1",MODES={easy:0,normal:1800,hard:800},pointsFor=f=>f===9?12:11;
-const rand=n=>Math.floor(Math.random()*n);
-let saved={balance:0,best:0};try{const x=JSON.parse(localStorage.getItem(KEY)||"{}");for(const k of ["balance","best"])if(Number.isSafeInteger(x[k])&&x[k]>=0)saved[k]=x[k]}catch{}
-let state={phase:"idle",floor:0,score:0,mode:"normal",demo:false,rows:[],hint:false},timer=0,epoch=0;
-const format=n=>Number(n).toLocaleString("ru-RU"),board=$("board"),stage=$("stage"),wave=$("wave"),debris=$("debris");
-const svg=name=>{const e=document.createElementNS("http://www.w3.org/2000/svg","svg");e.setAttribute("viewBox",name==="brickArt"?"0 0 100 66":"0 0 100 76");e.setAttribute("aria-hidden","true");const u=document.createElementNS("http://www.w3.org/2000/svg","use");u.setAttribute("href","#"+name);e.append(u);return e};
-function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}}
-function stopTimer(){clearTimeout(timer);timer=0}
-function setStatus(s){$("status").textContent=s}
-function generate(){return Array.from({length:FLOORS},()=>({safe:rand(COLS),selected:-1}))}
-function sync(){const active=state.phase==="playing";$("balance").textContent=format(saved.balance);$("score").innerHTML=state.score+"<span> / 100</span>";$("best").textContent=format(saved.best);$("floorStat").textContent=state.floor+" / "+FLOORS;$("floorLabel").textContent="ЭТАЖ "+state.floor+" / "+FLOORS;$("progressLabel").textContent=Math.round(state.floor/FLOORS*100)+"%";$("progressBar").style.width=(state.floor/FLOORS*100)+"%";$("modeTag").textContent=state.demo?"ДЕМОНСТРАЦИЯ":"ТРЕНИРОВКА";$("difficulty").disabled=active;$("start").disabled=active;$("finish").disabled=!active;$("demo").disabled=active&&!state.demo;$("demo").textContent=state.demo&&active?"■ Остановить демонстрацию":"▶ Авто-демонстрация";$("hint").disabled=!active||state.demo||state.mode==="easy";$("start").firstChild.textContent=state.phase==="idle"?"Начать игру ":"Новая игра "}
-function render(){board.replaceChildren();for(let i=FLOORS-1;i>=0;i--){let rowData=state.rows[i],row=document.createElement("div");row.className="row";row.dataset.floor=String(i);row.style.setProperty("--delay",(8-i)*36+"ms");row.style.setProperty("--fall",(36+i*9)+"px");row.style.setProperty("--angle",(12+i*4)+"deg");const active=state.phase==="playing"&&i===state.floor,done=i<state.floor,failed=state.phase==="lost"&&i===state.floor;row.classList.toggle("active",active);row.classList.toggle("done",done);row.classList.toggle("failed",failed);let num=document.createElement("span");num.className="row-num";num.textContent=String(i+1).padStart(2,"0");row.append(num);for(let j=0;j<COLS;j++){let b=document.createElement("button");b.type="button";b.className="cell";b.disabled=!active||state.demo;b.setAttribute("aria-label","Этаж "+(i+1)+", клетка "+(j+1));const show=rowData&&(done||failed||(active&&state.hint));if(show){const safe=j===rowData.safe;b.append(svg(safe?"brickArt":"bombArt"));b.setAttribute("aria-label",b.getAttribute("aria-label")+", "+(safe?"кирпич":"бомба"));if(done&&j===rowData.selected)b.classList.add("safe-chosen");if(failed&&j===rowData.selected)b.classList.add("bad-chosen");if(active&&safe)b.classList.add("revealed-safe")}else{const c=document.createElement("span");c.className="closed";c.textContent="◇";b.append(c)}if(active&&!state.demo)b.addEventListener("click",()=>choose(i,j));row.append(b)}board.append(row)}sync()}
-function cue(){stopTimer();if(state.phase!=="playing")return;const token=epoch;state.hint=true;render();setStatus(state.demo?"Демонстрация: запоминаем кирпич.":"Этаж "+(state.floor+1)+": запомни, где кирпич.");if(state.demo){timer=setTimeout(()=>{if(token===epoch&&state.phase==="playing"&&state.demo)choose(state.floor,state.rows[state.floor].safe)},850)}else if(MODES[state.mode]>0){timer=setTimeout(()=>{if(token!==epoch||state.phase!=="playing")return;state.hint=false;render();setStatus("Выбери клетку, в которой был кирпич.")},MODES[state.mode])}}
-function pulse(i){const row=board.querySelector('[data-floor="'+i+'"]');if(row){const r=row.getBoundingClientRect(),s=stage.getBoundingClientRect();wave.style.top=(r.top-s.top+r.height/2)+"px"}wave.classList.remove("play");void wave.offsetWidth;wave.classList.add("play")}
-function fragments(i){debris.replaceChildren();const row=board.querySelector('[data-floor="'+i+'"]');const r=row?.getBoundingClientRect(),s=stage.getBoundingClientRect(),x=r?r.left-s.left+r.width/2:s.width/2,y=r?r.top-s.top+r.height/2:s.height/2;for(let n=0;n<22;n++){const el=document.createElement("i");el.style.left=x+"px";el.style.top=y+"px";el.style.setProperty("--size",(3+rand(7))+"px");el.style.setProperty("--dx",(rand(211)-105)+"px");el.style.setProperty("--dy",(rand(145)-55)+"px");el.style.setProperty("--rot",(rand(540)-270)+"deg");debris.append(el)}}
-function end(phase,message){stopTimer();epoch++;state.phase=phase;state.hint=false;render();setStatus(message)}
-function choose(i,j){if(state.phase!=="playing"||i!==state.floor||j<0||j>=COLS)return;stopTimer();epoch++;let row=state.rows[i];if(!row||row.selected!==-1)return;row.selected=j;if(j!==row.safe){end("lost","Башня разрушена. "+(state.demo?"Демонстрация окончена.":"Очки сохранены: "+state.score+"."));fragments(i);stage.classList.add("collapse");return}state.floor++;if(!state.demo){state.score+=pointsFor(state.floor);saved.balance=Math.min(Number.MAX_SAFE_INTEGER,saved.balance+pointsFor(state.floor));saved.best=Math.max(saved.best,state.score);save()}if(state.floor===FLOORS){end("won",state.demo?"Демонстрация завершена.":"Вершина! Ты набрал 100 очков.");stage.classList.add("complete");pulse(i);return}cue();pulse(i)}
-function start(demo=false){if(state.phase==="playing")return;stopTimer();epoch++;stage.classList.remove("collapse","complete");wave.classList.remove("play");debris.replaceChildren();state={phase:"playing",floor:0,score:0,mode:$("difficulty").value,demo,rows:generate(),hint:false};cue()}
-$("start").addEventListener("click",()=>start(false));$("demo").addEventListener("click",()=>{if(state.phase==="playing"&&state.demo){end("finished","Демонстрация остановлена.");return}start(true)});$("finish").addEventListener("click",()=>{if(state.phase==="playing")end("finished",state.demo?"Демонстрация завершена.":"Прохождение завершено. Очки сохранены: "+state.score+".")});$("hint").addEventListener("click",()=>{if(state.phase==="playing"&&!state.demo)cue()});render();
-if("serviceWorker"in navigator){navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch(()=>{})}
-})();
+import { accountApi, hasTelegramAccount } from "./game-account.js";
+
+const $ = id => document.getElementById(id);
+const FLOORS = 9, COLUMNS = 4;
+const REWARD = { easy: 400, normal: 1100, hard: 3300 };
+const SAFE_COUNT = { easy: 3, normal: 2, hard: 1 };
+const fmt = cents => (Number(cents || 0) / 100).toLocaleString("ru-RU", {minimumFractionDigits:2,maximumFractionDigits:2})+" ₵";
+const bestKey = "arcade.towers.best-floor.v2";
+const board=$("board"),stage=$("stage"),wave=$("wave"),shock=$("shockRing"),debris=$("debris");
+const live = hasTelegramAccount();
+let best=0;
+try { best=Math.max(0,Math.min(FLOORS,Number(localStorage.getItem(bestKey))||0)) } catch {}
+let state={phase:"idle",mode:"normal",floor:0,roundId:null,history:[],earnedCents:0,balanceCents:null,dailyEarnedCents:0,dailyLimitCents:150000};
+let pending=false, demo=false, demoRows=[], autoTimer=0, version=0;
+
+function icon(symbol){
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ svg.setAttribute("viewBox",symbol==="brickArt"?"0 0 124 86":"0 0 108 98");
+ svg.setAttribute("aria-hidden","true");
+ const use=document.createElementNS("http://www.w3.org/2000/svg","use");
+ use.setAttribute("href","#"+symbol);
+ svg.append(use);
+ return svg;
+}
+function status(text){$("status").textContent=text}
+function saveBest(floor){
+ if(floor<=best)return;
+ best=floor;
+ try { localStorage.setItem(bestKey,String(best)) } catch {}
+}
+function randomInt(n){
+ if(globalThis.crypto?.getRandomValues){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+ return Math.floor(Math.random()*n);
+}
+function makeDemoRows(mode){
+ return Array.from({length:FLOORS},()=>{
+  const cols=[0,1,2,3],count=SAFE_COUNT[mode];
+  for(let i=0;i<count;i++){const j=i+randomInt(COLUMNS-i);[cols[i],cols[j]]=[cols[j],cols[i]]}
+  return {safe:cols.slice(0,count)};
+ });
+}
+function stopAuto(){clearTimeout(autoTimer);autoTimer=0;version++}
+function resetEffects(){
+ stage.classList.remove("collapse","complete","success-impact");
+ wave.classList.remove("play");shock.classList.remove("play");debris.replaceChildren();
+}
+function updateControls(){
+ const active=state.phase==="playing",lock=pending;
+ $("balance").textContent=state.balanceCents===null?"— ₵":fmt(state.balanceCents);
+ $("score").textContent=fmt(state.earnedCents);
+ $("best").textContent=best+" / "+FLOORS;
+ const remain=Math.max(0,(state.dailyLimitCents??150000)-(state.dailyEarnedCents||0));
+ $("daily").textContent=state.balanceCents===null?"— ₵":fmt(remain);
+ $("reward").textContent="+"+fmt(REWARD[state.mode]);
+ $("floorLabel").textContent="ЭТАЖ "+state.floor+" / "+FLOORS;
+ $("progressLabel").textContent=Math.round(100*state.floor/FLOORS)+"%";
+ $("progressBar").style.width=(100*state.floor/FLOORS)+"%";
+ $("modeTag").textContent=demo?"ДЕМО · БЕЗ НАГРАД":active?"РАУНД АКТИВЕН":"TOWERS · INFERNO";
+ $("difficulty").disabled=active||lock;
+ $("start").disabled=active||lock;
+ $("start").querySelector(".primary-label").textContent=state.phase==="idle"?"Начать раунд":"Новый раунд";
+ $("finish").disabled=!active||lock;
+ $("demo").disabled=lock||(active&&!demo);
+ $("demo").textContent=demo&&active?"■ Остановить демонстрацию":"▶ Авто-демонстрация без наград";
+}
+function render(){
+ board.replaceChildren();
+ const history=new Map((state.history||[]).map(h=>[h.floor,h]));
+ for(let i=FLOORS-1;i>=0;i--){
+  const seen=history.get(i),current=state.phase==="playing"&&state.floor===i;
+  const row=document.createElement("div");row.className="row";
+  row.dataset.floor=String(i);
+  row.style.setProperty("--delay",(8-i)*28+"ms");
+  row.style.setProperty("--swing",(15+i*2)+"deg");
+  row.style.setProperty("--fall",(36+i*11)+"px");
+  row.classList.toggle("active",current);
+  row.classList.toggle("done",Boolean(seen?.success));
+  row.classList.toggle("failed",seen?.success===false);
+  const number=document.createElement("span");number.className="row-num";number.textContent=String(i+1).padStart(2,"0");row.append(number);
+  for(let j=0;j<COLUMNS;j++){
+   const btn=document.createElement("button");btn.type="button";btn.className="cell";
+   btn.disabled=!current||pending;
+   btn.setAttribute("aria-label","Этаж "+(i+1)+", клетка "+(j+1));
+   if(seen){
+    const safe=seen.safeColumns.includes(j),chosen=seen.selected===j;
+    btn.classList.add(safe?"revealed-safe":"revealed-bomb");
+    if(chosen)btn.classList.add(safe?"safe-chosen":"bad-chosen");
+    btn.append(icon(safe?"brickArt":"bombArt"));
+    btn.setAttribute("aria-label","Этаж "+(i+1)+", клетка "+(j+1)+": "+(safe?"кирпич":"бомба"));
+   }else{
+    const cover=document.createElement("span");cover.className="closed";cover.textContent="✦";cover.setAttribute("aria-hidden","true");btn.append(cover);
+   }
+   if(current&&!pending)btn.addEventListener("click",()=>choose(i,j));
+   row.append(btn);
+  }
+  board.append(row);
+ }
+ updateControls();
+}
+function pulse(floor){
+ const row=board.querySelector('[data-floor="'+floor+'"]');
+ if(!row)return;
+ const rr=row.getBoundingClientRect(),ar=stage.getBoundingClientRect();
+ const center=rr.top-ar.top+rr.height/2;
+ wave.style.top=center+"px";shock.style.top=center+"px";
+ stage.classList.remove("success-impact");
+ wave.classList.remove("play");shock.classList.remove("play");
+ void wave.offsetWidth;
+ wave.classList.add("play");shock.classList.add("play");stage.classList.add("success-impact");
+}
+function collapse(floor){
+ const row=board.querySelector('[data-floor="'+floor+'"]'),r=row?.getBoundingClientRect(),s=stage.getBoundingClientRect();
+ const cx=r?r.left-s.left+r.width/2:s.width/2,cy=r?r.top-s.top+r.height/2:s.height/2;
+ debris.replaceChildren();
+ for(let i=0;i<42;i++){
+  const shard=document.createElement("i");shard.className="shard";
+  shard.style.left=(cx+randomInt(190)-95)+"px";
+  shard.style.top=(cy+randomInt(90)-45)+"px";
+  shard.style.setProperty("--w",(5+randomInt(15))+"px");
+  shard.style.setProperty("--h",(4+randomInt(13))+"px");
+  shard.style.setProperty("--dx",(randomInt(410)-200)+"px");
+  shard.style.setProperty("--dy",(85+randomInt(195))+"px");
+  shard.style.setProperty("--spin",(randomInt(900)-450)+"deg");
+  shard.style.setProperty("--delay",(randomInt(120))+"ms");
+  debris.append(shard);
+ }
+ stage.classList.add("collapse");
+}
+function apply(next){
+ if(!next||typeof next.phase!=="string"||!Array.isArray(next.history))throw new Error("Сервер вернул неполное состояние Towers");
+ state=next;
+ if(!demo)saveBest(state.floor);
+ render();
+}
+async function recover(message){
+ if(demo)return;
+ try {const actual=await accountApi("/api/games/towers/state");apply(actual);status(message+" Состояние синхронизировано с сервером.")}catch{status(message+" Попробуй обновить страницу.")}
+}
+async function begin(demonstration=false){
+ if(pending||state.phase==="playing")return;
+ pending=true;stopAuto();resetEffects();demo=demonstration;const mode=$("difficulty").value;
+ try{
+  if(demo||!live){
+   demo=true;demoRows=makeDemoRows(mode);
+   state={phase:"playing",mode,floor:0,roundId:null,history:[],earnedCents:0,balanceCents:state.balanceCents,dailyEarnedCents:state.dailyEarnedCents,dailyLimitCents:150000};
+   status(live?"Авто-демонстрация. Общий баланс не меняется.":"Демо вне Telegram. Для общего баланса открой ARCADE через бота.");
+  }else{
+   const next=await accountApi("/api/games/towers/start",{method:"POST",body:JSON.stringify({mode})});
+   apply(next);status("Выбери любую закрытую клетку на первом этаже. Подсказок нет.");
+  }
+ }catch(e){status("Не удалось начать: "+(e.message||"ошибка сервера"))}
+ finally{pending=false;render();if(demo&&state.phase==="playing")scheduleAuto()}
+}
+async function choose(floor,column){
+ if(pending||state.phase!=="playing"||floor!==state.floor)return;
+ pending=true;const snapshot=version;
+ render();
+ const activeRow=board.querySelector('[data-floor="'+floor+'"]');
+ activeRow?.children[column+1]?.classList.add("checking");
+ try{
+  let next;
+  if(demo){
+   const safe=demoRows[floor].safe;
+   const success=safe.includes(column);
+   next={...state,history:[...state.history,{floor,selected:column,safeColumns:safe,success}],
+    floor:success?floor+1:floor,phase:!success?"lost":floor===FLOORS-1?"won":"playing"};
+  }else{
+   next=await accountApi("/api/games/towers/pick",{method:"POST",
+    body:JSON.stringify({roundId:state.roundId,floor,column})});
+  }
+  if(snapshot!==version)return;
+  const outcome=next.history.find(h=>h.floor===floor);
+  apply(next);
+  if(outcome?.success){
+   pulse(floor);
+   const credit=Number(next.lastPayoutCents||0);
+   if(next.phase==="won"){stage.classList.add("complete");status(demo?"Демонстрация: вершина достигнута!":"Вершина! Ты покорил все девять этажей. Награда: "+fmt(next.earnedCents));}
+   else status(demo?"Кирпич! Следующий этаж.":credit>0?"Кирпич! +"+fmt(credit)+" к общему балансу.": "Кирпич! Дневной лимит наград достигнут.");
+  }else if(outcome?.success===false){
+   collapse(floor);
+   status(demo?"Бомба! Демонстрация закончена.":"Бомба! Башня рухнула. Начисленные "+fmt(next.earnedCents)+" остаются на общем балансе.");
+  }else{status("Состояние раунда обновлено.");}
+ }catch(e){await recover(e.message||"Не удалось подтвердить выбор.")}
+ finally{pending=false;render();if(demo&&state.phase==="playing")scheduleAuto()}
+}
+function scheduleAuto(){
+ const v=version;
+ autoTimer=setTimeout(()=>{if(v===version&&demo&&state.phase==="playing"&&!pending)choose(state.floor,randomInt(COLUMNS))},800);
+}
+async function finish(){
+ if(pending||state.phase!=="playing")return;
+ pending=true;stopAuto();
+ try{
+  if(demo)state.phase="finished";
+  else apply(await accountApi("/api/games/towers/finish",{method:"POST",body:JSON.stringify({roundId:state.roundId})}));
+  status(demo?"Демонстрация остановлена.":"Раунд завершён. Начисленные очки сохранены в общем балансе.");
+ }catch(e){await recover(e.message||"Не удалось завершить.")}
+ finally{pending=false;render()}
+}
+$("start").addEventListener("click",()=>begin(false));
+$("demo").addEventListener("click",()=>{if(demo&&state.phase==="playing")finish();else begin(true)});
+$("finish").addEventListener("click",finish);
+$("difficulty").addEventListener("change",()=>{state.mode=$("difficulty").value;updateControls()});
+async function init(){
+ render();status("Подключаем общий баланс ARCADE…");
+ if(!live){status("В браузере доступна тренировка без начислений. Общий баланс работает внутри Telegram Mini App.");return}
+ pending=true;render();
+ try{apply(await accountApi("/api/games/towers/state"));status(state.phase==="playing"?"Раунд восстановлен. Угадай безопасную клетку.":"Выбирай сложность и начинай. Никаких подсказок перед ходом.");}
+ catch(e){status("Общий баланс недоступен: "+(e.message||"сервер ещё не обновлён")+". Для теста используй авто-демонстрацию.");}
+ finally{pending=false;render()}
+}
+init();
+if("serviceWorker"in navigator){navigator.serviceWorker.register("./sw.js?v=92",{updateViaCache:"none"}).catch(()=>{})}
