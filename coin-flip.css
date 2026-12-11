@@ -141,8 +141,10 @@
 .coin-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:8}
 .coin-confetti-piece{position:absolute;top:-18px;width:7px;height:12px;border-radius:2px;opacity:0;animation:coinConfettiFall var(--duration) cubic-bezier(.2,.7,.25,1) var(--delay) forwards}
 @keyframes coinConfettiFall{0%{opacity:0;transform:translate3d(0,-12px,0) rotate(0)}12%{opacity:1}100%{opacity:0;transform:translate3d(var(--fall-x),500px,0) rotate(var(--spin))}}
-.coin-object{transition:transform .45s cubic-bezier(.16,.8,.2,1)}
-.coin-arena.is-win .coin-object{transform:translateY(-52px)}
-.coin-arena.is-win .coin-shadow{margin-top:-52px}
+.coin-object{transition:translate .45s cubic-bezier(.16,.8,.2,1)}
+.coin-arena .coin-object{position:absolute;left:50%;top:46%;translate:-50% -50%;margin:0}
+.coin-arena.is-win .coin-object{translate:-50% calc(-50% - 40px)}
+.coin-arena .coin-shadow{position:absolute;left:50%;top:68%;margin:0}
+.coin-arena.is-win .coin-shadow{margin-top:-40px}
 .coin-win{padding:9px 16px}
 @media(prefers-reduced-motion:reduce){.coin-object{transition:none}}
