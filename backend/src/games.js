@@ -1,5 +1,7 @@
-import { randomInt } from "node:crypto";
+import { randomUUID, randomInt } from "node:crypto";
 import { pool } from "./db.js";
+
+import { startBoard, move, publicBoard } from "./mines-rules.mjs";
 
 const EDGE = 0.12;
 const GROWTH_RATE = 0.000075;
@@ -536,5 +538,39 @@ export async function playSakuraSlots(telegramId,input) {
       [String(telegramId),stake,cascade.totalPayout,spinStake>0?cascade.totalPayout/spinStake:0,cascade.totalPayout>0?"win":"loss"]
     );
     return {initialGrid:initial,grid:cascade.grid,steps:cascade.steps,cascades:cascade.cascades,bonusCount,awardedFreeSpins,freeSpins:Number(updated.rows[0].sakura_slots_free_spins),isFreeSpin,stakeCents:stake,payoutCents:cascade.totalPayout,multiplier:spinStake>0?cascade.totalPayout/spinStake:0,balanceCents:Number(updated.rows[0].balance_cents),bonusFinished:isFreeSpin&&freeAfter===0};
+  });
+}
+
+export function handleMines(telegramId, action, input = {}) {
+  return transaction(telegramId, async (client, user) => {
+    const uid = String(telegramId);
+    const result = await client.query("SELECT board FROM mines_rounds WHERE telegram_id=$1", [uid]);
+    let board = result.rows[0]?.board || null;
+    let balanceCents = Number(user.balance_cents);
+    if (action === "state") return {board: publicBoard(board), balanceCents};
+    if (input.roundId !== (board?.id || null)) fail(409, "Состояние раунда изменилось");
+    if (action === "start") {
+      if (board?.phase === "active") fail(409, "Сначала завершите текущий раунд");
+      board = startBoard(input, balanceCents, randomUUID(), randomInt);
+      balanceCents -= board.stakeCents;
+    } else {
+      move(board, action, input.cell);
+    }
+    const view = publicBoard(board);
+    if (board.phase !== "active") {
+      balanceCents += view.payoutCents;
+      await client.query(
+        "INSERT INTO game_history (telegram_id,game,stake_cents,payout_cents,multiplier,outcome) VALUES ($1,'mines',$2,$3,$4,$5)",
+        [uid, board.stakeCents, view.payoutCents, board.phase === "won" ? view.multiplier / 100 : 0, board.phase === "won" ? "win" : "loss"]
+      );
+    }
+    if (!Number.isSafeInteger(balanceCents)) fail(409, "Превышен лимит баланса");
+    if (balanceCents !== Number(user.balance_cents))
+      await client.query("UPDATE users SET balance_cents=$2 WHERE telegram_id=$1", [uid,balanceCents]);
+    await client.query(
+      "INSERT INTO mines_rounds (telegram_id, board) VALUES ($1,$2) ON CONFLICT (telegram_id) DO UPDATE SET board=EXCLUDED.board",
+      [uid, JSON.stringify(board)]
+    );
+    return {board:view, balanceCents};
   });
 }

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<defs>
+ <linearGradient id="wall" x2="1" y2="1"><stop stop-color="#293b3a"/><stop offset=".46" stop-color="#112421"/><stop offset="1" stop-color="#071614"/></linearGradient>
+ <radialGradient id="lamp"><stop stop-color="#eecd88" stop-opacity=".55"/><stop offset="1" stop-color="#72805a" stop-opacity="0"/></radialGradient>
+ <pattern id="steel" width="72" height="52" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="69" height="49" rx="4" fill="none" stroke="#90b4a1" opacity=".12"/><circle cx="7" cy="7" r="1.5" fill="#b5c5a6" opacity=".45"/></pattern>
+</defs>
+<rect width="640" height="360" fill="url(#wall)"/><rect width="640" height="360" fill="url(#steel)"/>
+<g transform="translate(523 165) rotate(-17)" stroke="#75958b" fill="#203932">
+ <circle r="126" stroke-width="8"/><circle r="109" fill="#122d26"/><circle r="74" stroke-width="6"/>
+ <path d="M0 -73V73M-63 -36 63 36M-63 36 63 -36" stroke-width="10"/><circle r="19" fill="#96a88c"/>
+</g>
+<ellipse cx="198" cy="78" rx="240" ry="155" fill="url(#lamp)"/>
+<g transform="translate(85 133) rotate(-11)" stroke="#73a88c" stroke-width="3">
+ <path d="M0 24h205v94H0zM3 16h205v94H3z" fill="#2a5044"/><rect x="6" y="7" width="205" height="94" rx="5" fill="#426951"/>
+ <rect x="17" y="18" width="183" height="72" rx="6" fill="none"/><ellipse cx="109" cy="54" rx="30" ry="33" fill="#315845"/>
+ <text x="109" y="74" fill="#c6dfad" stroke="none" text-anchor="middle" font-family="serif" font-size="54">$</text>
+ <path d="M22 30h32m104 48h32" stroke="#a2c695"/>
+</g></svg>
