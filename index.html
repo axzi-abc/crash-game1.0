@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./lobby-redesign.css?v=14">
+<link rel="stylesheet" href="./lobby-redesign.css?v=15">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -36,7 +36,7 @@
   <section class="lobby-section" id="games">
    <div class="section-heading"><div><span class="section-kicker">CHOOSE YOUR GAME</span><h2>Игровой зал</h2></div><span class="game-count">08 <i>ИГР</i></span></div>
    <div class="game-cards">
-    <a class="game-card crash-card" href="./crash.html"><div class="card-art crash-duo-preview"><img src="./assets/crash-preview.webp" alt="" aria-hidden="true"><img src="./assets/lucky_bike.webp" alt="" aria-hidden="true"></div><div class="card-copy"><div><h3>CRASH</h3><p>Поймай момент до падения</p></div><span class="card-arrow">↗</span></div></a>
+    <a class="game-card crash-card" href="./crash.html"><div class="card-art crash-duo-preview"><img src="./assets/crash-preview.webp" alt="" aria-hidden="true"><img src="./assets/lucky_bike.webp" alt="" aria-hidden="true"><span class="crash-duo-title" aria-hidden="true">CRASH</span></div><div class="card-copy"><div><h3>CRASH</h3><p>Поймай момент до падения</p></div><span class="card-arrow">↗</span></div></a>
     <a class="game-card roulette-card" href="./roulette.html"><div class="card-art"><span class="card-index">02 / CLASSIC</span><span class="art-caption">PLACE YOUR BET</span></div><div class="card-copy"><div><h3>РУЛЕТКА</h3><p>Классика большого азарта</p></div><span class="card-arrow">↗</span></div></a>
     <a class="game-card altr-card" href="./altr.html"><div class="card-art"><span class="card-index">03 / EXP</span><span class="altr-card-symbol">ALTR</span><span class="art-caption">SPIN · LEVEL · REPEAT</span></div><div class="card-copy"><div><h3>ALTR</h3><p>Множители и коллекция моделей</p></div><span class="card-arrow">↗</span></div></a>
     <a class="game-card dice-card" href="./dice.html"><div class="card-art"><span class="card-index">04 / CHANCE</span><span class="art-caption">ROLL YOUR LUCK</span></div><div class="card-copy"><div><h3>DICE</h3><p>Один бросок — один шанс</p></div><span class="card-arrow">↗</span></div></a>
@@ -76,7 +76,7 @@
 </aside>
 <script>
 (()=>{const drawer=document.getElementById("sideDrawer"),back=document.getElementById("drawerBackdrop");const open=()=>{drawer.classList.add("open");back.classList.add("show");drawer.setAttribute("aria-hidden","false");document.body.classList.add("drawer-open")};const close=()=>{drawer.classList.remove("open");back.classList.remove("show");drawer.setAttribute("aria-hidden","true");document.body.classList.remove("drawer-open")};document.getElementById("menuOpen").addEventListener("click",open);document.getElementById("menuClose").addEventListener("click",close);back.addEventListener("click",close);document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});document.querySelectorAll(".drawer-links a").forEach(a=>a.addEventListener("click",close));const update=()=>{const source=document.querySelector(".account-balance strong");if(source){document.getElementById("headerBalance").textContent=source.textContent.replace("₵","").trim();document.getElementById("drawerBalance").textContent=source.textContent}};const observerTarget=document.querySelector(".hub-main");if(observerTarget)new MutationObserver(update).observe(observerTarget,{childList:true,subtree:true,characterData:true});setTimeout(update,800);})();
-if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=87",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=88",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}
 </script>
 <script type="module" src="./js/telegram.js?v=19"></script>
 </body></html>
