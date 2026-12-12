@@ -1,3 +1,4 @@
+import { buildBridge } from "./bridge.js?v=1";
 import { accountApi, hasTelegramAccount } from "./game-account.js";
 import { steps, maxStake, minStake, multiplier, start, move, view } from "../backend/src/doors-rules.mjs?v=1";
 
@@ -46,15 +47,7 @@ function makeChoice(style, side, row) {
 
 const doors = [0, 1].map(side => makeChoice("door", side, null));
 byId("doorway").append(...doors);
-const bridge = Array.from({ length: steps }, (_, step) => {
-  const row = document.createElement("div");
-  row.className = "bridge-row";
-  row.style.setProperty("--span", 83 - step * 9 + "%");
-  const tiles = [0, 1].map(side => makeChoice("glass", side, step));
-  row.append(...tiles);
-  byId("bridge").prepend(row);
-  return tiles;
-});
+const bridge = buildBridge(byId("bridge"), (side, step) => makeChoice("glass", side, step));
 
 const active = () => state.phase === "playing";
 const stake = () => {

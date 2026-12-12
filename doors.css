@@ -27,12 +27,6 @@ h1{font-size:clamp(22px,6.6vw,32px);line-height:1;margin:0;font-weight:950;lette
 .door.safe{background:radial-gradient(ellipse at bottom,#84edcb,#0b4a57 60%,#0b1425)}
 .door.safe .leaf,.door.trap .leaf{animation:open .46s cubic-bezier(.15,.65,.25,1) both}
 .door.trap{background:radial-gradient(ellipse at bottom,#ab3c57,#231528 65%)}
-#bridge{position:absolute;inset:18% 0 5%;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
-.bridge-row{position:relative;width:min(var(--span),440px);display:grid;grid-template-columns:1fr 1fr;gap:7%;height:15.5%;align-items:stretch}
-.glass:nth-child(2){transform:skewX(11deg)}
-.glass.safe{background:#75fac69c;border-color:#c4ffe8}
-.glass.trap{background:#e7759294;border-color:#ffb4c5;animation:fracture .52s ease-in both}
-.glass.trap::after{content:"";position:absolute;inset:0;background:#f5eafa;clip-path:polygon(14% 0,47% 47%,96% 11%,55% 52%,89% 92%,51% 58%,30% 100%,45% 56%,0 73%,41% 48%)}
 @keyframes fracture{60%{opacity:.9}100%{opacity:.22;translate:0 17px;rotate:-9deg}}
 .choice.pending{opacity:.65}
 .under{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:47px;font-size:12px;color:#c6d2e3}
@@ -61,13 +55,8 @@ h1{text-transform:uppercase}
 .cover .door{height:70%;width:29%;margin-bottom:6%}
 .lobby strong{position:absolute;inset:auto 6px 6px;border-radius:0 0 17px 17px;padding:45px 5% 13px;background:linear-gradient(transparent,#0b0719ed);font:italic 1000 clamp(21px,6.6vw,29px)/1 system-ui;text-transform:uppercase;letter-spacing:-.05em;text-shadow:0 2px 6px #000}
 .lobby strong:after{content:"↗";float:right;color:#ffdca1}
-.path{width:53%;height:130%;display:grid;grid-template-columns:1fr 1fr;gap:7px;transform:rotateX(53deg) translateY(3%)}
 .door:nth-child(2) .leaf{--turn:73deg}
 @keyframes open{to{transform:perspective(460px) rotateY(var(--turn,-73deg));opacity:.3}}
-.glass.ready{background-color:#65dce469;box-shadow:inset 0 -4px 0 #3ca8b8,0 0 15px #8dfaff}
-.glass.ready:before{content:"⌃";font-size:22px;color:white}
-.glass.safe:before{content:"✓";font-weight:900;color:#082f37}
-.glass.safe{animation:land .36s ease-out}
 @keyframes land{40%{translate:0 5px;scale:.96}75%{translate:0 -3px}}
 .shard{position:absolute;pointer-events:none;width:7px;height:12px;background:#afffec;clip-path:polygon(50% 0,100% 53%,50% 100%,0 53%)}
 .broken{width:15px;height:21px;background:linear-gradient(130deg,#fff,#ee6f92);clip-path:polygon(0 0,100% 30%,30% 100%)}
@@ -89,12 +78,32 @@ body{background:#101216}
 [data-game=doors] .controls,[data-game=doors] .back{background:#1b1e23}
 [data-game=doors] .hud strong,[data-game=doors] #next{color:white}
 [data-game=doors] h1{font-weight:650;letter-spacing:.06em}
-#scene[data-mode=bridge],.valley{background:#375776 url("./assets/alpine-sky.jpg") center/cover;border-color:#aabfce77}
-#bridge:before,#bridge:after{content:"";position:absolute;top:-2%;bottom:-9%;width:6px;left:50%;background:linear-gradient(90deg,#182731,#e1edf0 35%,#73899b 60%,#142531);transform-origin:top;transform:translateX(-1px);border-radius:1px;box-shadow:0 2px 6px #0007}
-#bridge:after{display:none}
-.glass,.path i{position:relative;min-height:0;border-radius:3px;border:1px solid #edffffba;background:linear-gradient(132deg,#efffff60,#b5e9f323 36%,#ffffff52 37%,#fff2 43%,#22526c47 44%,#a7ddeb42 95%),linear-gradient(#0b466452,#002b4080);box-shadow:inset 0 1px #fff9,inset 0 -3px #8cd8dc89,0 3px #123345,0 6px 6px #0006}
-.glass{transform:skewX(-11deg)}
-.glass:after,.path i:after{content:"";position:absolute;inset:3px;background:radial-gradient(circle at 4px 4px,#dce8f1 1px,#273a49 2px,transparent 3px) 0 0/50% 50%;background-size:calc(100% - 8px) calc(100% - 8px);pointer-events:none}
-.glass.ready{background-color:#90f2fc42;border-color:#ecffff;box-shadow:inset 0 -3px #adf9ff,0 4px 0 #104058,0 0 12px #fff8}
-.glass.safe{background-color:#23c796cc}
-.glass.trap{background-color:#ea4968bb}
+
+#scene[data-mode=bridge],.valley{background:#183437 url("./assets/bridge-ravine.jpg") center/cover;border-color:#85999688}
+#scene[data-mode=bridge]::before{background:linear-gradient(#0b1c2975,transparent 23%,transparent 66%,#05192359)}
+#bridge,.path{position:absolute;inset:0;pointer-events:none}
+.path{inset:-9% 8% -10%}
+.bridge-row{position:absolute;left:50%;transform:translateX(-50%);display:flex;justify-content:space-between}
+#bridge svg,.path svg{position:absolute;width:100%;height:100%;inset:0}
+.bridge-row>*{width:46%;height:100%;position:relative;background:transparent;border:0;padding:0;pointer-events:auto}
+.path .bridge-row>*{pointer-events:none}
+.bridge-row>*::after{
+ content:"";position:absolute;inset:3px 1px 4px 0;
+ clip-path:polygon(var(--inset) 0,100% 0,98% 100%,0 100%);
+ background:linear-gradient(133deg,#fcfffa70,transparent 24%,#ffffff22 26% 32%,transparent 33% 73%,#d1ffff52),
+ linear-gradient(170deg,#08344399,#60b6bd3b 54%,#b1fdff68),var(--tint,#0b617732);
+ box-shadow:inset 0 1px #efffff,inset 0 -3px #abffffbb,inset 0 -5px #0f697894,inset -2px 0 #daf8f7aa;
+}
+.bridge-row>*:nth-child(2)::after{transform:scaleX(-1)}
+.bridge-row:nth-child(even)>*::after{background-position:30% 0;background-size:145% 100%}
+.glass.ready{box-shadow:none;--tint:#27ebc777}
+.glass.ready::before,.glass.safe::before{content:"⌃";position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);font:800 22px/1 system-ui;color:#fff;text-shadow:0 2px 5px #022f39}
+.glass.safe{--tint:#1de8aaba;animation:land .36s ease-out}
+.glass.safe::before{content:"✓"}
+.glass.trap::after{--tint:#f451428c;animation:fracture .52s ease-in both}
+.glass.trap::before{content:"";position:absolute;inset:3px;background:white;clip-path:polygon(15% 0,47% 47%,96% 11%,55% 52%,89% 92%,51% 58%,30% 100%,45% 56%,0 73%,41% 48%);animation:fracture .52s ease-in both}
+[data-game=bridge] .hud strong{background:#08191ebd;color:#ffe4ad}
+[data-game=bridge] .controls{background:#111f26}
+[data-game=bridge] #play:enabled{background:linear-gradient(125deg,#ffe6ae,#edb669);color:#322412}
+[data-game=bridge] #next{color:#ffdc95}
+@media(prefers-reduced-motion:reduce){.glass.safe,.glass.trap::after,.glass.trap::before{animation:none}}
