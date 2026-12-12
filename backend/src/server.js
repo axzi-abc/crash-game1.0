@@ -95,7 +95,7 @@ app.post("/api/auth/telegram", telegramUser, async (req, res, next) => {
 app.get("/api/me", telegramUser, async (req, res, next) => {
   try {
     const user = await ensureUser(req.telegramUser);
-    res.json({ id: String(user.telegram_id), username: user.username, firstName: user.first_name, balanceCents: Number(user.balance_cents), cashBalanceCents: Number(user.cash_balance_cents), freeSpins: Number(user.slots_free_spins || 0), fruitFreeSpins: Number(user.fruit_slots_free_spins || 0), sakuraFreeSpins: Number(user.sakura_slots_free_spins || 0), isAdmin: await hasAdminAccess(req.telegramUser.id), isOwner: isOwner(req.telegramUser.id) });
+    res.json({ id: String(user.telegram_id), username: user.username, firstName: user.first_name, balanceCents: Number(user.balance_cents), cashBalanceCents: Number(user.cash_balance_cents), freeSpins: Number(user.slots_free_spins || 0), fruitFreeSpins: Number(user.fruit_slots_free_spins || 0), sakuraFreeSpins: Number(user.sakura_slots_free_spins || 0), sakuraXFreeSpins: Number(user.sakura_x_free_spins || 0), sakuraXBonusTotal: Number(user.sakura_x_bonus_total_spins || 0), sakuraXXMarkers: Array.isArray(user.sakura_x_bonus_x) ? user.sakura_x_bonus_x : [], isAdmin: await hasAdminAccess(req.telegramUser.id), isOwner: isOwner(req.telegramUser.id) });
   } catch (error) { next(error); }
 });
 
