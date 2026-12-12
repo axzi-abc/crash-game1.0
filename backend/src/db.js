@@ -35,7 +35,7 @@ export async function initializeDatabase() {
     CREATE TABLE IF NOT EXISTS game_history (
       id BIGSERIAL PRIMARY KEY,
       telegram_id BIGINT NOT NULL REFERENCES users(telegram_id) ON DELETE CASCADE,
-      game TEXT NOT NULL CHECK (game IN ('crash', 'dice', 'roulette', 'plinko', 'slots', 'fruit_slots', 'sakura_slots', 'sakura_x_slots', 'altr', 'coin_flip', 'mines')),
+      game TEXT NOT NULL CHECK (game IN ('crash', 'dice', 'roulette', 'plinko', 'slots', 'fruit_slots', 'sakura_slots', 'sakura_x_slots', 'altr', 'coin_flip', 'mines', 'towers')),
       stake_cents BIGINT NOT NULL CHECK (stake_cents >= 0),
       payout_cents BIGINT NOT NULL DEFAULT 0 CHECK (payout_cents >= 0),
       multiplier NUMERIC(12, 4),
@@ -44,7 +44,7 @@ export async function initializeDatabase() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
     ALTER TABLE game_history DROP CONSTRAINT IF EXISTS game_history_game_check;
-    ALTER TABLE game_history ADD CONSTRAINT game_history_game_check CHECK (game IN ('crash', 'dice', 'roulette', 'plinko', 'slots', 'fruit_slots', 'sakura_slots', 'altr', 'coin_flip', 'mines'));
+    ALTER TABLE game_history ADD CONSTRAINT game_history_game_check CHECK (game IN ('crash', 'dice', 'roulette', 'plinko', 'slots', 'fruit_slots', 'sakura_slots', 'sakura_x_slots', 'altr', 'coin_flip', 'mines', 'towers'));
     ALTER TABLE users ADD COLUMN IF NOT EXISTS altr_exp INTEGER NOT NULL DEFAULT 0 CHECK (altr_exp >= 0);
     ALTER TABLE users ADD COLUMN IF NOT EXISTS cash_balance_cents BIGINT NOT NULL DEFAULT 0 CHECK (cash_balance_cents >= 0);
     ALTER TABLE users ADD COLUMN IF NOT EXISTS slots_free_spins INTEGER NOT NULL DEFAULT 0 CHECK (slots_free_spins >= 0);
@@ -114,6 +114,7 @@ export async function initializeDatabase() {
       phase TEXT NOT NULL CHECK(phase IN ('playing','won','lost','finished')),
       earned_cents BIGINT NOT NULL DEFAULT 0,updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+    ALTER TABLE towers_rounds ADD COLUMN IF NOT EXISTS stake_cents BIGINT;
     CREATE TABLE IF NOT EXISTS towers_rewards (
       telegram_id BIGINT NOT NULL REFERENCES users(telegram_id) ON DELETE CASCADE,
       reward_day DATE NOT NULL, earned_cents BIGINT NOT NULL DEFAULT 0,

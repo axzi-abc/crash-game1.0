@@ -1,21 +1,42 @@
 import {randomInt,randomUUID} from "node:crypto";
 import {pool} from "./db.js";
-const MODES={easy:{safe:3,award:400},normal:{safe:2,award:1100},hard:{safe:1,award:3300}},CAP=150000;
-const day=()=>new Date().toISOString().slice(0,10),uid=x=>String(x),num=x=>Number(x||0);
+import {start,move,view,multiplier} from "./towers-rules.mjs";
+const uid=String,num=Number;
 function fail(code,msg){throw Object.assign(new Error(msg),{status:code})}
 async function tx(id,work){const client=await pool.connect();try{await client.query("BEGIN");const r=await client.query("SELECT balance_cents FROM users WHERE telegram_id=$1 FOR UPDATE",[uid(id)]);if(!r.rowCount)fail(404,"Не найден аккаунт ARCADE");const result=await work(client,num(r.rows[0].balance_cents));await client.query("COMMIT");return result}catch(e){await client.query("ROLLBACK").catch(()=>{});throw e}finally{client.release()}}
-async function readRound(c,id){const r=await c.query("SELECT id,mode,rows,floor,phase,earned_cents FROM towers_rounds WHERE telegram_id=$1 FOR UPDATE",[uid(id)]);return r.rows[0]||null}
-async function daily(c,id){const r=await c.query("SELECT earned_cents FROM towers_rewards WHERE telegram_id=$1 AND reward_day=$2",[uid(id),day()]);return num(r.rows[0]?.earned_cents)}
-function output(r,balance,dailyEarned){if(!r)return {phase:"idle",mode:"normal",floor:0,roundId:null,history:[],earnedCents:0,balanceCents:balance,dailyEarnedCents:dailyEarned,dailyLimitCents:CAP};
-const floor=num(r.floor),completed=r.rows.slice(0,r.phase==="lost"?floor+1:floor);
-return {phase:r.phase,mode:r.mode,floor,roundId:r.id,earnedCents:num(r.earned_cents),balanceCents:balance,dailyEarnedCents:dailyEarned,dailyLimitCents:CAP,history:completed.map((x,i)=>({floor:i,selected:x.choice,safeColumns:x.safe,success:x.safe.includes(x.choice)}))}}
-function createRows(mode){return Array.from({length:9},()=>{const cols=[0,1,2,3];for(let i=0;i<MODES[mode].safe;i++){const j=randomInt(i,4);[cols[i],cols[j]]=[cols[j],cols[i]]}return {safe:cols.slice(0,MODES[mode].safe),choice:null}})}
-export async function towerState(id){return tx(id,async(c,b)=>output(await readRound(c,id),b,await daily(c,id)))}
-export async function towerStart(id,{mode="normal"}={}){if(!Object.hasOwn(MODES,mode))fail(400,"Некорректная сложность");return tx(id,async(c,b)=>{await c.query(`INSERT INTO towers_rounds(telegram_id,id,mode,rows,floor,phase,earned_cents,updated_at) VALUES($1,$2,$3,$4,0,'playing',0,NOW()) ON CONFLICT(telegram_id) DO UPDATE SET id=EXCLUDED.id,mode=EXCLUDED.mode,rows=EXCLUDED.rows,floor=0,phase='playing',earned_cents=0,updated_at=NOW()`,[uid(id),randomUUID(),mode,JSON.stringify(createRows(mode))]);return output(await readRound(c,id),b,await daily(c,id))})}
-export async function towerPick(id,{roundId,floor,column}={}){if(!Number.isInteger(floor)||floor<0||floor>8||!Number.isInteger(column)||column<0||column>3)fail(400,"Некорректная клетка");return tx(id,async(c,b)=>{const r=await readRound(c,id);if(!r||r.id!==roundId)fail(409,"Раунд изменился, обнови игру");const currentDaily=await daily(c,id);
-if(r.phase!=="playing"||num(r.floor)!==floor||r.rows[floor].choice!==null)return output(r,b,currentDaily);
-const cell=r.rows[floor];cell.choice=column;const won=cell.safe.includes(column);let credited=0;if(won){credited=Math.max(0,Math.min(MODES[r.mode].award,CAP-currentDaily));if(credited){const updated=await c.query("UPDATE users SET balance_cents=balance_cents+$2 WHERE telegram_id=$1 RETURNING balance_cents",[uid(id),credited]);b=num(updated.rows[0].balance_cents);await c.query(`INSERT INTO towers_rewards(telegram_id,reward_day,earned_cents) VALUES($1,$2,$3) ON CONFLICT(telegram_id,reward_day) DO UPDATE SET earned_cents=towers_rewards.earned_cents+EXCLUDED.earned_cents`,[uid(id),day(),credited])}
-r.floor=floor+1;r.earned_cents=num(r.earned_cents)+credited;if(r.floor===9)r.phase="won"}else r.phase="lost";
-await c.query("UPDATE towers_rounds SET rows=$2,floor=$3,phase=$4,earned_cents=$5,updated_at=NOW() WHERE telegram_id=$1",[uid(id),JSON.stringify(r.rows),r.floor,r.phase,r.earned_cents]);
-return {...output(r,b,currentDaily+credited),lastPayoutCents:credited}})}
-export async function towerFinish(id,{roundId}={}){return tx(id,async(c,b)=>{const r=await readRound(c,id);if(!r||r.id!==roundId)fail(409,"Раунд изменился");if(r.phase==="playing"){r.phase="finished";await c.query("UPDATE towers_rounds SET phase='finished',updated_at=NOW() WHERE telegram_id=$1",[uid(id)])}return output(r,b,await daily(c,id))})}
+
+function handle(id,action,input){
+  return tx(id,async(c,balance)=>{
+    const user=String(id);
+    // Legacy free rounds have already credited every reward.
+    const result=await c.query('SELECT id,mode,rows,floor,phase,stake_cents AS "stakeCents" FROM towers_rounds WHERE telegram_id=$1 AND stake_cents IS NOT NULL FOR UPDATE',[user]);
+    let r=result.rows[0];
+    if(r) r.stakeCents=Number(r.stakeCents);
+    if(action==="state") return view(r,balance);
+    if(action==="start"){
+      r=start(r,balance,input,randomUUID(),randomInt);
+      balance-=r.stakeCents;
+    }else{
+      move(r,action,input);
+      if(r.phase!=="playing"){
+        const {payoutCents}=view(r,balance);
+        balance+=payoutCents;
+        await c.query(`INSERT INTO game_history(telegram_id,game,stake_cents,payout_cents,multiplier,outcome)
+          VALUES($1,'towers',$2,$3,$4,$5)`,[user,r.stakeCents,payoutCents,payoutCents?multiplier(r.mode,r.floor):0,payoutCents?"win":"loss"]);
+      }
+    }
+    if(!Number.isSafeInteger(balance)) fail(409,"Превышен лимит баланса");
+    if(action==="start" || r.phase==="finished" || r.phase==="won")
+      await c.query("UPDATE users SET balance_cents=$2 WHERE telegram_id=$1",[user,balance]);
+    await c.query(`INSERT INTO towers_rounds(telegram_id,id,mode,rows,floor,phase,stake_cents,earned_cents,updated_at)
+      VALUES($1,$2,$3,$4,$5,$6,$7,$8,NOW()) ON CONFLICT(telegram_id) DO UPDATE SET
+      id=EXCLUDED.id,mode=EXCLUDED.mode,rows=EXCLUDED.rows,floor=EXCLUDED.floor,phase=EXCLUDED.phase,
+      stake_cents=EXCLUDED.stake_cents,earned_cents=EXCLUDED.earned_cents,updated_at=NOW()`,
+      [user,r.id,r.mode,JSON.stringify(r.rows),r.floor,r.phase,r.stakeCents,r.phase==="playing"?0:view(r,balance).payoutCents]);
+    return view(r,balance);
+  });
+}
+export const towerState=id=>handle(id,"state");
+export const towerStart=(id,input)=>handle(id,"start",input);
+export const towerPick=(id,input)=>handle(id,"pick",input);
+export const towerFinish=(id,input)=>handle(id,"finish",input);
