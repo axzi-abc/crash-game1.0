@@ -97,7 +97,7 @@ body.nova{--gold:#f3a5ff;--light:#893ace;--dark:#140c35;--sky:url('./assets/orbi
 #payments{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;color:#fff;font-size:12px}
 #payments div{padding:7px;background:#fff1;border-radius:8px}
 @media(prefers-reduced-motion:reduce){.fruit-cell.turn i{animation:none}}
-</style></head>
+</style><style>details.fruit-glossary{display:block;font-size:13px}details.fruit-glossary p{font-size:12px}summary{cursor:pointer;color:var(--gold)}</style></head>
 <body>
 <main class="fruit-shell">
 <header class="fruit-head">
@@ -141,12 +141,11 @@ body.nova{--gold:#f3a5ff;--light:#893ace;--dark:#140c35;--sky:url('./assets/orbi
 </div>
 <p class="fruit-hint">3 и более символов BONUS открывают 9–12 автоматических вращений. Множители закрепляются в центре 3×3 до конца серии.</p>
 </section>
-<section class="fruit-glossary">
-<h2>ЛИНИИ И МНОЖИТЕЛИ</h2>
+<details class="fruit-glossary"><summary>Правила и выплаты за 3, 4 и 5 символов</summary><p>Три и более BONUS запускают от 9 до 12 автоматических вращений. Множители закрепляются в центре 3×3 до конца серии.</p>
 <p>5 линий — три горизонтали и две галочки. От 3 одинаковых подряд слева. Ставка делится на 5 линий.</p>
 <p>WILD и × заменяют обычные символы. В выигрышной комбинации ×2 добавляет ещё одну выплату, ×3 — две, ×5 — четыре. Прибавки складываются.</p>
 <p>При выпадении бонуса база вращения — ⅔ ставки. При покупке — цена пакета, делённая на число вращений и на 7. Округление вниз до сотых. Повторных бонусов внутри серии нет.</p>
-<div id="payments"></div></section></main>
+<div id="payments"></div></details></main>
 <div class="fruit-bonus-overlay" id="fruitBonusOverlay" aria-hidden="true"><div class="fruit-bonus-fruits" id="fruitBonusFruitField"></div><div class="fruit-bonus-title">БОНУС!<small></small></div></div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script type="module" src="./js/expedition.js?v=1"></script>
