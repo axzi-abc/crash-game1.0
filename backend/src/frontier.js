@@ -1,6 +1,6 @@
 import {randomInt} from "node:crypto";
 import {pool} from "./db.js";
-import {advance, initial, themes} from "./frontier-rules.mjs";
+import {advance, initial, themes, upgrade} from "./frontier-rules.mjs";
 
 export async function playFrontier(id, theme, input) {
   if (!themes.includes(theme)) throw Object.assign(new Error("Игра не найдена"), {status:404});
@@ -11,7 +11,7 @@ export async function playFrontier(id, theme, input) {
     if (!account.rowCount) throw Object.assign(new Error("Аккаунт не найден"), {status:404});
     const balance = Number(account.rows[0].balance_cents);
     const saved = await client.query("SELECT state FROM frontier_slots WHERE telegram_id=$1 AND theme=$2",[id,theme]);
-    const state = saved.rows[0]?.state ?? initial();
+    const state = upgrade(saved.rows[0]?.state ?? initial());
     let result = {state,balance};
     if(input) {
       result = advance(state,balance,input,randomInt);

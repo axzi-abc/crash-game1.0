@@ -1,0 +1,39 @@
+.frontier{
+  --sky:url('./assets/frontier-horizon.jpg');--models:url('./assets/frontier-reels.png');
+  --gold:#ffda87;--light:#ad5325;--dark:#230e13;--rim:#ffb850;--ink-shadow:#6b220c;
+}
+.atlantis{
+  --sky:url('./assets/atlantis-horizon.jpg');--models:url('./assets/atlantis-reels.png');
+  --gold:#9effee;--light:#1079a1;--dark:#021327;--rim:#39e5ea;--ink-shadow:#044567;
+}
+.nova{
+  --sky:url('./assets/nova-horizon.jpg');--models:url('./assets/nova-reels.png');
+  --gold:#ffb6fa;--light:#7135b9;--dark:#0f0823;--rim:#fc65e8;--ink-shadow:#71169e;
+}
+.expedition-title{
+  position:relative;margin:0;color:#ffefb8;font:900 clamp(25px,7vw,39px)/1 Georgia,serif;
+  text-transform:uppercase;letter-spacing:-.03em;
+  text-shadow:0 2px var(--ink-shadow),0 4px var(--ink-shadow),0 5px 7px #000,0 0 16px #000a;
+  -webkit-text-stroke:.6px var(--ink-shadow);
+}
+.atlantis .expedition-title{color:#eaffff;letter-spacing:.08em}
+.nova .expedition-title{font-family:system-ui,sans-serif;font-style:italic;letter-spacing:-.05em;color:white}
+.journey .option-art{
+  isolation:isolate;container-type:inline-size;justify-content:flex-start;padding:0 6%;
+  background:linear-gradient(90deg,#03031090,transparent 70%),linear-gradient(0deg,#05052570,transparent 54%),var(--sky) center 36%/cover
+}
+.journey .option-art::before,.journey .option-art::after{display:none}
+.journey .expedition-title{font-size:clamp(28px,10.5cqi,57px);max-width:67%;z-index:2}
+.journey .expedition-title small{display:block;color:var(--gold);font:inherit;font-size:1.55em;letter-spacing:.03em}
+.journey.atlantis .expedition-title{font-size:clamp(25px,10cqi,54px);letter-spacing:0}
+.journey i[data-symbol]{position:absolute;width:37%;max-width:178px;right:2%;aspect-ratio:1;transform:rotate(8deg);filter:drop-shadow(0 10px 8px #0009)}
+.journey.frontier i[data-symbol]{transform:scaleX(-1) rotate(4deg)}
+.journey.nova i[data-symbol]{transform:rotate(-9deg)}
+.journey i[data-symbol],.fruit-shell i[data-symbol]{
+  background-image:var(--models);background-size:300% 300%;background-repeat:no-repeat;
+  background-position:var(--sx,0%) var(--sy,0%);clip-path:inset(2%);pointer-events:none
+}
+[data-symbol="1"],[data-symbol="4"],[data-symbol="7"]{--sx:50%}
+[data-symbol="2"],[data-symbol="5"],[data-symbol="8"]{--sx:100%}
+[data-symbol="3"],[data-symbol="4"],[data-symbol="5"]{--sy:50%}
+[data-symbol="6"],[data-symbol="7"],[data-symbol="8"]{--sy:100%}

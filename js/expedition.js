@@ -1,7 +1,11 @@
 import { accountApi, hasTelegramAccount } from "./game-account.js";
-import { initial, advance, pays } from "../backend/src/frontier-rules.mjs?v=1";
+import { initial, advance, pays, rows, middle, upgrade } from "../backend/src/frontier-rules.mjs?v=2";
 
-const games = [{"key":"frontier","title":"Wild West Gold","icons":"🌵 🤠 🐎 🦂 🦅 💰"},{"key":"atlantis","title":"Atlantis","icons":"🐚 🐠 🪸 🐙 🐬 🔱"},{"key":"nova","title":"Nova Rush","icons":"🌙 ☄️ 🛰️ 🪐 🚀 💎"}];
+const games = [
+  {key:"frontier",title:"Wild West Gold",icons:"Кактус Шляпа Подкова Часы Мустанг Золото"},
+  {key:"atlantis",title:"Atlantis",icons:"Коралл Жемчужина Конёк Трезубец Осьминог Корона"},
+  {key:"nova",title:"Nova Rush",icons:"Планета Кристалл Батарея Робот Шлем Ракета"}
+];
 const theme = new URLSearchParams(location.search).get("game");
 const {key,title,icons} = games.find(game => game.key === theme) ?? games[0];
 const symbols = [...icons.split(" "), "WILD", "BONUS"];
@@ -20,20 +24,25 @@ let ready = false;
 let autoRunning = false;
 let stopAutoRequested = false;
 let local = {state,balance:1000000};
-const opening = [0,2,4,1,3,3,5,7,5,2,1,4,6,2,0];
+const opening = [
+  0,2,4,1,3, 3,5,7,5,2, 1,4,6,2,0,
+  5,0,3,4,1, 2,1,5,0,4, 4,3,1,2,5
+];
 const cells = [];
 document.body.className = key;
 document.title = title + " · ARCADE";
-$("brand").textContent = title.toUpperCase();
+
 $("gameTitle").textContent = title;
-document.querySelector(".fruit-brand b").textContent = title;
+
 document.querySelector(".fruit-brand span").textContent = live ? "ARCADE" : "ЛОКАЛЬНЫЙ БАЛАНС";
 for (let col=0;col<5;col++) {
   const reel = document.createElement("div");
   reel.className = "fruit-reel";
-  for (let row=0;row<3;row++) {
+  for (let row=0;row<rows;row++) {
     const cell = document.createElement("div");
     cell.append(document.createElement("i"));
+    if (middle.includes(row*5+col)) cell.dataset.center = "";
+    cell.setAttribute("role","img");
     cells[row*5+col] = cell;
     reel.append(cell);
   }
@@ -41,14 +50,20 @@ for (let col=0;col<5;col++) {
 }
 pays.forEach((values,index) => {
   const item = document.createElement("div");
-  item.textContent = symbols[index] + "  " + values.map(n=>n+"×").join(" / ");
+  const model = document.createElement("i");
+  model.dataset.symbol = index;
+  model.title = symbols[index];
+  item.append(model, values.map(n=>n+"×").join(" / "));
   $("payments").append(item);
 });
 
 function put(index, symbol, hit=false) {
   const cell = cells[index];
   cell.className = "fruit-cell" + (symbol<0 ? " lock" : symbol>=6 ? " special" : "") + (hit ? " hit" : "");
-  cell.firstChild.textContent = symbol < 0 ? "×"+(-symbol) : symbols[symbol];
+  const icon = cell.firstChild;
+  icon.dataset.symbol = symbol < 0 ? 8 : symbol;
+  icon.textContent = symbol < 0 ? "×"+(-symbol) : "";
+  cell.setAttribute("aria-label", icon.textContent || symbols[symbol]);
 }
 function restore() {
   (state.grid || opening).forEach((symbol,i)=>put(i,symbol));
@@ -88,7 +103,8 @@ async function request(action,amount) {
   } finally { clearTimeout(timeout); }
 }
 function accept(result) {
-  state = result.state;
+  state = upgrade(result.state);
+  $("fruitReels").classList.toggle("bonus-on", state.left > 0);
   balance = result.balance;
   ready = true;
   update();
@@ -114,18 +130,19 @@ async function splash(finished=false) {
 async function spinOne(free) {
   const rolling = cells.map((_,i)=>!state.locks[i]);
   cells.forEach((cell,i)=>{
-    if (rolling[i]) cell.className = "fruit-cell turn";
+    cell.className = rolling[i] ? "fruit-cell turn" : "fruit-cell lock";
   });
   const timer = setInterval(()=>{
     cells.forEach((cell,i)=>{
-      if (rolling[i]) cell.firstChild.textContent = symbols[Math.floor(Math.random()*6)];
+      if (rolling[i]) cell.firstChild.dataset.symbol = Math.floor(Math.random()*6);
     });
   },65);
   try {
     const result = await request(free ? "free":"spin",stake);
+    if (result.grid.length !== cells.length) throw new Error("Игра обновляется. Обновите поле.");
     for(let col=0;col<5;col++){
       await wait(430);
-      for(let row=0;row<3;row++){
+      for(let row=0;row<rows;row++){
         const i = row*5+col;
         rolling[i] = false;
         put(i,result.grid[i],result.wins.includes(i));
