@@ -1,5 +1,5 @@
 import { accountApi, hasTelegramAccount } from "./game-account.js?v=288";
-import { initial, advance, pays, cols, rows, middle, upgrade } from "../backend/src/frontier-rules.mjs?v=3";
+import { initial, advance, pays, layoutFor, upgrade } from "../backend/src/frontier-rules.mjs?v=4";
 
 const games = [
   {key:"frontier",title:"Wild West Gold",icons:"Кактус Шляпа Подкова Часы Мустанг Золото"},
@@ -8,6 +8,7 @@ const games = [
 ];
 const theme = new URLSearchParams(location.search).get("game");
 const {key,title,icons} = games.find(game => game.key === theme) ?? games[0];
+const {cols,rows,middle,lines} = layoutFor(key);
 const symbols = [...icons.split(" "), "WILD", "BONUS"];
 const $ = id => document.getElementById(id);
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -17,19 +18,31 @@ const endpoint = "/api/games/frontier/" + key;
 const storageKey = "arcade.slots." + key;
 const MAX_STAKE = 1e9;
 let stake = 1000;
-let state = initial();
+let state = initial(key);
 let balance = 0;
 let busy = false;
 let ready = false;
 let autoRunning = false;
 let stopAutoRequested = false;
 let local = {state,balance:1000000};
-const opening = [
+const opening = key === "frontier" ? [0,2,4,1,3, 3,5,7,5,2, 1,4,6,2,0] : [
   0,2,4,1,3,5, 3,5,7,5,2,0, 1,4,6,2,0,3,
   5,0,3,4,1,2, 2,1,5,0,4,1
 ];
 const cells = [];
 document.body.className = key;
+const size = cols+" × "+rows;
+$("fruitReels").style.setProperty("--cols",cols);
+$("fruitReels").style.setProperty("--rows",rows);
+$("fruitReels").setAttribute("aria-label","Игровое поле "+size);
+document.querySelector(".machine-label span").textContent = size;
+document.querySelector("#rules form b").textContent = "Правила · "+size;
+$("payTitle").textContent = "Выплаты за "+Array.from({length:cols-2},(_,i)=>i+3).join(" / ")+" символов";
+const paths = lines.slice(rows).map(line=>line.map(r=>r+1).join(""));
+$("lineRules").textContent = "Ставка делится на "+lines.length+" линий. Горизонтальных — "+rows+
+  ". Ломаные по номерам рядов слева направо — "+paths.join(", ")+
+  ". Выигрывают от трёх одинаковых символов подряд слева. В бонусе выделены столбцы 2–4"+
+  (rows === 3 ? " во всех рядах." : " в рядах 2–4.");
 document.querySelector(".fruit-brand b").textContent = title;
 document.title = title + " · ARCADE";
 
@@ -54,7 +67,7 @@ pays.forEach((values,index) => {
   const model = document.createElement("i");
   model.dataset.symbol = index;
   model.title = symbols[index];
-  item.append(model, values.map(n=>n+"×").join(" / "));
+  item.append(model, values.slice(0,cols-2).map(n=>n+"×").join(" / "));
   $("payments").append(item);
 });
 
@@ -86,12 +99,12 @@ function update() {
   }
 }
 async function request(action,amount) {
-  const input = {action,amount,version:state.version};
+  const input = {action,amount,cols,version:state.version};
   if (!live) {
     try { local = JSON.parse(sessionStorage.getItem(storageKey)) || local; } catch {}
     if (!action) return local;
     const random = n => Math.floor(Math.random()*n);
-    const result = advance(local.state,local.balance,input,random);
+    const result = advance(local.state,local.balance,input,random,key);
     local = {state:result.state,balance:result.balance};
     try { sessionStorage.setItem(storageKey,JSON.stringify(local)); } catch {}
     return result;
@@ -104,7 +117,8 @@ async function request(action,amount) {
   } finally { clearTimeout(timeout); }
 }
 function accept(result) {
-  state = upgrade(result.state);
+  if (live && result.state.cols !== cols) throw new Error("Игра обновляется. Обновите поле.");
+  state = upgrade(result.state,key);
   $("fruitReels").classList.toggle("bonus-on", state.left > 0);
   balance = result.balance;
   ready = true;

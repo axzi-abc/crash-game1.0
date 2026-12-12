@@ -11,10 +11,10 @@ export async function playFrontier(id, theme, input) {
     if (!account.rowCount) throw Object.assign(new Error("Аккаунт не найден"), {status:404});
     const balance = Number(account.rows[0].balance_cents);
     const saved = await client.query("SELECT state FROM frontier_slots WHERE telegram_id=$1 AND theme=$2",[id,theme]);
-    const state = upgrade(saved.rows[0]?.state ?? initial());
+    const state = upgrade(saved.rows[0]?.state ?? initial(theme), theme);
     let result = {state,balance};
     if(input) {
-      result = advance(state,balance,input,randomInt);
+      result = advance(state,balance,input,randomInt,theme);
       await client.query("UPDATE users SET balance_cents=$2 WHERE telegram_id=$1",[id,result.balance]);
       await client.query(`INSERT INTO frontier_slots(telegram_id,theme,state) VALUES($1,$2,$3)
         ON CONFLICT(telegram_id,theme) DO UPDATE SET state=EXCLUDED.state`,[id,theme,JSON.stringify(result.state)]);

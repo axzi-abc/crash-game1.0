@@ -8,8 +8,35 @@ export const lines = [
 export const pays = [[5,10,20,35],[6,12,24,42],[7,14,30,51],[8,16,36,64],[10,20,45,80],[12,24,60,100]];
 export const middle = [7,8,9,13,14,15,19,20,21];
 
+const wide = {cols, rows, middle, lines};
+const west = {
+  cols:5, rows:3, middle:[1,2,3,6,7,8,11,12,13],
+  lines:[
+    [0,0,0,0,0], [1,1,1,1,1], [2,2,2,2,2],
+    [0,1,2,1,0], [2,1,0,1,2], [0,0,1,2,2], [2,2,1,0,0],
+    [1,0,0,0,1], [1,2,2,2,1], [1,0,1,2,1]
+  ]
+};
+export const layoutFor = theme => theme === "frontier" ? west : wide;
+
+export function upgrade(state, theme) {
+  if (theme !== "frontier") return toWide(state);
+  if (state.grid?.length === 15 || (state.cols === 5 && !state.grid)) {
+    return {...state, cols:5};
+  }
+  // Crop rows 2–4 and columns 1–5, keeping each lock at its relative position.
+  const old = toWide(state);
+  const grid = old.grid && Array.from({length:15}, (_,i) =>
+    old.grid[(1 + Math.floor(i/5))*6 + i%5]);
+  const locks = {};
+  middle.forEach((cell,i) => {
+    if (old.locks[cell]) locks[west.middle[i]] = old.locks[cell];
+  });
+  return {...old, cols:5, grid, locks};
+}
+
 // Transpose prior five-reel saves once, including any active multipliers.
-export function upgrade(state) {
+function toWide(state) {
   if (state.cols === cols) return state;
   const legacy = state.grid?.length === 15;
   const transpose = i => (i % 5) * cols + Math.floor(i / 5);
@@ -22,7 +49,8 @@ export function upgrade(state) {
 }
 const weights = [23,43,60,74,85,93,97];
 
-export function initial() {
+export function initial(theme) {
+  const {cols} = layoutFor(theme);
   return {cols, version:0, left:0, total:0, unit:0, earned:0, locks:{}, grid:null};
 }
 
@@ -43,6 +71,7 @@ function draw(random, free) {
 }
 
 export function settle(grid, unit) {
+  const {cols,lines} = grid.length === 15 ? west : wide;
   const wins = [];
   let payout = 0;
   for (const line of lines) {
@@ -67,8 +96,9 @@ export function settle(grid, unit) {
   return {wins,payout};
 }
 
-export function advance(previous, balance, input, random) {
-  previous = upgrade(previous);
+export function advance(previous, balance, input, random, theme) {
+  const {cols,rows,middle} = layoutFor(theme);
+  previous = upgrade(previous, theme);
   const {action, version, amount} = input;
   check(version === previous.version, "Состояние изменилось. Обновите игру.");
   const free = previous.left > 0;

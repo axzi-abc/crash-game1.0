@@ -183,6 +183,10 @@ async function frontierHandler(req,res,next) {
     const read = req.method === "GET" || req.method === "HEAD";
     if (read) await ensureUser(req.telegramUser);
     res.set("Cache-Control","no-store");
+    // Reject stale six-reel clients before any balance or bonus change.
+    if (!read && req.params.theme === "frontier" && req.body?.cols !== 5) {
+      return res.status(409).json({error:"Обновите страницу Wild West Gold."});
+    }
     res.json(await playFrontier(req.telegramUser.id,req.params.theme,read ? null : (req.body ?? {})));
   } catch(error) { next(error); }
 }
