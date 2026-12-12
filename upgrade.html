@@ -26,7 +26,7 @@
 <circle cx="160" cy="160" r="118" id="arc" pathLength="360" stroke="url(#mint)" stroke-width="24"/>
 <circle cx="160" cy="160" r="89" stroke="#657994" stroke-opacity=".22"/>
 </g></svg>
-<div id="needle"><svg viewBox="0 0 32 28"><path d="M3 3h26L16 25Z" fill="#9954ff" stroke="#ead6ff" stroke-width="2"/></svg></div>
+<div id="needle"><svg viewBox="0 0 32 28"><path d="M3 3h26L16 25Z" fill="#9954ff" stroke="none"/></svg></div>
 <div class="readout"><b id="value">×2</b><small id="caption"></small></div>
 </div>
 </section>
@@ -40,7 +40,7 @@
 </section>
 </main>
 <dialog id="rules"><h2>Как играть</h2><p>Выберите множитель и ставку от 10 виртуальных монет. Если стрелка остановится в цветном секторе, вы получите ставку, умноженную на выбранный коэффициент. При промахе ставка сгорает.</p>
-<p>Чем выше множитель, тем меньше цветной сектор. Попадание определяется по кончику стрелки.</p>
+<p>Чем выше множитель, тем меньше цветной сектор. Сектор занимает 1 / множитель от круга. Вероятность попадания ниже этой доли. Сначала определяется исход, затем точка остановки стрелки.</p>
 <p>Ставка списывается при старте, выплата зачисляется после остановки. Закрытие игры не отменяет раунд. Вне Telegram баланс локальный.</p>
 <form method="dialog"><button>Понятно</button></form></dialog>
-<script type="module" src="./js/upgrade.js?v=301"></script></body></html>
+<script type="module" src="./js/upgrade.js?v=302"></script></body></html>

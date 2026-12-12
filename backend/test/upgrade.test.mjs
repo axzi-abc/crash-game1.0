@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {roll,arcDegrees,dialAngle} from "../src/upgrade-rules.mjs";
+import {roll,arcDegrees} from "../src/upgrade-rules.mjs";
 
 for(const [x,expected] of [[2,40],[3,25],[5,16],[10,7],[30,1]]){
   test("Upgrade ×"+x+" payout, odds and pointer",()=>{
@@ -9,10 +9,8 @@ for(const [x,expected] of [[2,40],[3,25],[5,16],[10,7],[30,1]]){
       for(let ticket=0;ticket<100;ticket++){
         const r=roll({x,stake:1234},1234,n=>n===100?ticket:offset);
         assert.ok(r.angle>=0&&r.angle<360);
-        const inside=Math.min(r.angle,360-r.angle)<180/x;
-        assert.equal(arcDegrees(x),360*expected/100);
-        const shown=dialAngle(r);
-        assert.equal(Math.min(shown,360-shown)<arcDegrees(x)/2,inside);
+        assert.equal(arcDegrees(x),360/x);
+        const inside=Math.min(r.angle,360-r.angle)<arcDegrees(x)/2;
         if(inside)wins++;
         assert.equal(r.payout,inside?x*1234:0);
       }

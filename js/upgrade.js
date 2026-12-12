@@ -1,5 +1,5 @@
 import {accountApi,hasTelegramAccount} from "./game-account.js?v=288";
-import {arcDegrees,dialAngle,chances,duration,maxStake,roll} from "../backend/src/upgrade-rules.mjs?v=301";
+import {arcDegrees,chances,duration,maxStake,roll} from "../backend/src/upgrade-rules.mjs?v=302";
 
 const $=id=>document.getElementById(id);
 const money=n=>(n/100).toLocaleString("ru-RU",{maximumFractionDigits:2})+" ₵";
@@ -36,6 +36,7 @@ $("sound").onclick=()=>{
 };
 $("info").onclick=()=>$("rules").showModal();
 
+const sectorNote="Шанс попадания ниже доли сектора";
 const stake=()=>Math.round($("stake").valueAsNumber*100);
 const limit=()=>Math.min(maxStake,state?.balance??0);
 const valid=()=>Number.isSafeInteger(stake())&&stake()>=1000&&stake()<=limit();
@@ -55,7 +56,7 @@ function select(n){
   $("arc").setAttribute("stroke-dasharray",span+" "+(360-span));
   $("caption").textContent="";
   $("value").textContent="×"+x;
-  $("status").textContent="";
+  $("status").textContent=sectorNote;
   controls();
 }
 for(const key of Object.keys(chances)){
@@ -92,7 +93,7 @@ async function request(input){
 async function animate(round,ms){
   const needle=$("needle");
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const target=dialAngle(round);
+  const target=round.angle;
   const end=angle+360*Math.ceil(4*ms/duration)+(target-angle+360)%360;
   const rotate=n=>"rotate("+n+"deg)";
   const anim=!reduced&&ms>150&&needle.animate?.(
@@ -151,10 +152,10 @@ async function run(play=false){
       result(round);
     }else if(round&&(recovering||play||version!=null&&state.version!==version)){
       select(round.x);
-      angle=dialAngle(round);
+      angle=round.angle;
       $("needle").style.transform="rotate("+angle+"deg)";
       result(round);
-    }else $("status").textContent="";
+    }else $("status").textContent=sectorNote;
   }catch{
     retry=true;
     $("status").textContent="Нет связи. Обновите без новой ставки.";
