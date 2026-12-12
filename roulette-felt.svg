@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 530" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="felt" r=".67"><stop stop-color="#034337"/><stop offset=".55" stop-color="#059776"/><stop offset=".76" stop-color="#005c50"/><stop offset="1" stop-color="#012c2c"/></radialGradient>
+<pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0L5 5M-2 3L2 7M3 -2L7 2" stroke="#00201c" opacity=".27"/><path d="M0 5L5 0" stroke="#a1ffd1" opacity=".13"/></pattern>
+<pattern id="motif" width="48" height="56" patternUnits="userSpaceOnUse"><path d="M0 0L48 56M48 0L0 56M24 24L27 28L24 32L21 28Z" fill="none" stroke="#b3ffb2" opacity=".12"/></pattern>
+<linearGradient id="chip" x2=".5" y2="1"><stop stop-color="#ffffff" stop-opacity=".35"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#130011" stop-opacity=".45"/></linearGradient>
+<g id="token" fill="currentColor">
+<circle cy="6" r="43" fill="#021316" opacity=".7"/><circle cy="3" r="42" stroke="#140c1c" stroke-width="2"/>
+<circle r="42"/><circle r="36" fill="none" stroke="#fff4d6" stroke-dasharray="13 15.274" stroke-width="12"/>
+<circle r="28" stroke="#ffefbc" stroke-width="1.6"/><circle r="23" stroke="#ffe2aa" stroke-dasharray="2 3" fill="none"/>
+<path d="M0 -16L5 -5L17 -5L8 3L11 15L0 9L-11 15L-8 3L-17 -5L-5 -5Z" fill="#ffdd86"/><circle r="42" fill="url(#chip)"/>
+</g></defs>
+<rect width="480" height="530" fill="url(#felt)"/><rect width="480" height="530" fill="url(#weave)"/><rect width="480" height="530" fill="url(#motif)"/>
+<g fill="none" stroke="#ffe094" opacity=".6"><circle cx="240" cy="265" r="244"/><circle cx="240" cy="265" r="250" stroke-dasharray="2 7" stroke-width="5"/><circle cx="240" cy="265" r="258"/></g>
+<use href="#token" transform="translate(6 116) rotate(-23)" color="#241d3f"/><use href="#token" transform="translate(40 73) rotate(14)" color="#da123a"/>
+<use href="#token" transform="translate(453 431) rotate(-16)" color="#161b3a"/><use href="#token" transform="translate(478 391) rotate(21)" color="#ed1c42"/>
+<use href="#token" transform="translate(468 64) scale(.8)" color="#e99816"/><use href="#token" transform="translate(18 453) scale(.8)" color="#155bcb"/>
+</svg>

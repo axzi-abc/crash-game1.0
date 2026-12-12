@@ -24,7 +24,7 @@ function addRouletteResult(result){
 function buildWheel(){
  const wheel=$("rouletteWheel"),numbers=wheel.querySelector(".wheel-numbers"),step=360/order.length;
  const stops=order.map((n,i)=>{
-  const c=n===0?"#075b40":red.has(n)?(i%2?"#8e243c":"#a32a45"):(i%2?"#0c1019":"#171923");
+  const c=n===0?"#00be75":red.has(n)?"#f31b41":"#141328";
   return c+" "+(i*step)+"deg "+((i+1)*step)+"deg";
  });
  wheel.style.background="conic-gradient(from "+(-step/2)+"deg,"+stops.join(",")+")";
@@ -33,11 +33,11 @@ function buildWheel(){
  if(!dividers){dividers=document.createElement("div");dividers.className="wheel-dividers";dividers.setAttribute("aria-hidden","true");wheel.append(dividers);}
  let glow=wheel.querySelector(".wheel-winning-sector");
  if(!glow){glow=document.createElement("div");glow.className="wheel-winning-sector";glow.setAttribute("aria-hidden","true");wheel.append(glow);}
+ const radius=wheel.clientWidth*.422;
  order.forEach((n,i)=>{
   const span=document.createElement("span");span.textContent=n;
-  const a=i*step,radius=wheel.clientWidth*.405;
-  span.style.transform="rotate("+a+"deg) translateY(-"+radius+"px) rotate("+(-a)+"deg)";
-  span.style.color=n===0?"#e9fff2":"#fff1d2";
+  const a=i*step;
+  span.style.transform="rotate("+a+"deg) translateY(-"+radius+"px)";
   numbers.append(span);
  });
 }
@@ -48,7 +48,7 @@ function render(){
 async function refresh(){try{const b=await loadServerBalance();if(b===null)throw new Error("Откройте игру через Telegram-бота.");balance=b;ready=true;render();$("rouletteMessage").textContent="Баланс синхронизирован.";}catch(e){$("rouletteMessage").textContent=e.message;}}
 async function spin(amount=bet(),selected=choice){
  if(!ready||busy||amount*100>balance)return false;
- busy=true;render();$("rouletteWheel").classList.remove("win-red","win-black","win-green");$("rouletteWheel").classList.add("is-spinning");$("rouletteWheel").querySelector(".wheel-winning-sector")?.classList.remove("visible");$("rouletteResult").classList.remove("win-red","win-black","win-green");$("rouletteResult").textContent="КОЛЕСО ВРАЩАЕТСЯ";$("rouletteMessage").textContent="Определяем результат…";
+ busy=true;render();$("rouletteWheel").querySelector(".landed")?.classList.remove("landed");$("rouletteWheel").classList.remove("win-red","win-black","win-green");$("rouletteWheel").classList.add("is-spinning");$("rouletteWheel").querySelector(".wheel-winning-sector")?.classList.remove("visible");$("rouletteResult").classList.remove("win-red","win-black","win-green");$("rouletteResult").textContent="КОЛЕСО ВРАЩАЕТСЯ";$("rouletteMessage").textContent="Определяем результат…";
  try{
   const r=await playRouletteOnServer(amount*100,selected);
   const index=Math.max(0,order.indexOf(Number(r.pocket))),step=360/order.length;
@@ -61,6 +61,7 @@ async function spin(amount=bet(),selected=choice){
   await animation.finished;wheel.classList.remove("is-spinning");currentRotation=target;wheel.style.transform="rotate("+currentRotation+"deg)";animation.cancel();
   // Publish the result to history only after the wheel has fully stopped.
   addRouletteResult(r);
+  wheel.querySelector(".wheel-numbers").children[index].classList.add("landed");
   balance=r.balanceCents;
   const winColor=r.color==="red"?"red":r.color==="black"?"black":"green";
   const glow=wheel.querySelector(".wheel-winning-sector");

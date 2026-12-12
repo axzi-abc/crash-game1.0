@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -150 300 300">
+<defs>
+<linearGradient id="metal" x1="0" y1=".1" x2=".95" y2=".75">
+<stop stop-color="#84400d"/><stop offset=".13" stop-color="#ffe9a4"/><stop offset=".25" stop-color="#ad590e"/><stop offset=".43" stop-color="#ffd675"/><stop offset=".5" stop-color="#fffae2"/><stop offset=".58" stop-color="#efac41"/><stop offset=".72" stop-color="#6b2904"/><stop offset=".9" stop-color="#ffdb7c"/><stop offset="1" stop-color="#9d5213"/>
+</linearGradient>
+<linearGradient id="rod" x2="1" y2="0"><stop stop-color="#703005"/><stop offset=".16" stop-color="#ffca59"/><stop offset=".38" stop-color="#fffad8"/><stop offset=".61" stop-color="#e59429"/><stop offset=".88" stop-color="#78350b"/><stop offset="1" stop-color="#fff1a3"/></linearGradient>
+<radialGradient id="ball" cx=".33" cy=".21" r=".8"><stop stop-color="white"/><stop offset=".12" stop-color="#fff9b8"/><stop offset=".34" stop-color="#ffbf43"/><stop offset=".63" stop-color="#b3580a"/><stop offset=".82" stop-color="#65270c"/><stop offset="1" stop-color="#ffdc70"/></radialGradient>
+<radialGradient id="bowl"><stop stop-color="#040f19"/><stop offset=".45" stop-color="#072226"/><stop offset=".78" stop-color="#007263"/><stop offset=".92" stop-color="#013735"/><stop offset="1" stop-color="#04101a"/></radialGradient>
+<pattern id="grain" width="17" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L17 8M0 8L17 0" stroke="#f8ffe3" stroke-opacity=".06" fill="none"/></pattern>
+<g id="arm"><path d="M-12 0L-6 -68L-11 -83H11L6 -68L12 0Z" fill="url(#rod)" stroke="#612400" stroke-width="2"/><rect x="-11" y="-75" width="22" height="7" rx="3" fill="url(#metal)"/><circle cy="-91" r="17" fill="url(#ball)" stroke="#622a0b" stroke-width="2"/></g>
+<g id="cross"><use href="#arm"/><use href="#arm" transform="rotate(90)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(270)"/></g>
+</defs>
+<circle r="150" fill="url(#metal)"/><circle r="142" fill="url(#bowl)" stroke="#572606" stroke-width="3"/><circle r="137" fill="url(#grain)" stroke="#ffdb79" stroke-width="2"/>
+<circle r="125" fill="none" stroke="#efc474" stroke-dasharray="2 7.8175" stroke-width="9"/><circle r="114" fill="none" stroke="url(#metal)" stroke-width="3"/>
+<circle r="63" fill="#041a1e" stroke="url(#metal)" stroke-width="7"/><circle r="52" fill="url(#metal)"/>
+<g transform="rotate(29)"><use href="#cross"/></g>
+<circle r="42" fill="#572909" stroke="url(#metal)" stroke-width="4"/><circle r="37" fill="url(#ball)"/><circle cx="-11" cy="-19" r="6" fill="white" opacity=".8"/>
+</svg>
