@@ -1,5 +1,5 @@
 import {accountApi,hasTelegramAccount} from "./game-account.js";
-import {safeCount,floors,multiplier,start,move,view} from "../backend/src/towers-rules.mjs?v=4";
+import {safeCount,floors,multiplier,start,move,view} from "../backend/src/towers-rules.mjs?v=5";
 
 const $=id=>document.getElementById(id);
 const live=hasTelegramAccount(), demoKey="towers.sky.4";
@@ -15,6 +15,12 @@ if(!live) try{demo=JSON.parse(sessionStorage.getItem(demoKey))||demo}catch{}
 $("mode").textContent=live?"ARCADE":"ДЕМО";
 $("motion").checked=!matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("info").onclick=()=>$("rules").showModal();
+function motion(){
+  document.body.classList.toggle("motion",$("motion").checked);
+  document.body.classList.toggle("paused",document.hidden);
+}
+motion();
+$("motion").onchange=()=>{motion();clearEffects()};
 const modes=[...document.querySelectorAll("[data-mode]")];
 const rows=[];
 for(let i=floors-1;i>=0;i--){
@@ -46,14 +52,17 @@ function controls(){
   $("run").textContent=auto?(stop?"Завершаем…":"Стоп"):"Запустить";
   if(active())for(const t of rows[state.floor].tiles)t.disabled=auto||busy||!ready;
 }
-function draw(){
+function draw(picked=-1){
+  $("stage").dataset.outcome=state.phase;
   $("balance").textContent=ready?fmt(state.balanceCents):"—";
   $("level").textContent=state.floor+" / "+floors;
   $("prize").textContent=fmt(state.payoutCents);
   for(const b of modes)b.setAttribute("aria-pressed",b.dataset.mode===mode);
   rows.forEach(({row,tiles,odds},i)=>{
+    if(picked>=0 && i!==picked && i!==state.floor)return;
     const open=state.history[i],current=active()&&state.floor===i;
     row.classList.toggle("active",current);
+    row.classList.toggle("passed",i<state.floor);
     const label=Number(multiplier(mode,i+1).toFixed(2))+"×";
     if(odds.textContent!==label)odds.textContent=label;
     tiles.forEach((t,j)=>{
@@ -69,7 +78,7 @@ function draw(){
   });
   controls();
   say(!active()&&state.phase!=="idle"?(state.phase==="lost"?"Ловушка · −"+fmt(state.stakeCents):(state.phase==="won"?"Вершина! ":"Зачислено ")+fmt(state.payoutCents)):
-    active()?"Этаж "+(state.floor+1)+" · выберите золотую плиту":"Безопасных плит "+safeCount[mode]+" из 4 · RTP 88%");
+    active()?(auto?"Авто · этаж "+state.floor+" из "+state.target:"Этаж "+(state.floor+1)+" · выберите золотую плиту"):"Безопасных плит "+safeCount[mode]+" из 4 · RTP 88%");
 }
 const effects=new Set();
 function clearEffects(){for(const a of effects)a.cancel();effects.clear()}
@@ -78,30 +87,56 @@ function animate(node,frames,duration,delay=0){
   const a=node.animate(frames,{duration,delay,easing:"ease-out"});
   effects.add(a);
   a.onfinish=()=>effects.delete(a);
+  return a;
+}
+function transient(node,frames,duration,delay=0){
+  const a=animate(node,frames,duration,delay);
+  if(!a){node.remove();return}
+  a.onfinish=a.oncancel=()=>{node.remove();effects.delete(a)};
 }
 function reveal(i){
   const hit=state.history[i];
-  if(!hit)return;
-  const lost=state.phase==="lost";
+  if(!hit||!$("motion").checked||document.hidden)return;
+  const lost=state.phase==="lost",origin=rows[i].tiles[hit.selected];
   rows[i].tiles.forEach((tile,j)=>{
-    animate(tile.firstChild,[{transform:"scale(.15) rotate(-35deg)"},{transform:"scale(1.25)"},{transform:"none"}],360,Math.abs(j-hit.selected)*40);
+    const delay=Math.abs(j-hit.selected)*35;
+    animate(tile.firstChild,[
+      {transform:"perspective(120px) rotateY(88deg) scale(.65)",opacity:0},
+      {transform:"perspective(120px) rotateY(-12deg) scale(1.12)",opacity:1},
+      {transform:"none",opacity:1}
+    ],265,delay);
   });
-  const origin=rows[i].tiles[hit.selected];
   const ring=document.createElement("i");
-  ring.style.cssText="position:absolute;inset:5% 25%;border-radius:100%;pointer-events:none;z-index:3;border:2px solid "+(lost?"#ff7186":"#75ffdb");
-  if($("motion").checked&&!document.hidden&&origin.animate){
-    origin.append(ring);
-    const a=ring.animate([{transform:"scale(.3)",opacity:1},{transform:"scale(9)",opacity:0}],450);
-    effects.add(a);
-    a.oncancel=a.onfinish=()=>{ring.remove();effects.delete(a)};
+  ring.style.cssText="position:absolute;inset:5% 25%;border-radius:100%;pointer-events:none;border:2px solid "+(lost?"#ff7186":"#75ffdb");
+  origin.append(ring);
+  transient(ring,[{transform:"scale(.4)",opacity:1},{transform:"scale(5)",opacity:0}],360);
+  if(lost){
+    animate(origin,[0,-5,4,-3,2,0].map(x=>({transform:"translateX("+x+"px)"})),270);
+    for(let k=i+1;k<rows.length;k++){
+      animate(rows[k].row,[{transform:"none"},{transform:"translateY(12px)",opacity:.4},{transform:"none",opacity:1}],330,(k-i)*37);
+    }
+  }else if(active()){
+    animate(rows[state.floor].row,[{transform:"translateY(7px)",opacity:.65},{transform:"none",opacity:1}],195);
   }
-  if(lost)rows.forEach(({row},k)=>animate(row,[
-    {transform:"none"},{transform:"translate("+((k%2?1:-1)*12)+"px,14px) rotate("+(k%2?3:-3)+"deg)",opacity:.3},{transform:"none",opacity:1}
-  ],470,Math.abs(k-i)*36));
-  else if(active())animate(rows[state.floor].row,[{transform:"translateY(9px)",opacity:.5},{transform:"none",opacity:1}],280);
 }
-async function request(action,column){
-  const body={roundId:state.roundId,floor:state.floor,column,mode,stakeCents:stake()};
+function celebrate(){
+  if(!$("motion").checked||document.hidden)return;
+  const i=state.floor-1,origin=rows[i].tiles[state.history[i].selected];
+  const a=origin.getBoundingClientRect(),b=$("balance").getBoundingClientRect();
+  const x=a.left+a.width/2,y=a.top+a.height/2,dx=b.left+b.width/2-x,dy=b.top+b.height/2-y;
+  for(let n=0;n<3;n++){
+    const coin=document.createElement("i");
+    coin.className="coin-flight";coin.textContent="₵";
+    coin.style.left=x-12+"px";coin.style.top=y-12+"px";
+    document.body.append(coin);
+    transient(coin,[{transform:"scale(.5)",opacity:0},
+      {transform:"translate("+ (dx*.4+22*(n-1)) +"px,"+(dy*.5-25)+"px)",opacity:1,offset:.46},
+      {transform:"translate("+dx+"px,"+dy+"px) scale(.55)",opacity:0}],450,n*58);
+  }
+  animate($("balance"),[{transform:"none"},{transform:"scale(1.1)"},{transform:"none"}],250,360);
+}
+async function request(action,column,target=null){
+  const body={target,roundId:state.roundId,floor:state.floor,column,mode,stakeCents:stake()};
   let next;
   if(live){
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
@@ -125,11 +160,10 @@ async function request(action,column){
   ready=true;
   if(state.mode)mode=state.mode;
   if(action==="state"&&active())$("stake").value=state.stakeCents/100;
-  draw();
+  draw(action==="pick"?body.floor:-1);
   if(action==="pick")reveal(body.floor);
   if(["won","finished"].includes(state.phase)&&action!=="state"){
-    rows.forEach(({row},i)=>animate(row,[{transform:"none"},{transform:"translateY(-6px)",opacity:.65},{transform:"none",opacity:1}],340,i*45));
-    animate($("prize"),[{transform:"scale(.7)"},{transform:"scale(1.12)"},{transform:"none"}],450);
+    celebrate();
   }
 }
 async function recover(error){
@@ -141,10 +175,10 @@ async function manual(action,column,i){
   if(auto||busy||(action==="pick"&&(!active()||state.floor!==i)))return;
   busy=true;controls();
   const tile=action==="pick"?rows[i].tiles[column]:null;
-  tile?.style.setProperty("opacity",".55");
+  tile?.classList.add("checking");
   try{await request(action,column)}
   catch(e){if(action==="state"){ready=false;say(e.message)}else await recover(e)}
-  finally{tile?.style.removeProperty("opacity");busy=false;controls()}
+  finally{tile?.classList.remove("checking");busy=false;controls()}
 }
 $("play").onclick=()=>manual(!ready?"state":active()?"finish":"start");
 $("stake").oninput=controls;
@@ -155,7 +189,7 @@ for(const b of modes)b.onclick=()=>{
   clearEffects();mode=b.dataset.mode;state={...view(null,state.balanceCents),roundId:state.roundId};draw();
 };
 function halt(){if(auto){stop=true;controls()}}
-document.addEventListener("visibilitychange",()=>{if(document.hidden){halt();clearEffects()}});
+document.addEventListener("visibilitychange",()=>{motion();if(document.hidden){halt();clearEffects()}});
 window.addEventListener("pagehide",halt);
 $("run").onclick=async()=>{
   if(auto)return halt();
@@ -165,18 +199,19 @@ $("run").onclick=async()=>{
   try{
     for(let n=1;n<=total&&!stop&&!document.hidden;n++){
       if(stake()>state.balanceCents){say("Автоставка остановлена · мало монет");break}
-      await request("start");
+      await request("start",undefined,goal);
       while(active()&&state.floor<goal){
         if(stop||document.hidden)break;
         await request("pick",Math.floor(Math.random()*4));
-        if(active()&&state.floor<goal&&!stop)await wait(440);
+        if(active()&&state.floor<goal&&!stop)await wait(260);
       }
       if(active()&&state.floor)await request("finish");
+      if(active()&&!state.floor){say("Авто остановлено · выберите первую плиту вручную");break}
       say("Авто "+n+"/"+total+" · "+$("status").textContent);
-      if(n<total&&!stop)await wait(820);
+      if(n<total&&!stop)await wait(600);
     }
   }catch(e){await recover(e)}
   finally{auto=false;stop=false;controls()}
 };
 draw();manual("state");
-if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js?v=94",{updateViaCache:"none"}).catch(()=>{});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js?v=95",{updateViaCache:"none"}).catch(()=>{});

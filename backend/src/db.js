@@ -115,6 +115,7 @@ export async function initializeDatabase() {
       earned_cents BIGINT NOT NULL DEFAULT 0,updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
     ALTER TABLE towers_rounds ADD COLUMN IF NOT EXISTS stake_cents BIGINT;
+    ALTER TABLE towers_rounds ADD COLUMN IF NOT EXISTS target_floor SMALLINT CHECK (target_floor BETWEEN 1 AND 9);
     CREATE TABLE IF NOT EXISTS towers_rewards (
       telegram_id BIGINT NOT NULL REFERENCES users(telegram_id) ON DELETE CASCADE,
       reward_day DATE NOT NULL, earned_cents BIGINT NOT NULL DEFAULT 0,

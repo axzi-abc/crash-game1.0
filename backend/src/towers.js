@@ -9,7 +9,7 @@ function handle(id,action,input){
   return tx(id,async(c,balance)=>{
     const user=String(id);
     // Legacy free rounds have already credited every reward.
-    const result=await c.query('SELECT id,mode,rows,floor,phase,stake_cents AS "stakeCents" FROM towers_rounds WHERE telegram_id=$1 AND stake_cents IS NOT NULL FOR UPDATE',[user]);
+    const result=await c.query('SELECT id,mode,rows,floor,phase,target_floor AS target,stake_cents AS "stakeCents" FROM towers_rounds WHERE telegram_id=$1 AND stake_cents IS NOT NULL FOR UPDATE',[user]);
     let r=result.rows[0];
     if(r) r.stakeCents=Number(r.stakeCents);
     if(action==="state") return view(r,balance);
@@ -28,11 +28,11 @@ function handle(id,action,input){
     if(!Number.isSafeInteger(balance)) fail(409,"Превышен лимит баланса");
     if(action==="start" || r.phase==="finished" || r.phase==="won")
       await c.query("UPDATE users SET balance_cents=$2 WHERE telegram_id=$1",[user,balance]);
-    await c.query(`INSERT INTO towers_rounds(telegram_id,id,mode,rows,floor,phase,stake_cents,earned_cents,updated_at)
-      VALUES($1,$2,$3,$4,$5,$6,$7,$8,NOW()) ON CONFLICT(telegram_id) DO UPDATE SET
+    await c.query(`INSERT INTO towers_rounds(telegram_id,id,mode,rows,floor,phase,stake_cents,earned_cents,target_floor,updated_at)
+      VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,NOW()) ON CONFLICT(telegram_id) DO UPDATE SET
       id=EXCLUDED.id,mode=EXCLUDED.mode,rows=EXCLUDED.rows,floor=EXCLUDED.floor,phase=EXCLUDED.phase,
-      stake_cents=EXCLUDED.stake_cents,earned_cents=EXCLUDED.earned_cents,updated_at=NOW()`,
-      [user,r.id,r.mode,JSON.stringify(r.rows),r.floor,r.phase,r.stakeCents,r.phase==="playing"?0:view(r,balance).payoutCents]);
+      stake_cents=EXCLUDED.stake_cents,target_floor=EXCLUDED.target_floor,earned_cents=EXCLUDED.earned_cents,updated_at=NOW()`,
+      [user,r.id,r.mode,JSON.stringify(r.rows),r.floor,r.phase,r.stakeCents,r.phase==="playing"?0:view(r,balance).payoutCents,r.target]);
     return view(r,balance);
   });
 }

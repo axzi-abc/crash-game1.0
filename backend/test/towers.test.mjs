@@ -30,3 +30,16 @@ for(const [mode,count] of Object.entries(safeCount)){
   }
 }
 console.log("Towers: 27 RTP and settlement scenarios passed");
+
+for(const mode of Object.keys(safeCount)){
+  for(let target=1;target<=9;target++){
+    const r=start(null,1000,{mode,target,stakeCents:1000,roundId:null},"auto",()=>0);
+    for(let floor=0;floor<target;floor++){
+      assert.equal(r.phase,"playing");
+      move(r,"pick",{roundId:"auto",floor,column:0});
+    }
+    assert.equal(r.phase,target===9?"won":"finished");
+    assert.equal(view(r,0).payoutCents,payout(1000,mode,target));
+    assert.throws(()=>move(r,"finish",{roundId:"auto",floor:target}));
+  }
+}

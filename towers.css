@@ -17,15 +17,15 @@ h1{margin:0 4px;font:italic 1000 23px Arial;letter-spacing:1px;color:var(--gold)
 .stats div:last-child{text-align:right}
 strong{display:block;color:white;font-size:clamp(12px,3.8vw,17px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 #prize{color:var(--mint)}
-#stage{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(#0b1037aa,#100f33d9);border:1px solid #aeb8ff44;padding:7px}
+#stage{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(#10164580,#0e1435b8);border:1px solid #aeb8ff44;padding:7px}
 #board{display:grid;gap:5px;height:clamp(354px,54vh,545px);height:clamp(354px,54svh,545px);grid-template-rows:repeat(9,1fr)}
 .row{display:grid;grid-template-columns:16px repeat(4,1fr) clamp(67px,18vw,89px);gap:4px;align-items:center;color:#acb3db;font-size:11px;text-align:center;min-height:0}
 .row b{font-size:clamp(10px,2.9vw,14px);letter-spacing:-.3px;font-variant-numeric:tabular-nums}
 .row:last-child,.row:first-child{color:var(--gold)}
-.tile{position:relative;height:100%;padding:0;border:1px solid #6974ad88;border-radius:9px;background:linear-gradient(155deg,#404e88,#222953 72%);box-shadow:inset 0 2px #ffffff16,inset 0 -3px #11163599,0 2px #070d27;color:#8591c6}
+.tile{position:relative;height:100%;padding:0;border:1px solid #6974ad88;border-radius:9px;background:linear-gradient(155deg,#454fa2,#20265a 78%);box-shadow:inset 0 2px #ffffff16,inset 0 -3px #11163599,0 2px #070d27;color:#a7b6ff}
 .tile svg{position:absolute;width:72%;height:72%;inset:14%}
 .row.active{color:var(--gold)}
-.active .tile{color:#fff4bc;border-color:#ffe3a3;background:linear-gradient(145deg,#bc8038,#743d36);box-shadow:inset 0 2px #fff3bb77,inset 0 -3px #4d203966,0 0 12px #ffa84559}
+.active .tile{color:#fff4bc;border-color:#ffe3a3;background:linear-gradient(150deg,#ffcb5b,#bd651e 70%);box-shadow:inset 0 2px #fff3bb77,inset 0 -3px #4d203966,0 0 12px #ffa84559}
 .tile.gem,.tile.void{background:#121938}
 .tile.gem.chosen{background:#11555c;border-color:var(--mint);box-shadow:0 0 10px #27ffdb45}
 .tile.void.chosen{background:#762044;border-color:#ff8a95}
@@ -52,3 +52,36 @@ dialog::backdrop{background:#07091ecc}
 form button{width:100%;margin-top:14px}
 @media(max-height:700px){.stats{padding:4px 8px;margin:4px 0}#status{min-height:27px}.controls{padding:6px}#board{gap:4px}}
 @media(max-width:355px){.row{gap:3px;grid-template-columns:12px repeat(4,1fr) 59px}.amount button{flex-basis:26px}#modes button{font-size:11px}}
+
+#stage{isolation:isolate;box-shadow:inset 0 0 0 3px #090e295c,0 6px 20px #0003}
+.aurora{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 15% 23%,#20fbd246,transparent 42%),radial-gradient(ellipse at 85% 72%,#be74ff63,transparent 45%)}
+.row{position:relative}
+.row b{padding:5px 0;border-radius:7px;background:#0e15388c;color:inherit}
+.row.active b{background:#50301d;color:#ffe399;box-shadow:inset 0 0 0 1px #ffc44d88}
+.row.passed b{color:#6afde0;background:#043737bc}
+.row.passed>span{color:var(--mint)}
+.tile{overflow:hidden;-webkit-tap-highlight-color:transparent}
+.tile:before,.active .tile:after{content:"";position:absolute;inset:0;pointer-events:none}
+.tile:before{background:url("./assets/towers-crystal.svg?v=5") center/100% 100%;opacity:.62}
+.tile:nth-child(odd):before{transform:scaleX(-1)}
+.tile svg{height:76%;width:70%;inset:12% 15%}
+.tile.gem.chosen{background:radial-gradient(ellipse at 50% 30%,#04ac99,#074552 80%)}
+.tile.void.chosen{background:radial-gradient(#ff6168,#8a1b50)}
+.active .tile:after{background:linear-gradient(115deg,transparent 30%,#fffff986 48%,transparent 65%);transform:translateX(-110%)}
+.active .tile:active:enabled,.tile.checking{transform:scale(.92);box-shadow:inset 0 0 0 2px #fff3ae}
+.tile.checking svg{opacity:.62}
+#board .chosen{overflow:visible;z-index:2}
+.chosen:before{border-radius:inherit}
+#status{font-variant-numeric:tabular-nums}
+#stage[data-outcome=lost]{border-color:#ff658e99}
+#stage[data-outcome=finished],#stage[data-outcome=won]{border-color:#61fadb99}
+.coin-flight{position:fixed;pointer-events:none;z-index:8;display:grid;place-items:center;width:25px;height:25px;color:#774213;font:bold 17px system-ui;border-radius:50%;background:linear-gradient(135deg,#fff3ad,#ffa934);border:2px solid #fff3bb;box-shadow:0 0 9px #ffae2280}
+@keyframes glint{to{transform:translateX(110%)}}
+@keyframes skyLight{from{opacity:.36}to{opacity:1}}
+body.motion .active .tile:after{animation:glint .62s ease-out both}
+body.motion .active .tile:nth-child(3):after{animation-delay:65ms}
+body.motion .active .tile:nth-child(4):after{animation-delay:130ms}
+body.motion .active .tile:nth-child(5):after{animation-delay:195ms}
+body.motion .aurora{animation:skyLight 6s ease-in-out infinite alternate}
+body.motion.paused *{animation-play-state:paused!important}
+@media(max-height:700px){.line{margin-top:5px}summary{padding-top:7px}}

@@ -2,14 +2,16 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090d24"><title>Towers · Небесная цитадель</title>
-<link rel="stylesheet" href="./towers.css?v=4">
+<link rel="preconnect" href="https://devoted-embrace-production-fe555d84.up.railway.app" crossorigin>
+<link rel="stylesheet" href="./towers.css?v=5">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#c5e0ff"/><stop offset="1" stop-color="#818de0"/></linearGradient>
 <symbol id="seal" viewBox="0 0 48 40">
-<path d="M24 2 40 20 24 38 8 20Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<path d="m24 7 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z" fill="currentColor"/>
-<path d="M1 20h5m36 0h5" stroke="currentColor" stroke-width="2"/></symbol>
+<path d="m24 1 17 19-17 19L7 20Z" fill="#091339" fill-opacity=".72" stroke="currentColor" stroke-width="2"/>
+<path d="m24 5 3.3 11 10 4-10 3.5L24 35l-3.3-11.5-10-3.5 10-4Z" fill="url(#metal)"/>
+<path d="m24 5 3.3 11L24 20l-3.3 3.5L24 35Z" fill="currentColor"/></symbol>
 <symbol id="gem" viewBox="0 0 48 40">
 <path d="M4 15 13 5H35L44 15 24 36Z" fill="#24dacd" stroke="#abfff9" stroke-width="2"/>
 <path d="M4 15H44L24 36Z" fill="#0588ab"/><path d="M15 15 24 36 33 15Z" fill="#36ffe4"/>
@@ -21,7 +23,7 @@
 <main>
 <header><a href="./index.html" aria-label="В зал">‹</a><h1>TOWERS</h1><span id="mode"></span><button id="info" aria-label="Правила">?</button></header>
 <section class="stats"><div>Баланс<strong id="balance">—</strong></div><div>Этаж<strong id="level">0 / 9</strong></div><div>Выплата<strong id="prize">—</strong></div></section>
-<section id="stage"><div id="board"></div></section>
+<section id="stage"><div class="aurora" aria-hidden="true"></div><div id="board"></div></section>
 <div id="status" role="status">Загружаем башню…</div>
 <section class="controls">
 <div id="modes" aria-label="Сложность"><button data-mode="easy">Легко <small>3/4</small></button><button data-mode="normal">Средне <small>2/4</small></button><button data-mode="hard">Сложно <small>1/4</small></button></div>
@@ -35,6 +37,6 @@
 <dialog id="rules"><h2>Небесная цитадель</h2>
 <p>Выбирайте одну из четырёх плит на подсвеченном этаже. Кристалл открывает путь выше. Красная ловушка сжигает ставку.</p>
 <p>На лёгком уровне безопасны 3 плиты из 4, на среднем — 2, на сложном — 1. После первого успеха можно забрать выплату со ставкой. На девятом этаже она зачислится автоматически.</p>
-<p>RTP 88% до округления. Суммы в виртуальных монетах. В авторежиме выбор случайный. Стоп завершает текущий раунд при первой возможности.</p>
+<p>RTP 88% до округления. Суммы в виртуальных монетах. В авторежиме выбор случайный. Стоп прекращает новые ставки. После успешного хода выплата зачислится, а до первого хода можно продолжить вручную.</p>
 <label><input type="checkbox" id="motion"> Эффекты движения</label><form method="dialog"><button>Понятно</button></form></dialog>
-<script type="module" src="./js/towers.js?v=4"></script></body></html>
+<script type="module" src="./js/towers.js?v=5"></script></body></html>
