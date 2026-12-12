@@ -1,0 +1,203 @@
+/* Shared chrome. Geometry, visibility and game state belong to each screen. */
+body[data-view]{
+ --ui-ink:#f6f6ff;
+ --ui-muted:#b1b5d2;
+ --ui-line:#b6baff30;
+ --ui-surface:linear-gradient(145deg,#222341,#121427 78%);
+ --ui-light:#c5b6ff;
+ --ui-glow:#a28bff;
+ --ui-mint:#72f2d0;
+ --ui-primary:linear-gradient(110deg,#dbd4ff,#b099ff 65%,#a28afa);
+ --ui-grain:repeating-linear-gradient(124deg,#ffffff04 0 1px,transparent 1px 5px);
+ --ui-facet:radial-gradient(ellipse at 98% -30%,#7d62ff44,transparent 62%),var(--ui-grain),var(--ui-surface);
+ --ui-lift:inset 0 1px #ffffff12,0 8px 20px #0003;
+}
+body[data-view] :where(a,button,select,input,summary){-webkit-tap-highlight-color:#a6a0ff20}
+body[data-view] :is(button,a,select,input,summary):focus-visible{outline:2px solid var(--ui-mint);outline-offset:2px}
+.ui-glyph{display:block;width:21px;height:21px;flex-shrink:0;pointer-events:none}
+body:is([data-view=index],[data-view=slots],[data-view=crash],[data-view=doors],[data-view=account],[data-view=admin]){
+ background:radial-gradient(ellipse at 12% 0,#452d796b,transparent 62%) top/100% 580px no-repeat,
+ radial-gradient(ellipse at 100% 30%,#08445761,transparent 58%) top/100% 830px no-repeat,#0b0c19;
+ color:var(--ui-ink)
+}
+body[data-view] :is(.hub-header,.account-top,.admin-shell header,.slots-head,.crash-select-header){border-bottom-color:#bcbfff1c}
+.hub-header .hub-brand,.drawer-head .hub-brand{letter-spacing:.085em;font-weight:900}
+.hub-brand .brand-mark,.profile-card .profile-avatar{
+ background:linear-gradient(145deg,#f7efff,#c2b2ff 44%,#8d70f9);border-color:#e4d7ff70;
+ color:#241d4d;box-shadow:0 4px 20px #8060fa40,inset 0 1px #fffd,inset 0 -2px #4d31a366
+}
+.hub-brand .brand-dot,.header-balance .balance-symbol,.hero-kicker i{color:var(--ui-mint)}
+.hub-header .header-balance{background:#12172c;border-color:#94e9e639;border-radius:16px;box-shadow:inset 0 1px #ffffff0f;min-width:0}
+.header-balance strong{color:#eefffc;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+.header-balance .balance-add{background:var(--ui-mint);color:#082c2a;box-shadow:none}
+.hub-header .menu-trigger,.drawer-head #menuClose,.account-shell .account-back,.admin-shell .back,.slots-home .back,.lobby .back{
+ background:var(--ui-surface);border-color:var(--ui-line);box-shadow:inset 0 1px #ffffff15;border-radius:14px;color:#e3ddff
+}
+.hub-main .hero-panel{border-color:#c3b4ff47;box-shadow:0 16px 38px #04041570,inset 0 1px #ffffff14;background:var(--ui-facet)}
+.hub-main .hero-panel:before{background:linear-gradient(90deg,#14132d 0%,#181331ed 24%,#18133196 48%,transparent 84%),linear-gradient(0deg,#07091b77,transparent 35%)}
+.hero-copy .hero-kicker,.hub-main .section-kicker,.slots-intro .eyebrow,.crash-select-heading small,.account-shell .section-kicker,.admin-hero>span{color:var(--ui-mint);letter-spacing:.14em}
+.hero-copy .hero-kicker i{background:var(--ui-mint);box-shadow:0 0 10px #57ffce88}
+.hero-copy h1 em{background-image:linear-gradient(100deg,#f4f1ff,#b6a4ff 59%,#86e4f7)}
+.hero-copy .hero-cta,.admin-shell button.primary,.account-shell .history-more{
+ background:var(--ui-primary);border:1px solid #ede5ff8a;color:#191333;font-weight:850;
+ border-radius:14px;box-shadow:inset 0 1px #fff9,inset 0 -2px #583aba55,0 6px 20px #7652fb33;text-shadow:none
+}
+.hero-copy .hero-cta span{color:inherit}
+.section-heading .game-count,.option-copy .option-tag{background:#919aff14;border-color:#aaa4ff38;color:#d9d4ff;border-radius:12px}
+#games,#club{scroll-margin:20px;scroll-margin-bottom:105px}
+.hub-main .game-card,.crash-select-grid .crash-select-tile,.slots-home .slot-option,.lobby nav a{
+ border-color:var(--ui-line)!important;background:linear-gradient(150deg,#242742,#15182c 72%)!important;
+ box-shadow:var(--ui-lift)!important;isolation:isolate
+}
+.hub-main .game-card{border-radius:20px!important}
+.game-cards .card-copy{gap:6px;min-width:0}
+.game-cards .card-copy>div{min-width:0}
+.game-cards .card-copy h3{letter-spacing:.04em!important;line-height:1.24}
+.game-cards .card-copy p{color:var(--ui-muted)!important;line-height:1.4}
+.game-cards .card-copy .card-arrow,.crash-select-copy .arrow,.slot-option .option-arrow{
+ background:#b9a2ff12!important;background:color-mix(in srgb,var(--tile-accent,var(--glow,#baaaff)) 12%,transparent)!important;
+ border-radius:50%!important;border-color:transparent!important;flex-shrink:0
+}
+.crash-select .crash-select-copy,.slot-options .slot-option .option-copy{
+ background:linear-gradient(120deg,#20233c,#131527);border-top:1px solid #ffffff0f
+}
+.slot-options .option-copy p,.crash-select-copy small,.crash-select-heading p,.slots-intro p{color:var(--ui-muted)}
+.crash-select-heading h1,.slots-intro h1,.lobby .top h1{letter-spacing:-.04em}
+.hub-main .club-strip,.side-drawer .drawer-balance,.account-shell .profile-card,.admin-shell .admin-hero{
+ background:radial-gradient(ellipse at 0% 100%,#1c9ea42b,transparent 66%),var(--ui-facet);
+ box-shadow:var(--ui-lift);border-color:#bdabff45;border-radius:22px
+}
+.club-strip .club-emblem{display:grid;place-items:center;color:#eee3ff}
+.hub-main .club-strip small,.hub-footnote{color:var(--ui-muted)}
+/* Touch navigation and drawer. Do not override hidden or scroll containers. */
+body .side-drawer{background:radial-gradient(ellipse at 20% 0,#322956,transparent 46%),#101222;border-color:var(--ui-line)}
+.side-drawer .drawer-balance strong{color:#ebfffa;font-variant-numeric:tabular-nums}
+.side-drawer .drawer-links a{min-height:48px;color:#e0e0f6;font-weight:650;font-size:13px;border-radius:14px}
+.drawer-links .drawer-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;color:#b9b6ee;background:#afadff10}
+.drawer-icon .ui-glyph{width:18px;height:18px}
+.drawer-links .drawer-label{font-size:10px;color:#b9b7d4;letter-spacing:.14em}
+.side-drawer .drawer-links :is(a.selected,a:hover){border-color:#beb6ff35;background:linear-gradient(100deg,#7361c54a,#47427729)}
+.drawer-links a.selected .drawer-icon{background:var(--ui-primary);color:#1b1436}
+body .bottom-nav,body .account-bottom{
+ padding:6px;box-sizing:border-box;border-radius:22px;border-color:#c2b5ff40;background:#15172bf7;
+ box-shadow:0 10px 24px #0204159c,inset 0 1px #ffffff15;backdrop-filter:none
+}
+body .account-bottom{gap:4px;height:62px}
+body :is(.bottom-nav,.account-bottom) a{
+ flex:1;gap:4px;border-radius:16px;justify-content:center;color:#a6accd;font-size:10px;font-weight:700;line-height:1.15
+}
+body .account-bottom a span{font-size:10px}
+body .bottom-nav a.active,body .account-bottom a.active,
+body:has(#games:target) .bottom-nav a[href="#games"],body:has(#club:target) .bottom-nav a[href="#club"]{
+ color:#eeeaff;background:linear-gradient(135deg,#624bad85,#43348155);box-shadow:inset 0 0 0 1px #c6b3ff35
+}
+body:has(#games:target,#club:target) .bottom-nav a.active{background:none;color:#a6accd;box-shadow:none}
+@media(max-width:760px){
+ .hub-shell .hub-header{background:linear-gradient(180deg,#101121fa,#101121f2);backdrop-filter:none}
+ .hub-shell #games,.hub-shell #club{scroll-margin-top:82px}
+ .hub-main .hero-copy p{color:#eceafb;font-size:clamp(10px,2.7vw,12px);line-height:1.45;text-shadow:0 1px 5px #080718}
+ .hero-copy .hero-cta{font-size:11px;padding:10px 14px;letter-spacing:0}
+ .hub-main .game-cards .card-copy{padding:10px!important;min-height:68px!important}
+ .game-cards .card-copy h3{font-size:clamp(11px,3.35vw,15px)!important}
+ .game-cards .card-copy p{font-size:clamp(9px,2.55vw,11px)!important}
+ .game-cards .card-copy .card-arrow{width:26px!important;height:26px!important}
+ .hub-brand{flex-shrink:0}
+}
+@media(max-width:370px){
+ .hub-header .hub-brand{font-size:13px;letter-spacing:.04em;gap:5px}
+ .hub-header .header-balance{padding:7px;gap:4px}
+ .hub-header .brand-mark{width:30px;height:30px}
+ .hub-main .game-cards .card-copy{padding:9px 7px!important}
+}
+@media(hover:hover){
+ .hub-main a.game-card:hover,.crash-select-grid .crash-select-tile:hover,.slot-options .slot-option:hover,.lobby nav a:hover{
+  border-color:#c3b1ff88!important;box-shadow:0 10px 28px #04031b77,0 0 18px #9883ff1e!important
+ }
+}
+/* Profile and management */
+.account-top .account-crown{color:var(--ui-light)}
+.account-shell .profile-identity>div,.admin-shell .user-card>div,.admin-shell .stats>div{min-width:0;overflow-wrap:anywhere}
+.account-shell .profile-balance,.admin-shell .stats div{border-color:var(--ui-line);background:#0b0f21b8;box-shadow:inset 0 1px 4px #03051744}
+.profile-card .profile-balance strong{font:800 clamp(18px,6.6vw,32px)/1.2 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#92f6db;overflow-wrap:anywhere}
+.profile-card .cash-wallet strong{color:#e2d9ff}
+.profile-balance small,.history-item .history-meta,.history-item .history-date,.admin-section .form-hint{color:var(--ui-muted);line-height:1.45}
+.account-shell .history-filters button{font:700 12px Manrope,system-ui,sans-serif;min-height:37px;padding:8px 14px;color:#cccbea;border:1px solid var(--ui-line);background:#191c32}
+.account-shell .history-filters button.active{background:var(--ui-primary);color:#1e163b;border-color:#d5c9ff}
+.account-shell .history-item,.admin-shell .admin-section{border-color:var(--ui-line);background:var(--ui-surface);box-shadow:inset 0 1px #ffffff0b}
+.account-shell .history-item{grid-template-columns:minmax(0,1fr) auto;overflow-wrap:anywhere}
+.history-list .history-amount.win{color:var(--ui-mint)}
+.history-list .history-amount.loss{color:#ff97af}
+.account-shell .history-more{width:100%;margin-top:12px;min-height:42px}
+.admin-shell :is(input,select){background:#0d1021;color:#f6f4ff;border-color:#bcafff40;border-radius:12px;min-width:0}
+.admin-shell :is(.user-card,.ledger-item){border-color:var(--ui-line);background:#13162a;border-radius:14px}
+.admin-shell .user-card button:not(.admin-revoke){border-color:#b5a4ff66;background:#342e61;color:#eeeaff}
+.admin-shell .wallet-pills span{color:#d8d0ff}
+/* Machine-specific highlights. Preserve the artwork, bet state and stage dimensions. */
+body[data-view=roulette],body[data-view=mrmines]{--ui-light:#9bffe3;--ui-glow:#4df6bc;--ui-surface:linear-gradient(145deg,#193c40,#0d232a)}
+body[data-view=mrmines]{--ui-surface:linear-gradient(145deg,#193d33,#10251f)}
+body[data-view=towers],body[data-view=sakura-x-slots],body[data-view=fruit-slots],body[data-view=expedition]{--ui-light:#ffe2a3;--ui-glow:#ffc05d}
+body[data-view=fruit-slots],body[data-view=sakura-x-slots]{--ui-surface:linear-gradient(145deg,#462538,#211525)}
+body[data-view=sakura-slots]{--ui-light:#ffd2e6;--ui-glow:#ff91bb;--ui-surface:linear-gradient(145deg,#492b4c,#281935)}
+body[data-view=crossing]{--ui-light:#d3fbff;--ui-glow:#98e9ff;--ui-surface:linear-gradient(145deg,#283544,#131a28)}
+body[data-view=coin-flip],body[data-view=dog-slots],body[data-view=altr]{--ui-light:#b5edff;--ui-glow:#7dcaff}
+body[data-view=flight]:is([data-mode=wave],[data-mode=deep],[data-mode=alpine]){--ui-light:#9bedff;--ui-glow:#6ddaff}
+body[data-view=flight]:is([data-mode=sun],[data-mode=drift]){--ui-light:#ffdba3;--ui-glow:#ffae7a}
+body[data-view] :is(.fruit-back,.coin-back,.sakura-back,.altr-back,.dog-header>a,.top .back,.topbar .sound-btn,.sound-toggle,.settings-button){
+ background:var(--ui-surface);border-color:var(--ui-line);box-shadow:inset 0 1px #ffffff18,0 3px 8px #0002;color:var(--ui-light)
+}
+body[data-view] :is(.balance-value,.fruit-balance,.sakura-balance,.altr-balance,.coin-balance,.wallet,.dog-header strong,.stake-control input,.amount-box input){
+ font-variant-numeric:tabular-nums
+}
+body[data-view] :is(.crash-header-balance,.dice-balance,.altr-balance,.coin-balance,.balance-inline){
+ border-color:var(--ui-line);border-radius:13px;box-shadow:inset 0 1px #ffffff12;background:var(--ui-surface)
+}
+body[data-view] :is(.bet-panel,.dice-panel,.coin-controls,.altr-stake-panel,.altr-action-panel,.plinko-controlbar,.auto-panel,.plinko-history){
+ background:var(--ui-facet)!important;border-color:var(--ui-line)!important;box-shadow:var(--ui-lift)!important
+}
+body[data-view] :is(.dog-controls,.sakura-controls,.fruit-controls,.roulette-panel,.roulette-auto-control,.crash-bet-slot,.crash-cashout-list .cashout-box){
+ border-color:var(--ui-line);box-shadow:var(--ui-lift)
+}
+body:is([data-view=towers],[data-view=mrmines],[data-view=crossing]) .controls{
+ background:var(--ui-grain),var(--ui-surface);border-color:var(--ui-line);border-radius:18px;box-shadow:var(--ui-lift)
+}
+body[data-view] :is(.crash-bet-slot,.crash-cashout-list .cashout-box){background:linear-gradient(120deg,#15162d,#0f1022);border-radius:14px}
+body[data-view] :is(.slot-heading,.auto-multiplier,.crash-bet-slot .slot-options,.auto-hint,.panel-title .virtual-label){color:#c6c6df}
+body[data-view=dice] .dice-auto-button{white-space:normal;line-height:1.15;padding-inline:5px;overflow-wrap:anywhere}
+body[data-view] .crash-bet-slot:focus-within{border-color:var(--ui-glow)}
+body[data-view] .slot-options label:has(input:checked){color:var(--ui-light)}
+body[data-view] :is(.amount-box,.coin-stake-row,.altr-stake-input,.sakura-stake,.dog-stake-control,.fruit-stake-control,.auto-multiplier input){
+ border-color:var(--ui-line)!important;box-shadow:inset 0 2px 6px #0003!important;border-radius:12px
+}
+body[data-view] :is(.quick-bets,.coin-quick,.altr-quick-bets,.fruit-quick,.dog-quick,.sakura-quick,.ball-counts,.amount-box,.coin-stake-row,.altr-stake-input,.sakura-stake,.dog-stake-control,.fruit-stake-control,.betrow,.controls .amount,.controls .stake) button:not(.active,.selected,[aria-pressed=true]){
+ background:var(--ui-surface)!important;color:var(--ui-ink)!important;
+ border-color:#c3bffe32!important;box-shadow:inset 0 1px #fff1,0 2px 5px #0002!important;border-radius:10px!important;text-shadow:none!important
+}
+body[data-view] :is(.coin-choice.selected,.risk-icon.selected,.ball-counts .selected,.quick-bets .active,#modes button[aria-pressed=true]){
+ border-color:var(--ui-light)!important;box-shadow:inset 0 0 0 1px var(--ui-glow),0 0 12px #9a8bff28!important
+}
+body[data-view] :is(.ball-counts .selected,.quick-bets .active,#modes button[aria-pressed=true]){
+ background:var(--ui-light)!important;color:#151629!important;text-shadow:none!important
+}
+body[data-view] :is(.dog-buy-options,.fruit-buy-options,.sakura-buy-options) button{
+ border-color:color-mix(in srgb,var(--ui-light) 35%,transparent);border-radius:11px;box-shadow:inset 0 1px #ffffff19
+}
+body[data-view] :is(.play-button,.coin-launch,.altr-spin-button,.roll-button,.fruit-spin,.dog-spin-button,.sakura-spin,#play,#spin){
+ border-radius:15px!important;font-weight:850;box-shadow:inset 0 1px #ffffff85,inset 0 -3px #14052132,0 5px 12px #0003!important
+}
+body[data-view] .crash-bet-actions .play-button:not(.cashout,.second-bet-button),
+body:is([data-view=plinko],[data-view=dice]) .roll-button,.coin-page .coin-launch,.altr-page .altr-spin-button{
+ background:linear-gradient(115deg,#ece6ff,var(--ui-light) 42%,var(--ui-glow))!important;
+ color:#17132d!important;border-color:#fff7!important;text-shadow:none!important
+}
+body[data-view] .crash-bet-actions .second-bet-button:not(.cashout){background:linear-gradient(130deg,#8460df,#5935ad)!important;color:white!important;border-color:#bfa5ff99!important}
+body[data-view] .crash-bet-actions .play-button.cashout{background:linear-gradient(120deg,#a4f6db,#47dba8)!important;color:#052c25!important;border-color:#c7ffdb!important;text-shadow:none!important}
+body[data-view] .crash-bet-actions .play-button small{color:inherit!important}
+body[data-view] :is(.dog-auto-button,.sakura-auto-actions button,.fruit-auto-actions button,.dice-auto-button,.auto-toggle,.auto-stop,.altr-auto-button,.roulette-auto-button,.controls #run){
+ border-radius:11px;box-shadow:inset 0 1px #ffffff20,0 2px 6px #0002
+}
+body[data-view] :is(.slot-options,.controls,.fruit-auto,.dog-auto-control,.sakura-auto,.dice-auto-control) :is(input[type=checkbox],input[type=range]){accent-color:var(--ui-glow)}
+body[data-view] :is(.controls,.bet-panel,.coin-controls,.roulette-panel,.plinko-controlbar,.quick-bets,.fruit-controls,.sakura-controls,.dog-controls,.dice-panel,.altr-controls,.history-filters,.bottom-nav,.account-bottom) :is(button:enabled,a):active{filter:brightness(1.16)}
+@media(prefers-reduced-motion:no-preference){
+ .bottom-nav a,.account-bottom a,.drawer-links a,.history-filters button,.hero-cta{transition:background-color .15s,color .15s,box-shadow .15s,transform .15s}
+ :is(.bottom-nav,.account-bottom,.drawer-links) a:active,.hero-cta:active,.history-filters button:active{transform:scale(.97)}
+}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090713">
+<meta name="theme-color" content="#0b0c19">
 <meta name="description" content="ARCADE — премиальное игровое пространство.">
 <title>ARCADE — Game Lounge</title>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -13,8 +13,8 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./lobby-redesign.css?v=17">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-</head>
-<body>
+<link rel="stylesheet" href="./arcade-ui.css?v=1"></head>
+<body data-view="index">
 <div class="hub-shell">
  <header class="hub-header">
   <button class="menu-trigger" id="menuOpen" aria-controls="sideDrawer" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span><span></span></button>
@@ -49,38 +49,38 @@
     <div class="game-card cases-card coming-soon" aria-label="Кейсы скоро"><div class="card-art"><span class="card-index">COMING SOON</span><span class="art-caption">SOMETHING NEW</span></div><div class="card-copy"><div><h3>КЕЙСЫ</h3><p>Новые возможности скоро</p></div><span class="card-arrow">✦</span></div></div>
    </div>
   </section>
-  <a class="club-strip" id="club" href="./account.html"><span class="club-emblem">♕</span><span class="club-copy"><b>ARCADE CLUB</b><small>Твой профиль, история и рейтинг</small></span><span class="club-arrow">↗</span></a>
+  <a class="club-strip" id="club" href="./account.html"><span class="club-emblem"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6L8 10L12 4L16 10L21 6L19 17H5ZM6 20H18"/></svg></span><span class="club-copy"><b>ARCADE CLUB</b><small>Твой профиль, история и рейтинг</small></span><span class="club-arrow">↗</span></a>
   <div class="hub-footnote"><span>₵</span> В ARCADE используются виртуальные монеты.</div>
  </main>
- <nav class="bottom-nav" aria-label="Основная навигация"><a class="active" href="./"><span>⌂</span>Главная</a><a href="#games"><span>✣</span>Игры</a><a href="#club"><span>♕</span>Клуб</a><a href="./account.html"><span>♙</span>Профиль</a></nav>
+ <nav class="bottom-nav" aria-label="Основная навигация"><a class="active" href="./"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10L12 3L21 10V20H15V14H9V20H3Z"/></svg>Главная</a><a href="#games"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5H20L22 18Q22 22 18 19L15 16H9L6 19Q2 22 2 18ZM6 10H11M8.5 7.5V12.5M15 11H15.2M18 9H18.2"/></svg>Игры</a><a href="#club"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6L8 10L12 4L16 10L21 6L19 17H5ZM6 20H18"/></svg>Клуб</a><a href="./account.html"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8A4 4 0 1 1 8 8A4 4 0 1 1 16 8M4 21Q4 15 12 15Q20 15 20 21"/></svg>Профиль</a></nav>
  <footer class="hub-footer"><span>ARCADE <b>·</b> GAME LOUNGE</span><span>PLAY RESPONSIBLY</span></footer>
 </div>
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <aside class="side-drawer" id="sideDrawer" inert aria-hidden="true">
- <div class="drawer-head"><a class="hub-brand" href="./"><span class="brand-mark">♛</span><span>ARCADE<span class="brand-dot">.</span></span></a><button id="menuClose" aria-label="Закрыть меню">×</button></div>
+ <div class="drawer-head"><a class="hub-brand" href="./"><span class="brand-mark"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6L8 10L12 4L16 10L21 6L19 17H5ZM6 20H18"/></svg></span><span>ARCADE<span class="brand-dot">.</span></span></a><button id="menuClose" aria-label="Закрыть меню">×</button></div>
  <div class="drawer-balance"><span>ВАШ БАЛАНС</span><strong id="drawerBalance">— ₵</strong><small>ВИРТУАЛЬНЫЕ МОНЕТЫ</small></div>
  <nav class="drawer-links">
-  <a class="selected" href="./"><span class="drawer-icon">⌂</span><span>Главная</span></a>
+  <a class="selected" href="./"><span class="drawer-icon"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10L12 3L21 10V20H15V14H9V20H3Z"/></svg></span><span>Главная</span></a>
   <div class="drawer-label">ИГРОВОЙ ЗАЛ</div>
-  <a href="./crash.html"><span class="drawer-icon">↗</span><span>Crash</span><b>›</b></a>
-  <a href="./roulette.html"><span class="drawer-icon">◉</span><span>Рулетка</span><b>›</b></a>
-  <a href="./altr.html"><span class="drawer-icon">A</span><span>ALTR</span><b>›</b></a>
-  <a href="./dice.html"><span class="drawer-icon">⚄</span><span>Dice</span><b>›</b></a>
-  <a href="./coin-flip.html"><span class="drawer-icon">◉</span><span>Coin Flip</span><b>›</b></a>
-  <a href="./plinko.html"><span class="drawer-icon">✣</span><span>Плинко</span><b>›</b></a>
-  <a href="./slots.html"><span class="drawer-icon">✦</span><span>SLOTS</span><b>›</b></a>
-  <a href="./mrmines.html"><span class="drawer-icon">$</span><span>MrMines</span><b>›</b></a>
-  <a href="./towers.html"><span class="drawer-icon">▥</span><span>Towers</span><b>›</b></a>
-  <a href="./doors.html"><span class="drawer-icon">◇</span><span>Doors</span><b>›</b></a>
+  <a href="./crash.html"><span class="drawer-icon"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18L9 12L13 15L21 5M14 5H21V12"/></svg></span><span>Crash</span><b>›</b></a>
+  <a href="./roulette.html"><span class="drawer-icon"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12M12 2V6M12 18V22M2 12H6M18 12H22"/></svg></span><span>Рулетка</span><b>›</b></a>
+  <a href="./altr.html"><span class="drawer-icon"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20L12 3L21 20H16L12 12L8 20Z"/></svg></span><span>ALTR</span><b>›</b></a>
+  <a href="./dice.html"><span class="drawer-icon"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3H18Q21 3 21 6V18Q21 21 18 21H6Q3 21 3 18V6Q3 3 6 3ZM7 7H7.5M16.5 17H17M11.8 12H12.2M7 17H7.5M16.5 7H17"/></svg></span><span>Dice</span><b>›</b></a>
+  <a href="./coin-flip.html"><span class="drawer-icon"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 11A8 8 0 1 1 3 11A8 8 0 1 1 19 11M11 7L14 11L11 15L8 11ZM21 10Q23 22 10 21"/></svg></span><span>Coin Flip</span><b>›</b></a>
+  <a href="./plinko.html"><span class="drawer-icon"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4H12.2M9 10H9.2M15 10H15.2M6 16H6.2M12 16H12.2M18 16H18.2M3 21H21"/></svg></span><span>Плинко</span><b>›</b></a>
+  <a href="./slots.html"><span class="drawer-icon"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5H19V19H3ZM7 9L6 14M12 9L11 14M17 9L16 14M19 14H22V8"/></svg></span><span>SLOTS</span><b>›</b></a>
+  <a href="./mrmines.html"><span class="drawer-icon"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 14A8 8 0 1 1 2 14A8 8 0 1 1 18 14M15 8L19 4M19 1V2M22 5H21M6 13Q6 10 9 10"/></svg></span><span>MrMines</span><b>›</b></a>
+  <a href="./towers.html"><span class="drawer-icon"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4H8V8H10V4H14V8H16V4H20V21ZM10 21V16Q12 13 14 16V21"/></svg></span><span>Towers</span><b>›</b></a>
+  <a href="./doors.html"><span class="drawer-icon"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21H21M5 21V4H18V21M6 4L14 2V22L6 21M11 12V13"/></svg></span><span>Doors</span><b>›</b></a>
   <div class="drawer-label">АККАУНТ</div>
-  <a id="adminMenuLink" href="./admin.html" hidden><span class="drawer-icon">♛</span><span>Админ-панель</span><b>›</b></a>
-  <a href="./account.html"><span class="drawer-icon">♙</span><span>Личный кабинет</span><b>›</b></a>
+  <a id="adminMenuLink" href="./admin.html" hidden><span class="drawer-icon"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L21 6V12Q20 19 12 22Q4 19 3 12V6ZM8 12L11 15L16 9"/></svg></span><span>Админ-панель</span><b>›</b></a>
+  <a href="./account.html"><span class="drawer-icon"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8A4 4 0 1 1 8 8A4 4 0 1 1 16 8M4 21Q4 15 12 15Q20 15 20 21"/></svg></span><span>Личный кабинет</span><b>›</b></a>
  </nav>
  <div class="drawer-foot">ARCADE · VIRTUAL PLAY</div>
 </aside>
 <script>
 (()=>{const drawer=document.getElementById("sideDrawer"),back=document.getElementById("drawerBackdrop");const trigger=document.getElementById('menuOpen');const open=()=>{drawer.inert=false;trigger.setAttribute('aria-expanded','true');drawer.scrollTop=0;drawer.querySelector('nav').scrollTop=0;document.getElementById("menuClose").focus({preventScroll:true});drawer.classList.add("open");back.classList.add("show");drawer.setAttribute("aria-hidden","false");document.body.classList.add("drawer-open")};const close=()=>{if(drawer.inert)return;drawer.inert=true;trigger.setAttribute('aria-expanded','false');trigger.focus({preventScroll:true});drawer.classList.remove("open");back.classList.remove("show");drawer.setAttribute("aria-hidden","true");document.body.classList.remove("drawer-open")};document.getElementById("menuOpen").addEventListener("click",open);document.getElementById("menuClose").addEventListener("click",close);back.addEventListener("click",close);document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});document.querySelectorAll(".drawer-links a").forEach(a=>a.addEventListener("click",close));})();
-if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=287",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=293",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}
 </script>
 <script type="module" src="./js/telegram.js?v=287"></script>
 </body></html>

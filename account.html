@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090713"><title>Личный кабинет — ARCADE</title>
+<meta name="theme-color" content="#0b0c19"><title>Личный кабинет — ARCADE</title>
 <link rel="stylesheet" href="./design-system.css?v=18"><link rel="stylesheet" href="./account.css?v=20">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
  <link rel="stylesheet" href="./arcade-premium.css?v=19">
-</head><body>
+<link rel="stylesheet" href="./arcade-ui.css?v=1"></head><body data-view="account">
 <div class="account-shell">
-<header class="account-top"><a class="account-back" href="./">‹</a><div><b>ARCADE</b><span>ЛИЧНЫЙ КАБИНЕТ</span></div><span class="account-crown">♛</span></header>
+<header class="account-top"><a class="account-back" aria-label="На главную" href="./">‹</a><div><b>ARCADE</b><span>ЛИЧНЫЙ КАБИНЕТ</span></div><span class="account-crown"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6L8 10L12 4L16 10L21 6L19 17H5ZM6 20H18"/></svg></span></header>
 <main>
 <section class="profile-card"><div class="profile-kicker">PLAYER PROFILE</div><div class="profile-identity"><div class="profile-avatar" id="profileAvatar">A</div><div><h1 id="profileName">Игрок ARCADE</h1><p id="profileUsername">Аккаунт Telegram</p></div></div>
 <div class="profile-balance"><span>ТЕКУЩИЙ БАЛАНС</span><strong id="accountBalance">— ₵</strong></div><div class="profile-balance cash-wallet"><span>ДЕНЕЖНЫЙ БАЛАНС · УЧЁТНАЯ ЕДИНИЦА</span><strong id="cashBalance">—</strong><small>Отдельный кошелёк. Валюта будет задана перед запуском денежных операций.</small></div>
@@ -17,6 +17,6 @@
 <div class="history-list" id="historyList"><div class="history-empty">Загружаем историю…</div></div>
 <button class="history-more" id="loadMore" hidden>Загрузить ещё</button>
 </section>
-</main><nav class="account-bottom"><a href="./">⌂ <span>Главная</span></a><a href="./#games">♧ <span>Игры</span></a><a class="active" href="./account.html">♙ <span>Профиль</span></a><a id="adminBottomLink" href="./admin.html" hidden>♛ <span>Админ</span></a></nav>
+</main><nav class="account-bottom"><a href="./"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10L12 3L21 10V20H15V14H9V20H3Z"/></svg><span>Главная</span></a><a href="./#games"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5H20L22 18Q22 22 18 19L15 16H9L6 19Q2 22 2 18ZM6 10H11M8.5 7.5V12.5M15 11H15.2M18 9H18.2"/></svg><span>Игры</span></a><a class="active" href="./account.html"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8A4 4 0 1 1 8 8A4 4 0 1 1 16 8M4 21Q4 15 12 15Q20 15 20 21"/></svg><span>Профиль</span></a><a id="adminBottomLink" href="./admin.html" hidden><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L21 6V12Q20 19 12 22Q4 19 3 12V6ZM8 12L11 15L16 9"/></svg><span>Админ</span></a></nav>
 </div><script type="module" src="./js/account.js?v=287"></script><script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=287",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));</script>
 </body></html>
