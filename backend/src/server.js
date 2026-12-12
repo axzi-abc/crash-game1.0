@@ -1,3 +1,5 @@
+import {hiloRound} from "./hilo.js";
+import {limboRound,settleLimbos} from "./limbo.js";
 import {upgradeRound,settleUpgrades} from "./upgrade.js";
 import {groups} from "./catalog.mjs";
 import {playFrontier} from "./frontier.js";
@@ -44,7 +46,7 @@ app.use((req, res, next) => {
       console.warn(`CORS blocked preflight: origin=${origin}; allowedOrigins=${allowedOrigins.join(",") || "(empty)"}`);
       return res.status(403).json({ error: "Origin not allowed by CORS" });
     }
-    if (/^\/api\/games\/(towers|doors|upgrade)\//.test(req.path)) res.setHeader("Access-Control-Max-Age","600");
+    if (/^\/api\/games\/(towers|doors|upgrade|limbo|hilo)\//.test(req.path)) res.setHeader("Access-Control-Max-Age","600");
     return res.sendStatus(204);
   }
 
@@ -125,6 +127,26 @@ for(const [action,handler] of [["start",towerStart],["pick",towerPick],["finish"
 app.post("/api/games/coin-flip/play", telegramUser, async (req, res, next) => {
   try { res.json(await playCoinFlip(req.telegramUser.id, req.body || {})); }
   catch (error) { next(error); }
+});
+
+app.get("/api/games/hilo/state",telegramUser,async(req,res,next)=>{
+  try {
+    await ensureUser(req.telegramUser);
+    res.set("Cache-Control","no-store").json(await hiloRound(req.telegramUser.id));
+  } catch(e){next(e)}
+});
+app.post("/api/games/hilo/play",telegramUser,async(req,res,next)=>{
+  try {res.json(await hiloRound(req.telegramUser.id,req.body||{}))} catch(e){next(e)}
+});
+
+app.get("/api/games/limbo/state",telegramUser,async(req,res,next)=>{
+  try {
+    await ensureUser(req.telegramUser);
+    res.set("Cache-Control","no-store").json(await limboRound(req.telegramUser.id));
+  } catch(e){next(e)}
+});
+app.post("/api/games/limbo/play",telegramUser,async(req,res,next)=>{
+  try {res.json(await limboRound(req.telegramUser.id,req.body||{}))} catch(e){next(e)}
 });
 
 app.get("/api/games/upgrade/state",telegramUser,async(req,res,next)=>{
@@ -404,6 +426,15 @@ const crashTimer=setInterval(async()=>{
   finally{settling=false}
 },1000);
 crashTimer.unref();
+let processingLimbos=false;
+const limboTimer=setInterval(async()=>{
+  if(processingLimbos) return;
+  processingLimbos=true;
+  try {await settleLimbos()} catch(e){console.error("Limbo settlement",e.message)}
+  finally {processingLimbos=false}
+},5000);
+limboTimer.unref();
+
 let processingUpgrades=false;
 const upgradeTimer=setInterval(async()=>{
   if(processingUpgrades) return;
@@ -428,6 +459,7 @@ async function shutdown(signal) {
   const force = setTimeout(() => process.exit(1), 10_000);
   force.unref();
   clearInterval(crashTimer);
+  clearInterval(limboTimer);
   clearInterval(upgradeTimer);
   server.close();
   await stopBot();

@@ -23,6 +23,33 @@ test('isolated PostgreSQL: receipts, targets, history, adjustment and game settl
      .replace(/"\.\/([^"]+.mjs)"/g,(_,p)=>JSON.stringify(new URL('../src/'+p,import.meta.url).href));
    return import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
  }
+ const {limboRound,settleLimbos}=await moduleFor('limbo.js');
+ const {hiloRound}=await moduleFor('hilo.js');
+ const startBalance=await balance();
+ const spin={version:0,stake:1000,target:200,turbo:false};
+ const l=await limboRound(id,spin);
+ assert.equal(l.balance,startBalance-1000);
+ assert.equal(l.round.duration,1800);
+ await assert.rejects(limboRound(id,spin));
+ assert.equal((await limboRound(id)).pending,true);
+ await query("UPDATE limbo_rounds SET due_at=now()-interval '10 seconds'");
+ await settleLimbos();await settleLimbos();
+ assert.equal((await limboRound(id)).recent.length,1);
+ assert.equal(await balance(),startBalance-1000+l.round.payout);
+ const h=await hiloRound(id,{version:0,stake:1000,action:"start",auto:0});
+ assert.equal(h.balance,startBalance-2000+l.round.payout);
+ const move={action:h.state.hand[0]%13<6?"up":"down",version:1};
+ const turn=await hiloRound(id,move);
+ await assert.rejects(hiloRound(id,move));
+ assert.deepEqual((await hiloRound(id)).state,turn.state);
+ let paid=0;
+ if(turn.state.active){
+   const take={action:"take",version:2};
+   paid=(await hiloRound(id,take)).state.payout;
+   await assert.rejects(hiloRound(id,take));
+ }
+ assert.equal(await balance(),h.balance+paid);
+ assert.equal((await query("SELECT * FROM game_history WHERE game IN ('hilo','limbo')")).rows.length,2);
  const {upgradeRound,settleUpgrades}=await moduleFor('upgrade.js');
  const upgradeStart=await balance();
  const bet={version:0,x:3,stake:1000};

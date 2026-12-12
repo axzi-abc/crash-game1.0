@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+<defs>
+<radialGradient id="felt"><stop stop-color="#259970"/><stop offset="1" stop-color="#02241e"/></radialGradient>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff5bb"/><stop offset="1" stop-color="#eca642"/></linearGradient>
+<pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0L6 6M6 0L0 6" stroke="#fff" opacity=".06"/></pattern>
+<rect id="paper" x="-80" y="-114" width="160" height="228" rx="13" fill="#fffae9" stroke="#d8b576" stroke-width="4"/>
+</defs>
+<rect width="640" height="400" fill="url(#felt)"/><rect width="640" height="400" fill="url(#weave)"/>
+<circle cx="320" cy="210" r="205" fill="none" stroke="#dabe76" stroke-dasharray="2 6" stroke-width="7"/>
+<g font-family="Georgia,serif" font-size="46" font-weight="bold">
+<g transform="translate(263 177) rotate(-17)"><use href="#paper"/><text x="-68" y="-63" fill="#122821">A</text><path d="M0-57C-98 17-28 48-5 20L-18 50H18L5 20C28 48 98 17 0-57" fill="#112b24"/></g>
+<g transform="translate(382 177) rotate(16)"><use href="#paper"/><text x="-68" y="-63" fill="#bd1934">K</text><path d="M0 52C-116-43-27-77 0-33C27-77 116-43 0 52" fill="#bd1934"/></g>
+<text x="320" y="306" text-anchor="middle" fill="url(#gold)" stroke="#13231c" stroke-width="13" paint-order="stroke" font-size="98">HILO</text>
+</g></svg>

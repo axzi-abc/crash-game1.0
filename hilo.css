@@ -1,0 +1,33 @@
+@import url("./limbo.css");
+:root{--gold:#ffdc91;background:#041915}
+main{grid-template-rows:auto auto minmax(0,1fr) auto auto;background:radial-gradient(ellipse at 50% 34%,#16705977,transparent 58%),repeating-linear-gradient(45deg,#ffffff03 0 1px,transparent 1px 3px),repeating-linear-gradient(-45deg,#0002 0 1px,transparent 1px 4px),#082f27}
+h1,#factor,#history .hit{color:var(--gold)}
+#wallet,.pair,.score,.settings{color:#bbd1c7}
+#table{position:relative;container-type:size;display:grid;place-items:center;perspective:900px}
+#table:before{content:"";position:absolute;inset:5% -25%;border:1px solid #ffd99336;outline:1px solid #ffd9931a;outline-offset:6px;border-radius:50%}
+.card,.deck{position:absolute;height:90cqh;aspect-ratio:5/7;border-radius:5% / 3.57%;box-shadow:0 12px 23px #001c16a6;transform-style:preserve-3d}
+.deck{height:60cqh;right:-3%;transform:rotate(11deg);box-shadow:2px 2px #cabd99,4px 4px #655b44,6px 6px #cabd99,8px 8px #655b44,0 12px 24px #001c16}
+.card>*,#ghost svg{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;backface-visibility:hidden}
+.back{background:repeating-linear-gradient(45deg,transparent 0 7px,#e6c57655 7px 8px),repeating-linear-gradient(-45deg,transparent 0 7px,#e6c57655 7px 8px),#08433c;border:4px solid ivory;outline:1px solid #ceab61;outline-offset:-8px}
+.back:before{content:"";position:absolute;inset:32% 24%;transform:rotate(45deg);border:3px double #f4cb82;background:radial-gradient(#ffe69e 6%,#154c40 9% 42%,#e0b475 44% 46%,#103930 49%)}
+.card .back{transform:rotateY(180deg)}
+#face,#ghost svg{background:linear-gradient(130deg,#fff,#fbf2da);stroke:none}
+#ghost{visibility:hidden}
+.score{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px;height:24px}
+#factor{font-size:19px}
+.panel,dialog{background:linear-gradient(130deg,#113e35,#082921);border-color:#e4c47f42}
+.moves{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.moves button{padding:7px 0;gap:2px;font-size:clamp(12px,3.55vw,15px);background:linear-gradient(#2c8066,#18624d);box-shadow:0 3px #07221b}
+.moves button+button{background:linear-gradient(#8d4851,#6e333b)}
+.moves b{color:#ffedc8;font-size:16px}
+#skip{padding:0 14px;height:34px}
+.pair>*{background:#041e19}
+#play,form button{height:calc(var(--tap) + 10px);background:linear-gradient(#ffe9b6,#dfae56);color:#32220d;box-shadow:0 3px #91672c;font-size:16px}
+#history span{background:#fffae5;color:#172421;font-weight:800}
+#history .red{color:#b52641}
+#history .empty{color:#b2d0c4;background:#ffffff0b}
+#card.good{box-shadow:0 0 24px #ffd361}
+#card.bad{box-shadow:0 0 23px #ff4d59}
+main{overflow:hidden;--violet:var(--gold)}
+.card{max-height:111cqw}
+.deck{max-height:62cqw}
