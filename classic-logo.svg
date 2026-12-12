@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 84">
+<defs>
+<linearGradient id="foil" x2="0" y2="1">
+<stop stop-color="#fff5aa"/><stop offset=".26" stop-color="#fffef0"/><stop offset=".5" stop-color="#ffdc77"/><stop offset=".52" stop-color="#ffad32"/><stop offset=".85" stop-color="#ffda6f"/><stop offset="1" stop-color="#fffacc"/>
+</linearGradient>
+<path id="c" d="M41 20H26V15H16V43H26V36H41V46Q41 57 29 57H12Q0 57 0 45V12Q0 1 12 1H30Q41 1 41 12Z"/>
+<path id="s" d="M41 19H26V14H15V21L33 24Q41 25 41 34V46Q41 57 30 57H11Q0 57 0 46V39H15V44H26V37L8 34Q0 33 0 25V12Q0 1 11 1H30Q41 1 41 12Z"/>
+<g id="title" transform="translate(101 11) skewX(-12)">
+<use href="#c"/>
+<path d="M46 1H62V43H81V57H46Z"/>
+<path fill-rule="evenodd" d="M83 57L95 1H120L131 57H115L114 48H101L99 57ZM103 35H112L108 14H107Z"/>
+<use href="#s" x="135"/><use href="#s" x="181"/>
+<path d="M227 1H243V57H227Z"/><use href="#c" x="248"/>
+</g>
+<path id="w" d="M2 19L84 23L82 31L14 28ZM20 36L80 38L78 45L33 43ZM40 52L76 52L74 59L51 58Z"/>
+<path id="star" d="M0 -13Q1 -1 11 0Q1 1 0 13Q-1 1 -11 0Q-1 -1 0 -13" fill="white"/>
+</defs>
+<g fill="url(#foil)"><use href="#w"/><use href="#w" transform="translate(480) scale(-1 1)"/></g>
+<g stroke-linejoin="round"><use href="#title" y="5" stroke="#450017" stroke-width="8"/><use href="#title" y="4" stroke="#e04e18" stroke-width="3"/><use href="#title" fill="url(#foil)" stroke="#fff9cd" stroke-width="1.5"/></g>
+<use href="#star" x="122" y="13"/><use href="#star" x="363" y="65"/>
+</svg>

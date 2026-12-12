@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#190710"><title>Classic — Arcade</title>
-<link rel="stylesheet" href="./classic.css">
+<meta name="theme-color" content="#100e1d"><title>Classic — Arcade</title>
+<link rel="stylesheet" href="./classic.css?v=291">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head><body>
 <main>
-<header><a href="./slots.html" aria-label="К слотам">‹</a><div>БАЛАНС <b id="balance">—</b></div><button id="info" aria-label="Правила">i</button></header>
+<header><a href="./slots.html" aria-label="К слотам">‹</a><div><span>Баланс</span> <b id="balance">—</b></div><button id="info" aria-label="Правила">i</button></header>
 <section class="machine">
-<div class="logo"><span>★</span> CLASSIC <span>★</span></div>
+<img class="logo" src="./classic-logo.svg" alt="Classic">
 <div class="pay" id="pay"></div>
 <div class="rim"><div id="reels" aria-label="Барабаны"></div>
 <div id="show" hidden><strong></strong><b></b></div></div>
@@ -17,7 +17,7 @@
 <section class="controls">
 <div class="settings"><label><input id="turbo" type="checkbox"> Турбо</label><label>Автоставка <select id="auto"><option>5</option><option selected>10</option><option>25</option><option>50</option><option>100</option></select></label></div>
 <div class="stake"><button id="minus" aria-label="Уменьшить ставку">−</button><label>СТАВКА ₵<input id="stake" inputmode="decimal" value="10"></label><button id="plus" aria-label="Увеличить ставку">+</button><button id="max">MAX</button></div>
-<div class="actions"><button id="bonus">Купить<br>бонус</button><button id="spin">Крутить</button><button id="start">Авто</button></div>
+<div class="actions"><button id="bonus" aria-label="Купить бонус"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9H22V13H2ZM4 13V21H20V13M12 9V21M12 9C-1 9 7 -4 12 9C17 -4 25 9 12 9Z"/></svg>Бонус</button><button id="spin">Крутить</button><button id="start">Авто</button></div>
 </section>
 </main>
 <dialog id="rules"><h2>Classic</h2>Три одинаковых символа по горизонтали дают выплату по таблице над полем. Семёрки — джекпот. За спин выигрывает максимум одна линия.<p>Три BONUS в любых позициях запускают 9–12 бесплатных вращений. Монеты заменяют символ, умножают выигрыш своей линии и остаются до конца серии. Чем выше множитель, тем реже выигрывает линия.</p>Автоставка считает только платные вращения. Турбо вдвое ускоряет анимацию.<form method="dialog"><button>Понятно</button></form></dialog>
