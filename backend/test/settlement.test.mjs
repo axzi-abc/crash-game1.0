@@ -67,6 +67,24 @@ test('isolated PostgreSQL: receipts, targets, history, adjustment and game settl
    assert.equal(await balance(),endBalance);
  }
 
+ for(const priceCents of [100000,200000,500000,800000]){
+   const before=await balance();
+   const pack=await game.buySakuraXBonus(id,{priceCents});
+   assert.equal(pack.balanceCents,before-priceCents);
+   await assert.rejects(game.buySakuraXBonus(id,{priceCents}));
+   let units=0,paid=0;
+   for(let remaining=pack.freeSpins;remaining>0;remaining--){
+     const spin=await game.playSakuraXSlots(id,{stakeCents,expectedFree:remaining});
+     units+=spin.unitCents;
+     paid+=spin.payoutCents;
+     assert.equal(spin.stakeCents,0);
+     assert.equal(spin.freeSpins,remaining-1);
+     if(remaining===1)assert.deepEqual(spin.xMarkers,[]);
+   }
+   assert.equal(units,priceCents);
+   assert.equal(await balance(),before-priceCents+paid);
+ }
+
  // Targets can be changed while an autoplay bet is already accepted.
  const active=await game.placeCrashBet(id,{slot:1,stakeCents,startsInMs:10000});
  await game.placeCrashBet(id,{slot:2,roundKey:active.roundKey,stakeCents,startsInMs:10000});

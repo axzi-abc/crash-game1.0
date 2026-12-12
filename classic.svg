@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="100" viewBox="0 0 900 100">
+<defs>
+<radialGradient id="red" cx=".35" cy=".29" r=".72"><stop stop-color="#ff9881"/><stop offset=".33" stop-color="#ff253d"/><stop offset=".75" stop-color="#c40022"/><stop offset="1" stop-color="#61001b"/></radialGradient>
+<radialGradient id="green" cx=".3" cy=".3" r=".8"><stop stop-color="#ebff68"/><stop offset=".5" stop-color="#78c109"/><stop offset="1" stop-color="#00562e"/></radialGradient>
+<radialGradient id="yellow" cx=".35" cy=".28" r=".7"><stop stop-color="#ffff9c"/><stop offset=".5" stop-color="#ffeb02"/><stop offset=".83" stop-color="#ffaf00"/><stop offset="1" stop-color="#ed6100"/></radialGradient>
+<radialGradient id="purple" cx=".32" cy=".26" r=".72"><stop stop-color="#ffbfff"/><stop offset=".32" stop-color="#b75bfe"/><stop offset=".76" stop-color="#6723bb"/><stop offset="1" stop-color="#340673"/></radialGradient>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffa313"/><stop offset=".25" stop-color="#ffffad"/><stop offset=".52" stop-color="#ffcc31"/><stop offset=".53" stop-color="#d87a02"/><stop offset="1" stop-color="#fff47e"/></linearGradient>
+<linearGradient id="ruby" x2="0" y2="1"><stop stop-color="#ff8976"/><stop offset=".28" stop-color="#ff1726"/><stop offset=".5" stop-color="#f90006"/><stop offset=".51" stop-color="#a60014"/><stop offset="1" stop-color="#fe2929"/></linearGradient>
+<path id="leaf" d="M0 0Q16 -18 41 1Q18 19 0 0Z" fill="url(#green)" stroke="#08451f" stroke-width="2"/>
+<g id="berry"><circle r="13" fill="url(#purple)" stroke="#33094d" stroke-width="2"/><ellipse cx="-5" cy="-6" rx="4" ry="2" fill="white" transform="rotate(-20)"/></g>
+<g id="ch"><circle r="20" fill="url(#red)" stroke="#51031c" stroke-width="3"/><path d="M-14 -4Q-12 -11 -6 -12" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/><path d="M3 16Q13 14 15 3" fill="none" stroke="#ff6574" stroke-width="2"/></g>
+<path id="seven" d="M17 15Q30 11 48 16T78 13L86 24Q58 54 57 86H28Q32 61 62 35Q45 40 33 35L30 44H14Z"/>
+<g id="coin"><circle cx="50" cy="50" r="42" stroke="#63220e" stroke-width="3" fill="url(#gold)"/><circle cx="50" cy="50" r="37" fill="none" stroke="#ab5000" stroke-dasharray="2 4" stroke-width="4"/><circle cx="50" cy="50" r="32" fill="url(#red)" stroke="#781421" stroke-width="2"/></g>
+</defs>
+<use href="#ch" x="30" y="69"/><use href="#ch" x="72" y="63"/>
+<path d="M30 54Q54 41 58 11Q57 26 72 49" stroke="#24420a" stroke-width="6" fill="none"/><path d="M30 54Q54 41 58 11Q57 26 72 49" stroke="#99bf27" stroke-width="2" fill="none"/>
+<use href="#leaf" transform="translate(57 16) rotate(162)"/>
+<g transform="translate(100)">
+<use href="#leaf" transform="translate(63 27) rotate(195)"/>
+<path d="M12 69Q18 30 66 24Q79 11 86 23L84 34Q82 76 34 81Q12 93 12 69Z" fill="url(#yellow)" stroke="#8f4002" stroke-width="3"/>
+<path d="M24 55Q36 36 58 34" stroke="white" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M47 72L51 70M59 66L61 65M64 59L67 57" stroke="#db7800" stroke-width="3"/>
+</g>
+<g transform="translate(200)">
+<use href="#leaf" transform="translate(49 21) rotate(180)"/><use href="#leaf" transform="translate(49 19) rotate(-8)"/>
+<use href="#berry" x="51" y="76"/><use href="#berry" x="38" y="57"/><use href="#berry" x="63" y="57"/><use href="#berry" x="26" y="37"/><use href="#berry" x="74" y="37"/><use href="#berry" x="50" y="34"/><use href="#berry" x="50" y="52"/></g>
+<g transform="translate(300) rotate(-16 50 50)">
+<path d="M6 38L50 15L94 38A44 44 0 0 1 6 38" fill="url(#green)" stroke="#004423" stroke-width="3"/>
+<path d="M11 39L50 17L89 39A39 39 0 0 1 11 39" fill="#ffffae"/>
+<path d="M15 37L50 17L85 37A35 35 0 0 1 15 37" fill="url(#red)"/>
+<path d="M27 41l3 5M40 51l2 6M51 34v6M61 51l-2 6M73 40l-3 5" stroke="#44101c" stroke-linecap="round" stroke-width="4"/></g>
+<g transform="translate(400)" stroke-linejoin="round"><use href="#seven" y="3" stroke="#460a17" stroke-width="11"/><use href="#seven" stroke="url(#gold)" stroke-width="8"/><use href="#seven" fill="url(#ruby)" stroke="#8a0714" stroke-width="2"/><path d="M21 27L22 20Q31 18 48 22T76 19" fill="none" stroke="white" stroke-width="3"/></g>
+<g font-family="Arial,sans-serif" font-weight="1000" text-anchor="middle" fill="url(#gold)" stroke="#540620" stroke-width="5" paint-order="stroke">
+<use href="#coin" x="500"/><text x="550" y="63" font-size="38">×2</text>
+<use href="#coin" x="600"/><text x="650" y="63" font-size="38">×3</text>
+<use href="#coin" x="700"/><text x="750" y="63" font-size="38">×5</text>
+<use href="#coin" x="800"/><path d="M850 19L858 36L876 37L862 49L865 68L850 58L835 68L838 49L824 37L842 36Z"/><rect x="806" y="42" width="88" height="26" rx="5" fill="#770423" stroke="url(#gold)" stroke-width="3"/><text x="850" y="62" font-size="21">BONUS</text></g></svg>

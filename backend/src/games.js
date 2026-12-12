@@ -676,11 +676,45 @@ export function handleMines(telegramId, action, input = {}) {
   });
 }
 
-/* Standalone SAKURA X SPIN: five reels, three rows, persistent central bonus X. */
-const SX=[{id:"sakura",weight:22,pay:[0,0,1.2,2.4,5,10]},{id:"fan",weight:19,pay:[0,0,1.1,2.2,4.5,9]},{id:"koi",weight:16,pay:[0,0,1.25,2.6,5.5,11]},{id:"temari",weight:14,pay:[0,0,1.4,3,6,12]},{id:"crane",weight:11,pay:[0,0,1.6,3.5,7,14]},{id:"mask",weight:8,pay:[0,0,1.8,4,8,16]},{id:"torii",weight:6,pay:[0,0,2,4.5,9,18]},{id:"bonus",weight:4,pay:[0,0,0,0,0,0]}],SXW=SX.reduce((a,s)=>a+s.weight,0),SXL=[[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2]];
-function sxSymbol(){let n=randomInt(0,SXW);for(const s of SX){n-=s.weight;if(n<0)return s.id;}return"sakura";}
-function sxCount(){return randomInt(9,13);}
-function sxMarker(list){const used=new Set(list.map(m=>Number(m.index))),free=[];for(let r=0;r<3;r++)for(let c=1;c<=3;c++){const i=r*5+c;if(!used.has(i))free.push(i);}if(!free.length||randomInt(0,100)>=38)return list;return [...list,{index:free[randomInt(0,free.length)],value:[2,3,5][randomInt(0,3)]}];}
-function sxPayout(grid,stake,markers){const map=new Map(markers.map(m=>[Number(m.index),"x"+Number(m.value)])),shown=grid.map((row,r)=>row.map((id,c)=>map.get(r*5+c)||id)),mult=1+markers.reduce((s,m)=>s+Number(m.value)-1,0),wins=[];let payout=0;for(let i=0;i<SXL.length;i++){const line=SXL[i].map((r,c)=>shown[r][c]),target=line.find(id=>!/^x[235]$/.test(id)&&id!=="bonus")||"sakura";let count=0;for(const id of line){if(id===target||/^x[235]$/.test(id))count++;else break;}if(count<3)continue;const base=SX.find(s=>s.id===target)?.pay[count-1]||0,win=Math.floor(stake/5*base*mult);if(win){payout+=win;wins.push({line:i+1,symbol:target,count,multiplier:base*mult,payoutCents:win});}}return{shown,wins,payout,mult};}
-export async function buySakuraXBonus(id,input){const price=Number(input.priceCents);if(![100000,200000,500000,800000].includes(price))fail(400,"Выберите доступный пакет бонуса.");return transaction(id,async(client,user)=>{if(Number(user.sakura_x_free_spins||0)>0)fail(409,"Сначала завершите текущую бонусную серию.");if(price>Number(user.balance_cents))fail(409,"Недостаточно виртуальных монет.");const n=sxCount(),unit=Math.max(1000,Math.round(price/n)),q=await client.query("UPDATE users SET balance_cents=balance_cents-$2,sakura_x_free_spins=$3,sakura_x_free_spin_bet_cents=$4,sakura_x_bonus_total_spins=$3,sakura_x_bonus_x='[]'::jsonb WHERE telegram_id=$1 RETURNING balance_cents,sakura_x_free_spins,sakura_x_bonus_total_spins,sakura_x_bonus_x",[String(id),price,n,unit]);return{purchased:true,bonusPriceCents:price,freeSpins:Number(q.rows[0].sakura_x_free_spins),bonusTotalSpins:Number(q.rows[0].sakura_x_bonus_total_spins),xMarkers:q.rows[0].sakura_x_bonus_x||[],balanceCents:Number(q.rows[0].balance_cents)};});}
-export async function playSakuraXSlots(id,input){return transaction(id,async(client,user)=>{const before=Number(user.sakura_x_free_spins||0),isFree=before>0;verifyFreeCount(input,before);const stake=isFree?0:validateStake(input.stakeCents);if(!isFree&&stake>Number(user.balance_cents))fail(409,"Недостаточно виртуальных монет.");const unit=isFree?Number(user.sakura_x_free_spin_bet_cents||1000):stake;let markers=Array.isArray(user.sakura_x_bonus_x)?user.sakura_x_bonus_x:[];if(isFree)markers=sxMarker(markers);const grid=Array.from({length:3},()=>Array.from({length:5},sxSymbol)),result=sxPayout(grid,unit,markers),scatter=grid.flat().filter(s=>s==="bonus").length,awarded=!isFree&&scatter>=3?sxCount():0,after=Math.max(0,before-(isFree?1:0))+awarded,finished=isFree&&after===0,next=finished?[]:markers,total=finished?0:(awarded||Number(user.sakura_x_bonus_total_spins||0));const q=await client.query("UPDATE users SET balance_cents=balance_cents-$2+$3,sakura_x_free_spins=$4,sakura_x_free_spin_bet_cents=$5,sakura_x_bonus_total_spins=$6,sakura_x_bonus_x=$7::jsonb WHERE telegram_id=$1 RETURNING balance_cents,sakura_x_free_spins,sakura_x_bonus_total_spins,sakura_x_bonus_x",[String(id),stake,result.payout,after,awarded?unit:(after?unit:1000),total,JSON.stringify(next)]);await client.query("INSERT INTO game_history (telegram_id,game,stake_cents,payout_cents,multiplier,outcome) VALUES ($1,'sakura_x_slots',$2,$3,$4,$5)",[String(id),stake,result.payout,unit?result.payout/unit:0,result.payout>0?"win":"loss"]);return{grid:result.shown,wins:result.wins,scatterCount:scatter,awardedFreeSpins:awarded,freeSpins:Number(q.rows[0].sakura_x_free_spins),bonusTotalSpins:Number(q.rows[0].sakura_x_bonus_total_spins),xMarkers:q.rows[0].sakura_x_bonus_x||[],xMultiplier:result.mult,payoutCents:result.payout,isFreeSpin:isFree,stakeCents:stake,balanceCents:Number(q.rows[0].balance_cents),bonusFinished:finished};});}
+import {deal, spins} from "./classic.mjs";
+
+// Keep existing account keys so pending bonuses survive the switch to Classic.
+export async function buySakuraXBonus(id,input){
+  const price=Number(input.priceCents);
+  if(![100000,200000,500000,800000].includes(price))fail(400,"Выберите доступный пакет бонуса.");
+  return transaction(id,async(client,user)=>{
+    if(user.sakura_x_free_spins>0)fail(409,"Сначала завершите текущую бонусную серию.");
+    if(price>Number(user.balance_cents))fail(409,"Недостаточно виртуальных монет.");
+    const n=spins();
+    const q=await client.query(`UPDATE users SET balance_cents=balance_cents-$2,
+      sakura_x_free_spins=$3,sakura_x_free_spin_bet_cents=$4,sakura_x_bonus_total_spins=$3,
+      sakura_x_bonus_x='[]'::jsonb,classic_remainder=$5 WHERE telegram_id=$1 RETURNING balance_cents`,
+      [String(id),price,n,Math.floor(price/n),price%n]);
+    await client.query("INSERT INTO game_history (telegram_id,game,stake_cents,payout_cents,multiplier,outcome) VALUES ($1,'sakura_x_slots',$2,0,0,'loss')",[String(id),price]);
+    return {purchased:true,bonusPriceCents:price,freeSpins:n,bonusTotalSpins:n,xMarkers:[],balanceCents:Number(q.rows[0].balance_cents)};
+  });
+}
+
+export async function playSakuraXSlots(id,input){
+  return transaction(id,async(client,user)=>{
+    const before=Number(user.sakura_x_free_spins),isFree=before>0;
+    verifyFreeCount(input,before);
+    const stake=isFree?0:validateStake(input.stakeCents);
+    if(stake>Number(user.balance_cents))fail(409,"Недостаточно виртуальных монет.");
+    // Split the entire purchase price across the spins, including fractional cents.
+    const base=isFree?Number(user.sakura_x_free_spin_bet_cents):stake;
+    const unit=base+(isFree&&before<=user.classic_remainder?1:0);
+    const {markers,...result}=deal(unit,isFree,user.sakura_x_bonus_x);
+    const after=isFree?before-1:result.awardedFreeSpins;
+    const total=after?(isFree?user.sakura_x_bonus_total_spins:after):0;
+    const next=after?markers:[];
+    const q=await client.query(`UPDATE users SET balance_cents=balance_cents-$2+$3,
+      sakura_x_free_spins=$4,sakura_x_free_spin_bet_cents=$5,sakura_x_bonus_total_spins=$6,
+      sakura_x_bonus_x=$7::jsonb,classic_remainder=$8 WHERE telegram_id=$1 RETURNING balance_cents`,
+      [String(id),stake,result.payoutCents,after,after?base:1000,total,JSON.stringify(next),isFree&&after?user.classic_remainder:0]);
+    await client.query("INSERT INTO game_history (telegram_id,game,stake_cents,payout_cents,multiplier,outcome) VALUES ($1,'sakura_x_slots',$2,$3,$4,$5)",
+      [String(id),stake,result.payoutCents,result.multiplier,result.payoutCents?"win":"loss"]);
+    return {...result,freeSpins:after,bonusTotalSpins:total,xMarkers:next,isFreeSpin:isFree,
+      stakeCents:stake,unitCents:unit,balanceCents:Number(q.rows[0].balance_cents),bonusFinished:isFree&&!after};
+  });
+}

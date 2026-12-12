@@ -58,6 +58,7 @@ export async function initializeDatabase() {
     ALTER TABLE users ADD COLUMN IF NOT EXISTS sakura_x_free_spins INTEGER NOT NULL DEFAULT 0 CHECK (sakura_x_free_spins >= 0);
     ALTER TABLE users ADD COLUMN IF NOT EXISTS sakura_x_free_spin_bet_cents BIGINT NOT NULL DEFAULT 1000 CHECK (sakura_x_free_spin_bet_cents >= 0);
     ALTER TABLE users ADD COLUMN IF NOT EXISTS sakura_x_bonus_total_spins INTEGER NOT NULL DEFAULT 0 CHECK (sakura_x_bonus_total_spins >= 0);
+    ALTER TABLE users ADD COLUMN IF NOT EXISTS classic_remainder INTEGER NOT NULL DEFAULT 0;
     ALTER TABLE users ADD COLUMN IF NOT EXISTS sakura_x_bonus_x JSONB NOT NULL DEFAULT '[]'::jsonb;
     ALTER TABLE game_history ADD COLUMN IF NOT EXISTS pocket INTEGER;
     ALTER TABLE game_history DROP CONSTRAINT IF EXISTS game_history_stake_cents_check;

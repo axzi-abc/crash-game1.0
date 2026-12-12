@@ -1,3 +1,3 @@
-export const names={frontier:"Wild West Gold",atlantis:"Atlantis",nova:"Nova Rush",doors:"DOORS",towers:"TOWERS",crash:"CRASH",roulette:"РУЛЕТКА",dice:"КУБИК",plinko:"ПЛИНКО",slots:"GEM SLOTS",fruit_slots:"FRUIT SLOTS",sakura_slots:"SAKURA SPIN",sakura_x_slots:"WILD WEST X",altr:"ALTR",coin_flip:"COIN FLIP",mines:"MrMines"};
+export const names={frontier:"Wild West Gold",atlantis:"Atlantis",nova:"Nova Rush",doors:"DOORS",towers:"TOWERS",crash:"CRASH",roulette:"РУЛЕТКА",dice:"КУБИК",plinko:"ПЛИНКО",slots:"GEM SLOTS",fruit_slots:"FRUIT SLOTS",sakura_slots:"SAKURA SPIN",sakura_x_slots:"CLASSIC",altr:"ALTR",coin_flip:"COIN FLIP",mines:"MrMines"};
 export const groups={crash:["crash"],roulette:["roulette"],altr:["altr"],dice:["dice"],coin_flip:["coin_flip"],plinko:["plinko"],slots:["slots","fruit_slots","sakura_slots","sakura_x_slots","frontier","atlantis","nova"],mines:["mines"],towers:["towers"],doors:["doors"]};
 export const net=item=>item.payoutCents-item.stakeCents;

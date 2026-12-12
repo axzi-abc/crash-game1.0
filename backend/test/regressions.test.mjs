@@ -18,7 +18,7 @@ test('06: drawer has a scrollable region with bounded flex height',async()=>{
      await context.syncBalance();assert.equal(admin.hidden,r==='guest');
    }
 });
-test('01: restoring Wild West X never starts a paid spin',async()=>{
+test('01: restoring Classic never starts a paid spin',async()=>{
  const code=js('sakura-x-slots').match(/async function run\b[\s\S]*?(?=async function buy)/)[0];
  const ctx={busy:false,buying:false,auto:false,stop:false,stake:1000,balance:100000,free:9,paid:0,document:{hidden:false},
    update(){},refresh:async()=>{},bonusRun:async()=>{ctx.free=0},spinOnce:async()=>{ctx.paid++;return {payoutCents:0}},$:()=>({classList:{toggle(){}}})};
@@ -27,6 +27,11 @@ test('01: restoring Wild West X never starts a paid spin',async()=>{
  ctx.free=1;ctx.refresh=async()=>{ctx.free=0};
  await ctx.run();assert.equal(ctx.paid,0);
  await ctx.run();assert.equal(ctx.paid,1);
+ ctx.speed=()=>1;
+ ctx.wait=async()=>{ctx.stop=true};
+ await ctx.run(10);assert.equal(ctx.paid,2);
+ ctx.document.hidden=true;
+ await ctx.run(5);assert.equal(ctx.paid,2);
 });
 test('03: cancellation checked after inter-spin delay',()=>{
  for(const [game,ms] of [['slots',850],['fruit-slots',850],['sakura-slots',645]]){

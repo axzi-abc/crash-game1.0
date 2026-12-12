@@ -192,8 +192,8 @@ app.post("/api/games/fruit-slots/spin", telegramUser, async (req,res,next) => { 
 app.post("/api/games/fruit-slots/buy-bonus", telegramUser, async (req,res,next) => { try { res.json(await buyFruitSlotsBonus(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
 app.post("/api/games/sakura-slots/spin", telegramUser, async (req,res,next) => { try { res.json(await playSakuraSlots(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
 app.post("/api/games/sakura-slots/buy-bonus", telegramUser, async (req,res,next) => { try { res.json(await buySakuraSlotsBonus(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
-app.post("/api/games/sakura-x-slots/spin", telegramUser, async (req,res,next) => { try { res.json(await playSakuraXSlots(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
-app.post("/api/games/sakura-x-slots/buy-bonus", telegramUser, async (req,res,next) => { try { res.json(await buySakuraXBonus(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
+app.post("/api/games/classic/spin", telegramUser, async (req,res,next) => { try { res.json(await playSakuraXSlots(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
+app.post("/api/games/classic/buy-bonus", telegramUser, async (req,res,next) => { try { res.json(await buySakuraXBonus(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
 
 app.get("/api/history", telegramUser, async (req, res, next) => {
   try {
