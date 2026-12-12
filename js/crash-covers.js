@@ -1,4 +1,4 @@
-import { scenery } from "./scenery.js?v=4";
+import { scenery } from "./scenery.js?v=5";
 
 // Render one representative frame per visible card. No animation loop in the lobby.
 const moments = { orbit: 2.4, deep: 2.7, sun: 1.1, drift: 1.8, wave: 1.4, alpine: 0.8 };

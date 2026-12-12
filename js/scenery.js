@@ -29,9 +29,9 @@ export function scenery(canvas, mode, { stillAt } = {}){
  beam.addColorStop(0,"#a9fffa69");beam.addColorStop(1,"#4efaff00");
  const skies={
   sun:["#57368f","#ffad64"],alpine:["#124594","#cbfaff"],deep:["#2bdfe6","#053179"],
-  wave:["#1284d5","#a4ffe2"],orbit:["#160d44","#873ac0"],drift:["#180d45","#fc398d"]
+  wave:["#1284d5","#a4ffe2"],orbit:["#160d44","#873ac0"],drift:["#080b30","#e73a9c"]
  };
- const sky=wash(...skies[mode]),road=wash("#562368","#0b1740");
+ const sky=wash(...skies[mode]),road=wash("#993879","#080e28");
  function horizon(t,y,color,speed,height){
   // Sample a continuous silhouette in world space, never tile a bitmap.
   c.beginPath();c.moveTo(-10,400);
@@ -291,10 +291,10 @@ export function scenery(canvas, mode, { stillAt } = {}){
   c.strokeStyle="#dafff8a0";c.lineWidth=1.5;c.stroke();
   const x=296+24*sin(t*1.25),jump=23*Math.max(0,cos(x*.017+a))**2;
   const pitch=-3+.32*(water(x+69)-water(x-69))+4*sin(a+x*.017);
-  const y=water(x)-42-jump+165*q*q;
-  sprite(x+53*q,y,311,pitch+67*q);
+  const y=water(x)-22-jump+165*q*q;
+  sprite(x+53*q,y,345,pitch+67*q);
   for(let i=0;i<34;i++){
-   const k=mod(t*1.9+i*.137,1),sx=x-98-k*185;
+   const k=mod(t*1.9+i*.137,1),sx=x-132-k*168;
    dot(sx,water(sx)-sin(k*PI)*(12+i%9*7)+i%7,1+i%5,"#dbffffbd");
   }
   layer(x=>water(x)+18+10*sin(.027*x+t*4)-119*q,sea,"#86ffee");
@@ -304,19 +304,55 @@ export function scenery(canvas, mode, { stillAt } = {}){
   }
  }
  function drift(t,q){
-  sun(439-50*sin(t*.24),126,62);
-  for(let i=0;i<5;i++)rect(365-50*sin(t*.24),131+i*9,148,2+i,"#f2679c");
-  stars(t,.42);
+  stars(t,.65);
+  const moon=446-39*sin(t*.24);
+  sun(moon,109,48);
+  horizon(t,160,"#482465",18,32);
+  // Distant broadcast tower, lit decks and aviation beacon.
+  const tower=mod(218-t*12,780)-80;
+  c.save();
+  c.translate(tower,0);
+  polygon([[-37,203],[-9,116],[0,38],[10,116],[37,203],[0,145]],"#ff745b");
+  for(let i=0;i<7;i++){
+   const y=77+i*16,w=5+i*2.7;
+   rect(-w,y,2*w,3,"#ffe9c2");
+  }
+  rect(-19,109,38,10,"#281942");rect(-20,110,40,4,"#ffaf72");
+  dot(0,39,3+sin(t*5),"#ff5576");c.restore();
   for(let layer=1;layer<=2;layer++){
-   const d=t*layer*.91,w=78;
-   for(let n=Math.floor(d);n<=Math.floor(d)+9;n++){
-    const x=(n-d)*w,y=220-(36+seed(n+layer*31)*121)/layer;
+   const w=layer===1?46:72;
+   const offset=t*(layer===1?35:102);
+   for(let n=Math.floor(offset/w);n*w-offset<600;n++){
+    const x=n*w-offset;
+    const y=layer===1?100+seed(n+19)*70:151+seed(n+73)*52;
     const neon=n%2?"#ff498e":"#69eaff";
-    rect(x,y,w-3,230-y,layer===1?"#1b1648a8":"#0d1438ed");
-    rect(x+2,y,3,226-y,neon);
-    for(let i=0;i<6;i++)rect(x+11,y+6+i*5,13+seed(i+n)*41,1.6,neon+"88");
+    rect(x,y,w-2,230-y,layer===1?"#211845":"#0b112d");
+    rect(x,y,5,230-y,"#36285c");
+    rect(x+1,y,w-4,2,neon);
+    if(n%3===0)rect(x+11,y-15,2,15,"#34214a");
+    for(let row=0;row*10<214-y;row++){
+     const ty=y+7+row*10;
+     rect(x+8,ty,w-15,4,neon+"35");
+     rect(x+8+(n+row+90)%3*8,ty,7,4,neon+"be");
+    }
+    if(layer===2 && n%2){
+     rect(x+34,y-12,25,55,neon);
+     rect(x+36,y-10,21,51,"#181349");
+     c.fillStyle=neon;c.font="bold 15px sans-serif";
+     c.fillText("東",x+39,y+10);c.fillText("京",x+39,y+30);
+    }
    }
   }
+  // Express train passing behind the track barrier.
+  const train=mod(t*220+290,1550)-820;
+  for(let car=0;car<6;car++){
+   const left=train+car*124;
+   rect(left,201,121,22,"#7374b5");
+   rect(left,205,121,10,"#20244b");
+   for(let j=0;j<7;j++)rect(left+5+j*16,206,11,7,"#ffdb98");
+   rect(left,217,121,3,"#36c6fb");
+  }
+  rect(0,222,600,8,"#101831");
   for(let i=0;i<3;i++){
    const x=mod(i*277-t*192,831)-110;
    rect(x,103,4,126,"#14132b");
@@ -363,11 +399,12 @@ export function scenery(canvas, mode, { stillAt } = {}){
  }
  if(still)paint(stillAt,0);
  ship.onload = () => { if(still)paint(stillAt,0);else refresh(); };
- if(mode==="drift")ship.onerror=()=>{
+ if(mode==="drift"||mode==="wave")ship.onerror=()=>{
   ship.onerror=null;
-  ship.src="./assets/drift-ship.png";
+  ship.src="./assets/"+mode+"-ship.png";
  };
- ship.src = mode==="drift" ? "./assets/drift-gt3.png" : "./assets/"+mode+"-ship.png";
+  const models = {drift:"drift-gt3.png", wave:"wave-offshore.png"};
+ ship.src = "./assets/" + (models[mode] || mode+"-ship.png");
  if(still)return ()=>{};
  let phase,start=0,end=0,raf=0,last=-Infinity;
  function frame(now){

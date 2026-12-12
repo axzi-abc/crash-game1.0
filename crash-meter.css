@@ -1,0 +1,53 @@
+/* Shared readout for all Crash scenes. */
+#world,#crashScene,.bike-scene{container-type:inline-size}
+#world{--meter:var(--accent)}
+#crashScene{--meter:#8be8ff}
+.bike-scene{--meter:#b39aff}
+.is-crashed :is(#world,#crashScene,.bike-scene){--meter:#ff7587}
+body :is(#world,#crashScene,.bike-scene) #multiplier{
+ position:absolute!important;
+ inset:4% auto auto 50%!important;
+ transform:translateX(-50%)!important;
+ display:flex!important;
+ width:max-content!important;
+ max-width:94%;
+ align-items:center;
+ justify-content:center;
+ gap:.16em;
+ font:italic 900 clamp(24px,8.5vw,47px)/1 system-ui,sans-serif!important;
+ font-size:clamp(23px,8.8cqi,48px)!important;
+ font-variant-numeric:tabular-nums!important;
+ letter-spacing:-.045em!important;
+ padding:.18em .34em .22em!important;
+ border-radius:.46em!important;
+ border:1px solid #ffffff47!important;
+ border-color:color-mix(in srgb,var(--meter) 60%,#ffffff22)!important;
+ background:linear-gradient(165deg,#262d46f5,#080c1df5 70%)!important;
+ box-shadow:inset 0 1px #fff3,0 5px 15px #05081957!important;
+ color:#f8fcff!important;
+ text-shadow:0 2px 3px #0006!important;
+ pointer-events:none;
+}
+body :is(#world,#crashScene,.bike-scene) #multiplier span{
+ display:grid;place-items:center;
+ width:1.28em;height:1.28em;
+ font:900 .66em/1 system-ui!important;
+ text-transform:lowercase;letter-spacing:0;
+ background:var(--meter);color:#0a1020!important;
+ text-shadow:none!important;border-radius:.37em;
+ box-shadow:inset 0 1px #fff8
+}
+#multiplier::before{
+ content:"";width:.47em;height:.52em;
+ background:linear-gradient(90deg,currentColor 22%,transparent 22% 39%,currentColor 39% 61%,transparent 61% 78%,currentColor 78%);
+ color:var(--meter);
+ clip-path:polygon(0 100%,0 66%,33% 66%,33% 34%,70% 34%,70% 0,100% 0,100% 100%);
+ opacity:.65
+}
+.is-running #multiplier::before{opacity:1}
+.is-crashed #multiplier::before{transform:scaleY(-1)}
+body .is-crashed :is(#world,#crashScene,.bike-scene) #multiplier{color:#ffb5bd!important}
+@media(prefers-reduced-motion:no-preference){
+ .is-running #multiplier::before{animation:meterSweep 1.15s ease-in-out infinite alternate}
+ @keyframes meterSweep{from{opacity:.52}to{opacity:1}}
+}

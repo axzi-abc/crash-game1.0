@@ -1,4 +1,4 @@
-import {scenery} from "./scenery.js?v=4";
+import {scenery} from "./scenery.js?v=5";
 import {CrashEngine,Phase} from "./engine.js?v=5";
 import {formatCoins,payoutCents} from "./math.js";
 const $=id=>document.getElementById(id);
@@ -71,8 +71,9 @@ function render(type,s){
   if(type==="crash")tone(220,36);
   if(type==="cashout")tone(460,990);
  }
- const value=Number(s.multiplier||1).toFixed(2)+"×";
- if($("multiplier").textContent!==value)$("multiplier").textContent=value;
+ const value=Number(s.multiplier||1).toFixed(2);
+ const digits=$("multiplier").firstChild;
+ if(digits.nodeValue!==value)digits.nodeValue=value;
  const remaining=Math.max(0,s.deadline-performance.now());setText($("countdownText"),running?"Заберите выигрыш до срыва":crashed?"Следующий раунд скоро":"Новый раунд через "+(remaining/1000).toFixed(1)+" сек");
 setText($("countdownValue"),running?"LIVE":crashed?"—":(remaining/1000).toFixed(1));
 $("countdownBar").style.width=running?"100%":(crashed?0:100*(1-remaining/7000))+"%";$("countdownBar").parentElement.classList.toggle("active",running);
@@ -91,4 +92,4 @@ engine.addEventListener("error",e=>{$("playButtonSub").textContent=e.detail.mess
 ["countdown","tick","start","crash","bet","cashout","balance","pending"].forEach(t=>engine.addEventListener(t,e=>render(t,e.detail)));
 $("soundToggle").addEventListener("click",()=>{if($("soundToggle").classList.toggle("active")){audio ||= new (window.AudioContext||window.webkitAudioContext)();audio.resume();tone(400,700)}});
 render("init",engine.snapshot());engine.start();
-if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=104").catch(()=>{}));
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=105").catch(()=>{}));
