@@ -156,9 +156,14 @@ body{background:var(--dark)}
 .fruit-buy-options{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .fruit-buy-option{justify-content:center;border-color:#fff3;background:#fff1;border-radius:9px}
 .fruit-buy-option b{font-size:12px}
-.fruit-auto{display:grid;grid-template-columns:36% 1fr;gap:5px;align-items:center}
+.fruit-auto{display:grid;grid-template-columns:36% minmax(0,1fr) auto;gap:5px;align-items:center}
 .fruit-auto-top{flex-direction:column;align-items:start;gap:0}
-.fruit-auto-slider{margin:0;height:29px;accent-color:var(--gold)}
+.turbo-toggle{display:flex;align-items:center;justify-content:center;gap:5px;min-height:30px;padding:0 7px;border-radius:9px;background:#ffffff0d;color:var(--gold);font:800 11px system-ui;cursor:pointer}
+.turbo-toggle input{width:16px;height:16px;margin:0;accent-color:var(--gold);cursor:pointer}
+.turbo-toggle:has(:checked){box-shadow:inset 0 0 0 1px var(--gold);background:var(--light)}
+#fruitReels.turbo .turn i{animation-duration:65ms}
+#fruitReels.turbo .hit i{animation-duration:200ms}
+.fruit-auto-slider{min-width:0;margin:0;height:29px;accent-color:var(--gold)}
 .fruit-auto-actions{grid-column:1/-1;grid-template-columns:1.55fr 1fr;gap:5px}
 @media(min-height:721px){.fruit-brand b{font-size:0}.fruit-brand b:before{content:'ARCADE';font-size:14px}}
 @media(max-height:720px){
@@ -211,20 +216,20 @@ body{background:var(--dark)}
 <p class="fruit-buy-note">Цена — общая ставка на всю серию. Сумма списывается сразу; выигрыш начисляется после каждого вращения. Покупка доступна, когда нет активного бонуса.</p>
 </section>
 <div class="fruit-auto">
-<div class="fruit-auto-top"><label for="fruitAutoCount">АВТОСТАВКА</label><output id="fruitAutoCountValue" for="fruitAutoCount">10 ВРАЩЕНИЙ</output></div><input class="fruit-auto-slider" id="fruitAutoCount" type="range" min="1" max="100" step="1" value="10" aria-label="Количество платных вращений в автоставке"><div class="fruit-auto-scale"><span>1</span><span>100</span></div>
+<div class="fruit-auto-top"><label for="fruitAutoCount">АВТОСТАВКА</label><output id="fruitAutoCountValue" for="fruitAutoCount">10 ВРАЩЕНИЙ</output></div><input class="fruit-auto-slider" id="fruitAutoCount" type="range" min="1" max="100" step="1" value="10" aria-label="Количество платных вращений в автоставке"><label class="turbo-toggle"><input id="turbo" type="checkbox">Турбо ×2</label><div class="fruit-auto-scale"><span>1</span><span>100</span></div>
 <div class="fruit-auto-actions"><button id="fruitAutoStart" type="button">ЗАПУСТИТЬ АВТО</button><button id="fruitAutoStop" type="button" disabled>ОСТАНОВИТЬ</button></div>
 <p>Бонусные бесплатные вращения запускаются и завершаются автоматически и не входят в выбранное количество. Остановка срабатывает после текущего вращения и завершения бонуса.</p>
 </div>
 <p class="fruit-hint">3 и более символов BONUS открывают 9–12 автоматических вращений. Множители закрепляются в центре 3×3 до конца серии.</p>
 </section>
 <dialog id="rules"><form method="dialog"><b>Правила</b><button>Закрыть</button></form>
-<p>Выбранная сумма в монетах — ставка за одно платное вращение. Покупка бонуса списывает цену всей серии сразу. Выигрыши начисляются после каждого вращения. Автоставка считает только платные вращения. Остановка завершает текущий спин и его бонус.</p><p>Три и более BONUS запускают от 9 до 12 автоматических вращений. Множители закрепляются в центре 3×3 до конца серии.</p>
+<p>Выбранная сумма в монетах — ставка за одно платное вращение. Покупка бонуса списывает цену всей серии сразу. Выигрыши начисляются после каждого вращения. Автоставка считает только платные вращения. Остановка завершает текущий спин и его бонус. Турбо вдвое ускоряет обычные и бонусные вращения со следующего спина.</p><p>Три и более BONUS запускают от 9 до 12 автоматических вращений. Множители закрепляются в центре 3×3 до конца серии.</p>
 <p id="lineRules"></p>
 <p>WILD и × заменяют обычные символы. В выигрышной комбинации ×2 добавляет ещё одну выплату, ×3 — две, ×5 — четыре. Прибавки складываются.</p>
 <p>При выпадении бонуса база вращения — ⅔ ставки. При покупке — цена пакета, делённая на число вращений и на 7. Округление вниз до сотых. Повторных бонусов внутри серии нет.</p>
 <b id="payTitle"></b><div id="payments"></div></dialog></main>
 <div class="fruit-bonus-overlay" id="fruitBonusOverlay" aria-hidden="true"><div class="fruit-bonus-fruits" id="fruitBonusFruitField"></div><div class="fruit-bonus-title">БОНУС!<small></small></div></div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script type="module" src="./js/expedition.js?v=296"></script>
+<script type="module" src="./js/expedition.js?v=297"></script>
 <script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=287",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));</script>
 </body></html>

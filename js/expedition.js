@@ -124,7 +124,10 @@ function accept(result) {
   ready = true;
   update();
 }
+const speed = () => $("turbo").checked ? 0.5 : 1;
+
 async function splash(finished=false) {
+  const factor = speed();
   const overlay = $("fruitBonusOverlay");
   const heading = overlay.querySelector(".fruit-bonus-title");
   const small = heading.querySelector("small");
@@ -134,15 +137,18 @@ async function splash(finished=false) {
   if (!finished) {
     for(let i=0;i<8;i++){
       small.textContent = (9+i%4)+" ВРАЩЕНИЙ";
-      await wait(65);
+      await wait(65*factor);
     }
   }
   small.textContent = finished ? "+"+fmt(state.earned) : state.total+" ВРАЩЕНИЙ";
-  await wait(1300);
+  await wait(1300*factor);
   overlay.classList.remove("is-visible");
   overlay.setAttribute("aria-hidden","true");
 }
 async function spinOne(free) {
+  const factor = speed();
+  const start = performance.now();
+  $("fruitReels").classList.toggle("turbo",factor === 0.5);
   const rolling = cells.map((_,i)=>!state.locks[i]);
   cells.forEach((cell,i)=>{
     cell.className = rolling[i] ? "fruit-cell turn" : "fruit-cell lock";
@@ -151,23 +157,26 @@ async function spinOne(free) {
     cells.forEach((cell,i)=>{
       if (rolling[i]) cell.firstChild.dataset.symbol = Math.floor(Math.random()*6);
     });
-  },65);
+  },65*factor);
   try {
     const result = await request(free ? "free":"spin",stake);
     if (result.grid.length !== cells.length) throw new Error("Игра обновляется. Обновите поле.");
     for(let col=0;col<cols;col++){
-      await wait(360);
+      // Count the request toward the first reel without skipping later stops.
+      const elapsed = col === 0 ? performance.now()-start : 0;
+      await wait(Math.max(0,360*factor-elapsed));
       for(let row=0;row<rows;row++){
         const i = row*cols+col;
         rolling[i] = false;
         put(i,result.grid[i],result.wins.includes(i));
       }
     }
+    clearInterval(timer);
     accept(result);
     $("fruitMessage").textContent = (free ? "БОНУС · " : "") + (result.payout ? "+"+fmt(result.payout) : "БЕЗ ВЫИГРЫША");
     if (!free && state.left) await splash();
     if (free && !state.left) {
-      await wait(750);
+      await wait(750*speed());
       await splash(true);
       restore();
       $("fruitMessage").textContent = "ИТОГ БОНУСА · +" + fmt(state.earned);
@@ -204,7 +213,7 @@ async function run(count=0,price=0,auto=false) {
         await spinOne(false);
         paid++;
       }
-      if(state.left || paid<count) await wait(750);
+      if(state.left || paid<count) await wait(750*speed());
     }
   } catch(error) {
     ready = false;
