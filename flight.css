@@ -23,3 +23,45 @@
 #world #arenaMessage,#world #multiplier{z-index:4}
 @media(prefers-reduced-motion:reduce){.flight #world *{animation:none!important}}
 
+
+.flight{
+ background:radial-gradient(ellipse at 42% 0,color-mix(in srgb,var(--accent) 15%,#080914),transparent 560px),#090a13
+}
+.flight #gameName{
+ display:flex;align-items:center;gap:12px;margin:12px 0;
+ font-size:clamp(23px,6.6vw,36px);letter-spacing:-.04em
+}
+.flight #gameName:after{
+ content:"";height:2px;flex:1;background:linear-gradient(90deg,var(--accent),transparent);opacity:.5
+}
+.flight .game-column .flight-arena{
+ background:#101421!important;border:1px solid color-mix(in srgb,var(--accent) 42%,#161924)!important;
+ border-radius:20px!important;box-shadow:0 12px 38px #0005!important
+}
+.flight .arena-top,.flight .countdown-wrap{background:#101421!important}
+.flight .arena-top :is(.round-id,.status-pill),.flight .countdown-meta span{font-size:11px!important;letter-spacing:.025em}
+.flight #countdownBar{background:linear-gradient(90deg,var(--accent),#efffff)!important}
+.flight #countdownValue,.flight .status-pill,.flight .slot-heading b{color:var(--accent)!important}
+.flight #world #multiplier{
+ top:5%;font-size:clamp(38px,11vw,62px);letter-spacing:-.055em;font-weight:900;
+ text-shadow:0 2px 3px #0f172790,0 6px 21px #11142888
+}
+.flight #world:after{background:linear-gradient(#06091b99,transparent 34%,transparent 73%,#020611ed)}
+.flight .play-button:not(:disabled):not(.cashout){
+ background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 54%,white),var(--accent))!important;
+ border-color:#ffffff50!important;color:#101124!important;box-shadow:0 5px 16px #0003!important
+}
+.flight .play-button:not(:disabled):not(.cashout) :is(span,small){color:#101124!important}
+.flight .bet-panel .slot-options input{accent-color:var(--accent)}
+.flight .bet-panel .slot-options label{min-height:32px;font-size:12px!important}
+.flight .bet-panel .amount-box button{min-width:32px;min-height:38px}
+.flight .bet-panel .amount-box input{font-size:16px!important;min-width:0}
+.flight .play-button{min-height:56px!important}
+.flight .play-button span{font-size:clamp(12px,3.55vw,16px)!important}
+.flight .play-button small{font-size:11px!important}
+@media(max-width:480px){
+ .flight .topbar .brand{font-size:14px!important}
+ .flight .topbar .back-link,.flight .topbar .balance-value{font-size:12px!important}
+ .flight .topbar .top-actions{gap:6px!important}
+ .flight .bet-panel .slot-heading span{display:none}
+}

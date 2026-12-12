@@ -1,4 +1,4 @@
-import {scenery} from "./scenery.js?v=3";
+import {scenery} from "./scenery.js?v=4";
 import {CrashEngine,Phase} from "./engine.js?v=5";
 import {formatCoins,payoutCents} from "./math.js";
 const $=id=>document.getElementById(id);
@@ -91,4 +91,4 @@ engine.addEventListener("error",e=>{$("playButtonSub").textContent=e.detail.mess
 ["countdown","tick","start","crash","bet","cashout","balance","pending"].forEach(t=>engine.addEventListener(t,e=>render(t,e.detail)));
 $("soundToggle").addEventListener("click",()=>{if($("soundToggle").classList.toggle("active")){audio ||= new (window.AudioContext||window.webkitAudioContext)();audio.resume();tone(400,700)}});
 render("init",engine.snapshot());engine.start();
-if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=103").catch(()=>{}));
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=104").catch(()=>{}));

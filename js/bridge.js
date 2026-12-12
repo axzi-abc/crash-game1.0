@@ -1,7 +1,7 @@
 // All structural elements and hit areas share the same projection.
 export function buildBridge(root, makeTile) {
-  const edges = [107, 151, 200, 256, 320, 394, 482];
-  const extent = y => 62 + (y - edges[0]) * .295;
+  const edges = [95, 146, 200, 259, 325, 399, 484];
+  const extent = y => 64 + (y - edges[0]) * .28;
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 400 500");
   svg.setAttribute("preserveAspectRatio", "none");
@@ -16,8 +16,8 @@ export function buildBridge(root, makeTile) {
       steel += line(x-1,y,x2-1,y2,width*.54,"#687881");
       steel += line(x-2,y,x2-2,y2,1.3,"#f7d8a1");
     };
-    beam(rail(100),100,rail(510),510,10);
-    beam(200+sign*5,100,200+sign*14,510,6);
+    beam(rail(95),95,rail(510),510,10);
+    beam(200+sign*5,95,200+sign*14,510,6);
     for (const y of edges) {
       const x = rail(y);
       const top = y - 25 - (y-107)*.14;
@@ -26,10 +26,10 @@ export function buildBridge(root, makeTile) {
       steel += line(x,y,200+sign*5,y,6,"#13252e");
       steel += line(x,y-2,200+sign*5,y-2,1.5,"#a4b8b8");
     }
-    beam(rail(107)+sign*5,82,rail(535)+sign*5,450,4);
-    beam(rail(107)+sign*3,96,rail(535)+sign*3,497,2);
+    beam(rail(95)+sign*5,70,rail(535)+sign*5,448.4,4);
+    beam(rail(95)+sign*3,83,rail(535)+sign*3,493,2);
   }
-  svg.innerHTML = '<path fill="#243336" stroke="#e9c18c" d="M142 97H258L266 107H134Z"/>'+steel;
+  svg.innerHTML = '<path fill="#243336" stroke="#e9c18c" d="M144 78H256L268 95H132Z"/>'+steel;
   root.append(svg);
   const rows = [];
   for(let i=0;i<edges.length-1;i++){

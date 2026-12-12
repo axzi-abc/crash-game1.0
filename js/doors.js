@@ -1,4 +1,4 @@
-import { buildBridge } from "./bridge.js?v=1";
+import { buildBridge } from "./bridge.js?v=2";
 import { accountApi, hasTelegramAccount } from "./game-account.js";
 import { steps, maxStake, minStake, multiplier, start, move, view } from "../backend/src/doors-rules.mjs?v=1";
 
@@ -8,6 +8,11 @@ const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const money = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
 const coins = amount => money.format(amount / 100) + " ₵";
 const factor = step => money.format(step ? multiplier(step) : 1) + "×";
+const progress = Array.from({length: steps}, () => {
+  const marker = document.createElement("i");
+  byId("progress").append(marker);
+  return marker;
+});
 const demoKey = "arcade.doors.v1";
 
 let demo = { round: null, balance: 100000 };
@@ -75,6 +80,10 @@ function render() {
   byId("bridge").hidden = mode !== "bridge";
   byId("balance").textContent = ready ? coins(state.balanceCents) : "—";
   byId("step").textContent = step + " / " + steps;
+  progress.forEach((marker, index) => {
+    marker.classList.toggle("passed", index < step);
+    marker.classList.toggle("failed", index === step && phase === "lost");
+  });
   byId("factor").textContent = phase === "lost" ? "0×" : factor(step);
   byId("next").textContent = (phase === "idle" || active()) ? "Следом " + factor(step + 1) : "";
   const title = mode === "bridge" ? "Стеклянный мост" : "Doors";
@@ -156,7 +165,7 @@ async function perform(action, side) {
       pending = null;
       reveal = state.history.at(-1);
       const hit = mode === "bridge" ? bridge[state.history.length - 1][side] : doors[side];
-      if (!reducedMotion.matches && hit.animate) {
+      if (mode === "bridge" && !reducedMotion.matches && hit.animate) {
         const lost = state.phase === "lost";
         const scene = byId("scene");
         const bounds = scene.getBoundingClientRect();

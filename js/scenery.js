@@ -28,7 +28,7 @@ export function scenery(canvas, mode, { stillAt } = {}){
  const beam=c.createLinearGradient(355,0,600,0);
  beam.addColorStop(0,"#a9fffa69");beam.addColorStop(1,"#4efaff00");
  const skies={
-  sun:["#913fae","#ffa95e"],alpine:["#1862c0","#aef6ff"],deep:["#2bdfe6","#053179"],
+  sun:["#57368f","#ffad64"],alpine:["#124594","#cbfaff"],deep:["#2bdfe6","#053179"],
   wave:["#1284d5","#a4ffe2"],orbit:["#160d44","#873ac0"],drift:["#180d45","#fc398d"]
  };
  const sky=wash(...skies[mode]),road=wash("#562368","#0b1740");
@@ -41,8 +41,17 @@ export function scenery(canvas, mode, { stillAt } = {}){
   }
   c.lineTo(610,400);c.fillStyle=color;c.fill();
  }
+ // Reuse a soft, precomputed light across the moving sky.
+ const glow = c.createRadialGradient(0,0,0,0,0,180);
+ glow.addColorStop(0,"#fff9bdcc");
+ glow.addColorStop(.38,"#ffb65c69");
+ glow.addColorStop(1,"#ff876000");
  function sun(x,y,r){
-  dot(x,y,r*1.5,"#ffd68e22");dot(x,y,r*1.18,"#ffe19744");dot(x,y,r,"#fff4b7");
+  c.save();
+  c.translate(x,y);
+  rect(-180,-180,360,360,glow);
+  dot(0,0,r,"#fff4ce");
+  c.restore();
  }
  function sprite(x,y,w,degrees,scale=1){
   if(!ship.naturalWidth||scale<=0)return;
@@ -94,6 +103,15 @@ export function scenery(canvas, mode, { stillAt } = {}){
   horizon(t,213+l,hot?"#b14978":"#599cdb",hot?15:43,63);
   horizon(t,277+l,hot?"#712959":"#3762ab",hot?38:81,73);
   if(hot)horizon(t,330+l,"#431f56",58,48);
+  if(hot){
+   // A scattering of warm windows in the canyon below the balloon.
+   for(let i=0;i<36;i++){
+    const x=mod(i*113-t*38,644)-22;
+    const y=321+l+29*sin(i*8);
+    rect(x,y,11,45,"#512548");
+    rect(x+2,y+5,3,4,"#ffe096");
+   }
+  }
   birds(t, 148+l*.9, hot?32:59, hot?"#ffc3acb0":"#334b85a8");
   gusts(t, hot?79:179, "#e5faff68");
   if(!hot){
@@ -112,6 +130,7 @@ export function scenery(canvas, mode, { stillAt } = {}){
     const n=Math.floor(t*1.35)+i,x=(n-t*1.35)*112-155;
     const y=362-85*seed(n)+up*35;
     polygon([[x-115,400],[x,y],[x+108,400]],"#466183");
+    polygon([[x,y],[x+108,400],[x+20,400],[x+13,y+57],[x-11,y+34]],"#2b456b");
     polygon([[x-45,y+(400-y)*.39],[x,y],[x+45,y+(400-y)*.42],[x+10,y+17],[x-8,y+26]],"#e8f7ff");
    }
   }
@@ -176,6 +195,22 @@ export function scenery(canvas, mode, { stillAt } = {}){
    c.moveTo(x,y+24);c.quadraticCurveTo(x+17*sin(t*2+i),y,x+4,y-15);
   }
   c.strokeStyle="#3ea699a0";c.lineWidth=2.5;c.stroke();
+  // Bioluminescent jellyfish drift up at different depths.
+  for(let i=0;i<4;i++){
+   const height=mod(i*125-t*(27+i*4),530)-85;
+   const left=87+i*143+19*sin(t*.9+i);
+   const size=10+i*2+2*sin(3*t+i);
+   c.beginPath();
+   c.ellipse(left,height,size,size*.84,0,PI,tau);
+   c.fillStyle="#a4fcff6e";c.fill();
+   c.beginPath();
+   for(let leg=-1;leg<=1;leg++){
+    const origin=left+leg*size*.6;
+    c.moveTo(origin,height);
+    c.bezierCurveTo(origin-8,height+9,origin+10,height+17,origin+5*sin(t*3+i),height+26);
+   }
+   c.strokeStyle="#acffff99";c.lineWidth=1.3;c.stroke();
+  }
   const x=280+24*sin(t*.73),cy=y+220*q*q;
   polygon([[x+106,cy],[620,cy-68],[620,cy+81]],beam);
   sprite(x,cy,254,5+sin(t*1.4)*4+51*q);
@@ -204,6 +239,12 @@ export function scenery(canvas, mode, { stillAt } = {}){
    const mx=mod(i*187-t*57,700)-50,my=mod(i*73+t*26,490)-50;
    dot(mx,my,5+i,"#492472");dot(mx-3,my-3,2+i*.45,"#9662c1");
   }
+  // Atmospheric limb and moving cloud bands.
+  const limb=815+lift*130;
+  dot(221,limb,512,"#94cdff36");
+  dot(221,limb,503,"#76eeff");
+  dot(221,limb,499,"#3567be");
+  dot(221,limb+13,503,"#213a85");
   const px=u=>170+210*ease(u/4)+32*sin(u*.85);
   const py=u=>256-104*ease(u/5)+17*sin(u*1.35);
   const x=px(t),y=py(t);
@@ -236,6 +277,11 @@ export function scenery(canvas, mode, { stillAt } = {}){
    c.strokeStyle=foam;c.lineWidth=3;c.stroke();
   }
   layer(x=>228+9*sin(x*.024+t*2),sea,"#9cffff99");
+  const sailX=mod(521-t*24,700)-48;
+  const sailY=227+8*sin(sailX*.024+t*2);
+  polygon([[sailX,sailY-44],[sailX-23,sailY-5],[sailX,sailY-5]],"#fff2d6");
+  polygon([[sailX+3,sailY-37],[sailX+18,sailY-5],[sailX+3,sailY-5]],"#ff7958");
+  polygon([[sailX-27,sailY-3],[sailX+24,sailY-3],[sailX+15,sailY+5],[sailX-20,sailY+5]],"#143955");
   layer(water,front,"#ccffff");
   c.beginPath();
   for(let i=0;i<25;i++){
@@ -271,6 +317,13 @@ export function scenery(canvas, mode, { stillAt } = {}){
     for(let i=0;i<6;i++)rect(x+11,y+6+i*5,13+seed(i+n)*41,1.6,neon+"88");
    }
   }
+  for(let i=0;i<3;i++){
+   const x=mod(i*277-t*192,831)-110;
+   rect(x,103,4,126,"#14132b");
+   rect(x,103,46,5,"#201432");
+   rect(x+6,108,38,3,"#d1ffff");
+   polygon([[x+7,111],[x+43,111],[x+97,228],[x-33,228]],"#80ecff17");
+  }
   rect(0,229,600,4,"#fe4787");
   rect(0,233,600,155,road);
   for(let i=0;i<5;i++){
@@ -296,6 +349,10 @@ export function scenery(canvas, mode, { stillAt } = {}){
   }
   c.beginPath();c.ellipse(x,y+46,162,10,0,0,tau);c.fillStyle="#080a22";c.fill();
   polygon([[x+141,y+15],[605,y+5],[605,y+61]],"#45efff45");
+  c.save();
+  c.translate(x,y+100);c.scale(1,-.38);c.globalAlpha=.22;
+  sprite(0,75,324,0);
+  c.restore();
   sprite(x,y,324,.65*sin(t*3)-25*q);
  }
  const draw={orbit,deep,wave,drift,sun:(t,q)=>flight(t,q,true),alpine:(t,q)=>flight(t,q,false)}[mode];
