@@ -1,0 +1,21 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090f17"><title>STONKS · ARCADE</title>
+<link rel="stylesheet" href="./stonks.css"><script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head><body><main>
+<header><a href="./crash.html" aria-label="Все краши">‹</a><h1>STONKS</h1><b id="balance">—</b>
+<button id="sound" aria-label="Звук" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="off" d="M16 10l5 5m0-5-5 5"/></svg></button></header>
+<div id="history" aria-label="Последние раунды"></div>
+<section id="arena">
+<canvas id="chart" aria-hidden="true"></canvas>
+<div class="ticker"><b>ARC / ₵</b><span id="round">#001</span></div>
+<div class="meter"><strong id="multiplier">1.00</strong><div id="position">Открытие торгов</div></div>
+<div id="sale"></div><div id="crash">MARKET CRASH<b id="final"></b></div>
+</section>
+<div class="strip"><span id="status" role="status">Открытие торгов</span><strong id="clock"></strong></div>
+<div class="crash-bet-actions"><button class="play-button" id="playButton" disabled><span id="playButtonTitle">ПОЗИЦИЯ 1</span><small id="playButtonSub">Открытие торгов</small></button><button class="play-button second-bet-button" id="playButton2" disabled><span id="playButtonTitle2">ПОЗИЦИЯ 2</span><small id="playButtonSub2">Дополнительная ставка</small></button></div>
+<div class="crash-bet-slots">
+<section class="crash-bet-slot"><div class="slot-heading"><b>ПОЗИЦИЯ 1</b><span>Основная</span></div><label for="betInput">Инвестиция</label><div class="amount-box"><button id="minusBet" aria-label="Уменьшить ставку 1">−</button><input id="betInput" type="number" min="10" max="10000000" step="1" value="100" inputmode="numeric"><span>₵</span><button id="plusBet" aria-label="Увеличить ставку 1">+</button></div><div class="quick-bets"><button data-add="-100" data-slot="1">−100</button><button data-add="-10" data-slot="1">−10</button><button data-add="10" data-slot="1">+10</button><button data-add="100" data-slot="1">+100</button><button id="maxBet">MAX</button></div><div class="slot-options"><label><input id="autoBetToggle" type="checkbox"> Автопокупка</label><label><input id="autoCashoutToggle1" type="checkbox"> Автопродажа</label><div class="auto-multiplier"><input aria-label="Цель автопродажи 1" id="autoCashoutMultiplier1" type="number" min="1.01" max="10000" step="0.01" value="2.00"><span>x</span></div></div></section>
+<section class="crash-bet-slot"><div class="slot-heading"><b>ПОЗИЦИЯ 2</b><span>Дополнительная</span></div><label for="betInput2">Инвестиция</label><div class="amount-box"><button id="minusBet2" aria-label="Уменьшить ставку 2">−</button><input id="betInput2" type="number" min="10" max="10000000" step="1" value="100" inputmode="numeric"><span>₵</span><button id="plusBet2" aria-label="Увеличить ставку 2">+</button></div><div class="quick-bets"><button data-add="-100" data-slot="2">−100</button><button data-add="-10" data-slot="2">−10</button><button data-add="10" data-slot="2">+10</button><button data-add="100" data-slot="2">+100</button><button id="maxBet2">MAX</button></div><div class="slot-options"><label><input id="autoBetToggle2" type="checkbox"> Автопокупка</label><label><input id="autoCashoutToggle2" type="checkbox"> Автопродажа</label><div class="auto-multiplier"><input aria-label="Цель автопродажи 2" id="autoCashoutMultiplier2" type="number" min="1.01" max="10000" step="0.01" value="2.00"><span>x</span></div></div></section></div>
+<footer>Виртуальные акции · Вторая покупка доступна после первой</footer>
+</main><script type="module" src="./js/stonks.js"></script></body></html>
