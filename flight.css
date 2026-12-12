@@ -65,3 +65,27 @@
  .flight .topbar .top-actions{gap:6px!important}
  .flight .bet-panel .slot-heading span{display:none}
 }
+
+@media(max-width:700px){
+ .flight .bet-panel .crash-bet-slot .slot-options{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:2px!important;height:auto!important;min-width:0
+ }
+ .flight .bet-panel .slot-options label{
+  display:flex!important;align-items:center;gap:7px!important;width:100%;margin:0!important
+ }
+ .flight .bet-panel .slot-options .auto-multiplier{
+  display:flex!important;align-items:center;justify-content:flex-start!important;gap:5px;width:100%!important
+ }
+ .flight .topbar .back-link{white-space:nowrap;padding-inline:6px!important}
+ .flight .topbar .crash-header-balance>span:first-child:not(.balance-value){display:none}
+ .flight .bet-panel .crash-bet-slot .quick-bets{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important}
+ .flight .bet-panel .quick-bets button{min-width:0!important;padding:0!important;font-size:10px!important;min-height:30px}
+ .flight .bet-panel .quick-bets button:last-child{grid-column:1/-1}
+}
+@media(max-width:355px){
+ .flight .topbar .brand>span:nth-child(2){display:none}
+ .flight .crash-bet-slot{padding:6px!important}
+ .flight .bet-panel .amount-box button{min-width:25px}
+ .flight .bet-panel .quick-bets button{font-size:9px!important}
+}
