@@ -1,3 +1,4 @@
+import {bikeAudio} from "./bike-audio.js";
 import {bindTargets} from "./crash-controls.js?v=288";
 import {CrashEngine,Phase} from "./engine.js?v=288";
 import {formatCoins,payoutCents} from "./math.js";
@@ -39,10 +40,27 @@ async function processAutoBets(){
 }
 bindTargets(engine);
 window.addEventListener("pagehide",engine.pauseAuto);
+const playSound=bikeAudio($("soundToggle"));
 function render(type,s){
  if(s.round!==lastRound){lastRound=s.round;autoPlaced={1:-1,2:-1};}
  if(type==="tick"&&document.hidden)return;
- if(type!=="tick")$("balance").innerHTML=formatCoins(s.balance)+' <small>₵</small>';$("roundId").textContent="ЗАЕЗД #"+String(s.round).padStart(3,"0");const running=s.phase===Phase.RUNNING,crashed=s.phase===Phase.CRASHED;const arena=document.querySelector(".bike-arena");arena.classList.toggle("is-running",running);arena.classList.toggle("is-crashed",crashed);document.querySelector(".bike-scene").classList.toggle("is-caught",crashed);$("bikeCaughtOverlay").hidden=!crashed;$("statusPill").className="status-pill"+(running?" running":crashed?" crashed":"");$("statusPill").innerHTML="<i></i> "+(running?"УХОД ОТ ПОГОНИ":crashed?"ЗАЕЗД СОРВАН":"НА СТАРТЕ");$("multiplier").innerHTML=Number(s.multiplier||1).toFixed(2)+"<span>x</span>";$("arenaMessage").textContent=running?"ПОЛИЦИЯ ПОЗАДИ · ЗАБИРАЙ ВЫИГРЫШ":crashed?"МОТОЦИКЛИСТ ОСТАНОВИЛСЯ · СТАВКА ПРОИГРАНА":"ПРИГОТОВЬСЯ К ЗАЕЗДУ";const remaining=Math.max(0,s.deadline-performance.now());$("countdownText").textContent=running?"Заберите выигрыш до срыва":crashed?"Следующий заезд скоро":"Новый заезд через "+(remaining/1000).toFixed(1)+" сек";$("countdownValue").textContent=running?"LIVE":crashed?"—":(remaining/1000).toFixed(1);$("countdownBar").style.width=running?"100%":(crashed?0:100*(1-remaining/7000))+"%";$("countdownBar").parentElement.classList.toggle("active",running);
+ playSound(type,s);
+ const running=s.phase===Phase.RUNNING,crashed=s.phase===Phase.CRASHED;
+ if(type!=="tick"){
+  $("balance").textContent=formatCoins(s.balance)+" ₵";
+  $("roundId").textContent="ЗАЕЗД #"+String(s.round).padStart(3,"0");
+  const arena=document.querySelector(".bike-arena");
+  arena.classList.toggle("is-running",running);
+  arena.classList.toggle("is-crashed",crashed);
+  $("bikeScene").classList.toggle("is-caught",crashed);
+  $("bikeCaughtOverlay").hidden=!crashed;
+  $("statusPill").className="status-pill"+(running?" running":crashed?" crashed":"");
+  $("statusPill").innerHTML="<i></i> "+(running?"УХОД ОТ ПОГОНИ":crashed?"ЗАЕЗД СОРВАН":"НА СТАРТЕ");
+  $("arenaMessage").textContent=running?"ПОЛИЦИЯ ПОЗАДИ · ЗАБИРАЙ ВЫИГРЫШ":crashed?"ПОГОНЯ ОКОНЧЕНА":"ПРИГОТОВЬСЯ К ЗАЕЗДУ";
+ }
+ const digits=$("multiplier").firstChild,value=Number(s.multiplier||1).toFixed(2);
+ if(digits.nodeValue!==value)digits.nodeValue=value;
+ const remaining=Math.max(0,s.deadline-performance.now());$("countdownText").textContent=running?"Заберите выигрыш до срыва":crashed?"Следующий заезд скоро":"Новый заезд через "+(remaining/1000).toFixed(1)+" сек";$("countdownValue").textContent=running?"LIVE":crashed?"—":(remaining/1000).toFixed(1);$("countdownBar").style.width=running?"100%":(crashed?0:100*(1-remaining/7000))+"%";$("countdownBar").parentElement.classList.toggle("active",running);
 const bets=s.bets||[];for(const slot of [1,2]){const bet=bets.find(b=>b.slot===slot),button=$(slot===1?"playButton":"playButton2"),title=$(slot===1?"playButtonTitle":"playButtonTitle2"),sub=$(slot===1?"playButtonSub":"playButtonSub2"),cash=$("cashoutAmount"+(slot===1?"":"2")),$hint=$("cashoutHint"+(slot===1?"":"2"));const canBet=s.phase===Phase.COUNTDOWN&&!s.pending&&s.accountReady&&!bet&&(slot===1||(bets.some(b=>b.slot===1)&&!bets.some(b=>b.slot===2)));const canCash=running&&!s.pending&&bet&&!bet.cashedOut;button.disabled=!(canBet||canCash);button.classList.toggle("cashout",!!canCash);title.textContent=canCash?"ЗАБРАТЬ "+slot:"СТАВКА "+slot;sub.textContent=canCash?"ВЫПЛАТА "+formatCoins(payoutCents(bet.stake,s.multiplier||1))+" ₵":canBet?"Войти в заезд":bet?.cashedOut?"Выплата получена":s.pending?"ОБРАБОТКА":"ОЖИДАНИЕ";cash.textContent=bet?.cashedOut?formatCoins(bet.payout)+" ₵":canCash?formatCoins(payoutCents(bet.stake,s.multiplier))+" ₵":"—";$hint.textContent=bet?.cashedOut?"Забрано на "+bet.at.toFixed(2)+"x":bet?"Ставка "+formatCoins(bet.stake)+" ₵": "Сделайте ставку до старта";}
 const active=bets.filter(b=>!b.cashedOut);$("betSummary").textContent=formatCoins(active.reduce((a,b)=>a+b.stake,0))+" ₵";$("potentialWin").textContent=formatCoins(active.reduce((a,b)=>a+payoutCents(b.stake,s.multiplier||1),0))+" ₵";
 if(type==="crash"||type==="init")$("history").innerHTML=s.history.length?s.history.map(h=>'<span class="history-chip '+(h.multiplier<2?"low":"")+'">'+Number(h.multiplier).toFixed(2)+'x</span>').join(""):'<span class="history-empty">Пока нет завершённых заездов</span>';
@@ -50,6 +68,6 @@ if(s.phase===Phase.COUNTDOWN&&(type==="countdown"||type==="bet"||type==="tick"))
 }
 engine.addEventListener("error",e=>{$("playButtonSub").textContent=e.detail.message;});
 ["countdown","tick","start","crash","bet","cashout","balance","pending"].forEach(t=>engine.addEventListener(t,e=>render(t,e.detail)));
-$("soundToggle").addEventListener("click",()=>$("soundToggle").classList.toggle("active"));
+
 render("init",engine.snapshot());engine.start();
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=287").catch(()=>{}));

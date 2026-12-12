@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" preserveAspectRatio="none">
+<defs>
+<linearGradient id="glass" x2="0" y2="1"><stop stop-color="#474063"/><stop offset="1" stop-color="#211e3e"/></linearGradient>
+<pattern id="office" width="36" height="48" patternUnits="userSpaceOnUse">
+<rect width="36" height="48" fill="#22203e"/><path stroke="#ffbf8b" stroke-width="4" d="M4 5h6m14 0h6M14 17h6M4 29h6m10 0h6M25 42h5"/><path stroke="#767db5" stroke-width="3" d="M4 17h6m14 0h6M4 42h16"/></pattern>
+<pattern id="rail" width="120" height="64" patternUnits="userSpaceOnUse"><path fill="#161c33" d="M0 0h120v64H0z"/><path fill="#424263" d="M0 4h114l-8 48H0Z"/><rect width="120" height="4" fill="#d6b1a3"/><rect x="16" y="12" width="22" height="5" fill="#ffa956"/></pattern>
+<g id="tower"><path fill="url(#glass)" d="M0 0H82V220H0Z"/><path fill="url(#office)" d="M6 6h54v199H6Z"/><path fill="#776485" d="M62 0h3v180h-3Z"/><path stroke="#ffd19e" stroke-width="3" d="M0 0h82"/><path stroke="#42354d" stroke-width="4" d="M52 0v-22"/><circle cx="52" cy="-23" r="3" fill="#ff665a"/></g>
+<g id="palm" fill="#15162e"><path d="M0 0Q-16-113 0-177Q-5-82 14 0Z"/><path transform="translate(0 -164)" d="M0 0Q-48-28-76 21Q-38 0-10 6Q-59 13-54 60Q-29 20-2 12Q23 19 39 61Q47 27 16 6Q44 3 82 25Q68-22 13-7Q43-32 64-29Q29-53 2-14Q-38-68-65-34Q-26-37 0 0"/></g>
+<radialGradient id="light"><stop stop-color="#ffeac0" stop-opacity=".85"/><stop offset="1" stop-color="#ff9e47" stop-opacity="0"/></radialGradient>
+<g id="lamp"><path d="M0 405V202q0-24 24-24h42" fill="none" stroke="#181a31" stroke-width="6"/><ellipse cx="57" cy="183" rx="66" ry="43" fill="url(#light)"/><path d="M37 180h40" stroke="#fff1cd" stroke-width="6"/></g>
+</defs>
+<path fill="#654e76" d="M0 343v-26h56v-45h43v30h78v-83h60v91h46v-45h33v52h60v-35h52v30h40v-56h108v55h68v-80h33v51h38v-80h62v95h59v-52h89v70h66v-55h76v26h72v31h61v113H0Z"/>
+<use href="#tower" x="30" y="285"/><use href="#tower" x="112" y="224"/><use href="#tower" x="196" y="279"/><use href="#tower" x="469" y="305"/><use href="#tower" x="565" y="264"/><use href="#tower" x="711" y="220"/><use href="#tower" x="805" y="290"/><use href="#tower" x="1008" y="263"/><use href="#tower" x="1092" y="291"/>
+<rect y="347" width="1200" height="273" fill="#191c34"/>
+<use href="#palm" x="340" y="375"/><use href="#palm" x="907" y="357"/><use href="#lamp" x="222"/><use href="#lamp" x="822"/>
+<rect y="384" width="1200" height="48" fill="url(#rail)"/>
+<path d="M0 431h1200" stroke="#ffbf83" stroke-width="4"/><path d="M0 516h1200" stroke="#e5d7cf" opacity=".8" stroke-dasharray="90 60" stroke-width="6"/><path d="M0 586h1200" stroke="#ffba52" stroke-width="5"/>
+</svg>
