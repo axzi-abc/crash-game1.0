@@ -1,5 +1,5 @@
 import {accountApi,hasTelegramAccount} from "./game-account.js?v=288";
-import {chances,duration,maxStake,roll} from "../backend/src/upgrade-rules.mjs";
+import {arcDegrees,dialAngle,chances,duration,maxStake,roll} from "../backend/src/upgrade-rules.mjs?v=301";
 
 const $=id=>document.getElementById(id);
 const money=n=>(n/100).toLocaleString("ru-RU",{maximumFractionDigits:2})+" ₵";
@@ -50,10 +50,9 @@ function select(n){
   x=n;
   document.body.className="";
   for(const btn of $("choices").children)btn.setAttribute("aria-pressed",String(Number(btn.value)===x));
-  const span=360/x;
+  const span=arcDegrees(x);
   $("arc").setAttribute("transform","rotate("+(-90-span/2)+" 160 160)");
   $("arc").setAttribute("stroke-dasharray",span+" "+(360-span));
-  $("chance").textContent="Шанс "+chances[x]+"%";
   $("caption").textContent="";
   $("value").textContent="×"+x;
   $("status").textContent="";
@@ -93,7 +92,8 @@ async function request(input){
 async function animate(round,ms){
   const needle=$("needle");
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const end=angle+360*Math.ceil(4*ms/duration)+(round.angle-angle+360)%360;
+  const target=dialAngle(round);
+  const end=angle+360*Math.ceil(4*ms/duration)+(target-angle+360)%360;
   const rotate=n=>"rotate("+n+"deg)";
   const anim=!reduced&&ms>150&&needle.animate?.(
     [{transform:rotate(angle)},{transform:rotate(end)}],
@@ -108,7 +108,7 @@ async function animate(round,ms){
   }
   if(ms>0)click();
   try{if(anim)await anim.finished;else await wait(ms)}
-  finally{clearTimeout(tick);angle=round.angle;needle.style.transform=rotate(angle)}
+  finally{clearTimeout(tick);angle=target;needle.style.transform=rotate(angle)}
 }
 function result(round){
   const won=round.payout>0;
@@ -151,7 +151,7 @@ async function run(play=false){
       result(round);
     }else if(round&&(recovering||play||version!=null&&state.version!==version)){
       select(round.x);
-      angle=round.angle;
+      angle=dialAngle(round);
       $("needle").style.transform="rotate("+angle+"deg)";
       result(round);
     }else $("status").textContent="";

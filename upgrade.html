@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090e18"><title>Upgrade · ARCADE</title>
-<link rel="stylesheet" href="./upgrade.css?v=300">
+<link rel="stylesheet" href="./upgrade.css?v=301">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head><body>
 <main>
@@ -26,11 +26,11 @@
 <circle cx="160" cy="160" r="118" id="arc" pathLength="360" stroke="url(#mint)" stroke-width="24"/>
 <circle cx="160" cy="160" r="89" stroke="#657994" stroke-opacity=".22"/>
 </g></svg>
-<div id="needle"><svg viewBox="0 0 32 28"><path d="M3 3h26L16 25Z" fill="#ffbf60" stroke="#fff1bc" stroke-width="2"/></svg></div>
+<div id="needle"><svg viewBox="0 0 32 28"><path d="M3 3h26L16 25Z" fill="#9954ff" stroke="#ead6ff" stroke-width="2"/></svg></div>
 <div class="readout"><b id="value">×2</b><small id="caption"></small></div>
 </div>
 </section>
-<div class="summary"><span id="status" role="status"></span><span id="chance"></span></div>
+<div id="status" role="status"></div>
 <section class="panel">
 <div class="line"><span>Множитель</span></div>
 <div id="choices" role="group" aria-label="Множитель"></div>
@@ -40,7 +40,7 @@
 </section>
 </main>
 <dialog id="rules"><h2>Как играть</h2><p>Выберите множитель и ставку от 10 виртуальных монет. Если стрелка остановится в цветном секторе, вы получите ставку, умноженную на выбранный коэффициент. При промахе ставка сгорает.</p>
-<p>Размер сектора равен 1 / множитель. Стрелка останавливается неравновероятно. Сначала определяется исход, затем точка остановки.</p>
+<p>Чем выше множитель, тем меньше цветной сектор. Попадание определяется по кончику стрелки.</p>
 <p>Ставка списывается при старте, выплата зачисляется после остановки. Закрытие игры не отменяет раунд. Вне Telegram баланс локальный.</p>
 <form method="dialog"><button>Понятно</button></form></dialog>
-<script type="module" src="./js/upgrade.js?v=300"></script></body></html>
+<script type="module" src="./js/upgrade.js?v=301"></script></body></html>

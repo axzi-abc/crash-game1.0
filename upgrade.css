@@ -22,14 +22,11 @@ h1 svg{color:var(--mint);stroke-width:3}
 .face,#needle,.readout{position:absolute;inset:0;width:100%;height:100%;stroke:none;stroke-linecap:butt}
 #arc{filter:drop-shadow(0 0 6px #46ffca55)}
 #needle{transform:rotate(180deg)}
-#needle svg{position:absolute;width:9%;height:auto;left:45.5%;top:.8%;filter:drop-shadow(0 2px 6px #fbad4977)}
+#needle svg{position:absolute;width:9%;height:auto;left:45.5%;top:.8%;filter:drop-shadow(0 2px 6px #984affbb)}
 .readout{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.5cqmin}
 small{font-size:clamp(10px,3.8cqmin,15px)}
 #value{font-size:15cqmin;line-height:1.08;letter-spacing:-.05em}
 #caption:empty{display:none}
-.summary{text-align:center;font-size:13px;color:#a4b3cb}
-#status:not(:empty)+#chance::before{content:" · ";color:#73839b}
-#chance{white-space:nowrap}
 #status{text-align:center;min-height:1.3em}
 .win :is(#value,#status),#potential{color:var(--mint)}
 .loss :is(#value,#status){color:#ff9288}
