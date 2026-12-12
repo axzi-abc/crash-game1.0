@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090e18"><title>Upgrade · ARCADE</title>
-<link rel="stylesheet" href="./upgrade.css?v=299">
+<link rel="stylesheet" href="./upgrade.css?v=300">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head><body>
 <main>
@@ -30,9 +30,9 @@
 <div class="readout"><b id="value">×2</b><small id="caption"></small></div>
 </div>
 </section>
-<div id="status" role="status">Выберите множитель</div>
+<div class="summary"><span id="status" role="status"></span><span id="chance"></span></div>
 <section class="panel">
-<div class="line"><span>Множитель</span><span id="chance"></span></div>
+<div class="line"><span>Множитель</span></div>
 <div id="choices" role="group" aria-label="Множитель"></div>
 <div class="line"><label for="stake">Ставка</label><span>Выплата <strong id="potential"></strong></span></div>
 <div class="entry"><span>₵</span><input id="stake" inputmode="decimal" type="number" value="10" min="10" max="10000000" step=".01"><button id="half">½</button><button id="double">×2</button><button id="max">MAX</button></div>
@@ -40,8 +40,7 @@
 </section>
 </main>
 <dialog id="rules"><h2>Как играть</h2><p>Выберите множитель и ставку от 10 виртуальных монет. Если стрелка остановится в цветном секторе, вы получите ставку, умноженную на выбранный коэффициент. При промахе ставка сгорает.</p>
-<p>Размер сектора равен 1 / множитель. Стрелка останавливается неравновероятно. Шанс успеха указан над кнопками множителей. Сначала определяется исход, затем точка остановки.</p>
-<div id="odds"></div>
+<p>Размер сектора равен 1 / множитель. Стрелка останавливается неравновероятно. Сначала определяется исход, затем точка остановки.</p>
 <p>Ставка списывается при старте, выплата зачисляется после остановки. Закрытие игры не отменяет раунд. Вне Telegram баланс локальный.</p>
 <form method="dialog"><button>Понятно</button></form></dialog>
-<script type="module" src="./js/upgrade.js?v=299"></script></body></html>
+<script type="module" src="./js/upgrade.js?v=300"></script></body></html>

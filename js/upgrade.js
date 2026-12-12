@@ -53,10 +53,10 @@ function select(n){
   const span=360/x;
   $("arc").setAttribute("transform","rotate("+(-90-span/2)+" 160 160)");
   $("arc").setAttribute("stroke-dasharray",span+" "+(360-span));
-  $("chance").textContent="Шанс успеха "+chances[x]+"%";
+  $("chance").textContent="Шанс "+chances[x]+"%";
   $("caption").textContent="";
   $("value").textContent="×"+x;
-  $("status").textContent="Попадите в мятный сектор";
+  $("status").textContent="";
   controls();
 }
 for(const key of Object.keys(chances)){
@@ -65,7 +65,6 @@ for(const key of Object.keys(chances)){
   btn.onclick=()=>select(Number(key));
   $("choices").append(btn);
 }
-$("odds").textContent=Object.entries(chances).map(([m,p])=>"×"+m+" — "+p+"%").join("  ·  ");
 $("stake").oninput=()=>select(x);
 function setStake(n){
   $("stake").value=Math.min(limit(),Math.max(1000,Math.round(n)||1000))/100;
@@ -155,7 +154,7 @@ async function run(play=false){
       angle=round.angle;
       $("needle").style.transform="rotate("+angle+"deg)";
       result(round);
-    }else $("status").textContent="Попадите в мятный сектор";
+    }else $("status").textContent="";
   }catch{
     retry=true;
     $("status").textContent="Нет связи. Обновите без новой ставки.";

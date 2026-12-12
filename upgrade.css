@@ -27,7 +27,9 @@ h1 svg{color:var(--mint);stroke-width:3}
 small{font-size:clamp(10px,3.8cqmin,15px)}
 #value{font-size:15cqmin;line-height:1.08;letter-spacing:-.05em}
 #caption:empty{display:none}
-#chance{color:var(--mint);font-weight:650}
+.summary{text-align:center;font-size:13px;color:#a4b3cb}
+#status:not(:empty)+#chance::before{content:" · ";color:#73839b}
+#chance{white-space:nowrap}
 #status{text-align:center;min-height:1.3em}
 .win :is(#value,#status),#potential{color:var(--mint)}
 .loss :is(#value,#status){color:#ff9288}
@@ -44,5 +46,4 @@ input{background:none;border:0;min-width:0;font-size:18px;font-weight:700;width:
 #play,form button{width:100%;background:linear-gradient(115deg,#a1f7da,#52dfc0);color:#08241f;font-size:16px;height:clamp(42px,6.6dvh,58px);box-shadow:0 6px 24px #45ffca17}
 dialog{max-width:min(90vw,390px);line-height:1.55}
 dialog::backdrop{background:#050a14ca}
-#odds{color:var(--mint)}
 @media(max-height:650px){main{gap:4px;padding-top:5px;padding-bottom:6px}.panel{gap:6px}.wallet{font-size:12px}header :is(a,button){width:34px;height:34px}}
