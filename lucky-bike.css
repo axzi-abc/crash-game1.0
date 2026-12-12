@@ -438,7 +438,6 @@ body #bikeScene #bikeRider{aspect-ratio:320/255;width:min(31%,52cqh)!important;m
  repeating-conic-gradient(#111522 0 8deg,transparent 8deg 12deg)
 }
 #bikeRider .rim:before{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,#bbc9df 0 15%,transparent 17%),repeating-conic-gradient(#c0d0e4 0 9deg,#101527 10deg 45deg)}
-#bikeRider .rim:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 12%,#b6daff 12% 21%,transparent 24% 64%,#5fbcff 64% 70%,transparent 70%);mask:radial-gradient(closest-side,transparent 58%,black 60% 78%,transparent 76%)}
 #bikeRider .front{left:69%;top:63.6%}
 #bikeRider .fork,#bikeRider .chain{position:absolute;inset:0;background:url("./assets/lucky-bike-rider.avif?v=original-20261210") center/contain no-repeat}
 #bikeRider .fork{clip-path:polygon(69% 52%,74% 52%,86% 85%,82% 86%)}
@@ -452,8 +451,8 @@ body #bikeScene #bikeRider{aspect-ratio:320/255;width:min(31%,52cqh)!important;m
 .headlamp{position:absolute;top:48%;right:-30%;width:34%;height:34%;background:linear-gradient(90deg,#ffedb9aa,transparent);clip-path:polygon(0 25%,100% 0,100% 100%,0 45%)}
 @keyframes patrol{0%,30%,100%{opacity:1}47%,85%{opacity:.04}}
 @keyframes chaseSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.bike-arena.is-running .rim{animation:chaseSpin .64s linear infinite}
-.bike-arena.is-running #policeCar .rim{animation-duration:.39s}
+.bike-arena.is-running .rim{animation:chaseSpin .43s linear infinite}
+.bike-arena.is-running #policeCar .rim{animation-duration:.26s}
 .bike-arena.is-crashed #bikeRider .front{animation:escapeWheel .95s ease-out forwards}
 @keyframes escapeWheel{
  0%{transform:none}
@@ -472,4 +471,3 @@ body #bikeScene #bikeRider{aspect-ratio:320/255;width:min(31%,52cqh)!important;m
 .bike-chase .rim,.bike-chase .beacon,.bike-chase .fork,.bike-chase .chain,.bike-chase .tail,.bike-chase .headlamp{pointer-events:none}
 /* The header and countdown already announce the phase. Keep the wheels clear. */
 .lucky-bike-page #bikeScene #arenaMessage{display:none!important}
-#policeCar .rim:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 52%,#d2e0f4 52% 59%,transparent 64%);mask:radial-gradient(closest-side,transparent 58%,black 60% 94%,transparent 96%)}
