@@ -1,5 +1,5 @@
 import {bindTargets} from "./crash-controls.js?v=288";
-import {market} from "./market.js";
+import {market} from "./market.js?v=307";
 import {CrashEngine,Phase} from "./engine.js?v=288";
 import {payoutCents} from "./math.js";
 const $=id=>document.getElementById(id);
