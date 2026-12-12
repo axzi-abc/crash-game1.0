@@ -36,7 +36,6 @@ $("sound").onclick=()=>{
 };
 $("info").onclick=()=>$("rules").showModal();
 
-const sectorNote="Шанс попадания ниже доли сектора";
 const stake=()=>Math.round($("stake").valueAsNumber*100);
 const limit=()=>Math.min(maxStake,state?.balance??0);
 const valid=()=>Number.isSafeInteger(stake())&&stake()>=1000&&stake()<=limit();
@@ -56,7 +55,7 @@ function select(n){
   $("arc").setAttribute("stroke-dasharray",span+" "+(360-span));
   $("caption").textContent="";
   $("value").textContent="×"+x;
-  $("status").textContent=sectorNote;
+  $("status").textContent="";
   controls();
 }
 for(const key of Object.keys(chances)){
@@ -155,7 +154,7 @@ async function run(play=false){
       angle=round.angle;
       $("needle").style.transform="rotate("+angle+"deg)";
       result(round);
-    }else $("status").textContent=sectorNote;
+    }else $("status").textContent="";
   }catch{
     retry=true;
     $("status").textContent="Нет связи. Обновите без новой ставки.";
