@@ -138,7 +138,7 @@ body{background:var(--dark)}
 #payments{grid-template-columns:1fr}
 .fruit-machine{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:5px}
 .machine-label{margin:0 6px 3px}
-#fruitReels{grid-template-columns:repeat(var(--cols,6),minmax(0,1fr));grid-template-rows:minmax(0,1fr);padding:3px}
+#fruitReels{grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));grid-template-rows:minmax(0,1fr);padding:3px}
 .fruit-reel{min-height:0;grid-template-rows:repeat(var(--rows,5),minmax(0,1fr))!important}
 .fruit-reel .fruit-cell:nth-child(n){aspect-ratio:auto;height:100%!important;container-type:size}
 .fruit-cell i,.fruit-cell.special i,.fruit-cell.lock i{width:91%;width:91cqmin;font-size:34cqmin}
@@ -225,6 +225,6 @@ body{background:var(--dark)}
 <b id="payTitle"></b><div id="payments"></div></dialog></main>
 <div class="fruit-bonus-overlay" id="fruitBonusOverlay" aria-hidden="true"><div class="fruit-bonus-fruits" id="fruitBonusFruitField"></div><div class="fruit-bonus-title">БОНУС!<small></small></div></div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script type="module" src="./js/expedition.js?v=295"></script>
+<script type="module" src="./js/expedition.js?v=296"></script>
 <script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=287",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));</script>
 </body></html>

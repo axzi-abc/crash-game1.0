@@ -1,5 +1,5 @@
 import { accountApi, hasTelegramAccount } from "./game-account.js?v=288";
-import { initial, advance, pays, layoutFor, upgrade } from "../backend/src/frontier-rules.mjs?v=4";
+import { initial, advance, pays, layoutFor, upgrade } from "../backend/src/frontier-rules.mjs?v=5";
 
 const games = [
   {key:"frontier",title:"Wild West Gold",icons:"Кактус Шляпа Подкова Часы Мустанг Золото"},
@@ -25,10 +25,10 @@ let ready = false;
 let autoRunning = false;
 let stopAutoRequested = false;
 let local = {state,balance:1000000};
-const opening = key === "frontier" ? [0,2,4,1,3, 3,5,7,5,2, 1,4,6,2,0] : [
-  0,2,4,1,3,5, 3,5,7,5,2,0, 1,4,6,2,0,3,
-  5,0,3,4,1,2, 2,1,5,0,4,1
-];
+const opening = [
+  0,2,4,1,3, 3,5,7,5,2, 1,4,6,2,0,
+  5,0,3,4,1, 2,1,5,0,4
+].slice(0,rows*cols);
 const cells = [];
 document.body.className = key;
 const size = cols+" × "+rows;

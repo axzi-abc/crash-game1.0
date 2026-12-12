@@ -1,14 +1,15 @@
 export const themes = ["frontier", "atlantis", "nova"];
 export const prices = [100000, 200000, 500000, 800000];
-export const rows = 5, cols = 6;
+export const rows = 5, cols = 5;
 export const lines = [
   ...Array.from({length:rows}, (_,i) => Array(cols).fill(i)),
-  [0,1,2,2,1,0], [2,1,0,0,1,2], [2,3,4,4,3,2], [4,3,2,2,3,4], [1,0,1,2,3,2]
+  [0,1,2,1,0], [2,1,0,1,2], [2,3,4,3,2], [4,3,2,3,4], [1,0,1,2,3]
 ];
 export const pays = [[5,10,20,35],[6,12,24,42],[7,14,30,51],[8,16,36,64],[10,20,45,80],[12,24,60,100]];
-export const middle = [7,8,9,13,14,15,19,20,21];
+export const middle = [6,7,8,11,12,13,16,17,18];
+const legacyMiddle = [7,8,9,13,14,15,19,20,21];
 
-const wide = {cols, rows, middle, lines};
+const square = {cols, rows, middle, lines};
 const west = {
   cols:5, rows:3, middle:[1,2,3,6,7,8,11,12,13],
   lines:[
@@ -17,26 +18,27 @@ const west = {
     [1,0,0,0,1], [1,2,2,2,1], [1,0,1,2,1]
   ]
 };
-export const layoutFor = theme => theme === "frontier" ? west : wide;
+export const layoutFor = theme => theme === "frontier" ? west : square;
 
 export function upgrade(state, theme) {
-  if (theme !== "frontier") return toWide(state);
-  if (state.grid?.length === 15 || (state.cols === 5 && !state.grid)) {
-    return {...state, cols:5};
-  }
-  // Crop rows 2–4 and columns 1–5, keeping each lock at its relative position.
+  const layout = layoutFor(theme);
+  const size = layout.rows * layout.cols;
+  if (state.grid?.length === size || !state.grid) return {...state, cols};
+  // Keep the first five reels. Only West also drops the top and bottom rows.
   const old = toWide(state);
-  const grid = old.grid && Array.from({length:15}, (_,i) =>
-    old.grid[(1 + Math.floor(i/5))*6 + i%5]);
+  const offset = layout === west ? 1 : 0;
+  const grid = Array.from({length:size}, (_,i) =>
+    old.grid[(offset + Math.floor(i/cols))*6 + i%cols]);
   const locks = {};
-  middle.forEach((cell,i) => {
-    if (old.locks[cell]) locks[west.middle[i]] = old.locks[cell];
+  legacyMiddle.forEach((cell,i) => {
+    if (old.locks[cell]) locks[layout.middle[i]] = old.locks[cell];
   });
-  return {...old, cols:5, grid, locks};
+  return {...old, cols, grid, locks};
 }
 
 // Transpose prior five-reel saves once, including any active multipliers.
 function toWide(state) {
+  const cols = 6;
   if (state.cols === cols) return state;
   const legacy = state.grid?.length === 15;
   const transpose = i => (i % 5) * cols + Math.floor(i / 5);
@@ -71,7 +73,7 @@ function draw(random, free) {
 }
 
 export function settle(grid, unit) {
-  const {cols,lines} = grid.length === 15 ? west : wide;
+  const {cols,lines} = grid.length === 15 ? west : square;
   const wins = [];
   let payout = 0;
   for (const line of lines) {
