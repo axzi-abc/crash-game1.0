@@ -11,8 +11,8 @@ const bet=()=>Math.max(10,Math.min(MAX_STAKE,Math.floor(Number($("betInput").val
 const rouletteColor=n=>n===0?"green":red.has(n)?"red":"black";
 function renderRouletteHistory(){
  const host=$("rouletteHistoryTiles");if(!host)return;
- host.replaceChildren();
- if(!rouletteHistory.length){const empty=document.createElement("span");empty.className="roulette-history-empty";empty.textContent="ПОКА НЕТ РЕЗУЛЬТАТОВ";host.append(empty);return;}
+ host.replaceChildren();host.scrollLeft=0;
+ if(!rouletteHistory.length){const empty=document.createElement("span");empty.className="roulette-history-empty";empty.textContent="Пока нет результатов";host.append(empty);return;}
  rouletteHistory.slice(0,12).forEach(item=>{const tile=document.createElement("span");tile.className="roulette-history-tile "+rouletteColor(item.pocket);tile.textContent=String(item.pocket);tile.title="Выпало "+item.pocket;host.append(tile);});
 }
 function addRouletteResult(result){
@@ -24,7 +24,7 @@ function addRouletteResult(result){
 function buildWheel(){
  const wheel=$("rouletteWheel"),numbers=wheel.querySelector(".wheel-numbers"),step=360/order.length;
  const stops=order.map((n,i)=>{
-  const c=n===0?"#00be75":red.has(n)?"#f31b41":"#141328";
+  const c=n===0?"#00b888":red.has(n)?"#ec244e":"#131425";
   return c+" "+(i*step)+"deg "+((i+1)*step)+"deg";
  });
  wheel.style.background="conic-gradient(from "+(-step/2)+"deg,"+stops.join(",")+")";
@@ -33,32 +33,45 @@ function buildWheel(){
  if(!dividers){dividers=document.createElement("div");dividers.className="wheel-dividers";dividers.setAttribute("aria-hidden","true");wheel.append(dividers);}
  let glow=wheel.querySelector(".wheel-winning-sector");
  if(!glow){glow=document.createElement("div");glow.className="wheel-winning-sector";glow.setAttribute("aria-hidden","true");wheel.append(glow);}
- const radius=wheel.clientWidth*.422;
  order.forEach((n,i)=>{
   const span=document.createElement("span");span.textContent=n;
   const a=i*step;
-  span.style.transform="rotate("+a+"deg) translateY(-"+radius+"px)";
+  span.style.setProperty("--angle",a+"deg");
   numbers.append(span);
  });
 }
 let autoSession=0;
 function render(){
  for(const button of document.querySelectorAll("#betInput,#minusBet,#plusBet,#maxBet,[data-choice],[data-add],#autoRouletteCount"))button.disabled=busy||autoRunning;
- $("balance").innerHTML=fmt(balance)+' <small>₵</small>';$("betInput").max=Math.min(MAX_STAKE,Math.floor(balance/100));$("spinButton").disabled=!ready||busy||autoRunning||balance<1000||bet()*100>balance;const a=$("autoRoulette");if(a){a.textContent=autoRunning?"ОСТАНОВИТЬ · "+autoRemaining:"АВТОСТАВКА";a.classList.toggle("active",autoRunning);a.disabled=!autoRunning&&(!ready||bet()*100>balance);}if($("autoRouletteCountValue"))$("autoRouletteCountValue").textContent=$("autoRouletteCount").value;}
-async function refresh(){try{const b=await loadServerBalance();if(b===null)throw new Error("Откройте игру через Telegram-бота.");balance=b;ready=true;render();$("rouletteMessage").textContent="Баланс синхронизирован.";}catch(e){$("rouletteMessage").textContent=e.message;}}
+ $("balance").innerHTML=fmt(balance)+' <small>₵</small>';$("betInput").max=Math.min(MAX_STAKE,Math.floor(balance/100));$("spinButton").disabled=!ready||busy||autoRunning||balance<1000||bet()*100>balance;const a=$("autoRoulette");if(a){a.textContent=autoRunning?"Стоп · "+autoRemaining:"Автоставка";a.classList.toggle("active",autoRunning);a.disabled=!autoRunning&&(!ready||bet()*100>balance);}if($("autoRouletteCountValue"))$("autoRouletteCountValue").textContent=$("autoRouletteCount").value;}
+async function refresh(){try{const b=await loadServerBalance();if(b===null)throw new Error("Откройте игру через Telegram-бота.");balance=b;ready=true;render();$("rouletteMessage").textContent="Выберите цвет и сумму";}catch(e){$("rouletteMessage").textContent=e.message;}}
 async function spin(amount=bet(),selected=choice){
  if(!ready||busy||amount*100>balance)return false;
- busy=true;render();$("rouletteWheel").querySelector(".landed")?.classList.remove("landed");$("rouletteWheel").classList.remove("win-red","win-black","win-green");$("rouletteWheel").classList.add("is-spinning");$("rouletteWheel").querySelector(".wheel-winning-sector")?.classList.remove("visible");$("rouletteResult").classList.remove("win-red","win-black","win-green");$("rouletteResult").textContent="КОЛЕСО ВРАЩАЕТСЯ";$("rouletteMessage").textContent="Определяем результат…";
+ busy=true;render();$("rouletteWheel").querySelector(".landed")?.classList.remove("landed");$("rouletteWheel").classList.remove("win-red","win-black","win-green");$("rouletteWheel").classList.add("is-spinning");$("rouletteWheel").querySelector(".wheel-winning-sector")?.classList.remove("visible");$("rouletteResult").classList.remove("win-red","win-black","win-green");$("rouletteResult").textContent="Колесо вращается";$("rouletteMessage").textContent="Определяем результат…";
  try{
   const r=await playRouletteOnServer(amount*100,selected);
   const index=Math.max(0,order.indexOf(Number(r.pocket))),step=360/order.length;
   const target=currentRotation+360*7+((360-(index*step+currentRotation%360))%360);
-  const wheel=$("rouletteWheel"),animation=wheel.animate([
-   {transform:"rotate("+currentRotation+"deg)",offset:0,easing:"cubic-bezier(.42,0,.72,.16)"},
-   {transform:"rotate("+(currentRotation+360*1.6)+"deg)",offset:.22,easing:"cubic-bezier(.18,.62,.22,1)"},
-   {transform:"rotate("+target+"deg)",offset:1}
-  ],{duration:8600,fill:"forwards"});
-  await animation.finished;wheel.classList.remove("is-spinning");currentRotation=target;wheel.style.transform="rotate("+currentRotation+"deg)";animation.cancel();
+  const wheel=$("rouletteWheel");
+  const duration=8600;
+  // Reduced motion must not speed up the autoplay cycle.
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){
+   await new Promise(resolve=>setTimeout(resolve,duration));
+  }else{
+   // Both animations end with the ball over the server-selected pocket.
+   const ball=document.querySelector(".ball-orbit").animate([
+    {transform:"rotate(0turn)"},
+    {transform:"rotate(-5turn)"}
+   ],{duration,easing:"cubic-bezier(.15,.43,.32,1)"});
+   const animation=wheel.animate([
+    {transform:"rotate("+currentRotation+"deg)",offset:0,easing:"cubic-bezier(.42,0,.72,.16)"},
+    {transform:"rotate("+(currentRotation+360*1.6)+"deg)",offset:.22,easing:"cubic-bezier(.18,.62,.22,1)"},
+    {transform:"rotate("+target+"deg)",offset:1}
+   ],{duration,fill:"forwards"});
+   await Promise.all([animation.finished,ball.finished]);
+   animation.cancel();
+  }
+  wheel.classList.remove("is-spinning");currentRotation=target;wheel.style.transform="rotate("+currentRotation+"deg)";
   // Publish the result to history only after the wheel has fully stopped.
   addRouletteResult(r);
   wheel.querySelector(".wheel-numbers").children[index].classList.add("landed");
@@ -72,10 +85,10 @@ async function spin(amount=bet(),selected=choice){
   glow.style.mixBlendMode=winColor==="black"?"multiply":"screen";
   glow.classList.toggle("sector-black",winColor==="black");glow.classList.toggle("sector-red",winColor==="red");
   glow.classList.add("visible");wheel.classList.add("win-"+winColor);$("rouletteResult").classList.add("win-"+winColor);
-  $("rouletteResult").textContent=r.pocket+" · "+(r.color==="red"?"КРАСНОЕ":r.color==="black"?"ЧЁРНОЕ":"ZERO");
-  $("rouletteMessage").textContent=r.win?"ПОБЕДА · ВЫПЛАТА "+fmt(r.payoutCents)+" ₵":"СТАВКА НЕ СЫГРАЛА · "+fmt(r.stakeCents)+" ₵";
+  $("rouletteResult").textContent=r.pocket+" · "+(r.color==="red"?"Красное":r.color==="black"?"Чёрное":"Зеро");
+  $("rouletteMessage").textContent=r.win?"Выплата "+fmt(r.payoutCents)+" ₵":"Ставка не сыграла · "+fmt(r.stakeCents)+" ₵";
   return true;
- }catch(e){await refresh();$("rouletteMessage").textContent=e.message;$("rouletteResult").textContent="ПРОВЕРЬТЕ ИСТОРИЮ";return false;}
+ }catch(e){await refresh();$("rouletteMessage").textContent=e.message;$("rouletteResult").textContent="Проверьте историю";return false;}
  finally{$("rouletteWheel").classList.remove("is-spinning");busy=false;render();}
 }
 async function runAutoRoulette(){
@@ -91,13 +104,16 @@ async function runAutoRoulette(){
  }
  if(session===autoSession)stopSeries();
 }
-document.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>{if(busy)return;choice=b.dataset.choice;document.querySelectorAll("[data-choice]").forEach(x=>x.classList.toggle("selected",x===b));}));
+document.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>{if(busy)return;choice=b.dataset.choice;document.querySelectorAll("[data-choice]").forEach(x=>{
+ x.classList.toggle("selected",x===b);
+ x.setAttribute("aria-pressed",String(x===b));
+});}));
 $("spinButton").addEventListener("click",()=>spin());$("autoRoulette").addEventListener("click",runAutoRoulette);$("autoRouletteCount").addEventListener("input",render);
 $("minusBet").addEventListener("click",()=>{$("betInput").value=Math.max(10,bet()-10);render();});
 $("plusBet").addEventListener("click",()=>{$("betInput").value=Math.min(MAX_STAKE,Math.floor(balance/100),bet()+10);render();});
 document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{$("betInput").value=Math.max(10,Math.min(MAX_STAKE,Math.floor(balance/100),bet()+Number(b.dataset.add)));render();}));
 $("maxBet").addEventListener("click",()=>{$("betInput").value=Math.min(MAX_STAKE,Math.floor(balance/100));render();});$("betInput").addEventListener("change",render);
-requestAnimationFrame(()=>{buildWheel();requestAnimationFrame(buildWheel);});window.addEventListener("resize",buildWheel);renderRouletteHistory();render();refresh();
+buildWheel();renderRouletteHistory();render();refresh();
 
 function stopSeries(){
  autoSession++;autoRunning=false;autoRemaining=0;render();
