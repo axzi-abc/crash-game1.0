@@ -1,0 +1,35 @@
+/* Shared title lockup for the three original machines. */
+.slot-option .cover{position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;display:flex;align-items:center;aspect-ratio:2.08;background-size:cover;background-position:center}
+.cover.vault{background-image:url(assets/reels/vault.svg);--ink:#221057;--accent:#65faff}
+.cover.party{background-image:url(assets/reels/party.svg);--ink:#80042c;--accent:#ffdb27}
+.cover.hanami{background-image:url(assets/reels/hanami.svg);--ink:#451534;--accent:#ff9bcf}
+.cover:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink),transparent 74%);opacity:.83;z-index:-1}
+.cover strong{margin-left:6%;font:italic 1000 14cqi/.85 Arial,sans-serif;letter-spacing:-.055em;transform:rotate(-5deg);color:#fffce3;filter:drop-shadow(0 1cqi var(--ink)) drop-shadow(0 1.5cqi 1.5cqi #16022088);z-index:2;text-align:center;-webkit-text-stroke:1.2cqi var(--ink);paint-order:stroke fill}
+.cover strong span{display:block;color:var(--accent);font-size:12cqi;margin-top:1cqi;letter-spacing:-.045em;-webkit-text-stroke:.65cqi var(--ink);paint-order:stroke fill;text-shadow:0 .4cqi var(--ink)}
+.hanami strong{font:900 10cqi/.95 Georgia,serif;letter-spacing:-.06em;transform:rotate(-4deg)}
+.hanami strong span{font-size:15cqi;letter-spacing:.015em}
+.cover img{position:absolute;right:5%;width:35%;height:auto;transform:rotate(12deg);filter:drop-shadow(0 2cqi 1cqi #2d003670)}
+.cover img:first-of-type{right:28%;width:22%;bottom:4%;transform:rotate(-16deg)}
+.cover img:last-child{right:0;width:19%;bottom:4%;transform:rotate(18deg)}
+.party img:nth-of-type(2){width:39%;right:4%}
+.dog-option .option-copy{background:linear-gradient(110deg,#301c74,#101736)}
+.fruit-option .option-copy{background:linear-gradient(110deg,#861736,#411335)}
+.sakura-option .option-copy{background:linear-gradient(110deg,#602048,#2b1839)}
+/* Keep the existing reel geometry and controls. */
+body.dog-slots-page{background:radial-gradient(ellipse at 75% 12%,#331979,transparent 45%),#090b21}
+body.fruit-page{background:radial-gradient(ellipse at 80% 6%,#862144,transparent 40%),#200d28}
+.dog-shell .dog-machine,.fruit-shell .fruit-machine{background:linear-gradient(135deg,#472996,#1f194b 42%,#092448);border:2px solid #a798ff;box-shadow:inset 0 2px 1px #fffd,0 12px 26px #05031c88}
+.fruit-shell .fruit-machine{background:linear-gradient(130deg,#d73957,#982447 42%,#601347);border-color:#ffca66}
+.dog-shell .dog-reels-frame{background:linear-gradient(155deg,#9179e2,#3a318c 35%,#222058 78%,#397fbd);border-color:#aa9eff}
+.dog-shell .dog-reels{background:#100d30}
+.dog-shell .dog-reels .dog-cell{border:1px solid #735ede;background:radial-gradient(ellipse at 50% 30%,#443977,#181742 80%);box-shadow:inset 0 1px #ffffff42,inset 0 -3px #10072f88}
+.dog-shell .dog-cell[data-symbol=wild],.dog-shell .dog-cell[data-symbol=scatter]{border-color:#ffce6b;background:radial-gradient(#9b4e56,#421139)}
+.dog-shell .dog-reels .dog-cell img,.fruit-shell .fruit-cell img{display:block;width:98%;height:98%;padding:0;object-fit:contain;filter:drop-shadow(0 2px 1px #15072855)}
+.dog-shell .dog-payline{opacity:.16}
+.fruit-shell .fruit-reels{background:#581230;border-color:#ffc860}
+.fruit-shell .fruit-cell{background:linear-gradient(160deg,#fffef0,#ffdeb2);box-shadow:inset 0 -3px #ffb677,inset 0 2px white;border:1px solid #fff4bc}
+.fruit-shell .fruit-cell:nth-child(2){background:linear-gradient(160deg,#fffdf0,#ffda85)}
+.fruit-shell .fruit-controls,.fruit-shell .fruit-glossary{background:linear-gradient(145deg,#451735,#240c28);border-color:#9c405c}
+.dog-shell .dog-controls{background:linear-gradient(140deg,#282055,#100f33);border-color:#6158b2}
+.dog-shell .dog-spin-button,.fruit-shell .fruit-spin{background:linear-gradient(#a0fff9,#4ad3ff);border:1px solid #adfaff;color:#111443;box-shadow:inset 0 2px #fff9,inset 0 -4px #1982d5,0 5px 16px #2faaff38;text-shadow:none}
+.fruit-shell .fruit-spin{background:linear-gradient(#fff495,#ffb22a);border-color:#ffe8a4;color:#64102d;box-shadow:inset 0 2px #fff9,inset 0 -4px #ed730a,0 5px 16px #ff961b38}

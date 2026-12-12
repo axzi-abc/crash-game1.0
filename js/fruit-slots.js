@@ -10,14 +10,14 @@ async function refreshBalance() {
 
 const $ = id => document.getElementById(id);
 const assets = {
-  apple: "./assets/fruits/apple.svg?v=2",
-  lemon: "./assets/fruits/lemon.svg?v=3",
-  grapes: "./assets/fruits/grapes.svg",
-  cherries: "./assets/fruits/cherries.svg",
-  watermelon: "./assets/fruits/watermelon.svg?v=11",
-  pineapple: "./assets/fruits/pineapple.svg?v=2",
-  wild: "./assets/fruits/crown.svg",
-  scatter: "./assets/fruits/chest.svg"
+  apple: "./assets/reels/apple.svg",
+  lemon: "./assets/reels/lemon.svg",
+  grapes: "./assets/reels/grapes.svg",
+  cherries: "./assets/reels/cherries.svg",
+  watermelon: "./assets/reels/watermelon.svg",
+  pineapple: "./assets/reels/pineapple.svg",
+  wild: "./assets/reels/crown.svg",
+  scatter: "./assets/reels/chest.svg"
 };
 const symbolIds = Object.keys(assets);
 const MAX_STAKE = 10000000 * 100;

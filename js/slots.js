@@ -1,10 +1,10 @@
 import {accountApi} from "./game-account.js?v=288";
 const $=id=>document.getElementById(id);
 const symbols={
- corgi:"./assets/gems/amethyst.svg?v=1",husky:"./assets/gems/sapphire.svg?v=1",
- golden:"./assets/gems/citrine.svg?v=1",shiba:"./assets/gems/ruby.svg?v=1",
- bulldog:"./assets/gems/emerald.svg?v=1",wild:"./assets/gems/opal.svg?v=3",
- scatter:"./assets/gems/diamond.svg?v=3"
+ corgi:"./assets/reels/amethyst.svg",husky:"./assets/reels/sapphire.svg",
+ golden:"./assets/reels/citrine.svg",shiba:"./assets/reels/ruby.svg",
+ bulldog:"./assets/reels/emerald.svg",wild:"./assets/reels/opal.svg",
+ scatter:"./assets/reels/diamond.svg"
 };
 const symbolIds=Object.keys(symbols);
 const MAX_STAKE=10000000*100;
