@@ -144,9 +144,9 @@ footer b{color:#d9bc8b}
   object-position: 31% 43%;
   animation: riderHover 1.65s ease-in-out infinite!important;
 }
-#crashScene #riderChestLayer{position:absolute;z-index:5;left:78%;top:47%;width:clamp(180px,36%,370px);height:auto;max-height:88%;object-fit:contain;object-position:center;transform:translate(-50%,-50%);transform-origin:48% 46%;clip-path:ellipse(17% 12% at 48% 46%);filter:drop-shadow(0 1px 1px #fff3);pointer-events:none;animation:riderHover 1.65s ease-in-out infinite,chestMicroBob 1.65s ease-in-out infinite}
-.arena.is-crashed #crashScene #riderChestLayer{display:none!important}
-@keyframes chestMicroBob{0%,100%{transform:translate(-50%,-50%) translateY(-.15px) scaleY(.999)}50%{transform:translate(-50%,-50%) translateY(.15px) scaleY(1.003)}}
+
+
+
 #crashScene #riderCrashImage {
   object-position: 50% 58%;
   animation: none;
@@ -160,13 +160,13 @@ footer b{color:#d9bc8b}
   #crashScene #riderActiveImage { object-position: 30% 43%; }
   #crashScene #riderCrashImage { object-position: 50% 58%; }
 }
-@media(prefers-reduced-motion:reduce){#crashScene #riderChestLayer{animation:none!important;transform:translate(-50%,-50%)}}
+
 
 /* Crash sequence: snapped hanger, falling lift, snow impact, then the supplied crash photo */
 #crashScene #crashFallScene{position:absolute;inset:0;z-index:5;display:none;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center center;pointer-events:none}
 #crashScene.falling #riderActiveImage{animation:crashLiftFall 1.25s cubic-bezier(.44,.02,.94,.52) .12s both!important;transform-origin:50% 50%;filter:drop-shadow(0 10px 24px #100a1d99)}
 #crashScene.falling #riderCrashImage,#crashScene.falling #crashFallScene{display:none!important}
-#crashScene.fall-complete #riderActiveImage,#crashScene.fall-complete #riderChestLayer,#crashScene.fall-complete #riderCrashImage{display:none!important}
+#crashScene.fall-complete #riderActiveImage,#crashScene.fall-complete #riderCrashImage{display:none!important}
 #crashScene.fall-complete #crashFallScene{display:block;animation:crashPhotoPop .55s cubic-bezier(.18,.7,.25,1) both}
 #crashScene.fall-complete .crash-effects{display:none}
 #crashScene .crash-effects{position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none}
@@ -186,20 +186,20 @@ footer b{color:#d9bc8b}
 
 /* Keep the rider still during preparation, then fly into the line position at round start. */
 #crashScene #riderActiveImage{animation:none!important;margin-top:0}
-#crashScene #riderChestLayer{animation:none!important;opacity:1;margin-top:0}
+
 .arena.is-running #crashScene #riderActiveImage{animation:riderLaunch .82s cubic-bezier(.18,.74,.24,1) both,riderHover 1.65s ease-in-out .82s infinite!important}
-.arena.is-running #crashScene #riderChestLayer{animation:chestAppear .22s ease .62s both,riderHover 1.65s ease-in-out .82s infinite,chestMicroBob 1.65s ease-in-out .82s infinite!important}
+
 @keyframes riderLaunch{0%{transform:translate(-50%,-50%) translate3d(-46px,30px,0) scale(.9) rotate(-5deg);opacity:0}20%{opacity:1}100%{transform:translate(-50%,-50%) translate3d(0,0,0) scale(1) rotate(0);opacity:1}}
-@keyframes chestAppear{from{opacity:0}to{opacity:1}}
-@keyframes chestMicroBob{0%,100%{transform:translate(-50%,-50%) translateY(-.65px) scaleY(1.006)}50%{transform:translate(-50%,-50%) translateY(.65px) scaleY(1.014)}}
+
+
 
 /* Fit the entire loss photo on a narrow phone screen instead of cropping it. */
 @media(max-width:680px){
  #crashScene.fall-complete #crashFallScene{object-fit:contain;object-position:center;background:#100d19}
- .arena.is-running #crashScene #riderChestLayer{animation:chestAppear .22s ease .62s both,riderHover 1.65s ease-in-out .82s infinite,chestMicroBobMobile 1.65s ease-in-out .82s infinite!important}
+
 }
-@keyframes chestMicroBobMobile{0%,100%{transform:translate(-50%,-50%) translateY(-1px) scaleY(1.006)}50%{transform:translate(-50%,-50%) translateY(1px) scaleY(1.02)}}
-@media(prefers-reduced-motion:reduce){.arena.is-running #crashScene #riderActiveImage,.arena.is-running #crashScene #riderChestLayer{animation:none!important}}
+
+
 
 /* Compact CRASH controls and two independent cash-outs */
 .crash-header-balance{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #55436f;border-radius:10px;background:linear-gradient(145deg,#292139,#171320);white-space:nowrap}
@@ -305,4 +305,51 @@ footer b{color:#d9bc8b}
  .crash-mode-cards{grid-template-columns:1fr;gap:9px}
  .crash-mode-cards .crash-mode-card{min-height:130px}
  .crash-mode-cards .crash-mode-card-copy{padding:13px 44px 12px 13px}
+}
+
+/* The lift, original artwork and the two fixed masks use one coordinate system. */
+#crashScene #riderActiveImage{
+ aspect-ratio:3/2;
+ height:auto;
+ max-height:none;
+ pointer-events:none;
+}
+#riderActiveImage > img{display:block;width:100%;height:auto}
+.rider-detail{display:none}
+@media (prefers-reduced-motion:no-preference){
+ .arena.is-running #riderActiveImage .rider-detail{
+  display:block;
+  position:absolute;
+  width:10%;height:15%;
+  left:32.3%;
+  top:39.7%;
+  --crop:35.88889% 46.70588%;
+  --mask:radial-gradient(ellipse 47% 42% at center,#000 52%,transparent 100%);
+  -webkit-mask-image:var(--mask);
+  mask-image:var(--mask);
+ }
+ .arena.is-running #riderActiveImage .rider-detail.far{
+  left:39%;top:40.5%;
+  --crop:43.33333% 47.64706%;
+  --mask:radial-gradient(ellipse 36% 40% at center,#000 50%,transparent 100%);
+ }
+ .rider-detail::before{
+  content:"";position:absolute;inset:0;
+  background:url("./assets/crash-rider.png") var(--crop) / 1000% 666.66667% no-repeat;
+  animation:liftRebound 1.65s ease-in-out .72s infinite;
+ }
+ .rider-detail.far::before{animation-delay:.75s}
+}
+@keyframes liftRebound{
+ 0%,100%{transform:translateY(0) scale(1.025)}
+ 11%{transform:translateY(10%) scale(1.055,.99)}
+ 24%{transform:translateY(-7%) scale(1.035,1.065)}
+ 36%{transform:translateY(3%) scale(1.04,1.015)}
+ 50%{transform:translateY(0) scale(1.025)}
+ 62%{transform:translateY(-6%) scale(1.035,1.055)}
+ 76%{transform:translateY(5%) scale(1.045,1.01)}
+ 88%{transform:translateY(-2%) scale(1.03,1.04)}
+}
+@media(prefers-reduced-motion:reduce){
+ .arena.is-running #crashScene #riderActiveImage{animation:none!important}
 }
