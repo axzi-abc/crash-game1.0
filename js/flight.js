@@ -1,14 +1,14 @@
 import {CrashEngine,Phase} from "./engine.js?v=5";
 import {formatCoins,payoutCents} from "./math.js";
 const $=id=>document.getElementById(id);
-const options=[["orbit","Orbit Rush","Полет к кольцам Сатурна","СВЯЗЬ ПОТЕРЯНА","ВЫХОД НА ОРБИТУ","#bd98ff"],["deep","Deep Blue","Погружение в бездну","КРИТИЧЕСКАЯ ГЛУБИНА","ПОГРУЖЕНИЕ","#4aeedf"],["sun","Sunset Ride","Полёт над каньоном","ПОРЫВ ВЕТРА","НАБОР ВЫСОТЫ","#ffbd60"]];
+const options=[["orbit","Orbit Rush","Полет к кольцам Сатурна","СВЯЗЬ ПОТЕРЯНА","ВЫХОД НА ОРБИТУ","#bd98ff"],["deep","Deep Blue","Погружение в бездну","КРИТИЧЕСКАЯ ГЛУБИНА","ПОГРУЖЕНИЕ","#4aeedf"],["sun","Sunset Ride","Полёт над каньоном","ПОРЫВ ВЕТРА","НАБОР ВЫСОТЫ","#ffbd60"],["drift","Neon Drift","Ночная трасса в Токио","ЗАНОС","РАЗГОН","#ff9254"],["wave","Wave Rider","Гонка на тихоокеанской волне","НАКРЫЛО ВОЛНОЙ","НА ГЛИССЕРЕ","#47e6ff"],["alpine","Alpine Air","Вираж среди вершин","ШТОПОР","ВЫСОТА РАСТЁТ","#ff796b"]];
 const [mode,name,,loss,liveLabel,accent]=options.find(([key])=>key===new URLSearchParams(location.search).get("mode"))||options[0];
 document.body.dataset.mode=mode;
 document.body.style.setProperty("--accent",accent);
 $("gameName").textContent=name;
 document.title=name+" · CRASH";
-$("sky").src="./assets/"+mode+"-sky.svg";
-$("ship").src="./assets/"+mode+"-ship.svg";
+$("sky").src="./assets/"+mode+"-sky.jpg";
+$("ship").src="./assets/"+mode+"-ship.png";
 const arena=document.querySelector(".flight-arena");
 let audio;
 function tone(start,end){
@@ -79,4 +79,4 @@ engine.addEventListener("error",e=>{$("playButtonSub").textContent=e.detail.mess
 ["countdown","tick","start","crash","bet","cashout","balance","pending"].forEach(t=>engine.addEventListener(t,e=>render(t,e.detail)));
 $("soundToggle").addEventListener("click",()=>{if($("soundToggle").classList.toggle("active")){audio ||= new (window.AudioContext||window.webkitAudioContext)();audio.resume();tone(400,700)}});
 render("init",engine.snapshot());engine.start();
-if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=98").catch(()=>{}));
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=99").catch(()=>{}));
