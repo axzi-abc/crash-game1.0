@@ -1,3 +1,4 @@
+import {upgradeRound,settleUpgrades} from "./upgrade.js";
 import {groups} from "./catalog.mjs";
 import {playFrontier} from "./frontier.js";
 import "dotenv/config";
@@ -43,7 +44,7 @@ app.use((req, res, next) => {
       console.warn(`CORS blocked preflight: origin=${origin}; allowedOrigins=${allowedOrigins.join(",") || "(empty)"}`);
       return res.status(403).json({ error: "Origin not allowed by CORS" });
     }
-    if (/^\/api\/games\/(towers|doors)\//.test(req.path)) res.setHeader("Access-Control-Max-Age","600");
+    if (/^\/api\/games\/(towers|doors|upgrade)\//.test(req.path)) res.setHeader("Access-Control-Max-Age","600");
     return res.sendStatus(204);
   }
 
@@ -124,6 +125,16 @@ for(const [action,handler] of [["start",towerStart],["pick",towerPick],["finish"
 app.post("/api/games/coin-flip/play", telegramUser, async (req, res, next) => {
   try { res.json(await playCoinFlip(req.telegramUser.id, req.body || {})); }
   catch (error) { next(error); }
+});
+
+app.get("/api/games/upgrade/state",telegramUser,async(req,res,next)=>{
+  try {
+    await ensureUser(req.telegramUser);
+    res.set("Cache-Control","no-store").json(await upgradeRound(req.telegramUser.id));
+  } catch(e){next(e)}
+});
+app.post("/api/games/upgrade/play",telegramUser,async(req,res,next)=>{
+  try {res.json(await upgradeRound(req.telegramUser.id,req.body||{}))} catch(e){next(e)}
 });
 
 app.post("/api/games/dice/play", telegramUser, async (req, res, next) => {
@@ -393,6 +404,14 @@ const crashTimer=setInterval(async()=>{
   finally{settling=false}
 },1000);
 crashTimer.unref();
+let processingUpgrades=false;
+const upgradeTimer=setInterval(async()=>{
+  if(processingUpgrades) return;
+  processingUpgrades=true;
+  try {await settleUpgrades()} catch(e){console.error("Upgrade settlement",e.message)}
+  finally {processingUpgrades=false}
+},5000);
+upgradeTimer.unref();
 
 // RUN_BOT_IN_API=false: the API serves HTTP only and a separate bot worker
 // (npm run start:bot) owns Telegram long polling. Default (unset/true) keeps the old behaviour.
@@ -409,6 +428,7 @@ async function shutdown(signal) {
   const force = setTimeout(() => process.exit(1), 10_000);
   force.unref();
   clearInterval(crashTimer);
+  clearInterval(upgradeTimer);
   server.close();
   await stopBot();
   await pool.end().catch(() => {});

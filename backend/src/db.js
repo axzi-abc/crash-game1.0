@@ -35,7 +35,7 @@ export async function initializeDatabase() {
     CREATE TABLE IF NOT EXISTS game_history (
       id BIGSERIAL PRIMARY KEY,
       telegram_id BIGINT NOT NULL REFERENCES users(telegram_id) ON DELETE CASCADE,
-      game TEXT NOT NULL CHECK (game IN ('crash', 'dice', 'roulette', 'plinko', 'slots', 'fruit_slots', 'sakura_slots', 'sakura_x_slots', 'altr', 'coin_flip', 'mines', 'towers', 'doors', 'frontier', 'atlantis', 'nova')),
+      game TEXT NOT NULL CHECK (game IN ('crash', 'dice', 'roulette', 'plinko', 'slots', 'fruit_slots', 'sakura_slots', 'sakura_x_slots', 'altr', 'coin_flip', 'mines', 'towers', 'doors', 'frontier', 'atlantis', 'nova', 'upgrade')),
       stake_cents BIGINT NOT NULL CHECK (stake_cents >= 0),
       payout_cents BIGINT NOT NULL DEFAULT 0 CHECK (payout_cents >= 0),
       multiplier NUMERIC(12, 4),
@@ -44,7 +44,7 @@ export async function initializeDatabase() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
     ALTER TABLE game_history DROP CONSTRAINT IF EXISTS game_history_game_check;
-    ALTER TABLE game_history ADD CONSTRAINT game_history_game_check CHECK (game IN ('crash', 'dice', 'roulette', 'plinko', 'slots', 'fruit_slots', 'sakura_slots', 'sakura_x_slots', 'altr', 'coin_flip', 'mines', 'towers', 'doors', 'frontier', 'atlantis', 'nova'));
+    ALTER TABLE game_history ADD CONSTRAINT game_history_game_check CHECK (game IN ('crash', 'dice', 'roulette', 'plinko', 'slots', 'fruit_slots', 'sakura_slots', 'sakura_x_slots', 'altr', 'coin_flip', 'mines', 'towers', 'doors', 'frontier', 'atlantis', 'nova', 'upgrade'));
     ALTER TABLE users ADD COLUMN IF NOT EXISTS altr_exp INTEGER NOT NULL DEFAULT 0 CHECK (altr_exp >= 0);
     ALTER TABLE users ADD COLUMN IF NOT EXISTS cash_balance_cents BIGINT NOT NULL DEFAULT 0 CHECK (cash_balance_cents >= 0);
     ALTER TABLE users ADD COLUMN IF NOT EXISTS slots_free_spins INTEGER NOT NULL DEFAULT 0 CHECK (slots_free_spins >= 0);
@@ -126,6 +126,11 @@ export async function initializeDatabase() {
       telegram_id BIGINT PRIMARY KEY REFERENCES users(telegram_id) ON DELETE CASCADE,
       round JSONB NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS upgrade_rounds (
+      telegram_id BIGINT PRIMARY KEY REFERENCES users(telegram_id) ON DELETE CASCADE,
+      version INTEGER NOT NULL, receipt JSONB NOT NULL, due_at TIMESTAMPTZ
+    );
+    CREATE INDEX IF NOT EXISTS upgrade_due ON upgrade_rounds(due_at) WHERE due_at IS NOT NULL;
     CREATE TABLE IF NOT EXISTS towers_rounds (
       telegram_id BIGINT PRIMARY KEY REFERENCES users(telegram_id) ON DELETE CASCADE,
       id UUID NOT NULL,mode TEXT NOT NULL CHECK(mode IN ('easy','normal','hard')),

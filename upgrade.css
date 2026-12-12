@@ -1,0 +1,47 @@
+:root{color-scheme:dark;--mint:#78f3cd;--line:#ffffff13;--gap:clamp(7px,1.5dvh,15px);font:500 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:#f3f8ff;background:#090e18}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 35%,#18304777,transparent 58%),linear-gradient(145deg,#101827,#080d16 65%)}
+main{margin:auto;max-width:480px;height:100vh;height:100dvh;min-height:510px;display:grid;grid-template-rows:auto auto 1fr auto auto;gap:var(--gap);padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
+header,.wallet,.line,.entry,h1{display:flex;align-items:center;justify-content:space-between}
+button,a,input{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a{cursor:pointer;background:#ffffff09;display:grid;place-items:center;border:1px solid var(--line);border-radius:13px;font-weight:700}
+button:active,a:active{transform:scale(.97)}
+button:disabled{opacity:.55;cursor:default}
+header :is(a,button){width:40px;height:40px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:17px;font-style:italic;letter-spacing:1.6px;font-weight:950;gap:5px;margin:0}
+h1 svg{color:var(--mint);stroke-width:3}
+[aria-pressed=true] .off,[aria-pressed=false] .on{display:none}
+.wallet,.line,#status,small{color:#a4b3cb;font-size:13px}
+.wallet{gap:10px;padding-left:4px}
+.wallet strong{margin-right:auto;font-size:16px;color:white}
+#info{border-radius:50%;width:30px;height:30px}
+.stage{display:grid;place-items:center;position:relative;container-type:size;min-height:0}
+.stage:before{content:"";position:absolute;inset:0;background:radial-gradient(#9fcfff2e .8px,transparent 1px) center/16px 16px;mask-image:radial-gradient(ellipse,#000 20%,transparent 75%)}
+#dial{position:relative;width:min(100%,42vh);width:100cqmin;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#17253a,#0b1422 52%,transparent 68%),radial-gradient(ellipse at 50% 25%,#46f3c824,transparent 65%)}
+.face,#needle,.readout{position:absolute;inset:0;width:100%;height:100%;stroke:none;stroke-linecap:butt}
+#arc{filter:drop-shadow(0 0 6px #46ffca55)}
+#needle{transform:rotate(180deg)}
+#needle svg{position:absolute;width:9%;height:auto;left:45.5%;top:.8%;filter:drop-shadow(0 2px 6px #fbad4977)}
+.readout{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.5cqmin}
+small{font-size:clamp(10px,3.8cqmin,15px)}
+#value{font-size:15cqmin;line-height:1.08;letter-spacing:-.05em}
+#factor{color:var(--mint);font-size:5cqmin;font-weight:750}
+#status{text-align:center;min-height:1.3em}
+.win :is(#value,#status),#potential{color:var(--mint)}
+.loss :is(#value,#status){color:#ff9288}
+.panel,dialog{border:1px solid var(--line);border-radius:23px;background:linear-gradient(135deg,#192437,#101826);padding:clamp(10px,1.9dvh,18px)}
+.panel{display:grid;gap:var(--gap)}
+.line{padding:0 2px}
+#choices,.entry{display:grid;gap:6px;grid-template-columns:repeat(5,1fr)}
+.panel button,.entry input,form button{height:clamp(36px,5.4dvh,48px)}
+#choices button[aria-pressed=true]{color:var(--mint);border-color:#65efd6a6;background:#4bf1c216;box-shadow:inset 0 0 14px #4bf1c20d}
+.entry{grid-template-columns:auto minmax(0,1fr) repeat(3,14%);padding:4px 5px 4px 12px;border-radius:15px;background:#090f1b;border:1px solid var(--line)}
+.entry span{font-size:19px;color:var(--mint)}
+input{background:none;border:0;min-width:0;font-size:18px;font-weight:700;width:100%;appearance:textfield}
+.entry button{height:100%;padding:0;font-size:12px;border-radius:10px}
+#play,form button{width:100%;background:linear-gradient(115deg,#a1f7da,#52dfc0);color:#08241f;font-size:16px;height:clamp(42px,6.6dvh,58px);box-shadow:0 6px 24px #45ffca17}
+dialog{max-width:min(90vw,390px);line-height:1.55}
+dialog::backdrop{background:#050a14ca}
+#odds{color:var(--mint)}
+@media(max-height:650px){main{gap:4px;padding-top:5px;padding-bottom:6px}.panel{gap:6px}.wallet{font-size:12px}header :is(a,button){width:34px;height:34px}}

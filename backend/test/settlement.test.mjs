@@ -23,6 +23,27 @@ test('isolated PostgreSQL: receipts, targets, history, adjustment and game settl
      .replace(/"\.\/([^"]+.mjs)"/g,(_,p)=>JSON.stringify(new URL('../src/'+p,import.meta.url).href));
    return import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
  }
+ const {upgradeRound,settleUpgrades}=await moduleFor('upgrade.js');
+ const upgradeStart=await balance();
+ const bet={version:0,x:3,stake:1000};
+ await assert.rejects(upgradeRound(id,{...bet,x:4}));
+ await assert.rejects(upgradeRound(id,{...bet,stake:upgradeStart+100}));
+ const receipt=await upgradeRound(id,bet);
+ assert.equal(receipt.balance,upgradeStart-1000);
+ assert.equal((await upgradeRound(id)).pending,true);
+ await assert.rejects(upgradeRound(id,bet));
+ await assert.rejects(upgradeRound(id,{...bet,version:1}));
+ await query("UPDATE upgrade_rounds SET due_at=now()-interval '10 seconds'");
+ await settleUpgrades();
+ await settleUpgrades();
+ assert.equal((await upgradeRound(id)).balance,upgradeStart-1000+receipt.round.payout);
+ await assert.rejects(upgradeRound(id,bet));
+ const second=await upgradeRound(id,{...bet,version:1});
+ await query("UPDATE upgrade_rounds SET due_at=now()-interval '1 second'");
+ assert.equal((await upgradeRound(id)).pending,false);
+ await upgradeRound(id);
+ assert.equal(await balance(),upgradeStart-2000+receipt.round.payout+second.round.payout);
+ assert.equal((await query("SELECT * FROM game_history WHERE game='upgrade'")).rows.length,2);
  const game=await moduleFor('games.js');
  const stakeCents=1000;
  for(const [a,b,crash,expected] of [[2,2,3,4000],[2,4,3,2000],[4,2,3,2000],[2,2,2,0],[1.5,2,3,3500]]){
