@@ -119,3 +119,15 @@ header a,#info{border-radius:50%;background:#101939cc;border-color:#909fdd55}
 #modes button[aria-pressed=true]{color:white;background:linear-gradient(120deg,#5149a4,#794fc0);box-shadow:inset 0 1px #dfcbff88,0 2px 6px #05051b}
 #play:enabled{box-shadow:inset 0 2px #fff8,inset 0 -4px #64200f40,0 4px 14px #fbb14721}
 @media(max-width:355px){.row{gap:3px;grid-template-columns:17px repeat(4,1fr) 56px}.row b{font-size:10px}.stats{font-size:10px}}
+
+/* Floor rail and selected gem */
+.row>span{height:100%;isolation:isolate}
+.row:not(:first-child)>span:after{content:"";position:absolute;bottom:calc(50% + 11px);width:1px;height:calc(100% - 17px);background:#99a7ee40}
+.row.passed>span:after{background:linear-gradient(#ffda85,#5ff6db)}
+.row.passed>span:before{border-color:#65efd6aa;background:#103d49}
+.climb{position:absolute;height:calc(100% + 5px);width:5px;pointer-events:none;z-index:3}
+.climb:before{content:"";position:absolute;top:45%;left:0;width:5px;height:5px;border-radius:50%;background:white;box-shadow:0 0 5px 2px #55ffe0,0 0 10px 3px #39cfc8}
+#board .chosen.gem{border-color:#8bfff0;box-shadow:inset 0 1px #fff9,inset 0 -3px #08435888,0 0 10px #22fadb55}
+#board .chosen.void{border-color:#ffa2ae;box-shadow:inset 0 1px #fff6,0 0 12px #fa446d66}
+#stage[data-outcome=lost]+#status{color:#ffabb7}
+#stage:is([data-outcome=won],[data-outcome=finished])+#status{color:var(--mint)}

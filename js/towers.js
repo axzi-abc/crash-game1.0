@@ -92,7 +92,7 @@ const effects=new Set();
 function clearEffects(){for(const a of effects)a.cancel();effects.clear()}
 function animate(node,frames,duration,delay=0){
   if(!$("motion").checked||document.hidden||!node.animate)return;
-  const a=node.animate(frames,{duration,delay,easing:"ease-out"});
+  const a=node.animate(frames,{duration,delay,easing:"cubic-bezier(.2,.72,.24,1)",fill:"backwards"});
   effects.add(a);
   a.onfinish=()=>effects.delete(a);
   return a;
@@ -107,12 +107,13 @@ function reveal(i){
   if(!hit||!$("motion").checked||document.hidden)return;
   const lost=state.phase==="lost",origin=rows[i].tiles[hit.selected];
   rows[i].tiles.forEach((tile,j)=>{
-    const delay=Math.abs(j-hit.selected)*35;
+    const delay=Math.abs(j-hit.selected)*32;
+    const alpha=j===hit.selected?1:.42;
     animate(tile.firstChild,[
       {transform:"perspective(120px) rotateY(88deg) scale(.65)",opacity:0},
-      {transform:"perspective(120px) rotateY(-12deg) scale(1.12)",opacity:1},
-      {transform:"none",opacity:1}
-    ],265,delay);
+      {transform:"perspective(120px) rotateY(-12deg) scale(1.1)",opacity:alpha,offset:.7},
+      {transform:"none",opacity:alpha}
+    ],235,delay);
   });
   const ring=document.createElement("i");
   ring.style.cssText="position:absolute;inset:5% 25%;border-radius:100%;pointer-events:none;border:2px solid "+(lost?"#ff7186":"#75ffdb");
@@ -124,7 +125,15 @@ function reveal(i){
       animate(rows[k].row,[{transform:"none"},{transform:"translateY(12px)",opacity:.4},{transform:"none",opacity:1}],330,(k-i)*37);
     }
   }else if(active()){
-    animate(rows[state.floor].row,[{transform:"translateY(7px)",opacity:.65},{transform:"none",opacity:1}],195);
+    const next=rows[state.floor];
+    animate(next.row,[{transform:"translateY(5px)",opacity:.65},{transform:"none",opacity:1}],180);
+    const spark=document.createElement("i");
+    spark.className="climb";
+    rows[i].row.firstChild.append(spark);
+    transient(spark,[{transform:"translateY(0) scale(.5)",opacity:0},
+      {transform:"translateY(-42%)",opacity:1,offset:.45},
+      {transform:"translateY(-100%)",opacity:0}],300);
+    animate(next.odds,[{transform:"scale(.94)"},{transform:"scale(1.08)"},{transform:"none"}],240,80);
   }
 }
 function celebrate(){
@@ -222,4 +231,4 @@ $("run").onclick=async()=>{
   finally{auto=false;stop=false;controls()}
 };
 draw();manual("state");
-if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js?v=96",{updateViaCache:"none"}).catch(()=>{});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js?v=97",{updateViaCache:"none"}).catch(()=>{});
