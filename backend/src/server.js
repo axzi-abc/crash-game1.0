@@ -1,3 +1,4 @@
+import {playFrontier} from "./frontier.js";
 import "dotenv/config";
 import express from "express";
 import helmet from "helmet";
@@ -171,6 +172,16 @@ for (const action of ["start", "pick", "cashout"]) {
 app.post("/api/games/plinko/play", telegramUser, async (req,res,next) => { try { res.json(await playPlinko(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
 app.post("/api/games/slots/spin", telegramUser, async (req,res,next) => { try { res.json(await playSlots(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
 app.post("/api/games/slots/buy-bonus", telegramUser, async (req,res,next) => { try { res.json(await buySlotsBonus(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
+async function frontierHandler(req,res,next) {
+  try {
+    const read = req.method === "GET" || req.method === "HEAD";
+    if (read) await ensureUser(req.telegramUser);
+    res.set("Cache-Control","no-store");
+    res.json(await playFrontier(req.telegramUser.id,req.params.theme,read ? null : (req.body ?? {})));
+  } catch(error) { next(error); }
+}
+app.route("/api/games/frontier/:theme").get(telegramUser,frontierHandler).post(telegramUser,frontierHandler);
+
 app.post("/api/games/fruit-slots/spin", telegramUser, async (req,res,next) => { try { res.json(await playFruitSlots(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
 app.post("/api/games/fruit-slots/buy-bonus", telegramUser, async (req,res,next) => { try { res.json(await buyFruitSlotsBonus(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
 app.post("/api/games/sakura-slots/spin", telegramUser, async (req,res,next) => { try { res.json(await playSakuraSlots(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });

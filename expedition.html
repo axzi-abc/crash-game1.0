@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11142a">
+<title>ARCADE — ARCADE</title>
+<link rel="stylesheet" href="./design-system.css?v=31">
+<link rel="stylesheet" href="./arcade-premium.css?v=31">
+<style>
+:root{color-scheme:dark;--ink:#fff8e9;--muted:#c5c6db;--pink:#ff7a91;--yellow:#ffd86b;--blue:#8fdcf0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4b3978 0,transparent 48%),radial-gradient(circle at 5% 45%,#1a4960 0,transparent 30%),#101326;color:var(--ink);font-family:Manrope,system-ui,sans-serif}
+.fruit-shell{width:min(540px,100%);margin:auto;padding:0 15px 34px}
+.fruit-head{height:68px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #ffffff20}
+.fruit-back{width:38px;height:38px;border-radius:13px;border:1px solid #ffffff35;background:#ffffff12;color:white;text-decoration:none;display:grid;place-items:center;font-size:26px}
+.fruit-brand{display:flex;flex-direction:column;gap:2px}.fruit-brand b{font-size:14px;letter-spacing:1.5px}.fruit-brand span{font-size:8px;letter-spacing:2px;color:#c5c6db}
+.fruit-balance{margin-left:auto;font:12px ui-monospace,monospace;color:#ffe49a}
+.fruit-hero{text-align:center;padding:23px 4px 16px}.fruit-kicker{font:800 9px ui-monospace,monospace;letter-spacing:2px;color:#a8e7f2}
+.fruit-hero h1{margin:7px 0 4px;font-size:clamp(28px,8vw,40px);font-weight:1000;letter-spacing:-1.5px;line-height:1;background:linear-gradient(180deg,#fff8c7,#ffad73 80%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #7b3d55)}
+.fruit-hero p{margin:8px 0 0;color:#d4d7e9;font-size:11px}
+.fruit-machine{position:relative;padding:14px;border:3px solid #f6c86d;border-radius:25px;background:linear-gradient(145deg,#f58b8a,#a84f8c 34%,#51428d 72%,#274f80);box-shadow:0 18px 45px #0008,inset 0 2px #fff8,inset 0 -5px #412d70;overflow:hidden}
+.fruit-machine:before{content:"";position:absolute;inset:5px;border:1px solid #fff8;border-radius:18px;pointer-events:none}
+.machine-label{display:flex;justify-content:space-between;align-items:center;font:900 9px ui-monospace,monospace;letter-spacing:1px;color:#fff8dc;text-shadow:0 2px 3px #55285b}.machine-label span:last-child{color:#ffeb9e}
+.fruit-reels{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:8px;margin-top:12px;border:3px solid #ffe6a3;border-radius:15px;background:linear-gradient(180deg,#fff1ce,#d9a8aa 10%,#6e528e 13%,#392d62 88%,#f2bd78);box-shadow:inset 0 0 0 2px #fff7,0 8px 20px #21133d99}
+.fruit-reel{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:5px;min-width:0;transform:translateZ(0)}
+.fruit-cell{aspect-ratio:1;min-height:0;height:auto;display:grid;place-items:center;border:1px solid #ffffff70;border-radius:10px;background:linear-gradient(145deg,#fff9e6,#d5c9e8 48%,#a7b3d8);box-shadow:inset 0 2px 4px #fff,0 3px 6px #21133d55;overflow:hidden}
+.fruit-cell img{width:94%;height:94%;object-fit:contain;filter:drop-shadow(0 3px 1px #583a5b55);animation:fruitIdle 3.8s ease-in-out infinite;transform-origin:50% 70%}
+.fruit-cell:nth-child(2){background:linear-gradient(145deg,#fffbe9,#f2d3bb 48%,#b5c5dc)}.fruit-cell:nth-child(3){background:linear-gradient(145deg,#fff8dd,#d5c9e8 48%,#9fb6d3)}
+@keyframes fruitIdle{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+.fruit-reel.rolling{animation:fruitReelRoll .09s linear infinite;filter:blur(1.7px) brightness(1.13)}
+.fruit-reel.rolling img{animation:none}
+.fruit-reel.stopped{animation:none;filter:none}
+@keyframes fruitReelRoll{0%{transform:translateY(-12px)}50%{transform:translateY(12px)}100%{transform:translateY(-12px)}}
+.fruit-win{margin:12px 0 0;text-align:center;min-height:30px;display:grid;place-items:center;color:#fff3c4;font-size:10px;font-weight:900;letter-spacing:.5px;line-height:1.4}
+.fruit-win.fruit-has-win{color:#d8ffbc;text-shadow:0 0 12px #9be27c66}.fruit-win.fruit-big-win{color:#ffe49a;text-shadow:0 0 18px #ffcf5c99}
+.fruit-bonus-spin-result{margin:9px auto 0;padding:9px 12px;width:min(100%,310px);border:1px solid #ffe49a88;border-radius:12px;background:linear-gradient(110deg,#3b285e,#70427a 55%,#3b285e);text-align:center;box-shadow:0 0 18px #ffd75c30,inset 0 1px #ffffff30;animation:fruitSpinResultPop .35s cubic-bezier(.15,1.4,.4,1) both}.fruit-bonus-spin-result[hidden]{display:none}.fruit-bonus-spin-result span{display:block;color:#ffe9a8;font:900 8px ui-monospace,monospace;letter-spacing:1.5px}.fruit-bonus-spin-result strong{display:block;margin-top:3px;color:#fff7c9;font:1000 clamp(19px,5vw,25px) ui-monospace,monospace;text-shadow:0 0 14px #ffd75c88}.fruit-bonus-spin-result.is-empty strong{color:#e5d9ef;font-size:15px;text-shadow:none}@keyframes fruitSpinResultPop{0%{transform:translateY(7px) scale(.92);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+.fruit-info{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+.fruit-info div{padding:10px 5px;text-align:center;border:1px solid #ffffff28;border-radius:11px;background:#1a1b37aa}
+.fruit-info span{display:block;color:#b9bfdc;font:8px ui-monospace,monospace;letter-spacing:.7px}.fruit-info b{display:block;margin-top:4px;color:#ffe49a;font:800 14px ui-monospace,monospace}
+.fruit-controls,.fruit-glossary{margin-top:13px;padding:15px;border:1px solid #ffffff28;border-radius:17px;background:linear-gradient(145deg,#242341,#17182d);box-shadow:0 14px 34px #0004}
+.fruit-stake-head{display:flex;justify-content:space-between;color:#c7c9df;font:9px ui-monospace,monospace;letter-spacing:1px}.fruit-stake-head b{color:#ffe49a}
+.fruit-stake-control{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;margin-top:12px;align-items:stretch}
+.fruit-stake-control button,.fruit-quick button{border:1px solid #ffffff35;border-radius:10px;background:#ffffff12;color:#fff;font-weight:800}
+.fruit-stake-control button{height:44px;min-height:44px;width:100%;box-sizing:border-box;font-size:22px}.fruit-stake-control strong{display:grid;place-items:center;border:1px solid #ffffff35;border-radius:10px;background:#101326;font:800 15px ui-monospace,monospace}
+.fruit-quick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}.fruit-quick button{padding:9px 2px;font-size:10px;color:#e5d9ef}.fruit-quick button:last-child{color:#ffe49a;border-color:#f6c86d88}
+.fruit-spin{width:100%;height:54px;margin-top:14px;border:1px solid #fff2bd;border-radius:13px;background:linear-gradient(110deg,#ed8a72,#e3b94f 55%,#f4d77e);color:#39213d;font-weight:1000;font-size:13px;letter-spacing:.7px;box-shadow:0 9px 25px #e6a75d55}
+.fruit-spin:disabled,.fruit-stake-control button:disabled,.fruit-quick button:disabled{opacity:.45}
+.fruit-auto{margin-top:12px;padding:12px;border:1px solid #f6c86d55;border-radius:13px;background:linear-gradient(145deg,#292341,#17182d)}.fruit-auto-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.fruit-auto-top label{font:800 8px ui-monospace,monospace;letter-spacing:.5px;color:#ffe49a}.fruit-auto-top output{flex:none;color:#fff0b0;font:900 11px ui-monospace,monospace}.fruit-auto-slider{width:100%;height:28px;margin:10px 0 2px;accent-color:#f2c65f;cursor:pointer}.fruit-auto-scale{display:flex;justify-content:space-between;color:#9fa5c4;font:8px ui-monospace,monospace}.fruit-auto-actions{display:grid;grid-template-columns:1fr 112px;gap:8px;margin-top:9px}.fruit-auto-actions button{min-height:42px;border:1px solid #f6c86d88;border-radius:10px;background:linear-gradient(110deg,#e7b85c,#f4d77e);color:#39213d;font-size:10px;font-weight:1000}.fruit-auto-actions button:last-child{border-color:#ff8f9b88;background:#6c344c;color:#ffe8eb}.fruit-auto-actions button:disabled{opacity:.4}.fruit-auto p{margin:9px 0 0;color:#b9bfd5;font-size:8px;line-height:1.5}.fruit-auto-slider:disabled{opacity:.45;cursor:default}
+.fruit-bonus-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,#6e3b83ee 0,#21153aF5 55%,#090b18F7 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease}.fruit-bonus-overlay.is-visible{opacity:1;visibility:visible}.fruit-bonus-title{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:180px;width:100%;padding:20px;text-align:center;font-weight:1000;font-size:clamp(58px,18vw,112px);letter-spacing:-4px;line-height:.9;color:#fff4b0;text-shadow:0 5px 0 #b34d58,0 10px 28px #ffcf5caa;animation:fruitBonusPop .65s cubic-bezier(.15,1.4,.4,1) both}.fruit-bonus-title small{display:block;margin-top:18px;font-size:clamp(12px,4vw,19px);letter-spacing:3px;color:#fff}.fruit-bonus-total{display:block;margin-top:14px;font-size:clamp(48px,15vw,94px);letter-spacing:-2px;white-space:nowrap;color:#fff6bd;text-shadow:0 4px 0 #b34d58,0 0 24px #ffd75dcc,0 12px 40px #ff8e5aaa}.fruit-bonus-fruits{position:absolute;inset:0;z-index:1;pointer-events:none}.fruit-bonus-fly{position:absolute;width:clamp(42px,11vw,76px);height:clamp(42px,11vw,76px);object-fit:contain;filter:drop-shadow(0 8px 8px #0008);opacity:0;animation:fruitBonusFly 2.1s cubic-bezier(.15,.7,.25,1) var(--fruit-delay) both}.fruit-bonus-overlay.is-result{background:radial-gradient(ellipse at 50% 50%,#65418bee 0,#24153df5 54%,#080b18fa 100%)}.fruit-bonus-overlay.is-result .fruit-bonus-title{min-height:220px;animation:fruitBonusPop .7s cubic-bezier(.15,1.4,.4,1) both}.fruit-bonus-overlay.is-result .fruit-bonus-total{animation:fruitBonusAmount .8s .12s cubic-bezier(.15,1.5,.4,1) both}@keyframes fruitBonusPop{0%{transform:scale(.25) rotate(-12deg);opacity:0}65%{transform:scale(1.13) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}@keyframes fruitBonusAmount{0%{transform:scale(.35);filter:blur(8px);opacity:0}70%{transform:scale(1.12);filter:blur(0);opacity:1}100%{transform:scale(1);opacity:1}}@keyframes fruitBonusFly{0%{transform:translate(-50%,-50%) scale(.1) rotate(0);opacity:0}12%{opacity:1}100%{transform:translate(calc(-50% + var(--fruit-dx)),calc(-50% + var(--fruit-dy))) scale(1.15) rotate(var(--fruit-rot));opacity:0}}@media(prefers-reduced-motion:reduce){.fruit-bonus-title,.fruit-bonus-fly,.fruit-bonus-total{animation:none}.fruit-bonus-fly{opacity:.5}}
+.fruit-hint{margin:10px 0 0;color:#b9bfd5;font-size:9px;line-height:1.55}
+.fruit-glossary h2{margin:0 0 10px;color:#ffe49a;font:900 10px ui-monospace,monospace;letter-spacing:1.4px}
+.fruit-glossary p{margin:7px 0;color:#c7c9df;font-size:9px;line-height:1.5}.fruit-glossary b{color:#fff1c2}
+@media(min-width:480px){.fruit-cell{min-height:82px}}
+@media(prefers-reduced-motion:reduce){.fruit-cell img,.fruit-reel.rolling{animation:none}}
+
+
+</style>
+<style>
+.fruit-buy-bonus{margin:18px 0;padding:16px;border:1px solid rgba(255,190,75,.25);border-radius:18px;background:linear-gradient(145deg,rgba(255,176,58,.10),rgba(22,18,35,.76));box-shadow:inset 0 1px rgba(255,255,255,.05)}
+.fruit-buy-head{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.fruit-buy-head b{font-size:13px;letter-spacing:.12em;color:#ffd27b}
+.fruit-buy-head span,.fruit-buy-note{font-size:11px;line-height:1.45;color:rgba(238,231,247,.66)}
+.fruit-buy-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fruit-buy-option{min-width:0;padding:12px 5px;border:1px solid rgba(255,194,95,.28);border-radius:12px;background:linear-gradient(180deg,rgba(255,194,95,.16),rgba(255,255,255,.035));color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px}
+.fruit-buy-option b{font-size:clamp(12px,3vw,16px);white-space:nowrap}
+.fruit-buy-option small{font-size:10px;color:#ffd27b;white-space:nowrap}
+.fruit-buy-option:disabled{opacity:.42;cursor:not-allowed}
+.fruit-buy-note{margin:10px 0 0}
+@media(max-width:390px){.fruit-buy-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+.fruit-stake-control input{width:100%;min-width:0;height:44px;min-height:44px;box-sizing:border-box;border:1px solid #a477b9;border-radius:10px;background:#241a37;color:#fff;text-align:center;font:800 16px ui-monospace,monospace;padding:0 8px;appearance:textfield}.fruit-stake-control input::-webkit-inner-spin-button,.fruit-stake-control input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+@media(max-width:760px){.fruit-hero{display:none}.fruit-shell{padding-top:env(safe-area-inset-top)}.fruit-machine{margin-top:8px;padding:10px}.fruit-reels{gap:4px}.fruit-controls{margin-top:8px;padding:10px;gap:7px}.fruit-spin{min-height:42px}.fruit-stake-head{margin:0}.fruit-stake-control{margin:0;min-height:44px;grid-template-columns:46px minmax(0,1fr) 46px}.fruit-quick{margin:0;gap:5px}.fruit-quick button{height:38px;min-height:38px;padding:0 4px;display:grid;place-items:center}.fruit-buy-bonus{margin:0;padding:8px}.fruit-buy-head{margin-bottom:5px}.fruit-buy-option{padding:6px 3px}.fruit-buy-note,.fruit-auto p,.fruit-hint,.fruit-glossary{display:none}.fruit-auto{padding:8px;margin:0}.fruit-auto-slider{margin:5px 0}.fruit-auto-actions button{min-height:36px}}
+.fruit-stake-control input{width:100%!important;height:44px!important;min-height:44px!important;font-size:16px!important;padding:0 8px!important}.fruit-stake-control button{height:44px!important;min-height:44px!important;width:100%;padding:0!important}.fruit-quick button{height:38px!important;min-height:38px!important;padding:0 4px!important;display:grid;place-items:center}.fruit-reel{grid-template-rows:repeat(3,minmax(0,1fr))!important}.fruit-cell{aspect-ratio:1;min-height:0!important;height:auto!important}
+</style><style>
+body{--gold:#ffce73;--light:#a04620;--dark:#321522;--sky:url('./assets/sun-sky.jpg');background:var(--dark)}
+body.atlantis{--gold:#83fff0;--light:#126b91;--dark:#041d35;--sky:url('./assets/deep-sky.jpg')}
+body.nova{--gold:#f3a5ff;--light:#893ace;--dark:#140c35;--sky:url('./assets/orbit-sky.jpg')}
+.fruit-shell{background:linear-gradient(transparent 6%,var(--dark) 57%),var(--sky) center top/auto 540px no-repeat}
+.fruit-head{background:#080912a1;padding-inline:8px}
+.fruit-hero h1{color:var(--gold);background:none;text-transform:uppercase;text-shadow:0 3px 0 var(--dark),0 0 20px #000;filter:none;font-style:italic}
+.frontier .fruit-hero h1,.frontier #gameTitle{font-family:Georgia,serif;font-weight:900;font-style:normal}
+.fruit-machine{background:linear-gradient(135deg,var(--light),var(--dark) 61%,var(--light));border-color:var(--gold)}
+.fruit-reels{background:#040919d9;border-color:var(--gold);container-type:inline-size}
+.fruit-reel .fruit-cell:nth-child(n){background:radial-gradient(ellipse at 50% 25%,var(--light),var(--dark));box-shadow:inset 0 1px 3px #ffffff38,0 3px 6px #0005;border-color:#fff3;position:relative;font-size:clamp(20px,11cqi,53px);text-shadow:0 3px 4px #0006}
+.fruit-cell i{font-style:normal;line-height:1}
+.fruit-cell.special i{font:italic 1000 4cqi/1 system-ui;color:#fff4af;letter-spacing:-.05em}
+.fruit-reel .fruit-cell.lock:nth-child(n){background:radial-gradient(#fff4a8,#ffaa36 65%,#8d3613);border:2px solid #fff3a4;font:italic 1000 8cqi/1 system-ui;color:#451839;text-shadow:0 1px white}
+.fruit-cell.hit{outline:2px solid #fefab0;outline-offset:-2px}
+.fruit-cell.turn i{animation:roll .12s linear infinite}
+@keyframes roll{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+.fruit-spin,.fruit-auto-actions button:first-child{background:linear-gradient(#fff9e2,var(--gold));color:#19122b;text-shadow:none}
+.fruit-controls,.fruit-glossary{background:#090b1be8}
+.fruit-bonus-overlay{background:radial-gradient(ellipse,var(--light),var(--dark) 75%)}
+.fruit-info b,.fruit-balance,.fruit-win{color:var(--gold)}
+#payments{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;color:#fff;font-size:12px}
+#payments div{padding:7px;background:#fff1;border-radius:8px}
+@media(prefers-reduced-motion:reduce){.fruit-cell.turn i{animation:none}}
+</style></head>
+<body>
+<main class="fruit-shell">
+<header class="fruit-head">
+<a class="fruit-back" href="./slots.html" aria-label="Назад к выбору слотов">‹</a>
+<div class="fruit-brand"><b>ARCADE</b><span>5 × 3</span></div>
+<strong class="fruit-balance" id="fruitBalance">— ₵</strong>
+</header>
+<section class="fruit-hero"><h1 id="gameTitle"></h1></section>
+<section class="fruit-machine">
+<div class="machine-label"><span><b id="brand"></b></span><span>5 REELS · 5 LINES</span></div>
+<div class="fruit-reels" id="fruitReels" aria-label="Игровое поле: пять столбцов по три символа"></div>
+<div class="fruit-bonus-spin-result" id="fruitBonusSpinResult" aria-live="polite" hidden><span>БОНУСНОЕ ВРАЩЕНИЕ 1</span><strong>+0 ₵</strong></div>
+<div class="fruit-win" id="fruitMessage" aria-live="polite">Загрузка…</div>
+<div class="fruit-info">
+<div><span>FREE SPINS</span><b id="fruitFreeSpins">0</b></div>
+<div><span>СЕРИЯ</span><b id="series">—</b></div>
+<div><span>БОНУС</span><b>9–12</b></div>
+</div>
+</section>
+<section class="fruit-controls">
+<div class="fruit-stake-head"><span>СТАВКА ЗА ВРАЩЕНИЕ</span><b>VIRTUAL ₵</b></div>
+<div class="fruit-stake-control"><button id="fruitMinus" aria-label="Уменьшить ставку">−</button><input id="fruitStakeInput" type="number" min="10" max="10000000" step="1" value="10" inputmode="decimal" enterkeyhint="done" aria-label="Сумма ставки"><button id="fruitPlus" aria-label="Увеличить ставку">+</button></div>
+<div class="fruit-quick">
+<button data-fruit-step="-1000">−10</button><button data-fruit-step="-100">−1</button><button data-fruit-step="100">+1</button><button data-fruit-step="1000">+10</button><button id="fruitMax">MAX</button>
+</div>
+<button class="fruit-spin" id="fruitSpin">КРУТИТЬ БАРАБАНЫ</button>
+<section class="fruit-buy-bonus" aria-label="Покупка бонусной серии">
+<div class="fruit-buy-head"><b>КУПИТЬ БОНУС</b><span>9–12 ВРАЩЕНИЙ</span></div>
+<div class="fruit-buy-options">
+<button type="button" class="fruit-buy-option" data-bonus-price="100000"><b>1 000 ₵</b></button>
+<button type="button" class="fruit-buy-option" data-bonus-price="200000"><b>2 000 ₵</b></button>
+<button type="button" class="fruit-buy-option" data-bonus-price="500000"><b>5 000 ₵</b></button>
+<button type="button" class="fruit-buy-option" data-bonus-price="800000"><b>8 000 ₵</b></button>
+</div>
+<p class="fruit-buy-note">Цена — общая ставка на всю серию. Сумма списывается сразу; выигрыш начисляется после каждого вращения. Покупка доступна, когда нет активного бонуса.</p>
+</section>
+<div class="fruit-auto">
+<div class="fruit-auto-top"><label for="fruitAutoCount">АВТОСТАВКА · ПЛАТНЫЕ ВРАЩЕНИЯ</label><output id="fruitAutoCountValue" for="fruitAutoCount">10 ВРАЩЕНИЙ</output></div><input class="fruit-auto-slider" id="fruitAutoCount" type="range" min="1" max="100" step="1" value="10" aria-label="Количество платных вращений в автоставке"><div class="fruit-auto-scale"><span>1</span><span>100</span></div>
+<div class="fruit-auto-actions"><button id="fruitAutoStart" type="button">ЗАПУСТИТЬ АВТОСТАВКУ</button><button id="fruitAutoStop" type="button" disabled>ОСТАНОВИТЬ</button></div>
+<p>Бонусные бесплатные вращения запускаются и завершаются автоматически и не входят в выбранное количество. Остановка срабатывает после текущего вращения и завершения бонуса.</p>
+</div>
+<p class="fruit-hint">3 и более символов BONUS открывают 9–12 автоматических вращений. Множители закрепляются в центре 3×3 до конца серии.</p>
+</section>
+<section class="fruit-glossary">
+<h2>ЛИНИИ И МНОЖИТЕЛИ</h2>
+<p>5 линий — три горизонтали и две галочки. От 3 одинаковых подряд слева. Ставка делится на 5 линий.</p>
+<p>WILD и × заменяют обычные символы. В выигрышной комбинации ×2 добавляет ещё одну выплату, ×3 — две, ×5 — четыре. Прибавки складываются.</p>
+<p>При выпадении бонуса база вращения — ⅔ ставки. При покупке — цена пакета, делённая на число вращений и на 7. Округление вниз до сотых. Повторных бонусов внутри серии нет.</p>
+<div id="payments"></div></section></main>
+<div class="fruit-bonus-overlay" id="fruitBonusOverlay" aria-hidden="true"><div class="fruit-bonus-fruits" id="fruitBonusFruitField"></div><div class="fruit-bonus-title">БОНУС!<small></small></div></div>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script type="module" src="./js/expedition.js?v=1"></script>
+<script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=106",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));</script>
+</body></html>

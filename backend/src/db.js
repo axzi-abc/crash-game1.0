@@ -35,7 +35,7 @@ export async function initializeDatabase() {
     CREATE TABLE IF NOT EXISTS game_history (
       id BIGSERIAL PRIMARY KEY,
       telegram_id BIGINT NOT NULL REFERENCES users(telegram_id) ON DELETE CASCADE,
-      game TEXT NOT NULL CHECK (game IN ('crash', 'dice', 'roulette', 'plinko', 'slots', 'fruit_slots', 'sakura_slots', 'sakura_x_slots', 'altr', 'coin_flip', 'mines', 'towers', 'doors')),
+      game TEXT NOT NULL CHECK (game IN ('crash', 'dice', 'roulette', 'plinko', 'slots', 'fruit_slots', 'sakura_slots', 'sakura_x_slots', 'altr', 'coin_flip', 'mines', 'towers', 'doors', 'frontier', 'atlantis', 'nova')),
       stake_cents BIGINT NOT NULL CHECK (stake_cents >= 0),
       payout_cents BIGINT NOT NULL DEFAULT 0 CHECK (payout_cents >= 0),
       multiplier NUMERIC(12, 4),
@@ -44,7 +44,7 @@ export async function initializeDatabase() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
     ALTER TABLE game_history DROP CONSTRAINT IF EXISTS game_history_game_check;
-    ALTER TABLE game_history ADD CONSTRAINT game_history_game_check CHECK (game IN ('crash', 'dice', 'roulette', 'plinko', 'slots', 'fruit_slots', 'sakura_slots', 'sakura_x_slots', 'altr', 'coin_flip', 'mines', 'towers', 'doors'));
+    ALTER TABLE game_history ADD CONSTRAINT game_history_game_check CHECK (game IN ('crash', 'dice', 'roulette', 'plinko', 'slots', 'fruit_slots', 'sakura_slots', 'sakura_x_slots', 'altr', 'coin_flip', 'mines', 'towers', 'doors', 'frontier', 'atlantis', 'nova'));
     ALTER TABLE users ADD COLUMN IF NOT EXISTS altr_exp INTEGER NOT NULL DEFAULT 0 CHECK (altr_exp >= 0);
     ALTER TABLE users ADD COLUMN IF NOT EXISTS cash_balance_cents BIGINT NOT NULL DEFAULT 0 CHECK (cash_balance_cents >= 0);
     ALTER TABLE users ADD COLUMN IF NOT EXISTS slots_free_spins INTEGER NOT NULL DEFAULT 0 CHECK (slots_free_spins >= 0);
@@ -107,6 +107,12 @@ export async function initializeDatabase() {
     ALTER TABLE active_crash_games ADD COLUMN IF NOT EXISTS payout2_cents BIGINT NOT NULL DEFAULT 0;
     ALTER TABLE active_crash_games ADD COLUMN IF NOT EXISTS cashout1_multiplier NUMERIC(12, 2);
     ALTER TABLE active_crash_games ADD COLUMN IF NOT EXISTS cashout2_multiplier NUMERIC(12, 2);
+    CREATE TABLE IF NOT EXISTS frontier_slots (
+      telegram_id BIGINT REFERENCES users(telegram_id) ON DELETE CASCADE,
+      theme TEXT NOT NULL,
+      state JSONB NOT NULL,
+      PRIMARY KEY(telegram_id,theme)
+    );
     CREATE TABLE IF NOT EXISTS doors_rounds (
       telegram_id BIGINT PRIMARY KEY REFERENCES users(telegram_id) ON DELETE CASCADE,
       round JSONB NOT NULL
