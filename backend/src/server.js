@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import helmet from "helmet";
 import { pool, initializeDatabase } from "./db.js";
+import { doors } from "./doors.js";
 import {towerState,towerStart,towerPick,towerFinish} from "./towers.js";
 import { verifyTelegramInitData } from "./telegram-auth.js";
 import { startBot, stopBot } from "./bot.js";
@@ -40,7 +41,7 @@ app.use((req, res, next) => {
       console.warn(`CORS blocked preflight: origin=${origin}; allowedOrigins=${allowedOrigins.join(",") || "(empty)"}`);
       return res.status(403).json({ error: "Origin not allowed by CORS" });
     }
-    if(req.path.startsWith("/api/games/towers/")) res.setHeader("Access-Control-Max-Age","600");
+    if (/^\/api\/games\/(towers|doors)\//.test(req.path)) res.setHeader("Access-Control-Max-Age","600");
     return res.sendStatus(204);
   }
 
@@ -101,6 +102,19 @@ app.get("/api/me", telegramUser, async (req, res, next) => {
 });
 
 // Towers is a free arcade: no wager; each correct tile can earn shared virtual coins.
+function doorsHandler(action) {
+  return async (req, res, next) => {
+    try {
+      res.set("Cache-Control", "no-store");
+      if (action === "state") await ensureUser(req.telegramUser);
+      res.json(await doors(req.telegramUser.id, action, req.body ?? {}));
+    } catch (error) { next(error); }
+  };
+}
+app.get("/api/games/doors/state", telegramUser, doorsHandler("state"));
+for (const action of ["start", "pick", "finish"]) {
+  app.post("/api/games/doors/" + action, telegramUser, doorsHandler(action));
+}
 app.get("/api/games/towers/state",telegramUser,async(req,res,next)=>{try{await ensureUser(req.telegramUser);res.json(await towerState(req.telegramUser.id))}catch(e){next(e)}});
 for(const [action,handler] of [["start",towerStart],["pick",towerPick],["finish",towerFinish]]){
   app.post("/api/games/towers/"+action,telegramUser,async(req,res,next)=>{try{res.json(await handler(req.telegramUser.id,req.body||{}))}catch(e){next(e)}});

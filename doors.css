@@ -1,0 +1,65 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:15px/1.35 system-ui,sans-serif;color:#f0f7ff;background:#0b0f18;--mint:#9ef9de;--ink:#131c2c}
+body{margin:0;background:radial-gradient(ellipse at 50% 5%,#28334a,transparent 58%)}
+main{width:min(100%,630px);margin:auto;padding:12px 12px max(24px,env(safe-area-inset-bottom))}
+button,input{font:inherit;color:inherit}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{border:1px solid #fff2;background:#192335;border-radius:12px;cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;gap:14px;margin:3px 0 12px}
+.back{display:grid;place-items:center;width:42px;height:42px;text-decoration:none;color:inherit;background:#182131;border:1px solid #fff2;border-radius:14px}
+h1{font-size:clamp(22px,6.6vw,32px);line-height:1;margin:0;font-weight:950;letter-spacing:.13em}
+.wallet{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}
+.wallet span,.stake label{display:block;color:#aab8ca;font-size:11px}
+#modes{display:grid;grid-template-columns:1fr 1.32fr;gap:6px;padding:4px;background:#101725;border:1px solid #ffffff20;border-radius:15px;margin-bottom:10px}
+#modes button{min-height:44px;background:transparent;border-color:transparent;font-size:clamp(12px,3.8vw,15px);font-weight:750}
+#modes button[aria-pressed=true]{background:#263a49;border-color:#94ffe04d;color:var(--mint)}
+#modes i{font-style:normal;margin-right:3px;color:var(--mint)}
+#scene{position:relative;isolation:isolate;overflow:hidden;height:clamp(310px,53dvh,435px);border:1px solid #9df9e155;border-radius:20px;background:#101829 radial-gradient(ellipse at 50% 68%,#32435f,transparent 62%);box-shadow:0 12px 30px #04081169}
+#scene[data-mode=bridge]{background:#393a5b url('./assets/doors-valley.svg?v=1') center/cover}
+#scene::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0a0e20ad,transparent 32%,transparent 73%,#080d19c7)}
+.fog{display:none;pointer-events:none}
+[data-mode=bridge] .fog{display:block;position:absolute;inset:34% -22% 0;background:radial-gradient(ellipse at 32% 38%,#ffe4d92e,transparent 48%),radial-gradient(ellipse at 67% 67%,#9ee3ed33,transparent 52%);animation:fog 9s ease-in-out infinite alternate}
+@keyframes fog{to{transform:translateX(12%)}}
+.hud{position:absolute;z-index:2;inset:12px 12px auto;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.hud span,.hud strong{background:#12192bd4;border:1px solid #ffffff29;border-radius:11px;padding:5px 11px;font-variant-numeric:tabular-nums}
+.hud strong{color:var(--mint);font-size:clamp(20px,5.6vw,28px)}
+#doorway{position:absolute;inset:15% 11% 11%;display:flex;gap:8%;align-items:center;justify-content:center;perspective:600px}
+.door{width:42%;max-width:175px;height:78%;max-height:228px;background:#0b1425;border:1px solid #889eb13f;position:relative;padding:0;border-radius:48% 48% 8px 8px / 24% 24% 8px 8px;box-shadow:0 16px 28px #080b14}
+.leaf{position:absolute;inset:5px;border:1px solid #8b9ac477;border-radius:inherit;background:repeating-linear-gradient(90deg,transparent 0 13%,#a6c2ff09 13% 14%),linear-gradient(153deg,#344964,#111c2c 80%);box-shadow:inset 0 0 0 5px #11192f, inset 0 0 0 6px #9caac34f;transform-origin:left center}
+.door:nth-child(2) .leaf{transform-origin:right center;background:repeating-linear-gradient(90deg,transparent 0 13%,#edbbff09 13% 14%),linear-gradient(153deg,#53415f,#251c36 80%)}
+.leaf::after{content:"";position:absolute;right:13%;top:57%;width:9px;height:9px;border-radius:50%;background:#ffe0a6;box-shadow:0 0 15px #fbc17494}
+.door:nth-child(2) .leaf::after{right:auto;left:13%}
+.choice.ready{border-color:#baffea;box-shadow:0 0 18px #76efcb66}
+.choice.ready:active{scale:.97}
+.door.safe{background:radial-gradient(ellipse at bottom,#84edcb,#0b4a57 60%,#0b1425)}
+.door.safe .leaf,.door.trap .leaf{animation:open .46s cubic-bezier(.15,.65,.25,1) both}
+.door.trap{background:radial-gradient(ellipse at bottom,#ab3c57,#231528 65%)}
+@keyframes open{to{transform:rotateY(-68deg);opacity:.28}}
+#bridge{position:absolute;inset:18% 0 5%;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+#bridge::before{content:"";position:absolute;inset:-1% 13% -7%;background:#101b2c94;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);pointer-events:none}
+.bridge-row{position:relative;width:min(var(--span),440px);display:grid;grid-template-columns:1fr 1fr;gap:7%;height:15.5%;align-items:stretch}
+.glass{position:relative;border:1px solid #95d5eb91;background:linear-gradient(161deg,#c8f5fb52 5%,#77abc541 36%,#86d2ec86 37% 40%,#30698161 41% 100%);border-radius:8px;transform:skewX(-11deg);box-shadow:inset 0 -4px 0 #79ccdf80;min-height:36px}
+.glass:nth-child(2){transform:skewX(11deg)}
+.glass.safe{background:#75fac69c;border-color:#c4ffe8}
+.glass.trap{background:#e7759294;border-color:#ffb4c5;animation:fracture .52s ease-in both}
+.glass.trap::after{content:"";position:absolute;inset:0;background:#f5eafa;clip-path:polygon(14% 0,47% 47%,96% 11%,55% 52%,89% 92%,51% 58%,30% 100%,45% 56%,0 73%,41% 48%)}
+@keyframes fracture{60%{opacity:.9}100%{opacity:.22;translate:0 17px;rotate:-9deg}}
+.choice.pending{opacity:.65}
+.under{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:47px;font-size:12px;color:#c6d2e3}
+#next{white-space:nowrap;color:var(--mint);font-weight:800}
+.controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:end;gap:8px;background:#141d2a;border:1px solid #fff2;border-radius:16px;padding:8px}
+.stake label{margin:0 0 3px 3px}
+.stake div{display:flex;gap:4px}
+.stake input,.stake button{height:44px;border:1px solid #fff2;border-radius:9px;background:#0d1523}
+.stake input{min-width:0;width:100%;padding:0 6px;font-weight:750;font-size:16px}
+.stake button{min-width:34px;padding:0 4px}
+#play{min-height:48px;padding:4px 6px;background:linear-gradient(135deg,#afffe7,#57d6b3);color:#082720;font-weight:900;font-size:clamp(12px,3.8vw,16px)}
+#play:disabled{background:#242f40;color:#bac7d5}
+details{margin-top:12px;color:#abbacc;font-size:12px}
+summary{cursor:pointer;width:fit-content}
+details p{margin:6px 0}
+body.paused .fog{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.door.safe .leaf,.door.trap .leaf{opacity:.22}.glass.trap{opacity:.42}}
