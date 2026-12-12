@@ -1,25 +1,29 @@
 export const themes = ["frontier", "atlantis", "nova"];
 export const prices = [100000, 200000, 500000, 800000];
-export const rows = 6;
+export const rows = 5, cols = 6;
 export const lines = [
-  ...Array.from({length:rows}, (_,i) => Array(5).fill(i)),
-  [0,1,2,1,0], [2,1,0,1,2], [3,4,5,4,3], [5,4,3,4,5]
+  ...Array.from({length:rows}, (_,i) => Array(cols).fill(i)),
+  [0,1,2,2,1,0], [2,1,0,0,1,2], [2,3,4,4,3,2], [4,3,2,2,3,4], [1,0,1,2,3,2]
 ];
-export const pays = [[5,10,20],[6,12,24],[7,14,30],[8,16,36],[10,20,45],[12,24,60]];
-export const middle = [6,7,8,11,12,13,16,17,18];
+export const pays = [[5,10,20,35],[6,12,24,42],[7,14,30,51],[8,16,36,64],[10,20,45,80],[12,24,60,100]];
+export const middle = [7,8,9,13,14,15,19,20,21];
 
-// Move the original 5×3 board down one row, preserving bonus progress.
+// Transpose prior five-reel saves once, including any active multipliers.
 export function upgrade(state) {
-  if (state.grid?.length !== 15) return state;
-  return {...state,
-    grid:[0,2,4,1,3,...state.grid,2,1,0,4,3,5,3,1,0,4],
-    locks:Object.fromEntries(Object.entries(state.locks).map(([i,x]) => [Number(i)+5,x]))
-  };
+  if (state.cols === cols) return state;
+  const legacy = state.grid?.length === 15;
+  const transpose = i => (i % 5) * cols + Math.floor(i / 5);
+  const old = legacy ? [0,2,4,1,3,...state.grid,2,1,0,4,3,5,3,1,0,4] : state.grid;
+  const grid = old ? [] : null;
+  old?.forEach((value,i) => { grid[transpose(i)] = value; });
+  const locks = Object.fromEntries(Object.entries(state.locks).map(([i,x]) =>
+    [transpose(Number(i)+(legacy ? 5 : 0)),x]));
+  return {...state, cols, grid, locks};
 }
 const weights = [23,43,60,74,85,93,97];
 
 export function initial() {
-  return {version:0, left:0, total:0, unit:0, earned:0, locks:{}, grid:null};
+  return {cols, version:0, left:0, total:0, unit:0, earned:0, locks:{}, grid:null};
 }
 
 function check(ok, message) {
@@ -44,8 +48,8 @@ export function settle(grid, unit) {
   for (const line of lines) {
     let target, extra = 0;
     const cells = [];
-    for (let col=0; col<5; col++) {
-      const index = line[col]*5 + col;
+    for (let col=0; col<cols; col++) {
+      const index = line[col]*cols + col;
       const symbol = grid[index];
       if (symbol === 7) break;
       if (symbol < 0) extra += -symbol - 1;
@@ -80,11 +84,11 @@ export function advance(previous, balance, input, random) {
   }
   if (free) {
     const available = middle.filter(i => !state.locks[i]);
-    if (available.length && random(100) < 42) {
+    if (available.length && random(100) < 36) {
       state.locks[available[random(available.length)]] = [2,3,5][random(3)];
     }
   }
-  const grid = Array.from({length:5*rows}, (_,i) => state.locks[i] ? -state.locks[i] : draw(random,free));
+  const grid = Array.from({length:cols*rows}, (_,i) => state.locks[i] ? -state.locks[i] : draw(random,free));
   const unit = free ? state.unit : cost;
   const {wins,payout} = settle(grid,unit);
   state.grid = grid;

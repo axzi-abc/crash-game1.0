@@ -1,5 +1,5 @@
 import { accountApi, hasTelegramAccount } from "./game-account.js";
-import { initial, advance, pays, rows, middle, upgrade } from "../backend/src/frontier-rules.mjs?v=2";
+import { initial, advance, pays, cols, rows, middle, upgrade } from "../backend/src/frontier-rules.mjs?v=3";
 
 const games = [
   {key:"frontier",title:"Wild West Gold",icons:"Кактус Шляпа Подкова Часы Мустанг Золото"},
@@ -25,25 +25,26 @@ let autoRunning = false;
 let stopAutoRequested = false;
 let local = {state,balance:1000000};
 const opening = [
-  0,2,4,1,3, 3,5,7,5,2, 1,4,6,2,0,
-  5,0,3,4,1, 2,1,5,0,4, 4,3,1,2,5
+  0,2,4,1,3,5, 3,5,7,5,2,0, 1,4,6,2,0,3,
+  5,0,3,4,1,2, 2,1,5,0,4,1
 ];
 const cells = [];
 document.body.className = key;
+document.querySelector(".fruit-brand b").textContent = title;
 document.title = title + " · ARCADE";
 
 $("gameTitle").textContent = title;
 
 document.querySelector(".fruit-brand span").textContent = live ? "ARCADE" : "ЛОКАЛЬНЫЙ БАЛАНС";
-for (let col=0;col<5;col++) {
+for (let col=0;col<cols;col++) {
   const reel = document.createElement("div");
   reel.className = "fruit-reel";
   for (let row=0;row<rows;row++) {
     const cell = document.createElement("div");
     cell.append(document.createElement("i"));
-    if (middle.includes(row*5+col)) cell.dataset.center = "";
+    if (middle.includes(row*cols+col)) cell.dataset.center = "";
     cell.setAttribute("role","img");
-    cells[row*5+col] = cell;
+    cells[row*cols+col] = cell;
     reel.append(cell);
   }
   $("fruitReels").append(reel);
@@ -140,10 +141,10 @@ async function spinOne(free) {
   try {
     const result = await request(free ? "free":"spin",stake);
     if (result.grid.length !== cells.length) throw new Error("Игра обновляется. Обновите поле.");
-    for(let col=0;col<5;col++){
-      await wait(430);
+    for(let col=0;col<cols;col++){
+      await wait(360);
       for(let row=0;row<rows;row++){
-        const i = row*5+col;
+        const i = row*cols+col;
         rolling[i] = false;
         put(i,result.grid[i],result.wins.includes(i));
       }
@@ -225,5 +226,6 @@ $("fruitMax").addEventListener("click", () => {
 });
 
 
+$("showRules").onclick = () => $("rules").showModal();
 restore();
 void run();
