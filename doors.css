@@ -13,10 +13,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 h1{font-size:clamp(22px,6.6vw,32px);line-height:1;margin:0;font-weight:950;letter-spacing:.13em}
 .wallet{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}
 .wallet span,.stake label{display:block;color:#aab8ca;font-size:11px}
-#modes{display:grid;grid-template-columns:1fr 1.32fr;gap:6px;padding:4px;background:#101725;border:1px solid #ffffff20;border-radius:15px;margin-bottom:10px}
-#modes button{min-height:44px;background:transparent;border-color:transparent;font-size:clamp(12px,3.8vw,15px);font-weight:750}
-#modes button[aria-pressed=true]{background:#263a49;border-color:#94ffe04d;color:var(--mint)}
-#modes i{font-style:normal;margin-right:3px;color:var(--mint)}
 #scene{position:relative;isolation:isolate;overflow:hidden;height:clamp(310px,53dvh,435px);border:1px solid #9df9e155;border-radius:20px;background:#101829 radial-gradient(ellipse at 50% 68%,#32435f,transparent 62%);box-shadow:0 12px 30px #04081169}
 #scene[data-mode=bridge]{background:#393a5b url('./assets/doors-valley.svg?v=1') center/cover}
 #scene::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0a0e20ad,transparent 32%,transparent 73%,#080d19c7)}
@@ -63,3 +59,44 @@ summary{cursor:pointer;width:fit-content}
 details p{margin:6px 0}
 body.paused .fog{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.door.safe .leaf,.door.trap .leaf{opacity:.22}.glass.trap{opacity:.42}}
+
+body{background:radial-gradient(ellipse at 60% 0,#241c40,transparent 65%),#0b0914;min-height:100dvh}
+h1{text-transform:uppercase}
+[data-game=bridge] h1{font-size:clamp(13px,4vw,20px);letter-spacing:.03em;max-width:12ch}
+.top{margin-bottom:20px}
+.lobby{max-width:850px;width:100%;margin:auto}
+.lobby nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px}
+.lobby nav a{position:relative;display:block;padding:6px;border-radius:22px;border:1px solid #ffffff27;background:#191527;color:white;text-decoration:none}
+.cover{height:clamp(205px,34dvh,310px);position:relative;display:flex;align-items:center;justify-content:center;gap:7%;overflow:hidden;border-radius:17px}
+.cover .door{height:70%;width:29%;margin-bottom:6%}
+.lobby strong{position:absolute;inset:auto 6px 6px;border-radius:0 0 17px 17px;padding:45px 5% 13px;background:linear-gradient(transparent,#0b0719ed);font:italic 1000 clamp(21px,6.6vw,29px)/1 system-ui;text-transform:uppercase;letter-spacing:-.05em;text-shadow:0 2px 6px #000}
+.lobby strong:after{content:"↗";float:right;color:#ffdca1}
+.valley{background:url("./assets/doors-valley.svg?v=1") center/cover;perspective:300px}
+.path{width:53%;height:130%;display:grid;grid-template-columns:1fr 1fr;gap:7px;transform:rotateX(53deg) translateY(3%)}
+.path i,.glass{background:linear-gradient(145deg,#dcffffb0,#61c4f64f 31%,#f9ffff80 32% 36%,#3a94bc5c 37% 68%,#acfaff73 69%,#284569cc);border:1px solid #cafaff;border-radius:6px;box-shadow:inset 0 -4px 1px #389cb7,0 4px 0 #092241,0 7px 10px #10102e99}
+#scene[data-mode=doors],.palace{background:radial-gradient(ellipse at 23% 60%,#3e51ac85,transparent 48%),radial-gradient(ellipse at 80% 60%,#963d978c,transparent 48%),repeating-linear-gradient(90deg,transparent 0 9%,#ffd48612 9.2% 9.5%,transparent 10%),#110d25;border-color:#ffc46d66}
+.palace:before,#scene[data-mode=doors]:after{content:"";position:absolute;inset:81% -20% -15%;background:repeating-linear-gradient(#edce9036 0 1px,transparent 2px 21px),repeating-conic-gradient(from 4deg at 50% -150%,#eeb6ff19 0 6deg,#08071738 6deg 12deg);pointer-events:none}
+.door{--gem:#8ddfff;border:2px solid #e8bb7e;box-shadow:0 0 0 4px #251634,0 0 0 5px #bf8d5c,0 4px 32px #77b8ff6b}
+.door:nth-child(2){--gem:#ffa3f2;box-shadow:0 0 0 4px #28112b,0 0 0 5px #bf8d5c,0 4px 32px #ed72f780}
+.door .leaf,.door:nth-child(2) .leaf{border-color:#f1c28a;box-shadow:inset 0 0 0 5px #150f28,inset 0 0 0 6px #b08766;background:repeating-conic-gradient(from 0deg at 50% 43%,#110f2830 0 10deg,transparent 10deg 20deg),radial-gradient(ellipse at 50% 43%,#545594,#15112d 70%)}
+.door:nth-child(2) .leaf{background-color:#672353;background-blend-mode:normal,luminosity}
+.leaf:before{content:"✦";position:absolute;top:43%;left:50%;transform:translate(-50%,-50%) rotate(45deg);display:grid;place-items:center;width:34%;aspect-ratio:1;border:2px solid #ffd794;outline:1px solid #c08959;outline-offset:4px;background:#1a102f;color:var(--gem);font-size:26px;box-shadow:0 0 24px var(--gem);text-shadow:0 0 10px currentColor}
+.door.safe,.door.trap{box-shadow:0 0 40px #94ffe5}
+.door.trap{box-shadow:0 0 40px #f84272}
+.door:nth-child(2) .leaf{--turn:73deg}
+@keyframes open{to{transform:perspective(460px) rotateY(var(--turn,-73deg));opacity:.3}}
+.dust{position:absolute;inset:-40% -10%;background:radial-gradient(circle,#fff6c1 0 1px,transparent 1.8px) 0 0/83px 97px,radial-gradient(circle,#fff8 0 1px,transparent 1.6px) 15px 25px/59px 69px;opacity:.5;pointer-events:none;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(5%,-14%)}}
+.paused .dust{animation-play-state:paused}
+#bridge:before{background:linear-gradient(90deg,#ffdfa6,transparent 18% 82%,#ffdfa6);clip-path:polygon(32% 0,33% 0,1% 100%,0 100%,32% 0,67% 0,68% 0,100% 100%,99% 100%,67% 0)}
+.glass.ready{background-color:#65dce469;box-shadow:inset 0 -4px 0 #3ca8b8,0 0 15px #8dfaff}
+.glass.ready:before{content:"⌃";font-size:22px;color:white}
+.glass.safe:before{content:"✓";font-weight:900;color:#082f37}
+.glass.safe{animation:land .36s ease-out}
+@keyframes land{40%{translate:0 5px;scale:.96}75%{translate:0 -3px}}
+.shard{position:absolute;pointer-events:none;width:7px;height:12px;background:#afffec;clip-path:polygon(50% 0,100% 53%,50% 100%,0 53%)}
+.broken{width:15px;height:21px;background:linear-gradient(130deg,#fff,#ee6f92);clip-path:polygon(0 0,100% 30%,30% 100%)}
+.controls{background:#1b172b}
+[data-game=doors] #play:enabled{background:linear-gradient(120deg,#ffefc0,#efa963);color:#281528}
+#scene{height:clamp(320px,57dvh,490px)}
+@media(prefers-reduced-motion:reduce){.dust,.glass.safe{animation:none}}

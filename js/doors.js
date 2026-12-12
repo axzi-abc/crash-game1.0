@@ -7,7 +7,6 @@ const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const money = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
 const coins = amount => money.format(amount / 100) + " ₵";
 const factor = step => money.format(step ? multiplier(step) : 1) + "×";
-const modeButtons = [...document.querySelectorAll("[data-mode]")].filter(node => node.tagName === "BUTTON");
 const demoKey = "arcade.doors.v1";
 
 let demo = { round: null, balance: 100000 };
@@ -19,7 +18,7 @@ if (!live) {
   } catch {}
 }
 let state = view(null, 0);
-let mode = "doors";
+let mode = new URLSearchParams(location.search).get("mode") === "bridge" ? "bridge" : "doors";
 let ready = false;
 let busy = false;
 let pending = null;
@@ -85,9 +84,11 @@ function render() {
   byId("step").textContent = step + " / " + steps;
   byId("factor").textContent = phase === "lost" ? "0×" : factor(step);
   byId("next").textContent = (phase === "idle" || active()) ? "Следом " + factor(step + 1) : "";
-  for (const button of modeButtons) {
-    button.disabled = busy || active();
-    button.setAttribute("aria-pressed", String(mode === button.dataset.mode));
+  const title = mode === "bridge" ? "Стеклянный мост" : "Doors";
+  if (document.title !== title) {
+    document.title = title;
+    document.querySelector("h1").textContent = title;
+    document.body.dataset.game = mode;
   }
   for (const id of ["stake", "half", "double"]) byId(id).disabled = busy || active();
   const canPick = active() && !busy && ready;
@@ -106,7 +107,7 @@ function render() {
     phase === "lost" ? (mode === "bridge" ? "Плита разбилась" : "За дверью ловушка") :
     phase === "won" || phase === "finished" ? "Зачислено " + coins(state.payoutCents) :
     active() ? (mode === "bridge" ? "Выберите плиту" : "Выберите дверь") :
-    "Выберите режим и сумму ставки");
+    "Выберите сумму ставки");
 
   const play = byId("play");
   play.disabled = busy || (ready && (active() ? !step : !valid));
@@ -150,13 +151,43 @@ async function perform(action, side) {
   try {
     state = await request(action, { roundId: state.roundId, step: state.step, stakeCents: stake(), mode, side });
     ready = true;
-    if (state.mode) mode = state.mode;
+    if (active()) {
+      if (mode !== state.mode) {
+        mode = state.mode;
+        history.replaceState(null, "", "?mode=" + mode);
+        errorMessage = "Продолжаем открытый раунд";
+      }
+      byId("stake").value = String(state.stakeCents / 100);
+    }
     if (action === "pick") {
       pending = null;
       reveal = state.history.at(-1);
+      const hit = mode === "bridge" ? bridge[state.history.length - 1][side] : doors[side];
+      if (!reducedMotion.matches && hit.animate) {
+        const lost = state.phase === "lost";
+        const scene = byId("scene");
+        const bounds = scene.getBoundingClientRect();
+        const point = hit.getBoundingClientRect();
+        for (let i = 0; i < 14; i++) {
+          const shard = document.createElement("i");
+          shard.className = lost ? "shard broken" : "shard";
+          shard.style.left = point.left - bounds.left + point.width / 2 + "px";
+          shard.style.top = point.top - bounds.top + point.height / 2 + "px";
+          scene.append(shard);
+          const angle = i * 2.4;
+          const dx = Math.cos(angle) * (38 + i * 5);
+          const dy = Math.sin(angle) * 55;
+          const flight = shard.animate([
+            { transform: "scale(.2)" },
+            { transform: "translate(" + dx + "px," + dy + "px) rotate(140deg)", opacity: 1, offset: .48 },
+            { transform: "translate(" + dx * 1.4 + "px," + (dy + (lost ? 120 : -60)) + "px) rotate(290deg)", opacity: 0 }
+          ], { duration: 480 + i * 19, easing: "ease-out" });
+          flight.onfinish = () => shard.remove();
+        }
+      }
       render();
       if (mode === "doors" && active() && !reducedMotion.matches) {
-        await new Promise(resolve => setTimeout(resolve, 460));
+        await new Promise(resolve => setTimeout(resolve, 370));
       }
     }
   } catch (error) {
@@ -167,7 +198,14 @@ async function perform(action, side) {
       render();
       try {
         state = await request("state");
-        if (state.mode) mode = state.mode;
+        if (active()) {
+      if (mode !== state.mode) {
+        mode = state.mode;
+        history.replaceState(null, "", "?mode=" + mode);
+        errorMessage = "Продолжаем открытый раунд";
+      }
+      byId("stake").value = String(state.stakeCents / 100);
+    }
         errorMessage = "Раунд синхронизирован";
       } catch {
         ready = false;
@@ -184,11 +222,7 @@ async function perform(action, side) {
   }
 }
 
-for (const button of modeButtons) button.onclick = () => {
-  mode = button.dataset.mode;
-  errorMessage = "";
-  render();
-};
+
 byId("play").onclick = () => void perform(!ready ? "state" : active() ? "finish" : "start");
 byId("stake").oninput = render;
 for (const [id, ratio] of [["half", 0.5], ["double", 2]]) {
