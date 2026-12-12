@@ -1,3 +1,4 @@
+import {scenery} from "./scenery.js?v=1";
 import {CrashEngine,Phase} from "./engine.js?v=5";
 import {formatCoins,payoutCents} from "./math.js";
 const $=id=>document.getElementById(id);
@@ -9,6 +10,7 @@ $("gameName").textContent=name;
 document.title=name+" · CRASH";
 $("sky").src="./assets/"+mode+"-sky.jpg";
 $("ship").src="./assets/"+mode+"-ship.png";
+const updateScene=scenery($("scene"),mode,$("sky"),$("ship"));
 const arena=document.querySelector(".flight-arena");
 let audio;
 function tone(start,end){
@@ -55,6 +57,7 @@ async function processAutoBets(){
 }
 function checkAuto(s){if(s.phase!==Phase.RUNNING||s.pending)return;for(const slot of [1,2]){const bet=(s.bets||[]).find(b=>b.slot===slot),toggle=$("autoCashoutToggle"+slot);if(!toggle.checked||!bet||bet.cashedOut||autoCashout[slot])continue;const target=Math.max(1.01,Math.min(10000,Number($("autoCashoutMultiplier"+slot).value)||2));if(s.multiplier>=target){autoCashout[slot]=true;void engine.cashOut(slot,target).then(ok=>{if(!ok&&engine.round===s.round)autoCashout[slot]=false});break;}}}
 function render(type,s){
+ updateScene(s.phase,s.startedAt);
  if(s.round!==lastRound){lastRound=s.round;autoCashout={1:false,2:false};autoPlaced={1:-1,2:-1};}
  const running=s.phase===Phase.RUNNING,crashed=s.phase===Phase.CRASHED;
  if(type!=="tick"){
@@ -79,4 +82,4 @@ engine.addEventListener("error",e=>{$("playButtonSub").textContent=e.detail.mess
 ["countdown","tick","start","crash","bet","cashout","balance","pending"].forEach(t=>engine.addEventListener(t,e=>render(t,e.detail)));
 $("soundToggle").addEventListener("click",()=>{if($("soundToggle").classList.toggle("active")){audio ||= new (window.AudioContext||window.webkitAudioContext)();audio.resume();tone(400,700)}});
 render("init",engine.snapshot());engine.start();
-if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=99").catch(()=>{}));
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=100").catch(()=>{}));

@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#090713">
 <title>CRASH — ARCADE</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./design-system.css?v=18"><link rel="stylesheet" href="./styles.css?v=18"><link rel="stylesheet" href="./arcade-premium.css?v=32"><link rel="stylesheet" href="./crash-premium.css?v=25"><link rel="stylesheet" href="./flight.css?v=2">
+<link rel="stylesheet" href="./design-system.css?v=18"><link rel="stylesheet" href="./styles.css?v=18"><link rel="stylesheet" href="./arcade-premium.css?v=32"><link rel="stylesheet" href="./crash-premium.css?v=25"><link rel="stylesheet" href="./flight.css?v=3">
 </head>
 <body class="flight"><div class="app-shell">
 <header class="topbar"><a class="brand" href="./"><span class="brand-icon">↗</span><span>ARCADE<span class="brand-dot">.</span></span></a><div class="top-actions"><a class="back-link" href="./crash.html">← CRASH</a><div class="crash-header-balance"><span>БАЛАНС</span><strong class="balance-value" id="balance">— <small>₵</small></strong></div><button class="sound-btn" id="soundToggle" aria-label="Звук">♫</button></div></header>
@@ -13,9 +13,9 @@
 <section class="game-layout"><div class="game-column">
 <section class="arena flight-arena" aria-live="polite"><div class="arena-top"><span class="round-id" id="roundId">РАУНД #001</span><span class="status-pill" id="statusPill"><i></i> ПОДГОТОВКА</span></div>
 <div id="world">
-<img id="sky" alt=""><div class="drift"></div>
-<div class="vehicle"><img id="ship" alt=""></div>
-<div class="wake"></div><div class="burst"></div>
+<canvas id="scene" width="600" height="388" aria-hidden="true"></canvas>
+<img id="sky" alt="" hidden><img id="ship" alt="" hidden>
+<div class="burst"></div>
 <div id="multiplier">1.00x</div><div id="arenaMessage"></div>
 </div>
 <div class="countdown-wrap"><div class="countdown-meta"><span id="countdownText">Новый раунд через 7.0 сек</span><span id="countdownValue">7.0</span></div><div class="countdown-track"><div id="countdownBar"></div></div></div></section>
@@ -30,4 +30,4 @@
 <div class="crash-cashout-list"><div class="cashout-box"><span>СТАВКА 1 · ВЫВОД</span><strong id="cashoutAmount">—</strong><small id="cashoutHint">Сделайте ставку до начала раунда</small></div><div class="cashout-box second-cashout"><span>СТАВКА 2 · ВЫВОД</span><strong id="cashoutAmount2">—</strong><small id="cashoutHint2">Дополнительная ставка</small></div></div>
 <div class="rules-note"><span class="info-icon">i</span><p>Заберите выигрыш до краша. Вторая ставка доступна после первой. Используются виртуальные монеты.</p></div></aside></section></main>
 <footer><span>CRASH <b>·</b> виртуальная игра</span><span>Результат раунда определяется игровым сервером</span></footer>
-</div><script src="https://telegram.org/js/telegram-web-app.js"></script><script type="module" src="./js/flight.js?v=2"></script></body></html>
+</div><script src="https://telegram.org/js/telegram-web-app.js"></script><script type="module" src="./js/flight.js?v=3"></script></body></html>
