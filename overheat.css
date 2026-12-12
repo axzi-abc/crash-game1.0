@@ -1,0 +1,21 @@
+@import url("./stonks.css?v=307");
+:root{--green:#ffa455;background:#100f11}
+main{background:radial-gradient(ellipse at 50% 20%,#422319,transparent 58%),#100f11}
+h1{font-style:italic;letter-spacing:-.7px;color:#ffb258}
+#arena{background:#0b0909;border-color:#ffc27840;border-radius:17px}
+#chart{background:#0a0808}
+#multiplier{background:linear-gradient(150deg,#302221d9,#100a09eb);border-color:#ffae5352;text-shadow:0 0 15px #ff5b246b;font-style:italic}
+#position{background:#120c0bcc;font-size:10px}
+.ticker span{color:#e0bfa5}
+#crash{background:radial-gradient(#160604be,#17060022);color:#ff9739;text-shadow:0 3px #661700,0 0 20px red;letter-spacing:.02em}
+#arena.broken #crash{animation-delay:.45s}
+#arena.broken:after{display:none}
+#arena.broken #chart{animation:none}
+.broken .meter{transition:opacity .1s;opacity:0}
+.play-button{background:linear-gradient(120deg,#ffcb77,#ff7234);color:#321405}
+.play-button.cashout{background:linear-gradient(120deg,#c1ffcb,#54ebb8);color:#082219}
+.play-button:disabled{background:#302929;color:#c5b9b3}
+.crash-bet-slot{background:linear-gradient(140deg,#262528,#19181c)}
+.amount-box,.auto-multiplier{background:#0e0e10}
+#history b{background:#ff993611}
+#sale{bottom:23%}
