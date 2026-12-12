@@ -5,7 +5,7 @@ import { pool, initializeDatabase } from "./db.js";
 import {towerState,towerStart,towerPick,towerFinish} from "./towers.js";
 import { verifyTelegramInitData } from "./telegram-auth.js";
 import { startBot, stopBot } from "./bot.js";
-import { handleMines, playDice, placeCrashBet, getCrashState, cashOutCrash, playRoulette, playPlinko, playSlots, buySlotsBonus, playFruitSlots, buyFruitSlotsBonus, playSakuraSlots, buySakuraSlotsBonus, getAltrState, playAltr, playCoinFlip } from "./games.js";
+import { handleMines, playDice, placeCrashBet, getCrashState, cashOutCrash, playRoulette, playPlinko, playSlots, buySlotsBonus, playFruitSlots, buyFruitSlotsBonus, playSakuraSlots, buySakuraSlotsBonus, playSakuraXSlots, buySakuraXBonus, getAltrState, playAltr, playCoinFlip } from "./games.js";
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
@@ -77,7 +77,7 @@ async function ensureUser(user) {
        username = EXCLUDED.username,
        first_name = EXCLUDED.first_name,
        last_seen_at = NOW()
-     RETURNING telegram_id, username, first_name, balance_cents, cash_balance_cents, slots_free_spins, fruit_slots_free_spins, sakura_slots_free_spins, created_at`,
+     RETURNING telegram_id, username, first_name, balance_cents, cash_balance_cents, slots_free_spins, fruit_slots_free_spins, sakura_slots_free_spins, sakura_x_free_spins, sakura_x_bonus_total_spins, sakura_x_bonus_x, created_at`,
     [String(user.id), user.username || null, user.first_name || ""]
   );
   return result.rows[0];
@@ -88,7 +88,7 @@ app.get("/health", (_req, res) => res.json({ ok: true, service: "arcade-api" }))
 app.post("/api/auth/telegram", telegramUser, async (req, res, next) => {
   try {
     const user = await ensureUser(req.telegramUser);
-    res.json({ user: { id: String(user.telegram_id), username: user.username, firstName: user.first_name, balanceCents: Number(user.balance_cents), cashBalanceCents: Number(user.cash_balance_cents), freeSpins: Number(user.slots_free_spins || 0), fruitFreeSpins: Number(user.fruit_slots_free_spins || 0), sakuraFreeSpins: Number(user.sakura_slots_free_spins || 0), isAdmin: await hasAdminAccess(req.telegramUser.id), isOwner: isOwner(req.telegramUser.id) } });
+    res.json({ user: { id: String(user.telegram_id), username: user.username, firstName: user.first_name, balanceCents: Number(user.balance_cents), cashBalanceCents: Number(user.cash_balance_cents), freeSpins: Number(user.slots_free_spins || 0), fruitFreeSpins: Number(user.fruit_slots_free_spins || 0), sakuraFreeSpins: Number(user.sakura_slots_free_spins || 0), sakuraXFreeSpins: Number(user.sakura_x_free_spins || 0), sakuraXBonusTotal: Number(user.sakura_x_bonus_total_spins || 0), sakuraXXMarkers: Array.isArray(user.sakura_x_bonus_x) ? user.sakura_x_bonus_x : [], isAdmin: await hasAdminAccess(req.telegramUser.id), isOwner: isOwner(req.telegramUser.id) } });
   } catch (error) { next(error); }
 });
 
@@ -160,6 +160,8 @@ app.post("/api/games/fruit-slots/spin", telegramUser, async (req,res,next) => { 
 app.post("/api/games/fruit-slots/buy-bonus", telegramUser, async (req,res,next) => { try { res.json(await buyFruitSlotsBonus(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
 app.post("/api/games/sakura-slots/spin", telegramUser, async (req,res,next) => { try { res.json(await playSakuraSlots(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
 app.post("/api/games/sakura-slots/buy-bonus", telegramUser, async (req,res,next) => { try { res.json(await buySakuraSlotsBonus(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
+app.post("/api/games/sakura-x-slots/spin", telegramUser, async (req,res,next) => { try { res.json(await playSakuraXSlots(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
+app.post("/api/games/sakura-x-slots/buy-bonus", telegramUser, async (req,res,next) => { try { res.json(await buySakuraXBonus(req.telegramUser.id, req.body || {})); } catch(error) { next(error); } });
 
 app.get("/api/history", telegramUser, async (req, res, next) => {
   try {
