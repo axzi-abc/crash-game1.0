@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090d24"><title>Towers · Небесная цитадель</title>
 <link rel="preconnect" href="https://devoted-embrace-production-fe555d84.up.railway.app" crossorigin>
-<link rel="stylesheet" href="./towers.css?v=5">
+<link rel="stylesheet" href="./towers.css?v=6">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -21,12 +21,12 @@
 <circle cx="24" cy="21" r="11" fill="#460f35"/><path d="m20 17 8 8m0-8-8 8" stroke="#ffb5af" stroke-width="3" stroke-linecap="round"/></symbol>
 </svg>
 <main>
-<header><a href="./index.html" aria-label="В зал">‹</a><h1>TOWERS</h1><span id="mode"></span><button id="info" aria-label="Правила">?</button></header>
-<section class="stats"><div>Баланс<strong id="balance">—</strong></div><div>Этаж<strong id="level">0 / 9</strong></div><div>Выплата<strong id="prize">—</strong></div></section>
+<header><a href="./index.html" aria-label="В зал">‹</a><h1><svg viewBox="0 0 64 48" aria-hidden="true"><path fill="#f3aa49" d="M3 9 23 21 32 2 41 21 61 9 53 39H11Z"/><path fill="#fff5b2" d="m3 9 20 12-10 9zm58 0L41 21l10 9ZM32 2 23 21l9 15Z"/><path fill="#a84f38" d="m23 21 9 15-19-6zm18 0-9 15 19-6Z"/><path stroke="#ffdf94" stroke-width="4" d="M12 44H52"/><path fill="#4dffec" stroke="#fff9dc" d="m32 15 6 9-6 8-6-8Z"/></svg>TOWERS</h1><button id="info" aria-label="Правила">?</button></header>
+<section class="stats"><div><span id="wallet">Баланс</span><strong id="balance">—</strong></div><div>Этаж<strong id="level">0 / 9</strong></div><div>Выплата<strong id="prize">—</strong></div></section>
 <section id="stage"><div class="aurora" aria-hidden="true"></div><div id="board"></div></section>
 <div id="status" role="status">Загружаем башню…</div>
 <section class="controls">
-<div id="modes" aria-label="Сложность"><button data-mode="easy">Легко <small>3/4</small></button><button data-mode="normal">Средне <small>2/4</small></button><button data-mode="hard">Сложно <small>1/4</small></button></div>
+<div id="modes" aria-label="Сложность"><button data-mode="easy">Легко</button><button data-mode="normal">Средне</button><button data-mode="hard">Сложно</button></div>
 <div class="line"><div class="amount"><label>Ставка ₵<input id="stake" inputmode="decimal" value="10" maxlength="11"></label><button id="half">½</button><button id="twice">×2</button></div>
 <button id="play" disabled>Загрузка…</button></div>
 <details><summary>Автоставка</summary><div class="auto">
@@ -36,7 +36,7 @@
 </main>
 <dialog id="rules"><h2>Небесная цитадель</h2>
 <p>Выбирайте одну из четырёх плит на подсвеченном этаже. Кристалл открывает путь выше. Красная ловушка сжигает ставку.</p>
-<p>На лёгком уровне безопасны 3 плиты из 4, на среднем — 2, на сложном — 1. После первого успеха можно забрать выплату со ставкой. На девятом этаже она зачислится автоматически.</p>
-<p>RTP 88% до округления. Суммы в виртуальных монетах. В авторежиме выбор случайный. Стоп прекращает новые ставки. После успешного хода выплата зачислится, а до первого хода можно продолжить вручную.</p>
+<p>Бирюзовые точки под множителем показывают число безопасных плит из четырёх на каждом этаже. После первого успеха можно забрать выплату со ставкой. На девятом этаже она зачислится автоматически.</p>
+<p>Множители на поле округлены до сотых. Выплата рассчитывается по точному коэффициенту в виртуальных монетах. Вне Telegram баланс хранится только в этой вкладке. В авторежиме выбор случайный. Стоп прекращает новые ставки. После успешного хода выплата зачислится, а до первого хода можно продолжить вручную.</p>
 <label><input type="checkbox" id="motion"> Эффекты движения</label><form method="dialog"><button>Понятно</button></form></dialog>
-<script type="module" src="./js/towers.js?v=5"></script></body></html>
+<script type="module" src="./js/towers.js?v=6"></script></body></html>

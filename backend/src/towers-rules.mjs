@@ -1,11 +1,17 @@
-export const safeCount = Object.freeze({easy:3,normal:2,hard:1});
 export const floors = 9;
-export function multiplier(mode, floor) {
-  return floor ? 88 * 4 ** floor / (100 * safeCount[mode] ** floor) : 0;
+export const layouts = Object.freeze({
+  easy: Object.freeze([3,3,3,3,3,3,3,3,3]),
+  normal: Object.freeze([2,3,3,2,3,3,2,3,3]),
+  hard: Object.freeze([2,2,3,2,2,3,2,2,3])
+});
+function paths(counts,floor) {
+  return counts.slice(0,floor).reduce((n,k)=>n*k,1);
 }
-export function payout(stake, mode, floor) {
-  // Round once, in cents. All intermediate integers stay below 2^53.
-  return Math.round(stake * 88 * 4 ** floor / (100 * safeCount[mode] ** floor));
+export function multiplier(counts,floor) {
+  return floor ? 88 * 4 ** floor / (100 * paths(counts,floor)) : 0;
+}
+export function payout(stake,counts,floor) {
+  return Math.round(stake * 88 * 4 ** floor / (100 * paths(counts,floor)));
 }
 function check(ok, message, status = 409) {
   if (!ok) throw Object.assign(new Error(message), {status});
@@ -13,17 +19,17 @@ function check(ok, message, status = 409) {
 export function start(previous, balance, input, id, random) {
   const {mode,stakeCents,roundId,target=null} = input;
   check(target===null || (Number.isInteger(target)&&target>=1&&target<=floors),"Выберите этаж вывода",400);
-  check(typeof mode === "string" && Object.hasOwn(safeCount,mode), "Выберите сложность",400);
+  check(typeof mode === "string" && Object.hasOwn(layouts,mode), "Выберите сложность",400);
   check(Number.isSafeInteger(stakeCents) && stakeCents >= 1000 && stakeCents <= 1e9,"Ставка от 10 до 10 000 000 ₵",400);
   check(roundId === (previous?.id ?? null) && previous?.phase !== "playing","Раунд изменился");
   check(balance >= stakeCents,"Недостаточно монет");
-  const rows = Array.from({length:floors},()=>{
+  const rows = layouts[mode].map(count=>{
     const cols = [0,1,2,3];
-    for(let i=0;i<safeCount[mode];i++){
+    for(let i=0;i<count;i++){
       const j = i + random(4-i);
       [cols[i],cols[j]] = [cols[j],cols[i]];
     }
-    return {safe:cols.slice(0,safeCount[mode]),choice:null};
+    return {safe:cols.slice(0,count),choice:null};
   });
   return {id,mode,stakeCents,target,rows,floor:0,phase:"playing"};
 }
@@ -44,7 +50,8 @@ export function move(r,action,{roundId,floor,column}) {
 export function view(r,balanceCents){
   if(!r) return {phase:"idle",balanceCents,roundId:null,floor:0,history:[],stakeCents:0,payoutCents:0};
   const {id,mode,stakeCents,phase,floor,rows}=r;
+  const counts=rows.map(row=>row.safe.length);
   const history=rows.slice(0,floor+Number(phase==="lost")).map(row=>({selected:row.choice,safe:row.safe}));
-  return {roundId:id,target:r.target,mode,stakeCents,phase,floor,history,balanceCents,
-    payoutCents:floor && phase!=="lost" ? payout(stakeCents,mode,floor) : 0};
+  return {counts,roundId:id,target:r.target,mode,stakeCents,phase,floor,history,balanceCents,
+    payoutCents:floor && phase!=="lost" ? payout(stakeCents,counts,floor) : 0};
 }

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import {start,move,view,payout,multiplier,safeCount} from "../src/towers-rules.mjs";
-for(const [mode,count] of Object.entries(safeCount)){
+import {start,move,view,payout,multiplier,layouts} from "../src/towers-rules.mjs";
+for(const [mode,counts] of Object.entries(layouts)){
   const input={mode,stakeCents:1000,roundId:null};
   const make=()=>start(null,1000,input,"id",()=>0);
   assert.throws(()=>start(null,999,input,"id",()=>0));
@@ -24,14 +24,14 @@ for(const [mode,count] of Object.entries(safeCount)){
     if(n<9)move(r,"finish",finish);
     else assert.equal(r.phase,"won");
     assert.throws(()=>move(r,"finish",finish));
-    assert.ok(Math.abs(multiplier(mode,n)*(count/4)**n-.88)<1e-12);
-    assert.equal(view(r,0).payoutCents,Math.round(880/(count/4)**n));
-    assert.ok(Number.isSafeInteger(payout(1e9,mode,n)));
+    assert.ok(Math.abs(multiplier(counts,n)*counts.slice(0,n).reduce((a,c)=>a*c/4,1)-.88)<1e-12);
+    assert.equal(view(r,0).payoutCents,Math.round(880/counts.slice(0,n).reduce((a,c)=>a*c/4,1)));
+    assert.ok(Number.isSafeInteger(payout(1e9,counts,n)));
   }
 }
 console.log("Towers: 27 RTP and settlement scenarios passed");
 
-for(const mode of Object.keys(safeCount)){
+for(const mode of Object.keys(layouts)){
   for(let target=1;target<=9;target++){
     const r=start(null,1000,{mode,target,stakeCents:1000,roundId:null},"auto",()=>0);
     for(let floor=0;floor<target;floor++){
@@ -39,7 +39,18 @@ for(const mode of Object.keys(safeCount)){
       move(r,"pick",{roundId:"auto",floor,column:0});
     }
     assert.equal(r.phase,target===9?"won":"finished");
-    assert.equal(view(r,0).payoutCents,payout(1000,mode,target));
+    assert.equal(view(r,0).payoutCents,payout(1000,layouts[mode],target));
     assert.throws(()=>move(r,"finish",{roundId:"auto",floor:target}));
   }
+}
+
+for(const [mode,counts] of Object.entries(layouts)){
+  const r=start(null,1000,{mode,stakeCents:1000,roundId:null},"id",()=>0);
+  assert.deepEqual(view(r,0).counts,counts);
+  assert.ok(multiplier(counts,9)<134);
+  // Persisted rounds use the original safe counts, even after an upgrade.
+  const legacy={easy:3,normal:2,hard:1}[mode];
+  for(const row of r.rows)row.safe=[0,1,2].slice(0,legacy);
+  for(let floor=0;floor<9;floor++)move(r,"pick",{roundId:"id",floor,column:0});
+  assert.equal(view(r,0).payoutCents,Math.round(880*(4/legacy)**9));
 }

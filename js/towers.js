@@ -1,5 +1,5 @@
 import {accountApi,hasTelegramAccount} from "./game-account.js";
-import {safeCount,floors,multiplier,start,move,view} from "../backend/src/towers-rules.mjs?v=5";
+import {layouts,floors,multiplier,start,move,view} from "../backend/src/towers-rules.mjs?v=6";
 
 const $=id=>document.getElementById(id);
 const live=hasTelegramAccount(), demoKey="towers.sky.4";
@@ -12,7 +12,7 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 let state=view(null,0),mode="normal",busy=false,ready=false,auto=false,stop=false;
 let demo={round:null,balance:1000000};
 if(!live) try{demo=JSON.parse(sessionStorage.getItem(demoKey))||demo}catch{}
-$("mode").textContent=live?"ARCADE":"ДЕМО";
+$("wallet").textContent=live?"Баланс":"Локальный баланс";
 $("motion").checked=!matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("info").onclick=()=>$("rules").showModal();
 function motion(){
@@ -35,9 +35,11 @@ for(let i=floors-1;i>=0;i--){
     return tile;
   });
   const odds=document.createElement("b");
+  const dots=document.createElement("i");
+  dots.className="dots";
   row.append(odds);
   $("board").append(row);
-  rows[i]={row,tiles,odds};
+  rows[i]={row,tiles,odds,dots};
   $("target").add(new Option((floors-i)+" этаж",floors-i));
 }
 $("target").value="2";
@@ -58,13 +60,19 @@ function draw(picked=-1){
   $("level").textContent=state.floor+" / "+floors;
   $("prize").textContent=fmt(state.payoutCents);
   for(const b of modes)b.setAttribute("aria-pressed",b.dataset.mode===mode);
-  rows.forEach(({row,tiles,odds},i)=>{
+  const counts=active()&&state.counts?state.counts:layouts[mode];
+  rows.forEach(({row,tiles,odds,dots},i)=>{
     if(picked>=0 && i!==picked && i!==state.floor)return;
     const open=state.history[i],current=active()&&state.floor===i;
     row.classList.toggle("active",current);
     row.classList.toggle("passed",i<state.floor);
-    const label=Number(multiplier(mode,i+1).toFixed(2))+"×";
-    if(odds.textContent!==label)odds.textContent=label;
+    const label=Number(multiplier(counts,i+1).toFixed(2))+"×";
+    if(odds.dataset.label!==label || dots.dataset.n!==String(counts[i])){
+      odds.dataset.label=label;
+      dots.dataset.n=counts[i];
+      odds.replaceChildren(label,dots);
+      odds.setAttribute("aria-label",label+", безопасных плит "+counts[i]+" из 4");
+    }
     tiles.forEach((t,j)=>{
       const symbol=!open?"seal":open.safe.includes(j)?"gem":"void";
       const cls="tile "+symbol+(open?.selected===j?" chosen":"");
@@ -78,7 +86,7 @@ function draw(picked=-1){
   });
   controls();
   say(!active()&&state.phase!=="idle"?(state.phase==="lost"?"Ловушка · −"+fmt(state.stakeCents):(state.phase==="won"?"Вершина! ":"Зачислено ")+fmt(state.payoutCents)):
-    active()?(auto?"Авто · этаж "+state.floor+" из "+state.target:"Этаж "+(state.floor+1)+" · выберите золотую плиту"):"Безопасных плит "+safeCount[mode]+" из 4 · RTP 88%");
+    active()?(auto?"Авто · этаж "+state.floor+" из "+state.target:"Этаж "+(state.floor+1)+" · безопасных плит "+counts[state.floor]+" из 4"):"На старте безопасны "+counts[0]+" из 4 плит");
 }
 const effects=new Set();
 function clearEffects(){for(const a of effects)a.cancel();effects.clear()}
@@ -136,7 +144,7 @@ function celebrate(){
   animate($("balance"),[{transform:"none"},{transform:"scale(1.1)"},{transform:"none"}],250,360);
 }
 async function request(action,column,target=null){
-  const body={target,roundId:state.roundId,floor:state.floor,column,mode,stakeCents:stake()};
+  const body={version:6,target,roundId:state.roundId,floor:state.floor,column,mode,stakeCents:stake()};
   let next;
   if(live){
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
@@ -160,7 +168,7 @@ async function request(action,column,target=null){
   ready=true;
   if(state.mode)mode=state.mode;
   if(action==="state"&&active())$("stake").value=state.stakeCents/100;
-  draw(action==="pick"?body.floor:-1);
+  draw(action==="pick"&&active()?body.floor:-1);
   if(action==="pick")reveal(body.floor);
   if(["won","finished"].includes(state.phase)&&action!=="state"){
     celebrate();
@@ -214,4 +222,4 @@ $("run").onclick=async()=>{
   finally{auto=false;stop=false;controls()}
 };
 draw();manual("state");
-if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js?v=95",{updateViaCache:"none"}).catch(()=>{});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js?v=96",{updateViaCache:"none"}).catch(()=>{});

@@ -14,15 +14,16 @@ function handle(id,action,input){
     if(r) r.stakeCents=Number(r.stakeCents);
     if(action==="state") return view(r,balance);
     if(action==="start"){
+      if(input.version!==6) fail(409,"Обновите Towers для новых коэффициентов");
       r=start(r,balance,input,randomUUID(),randomInt);
       balance-=r.stakeCents;
     }else{
       move(r,action,input);
       if(r.phase!=="playing"){
-        const {payoutCents}=view(r,balance);
+        const {payoutCents,counts}=view(r,balance);
         balance+=payoutCents;
         await c.query(`INSERT INTO game_history(telegram_id,game,stake_cents,payout_cents,multiplier,outcome)
-          VALUES($1,'towers',$2,$3,$4,$5)`,[user,r.stakeCents,payoutCents,payoutCents?multiplier(r.mode,r.floor):0,payoutCents?"win":"loss"]);
+          VALUES($1,'towers',$2,$3,$4,$5)`,[user,r.stakeCents,payoutCents,payoutCents?multiplier(counts,r.floor):0,payoutCents?"win":"loss"]);
       }
     }
     if(!Number.isSafeInteger(balance)) fail(409,"Превышен лимит баланса");
