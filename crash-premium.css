@@ -353,3 +353,17 @@ footer b{color:#d9bc8b}
 @media(prefers-reduced-motion:reduce){
  .arena.is-running #crashScene #riderActiveImage{animation:none!important}
 }
+
+@media(max-width:520px){
+ .snow-mobile :is(.game-layout,.game-column,.bet-panel,.arena,.topbar,.top-actions,.crash-bet-slot,.amount-box,.slot-options,.auto-multiplier,.cashout-box,.play-button){min-width:0;max-width:100%}
+ .snow-mobile .topbar{flex-wrap:wrap;gap:4px;height:auto!important;min-height:54px;padding-block:5px}
+ .snow-mobile .top-actions{margin-left:auto;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+ .snow-mobile .brand{gap:4px;font-size:14px}
+ .snow-mobile .back-link{letter-spacing:0;padding:7px}
+ .snow-mobile .crash-header-balance{white-space:normal;overflow-wrap:anywhere}
+ .snow-mobile :is(.play-button,.cashout-box,.slot-heading,.bet-summary) *{min-width:0;overflow-wrap:anywhere;white-space:normal}
+ .snow-mobile .crash-bet-slots{grid-template-columns:repeat(2,minmax(0,1fr))}
+ @media(max-width:360px){.snow-mobile .crash-bet-slots{grid-template-columns:minmax(0,1fr)}}
+ .snow-mobile .slot-options{flex-wrap:wrap}
+ .snow-mobile input{min-width:0;max-width:100%}
+}

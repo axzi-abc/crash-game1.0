@@ -1,4 +1,4 @@
-import { accountApi } from "./game-account.js";
+import { accountApi } from "./game-account.js?v=287";
 
 async function refreshBalance() {
   const me = await accountApi("/api/me");
@@ -171,7 +171,7 @@ async function spinOnce() {
   try {
     result = await accountApi("/api/games/fruit-slots/spin", {
       method: "POST",
-      body: JSON.stringify({ stakeCents: stake })
+      body: JSON.stringify({stakeCents:stake,expectedFree:freeSpins})
     });
 
     // The server decides the complete result first; reels reveal it one by one, left to right.
@@ -197,6 +197,8 @@ async function spinOnce() {
 }
 
 async function runSpins(autoCount = null) {
+  const resuming=freeSpins>0;
+
   if (busy) return;
   busy = true;
   autoRunning = autoCount !== null;
@@ -213,7 +215,7 @@ async function runSpins(autoCount = null) {
   }
 
   let paidSpinsDone = 0;
-  const targetPaidSpins = autoCount === null ? (freeSpins > 0 ? 0 : 1) : autoCount;
+  const targetPaidSpins = autoCount === null ? (resuming || freeSpins > 0 ? 0 : 1) : autoCount;
   if (freeSpins === 0) $("fruitBonusSpinResult").hidden = true;
   let stoppedForBalance = false;
   $("fruitMessage").textContent = autoRunning
@@ -262,6 +264,7 @@ async function runSpins(autoCount = null) {
         break;
       }
       if (paidSpinsDone > 0) await wait(850);
+    if(stopAutoRequested || document.hidden)break;
       if (autoRunning) {
         $("fruitMessage").textContent = "АВТОСТАВКА · " + paidSpinsDone + " / " + targetPaidSpins;
       }
@@ -362,3 +365,7 @@ renderGrid([
   ["grapes", "pineapple", "grapes", "wild", "grapes"]
 ]);
 init();
+
+function pausePaidSeries(){ stopAutoRequested=true; }
+window.addEventListener("pagehide",pausePaidSeries);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pausePaidSeries()});

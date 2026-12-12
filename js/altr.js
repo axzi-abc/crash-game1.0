@@ -1,4 +1,4 @@
-import { loadAltrState, playAltrOnServer } from "./game-account.js";
+import { loadAltrState, playAltrOnServer } from "./game-account.js?v=287";
 const $=id=>document.getElementById(id);
 const fmtCoins=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtMultiplier=v=>Number(v).toFixed(2).replace(/\.?0+$/,"");

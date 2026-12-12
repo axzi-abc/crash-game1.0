@@ -1,0 +1,130 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {groups} from '../src/catalog.mjs';
+const src=f=>readFileSync(new URL('../src/'+f,import.meta.url),'utf8');
+
+test('isolated PostgreSQL: receipts, targets, history, adjustment and game settlements',async t=>{
+ const {PGlite}=await import(process.env.PGLITE_PATH||'@electric-sql/pglite');
+ const db=new PGlite();
+ t.after(()=>db.close());
+ const schema=src('db.js').split('await pool.query(`')[1].split('`);')[0];
+ await db.exec(schema);
+ await db.exec(schema);
+ const id='123456';
+ await db.exec("INSERT INTO users(telegram_id,first_name,balance_cents) VALUES(123456,'Test',10000000)");
+ const query=async(sql,args)=>{const r=await db.query(sql,args);return {...r,rowCount:r.rows.length||r.affectedRows}};
+ const pool={query,connect:async()=>({query,release(){}})};
+ const balance=async()=>Number((await query("SELECT balance_cents FROM users WHERE telegram_id=123456")).rows[0].balance_cents);
+ globalThis.testPool=pool;
+ t.after(()=>delete globalThis.testPool);
+ async function moduleFor(file){
+   const code=src(file).replace(/import\s*\{\s*pool\s*\}\s*from "\.\/db.js";/,'const pool=globalThis.testPool;')
+     .replace(/"\.\/([^"]+.mjs)"/g,(_,p)=>JSON.stringify(new URL('../src/'+p,import.meta.url).href));
+   return import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+ }
+ const game=await moduleFor('games.js');
+ const stakeCents=1000;
+ for(const [a,b,crash,expected] of [[2,2,3,4000],[2,4,3,2000],[4,2,3,2000],[2,2,2,0],[1.5,2,3,3500]]){
+   const start=await balance();
+   const r=await game.placeCrashBet(id,{slot:1,stakeCents,startsInMs:10000,target:a});
+   const roundKey=r.roundKey;
+   await assert.rejects(game.placeCrashBet(id,{slot:1,stakeCents,startsInMs:10000}));
+   await game.placeCrashBet(id,{slot:2,roundKey,stakeCents,startsInMs:10000,target:b});
+   await query("UPDATE active_crash_games SET crash_at=$1,starts_at=now()-interval '30 seconds'",[crash]);
+   await game.settleDueCrashes();
+   await game.settleDueCrashes();
+   const receipt=await game.getCrashState(id,roundKey);
+   assert.equal(receipt.bets.length,2);
+   assert.equal(receipt.balanceCents,start-2000+expected);
+   await assert.rejects(game.cashOutCrash(id,{slot:1,roundKey}));
+   assert.equal(await balance(),start-2000+expected);
+ }
+ const {roundKey}=await game.placeCrashBet(id,{slot:1,stakeCents,startsInMs:10000,target:5});
+ await game.placeCrashBet(id,{slot:2,roundKey,stakeCents,startsInMs:10000,target:3});
+ await query("UPDATE active_crash_games SET crash_at=6,starts_at=now()-interval '1 second'");
+ const first=await game.cashOutCrash(id,{roundKey,slot:1});
+ assert.equal(first.outcome,'win');
+ assert.equal((await game.getCrashState(id,roundKey)).bets[0].payoutCents,first.payoutCents);
+ await query("UPDATE active_crash_games SET starts_at=now()-interval '20 seconds'");
+ await game.settleDueCrashes();
+ assert.equal(await balance(),first.balanceCents+3000);
+ for(const risk of ['low','medium','high'])for(const ballCount of [1,3,5,10]){
+   const before=await balance();
+   const r=await game.playPlinko(id,{risk,ballCount,stakeCents:ballCount*1000});
+   assert.equal(r.balls.length,ballCount);
+   assert.equal(await balance(),before-r.stakeCents+r.balls.reduce((n,x)=>n+x.payoutCents,0));
+ }
+ for(const [fn,choice] of [['playCoinFlip','heads'],['playCoinFlip','tails'],['playDice'],['playRoulette','green'],['playRoulette','red'],['playRoulette','black'],['playAltr']]){
+   const r=await game[fn](id,{stakeCents,choice});assert.equal(r.balanceCents,await balance());
+ }
+ for(const [buy,spin] of [['buySlotsBonus','playSlots'],['buyFruitSlotsBonus','playFruitSlots'],['buySakuraSlotsBonus','playSakuraSlots'],['buySakuraXBonus','playSakuraXSlots']]){
+   let r=await game[buy](id,{priceCents:100000}),count=0;
+   while(r.freeSpins>0){assert.ok(++count<100);r=await game[spin](id,{stakeCents,expectedFree:r.freeSpins});assert.equal(r.balanceCents,await balance())}
+   assert.ok(count>=5);
+   const endBalance=await balance();
+   await assert.rejects(game[spin](id,{stakeCents,expectedFree:1}));
+   assert.equal(await balance(),endBalance);
+ }
+ const {doors}=await moduleFor("doors.js");
+ for(const mode of ["doors","bridge"]){
+   for(const path of ["finish","lost","won"]){
+     const prior=await doors(id,"state");
+     let r=await doors(id,"start",{roundId:prior.roundId,mode,stakeCents});
+     const {roundId}=r;
+     await query("UPDATE doors_rounds SET round=jsonb_set(round,'{safe}','[0,0,0,0,0,0]'::jsonb) WHERE telegram_id=$1",[id]);
+     r=await doors(id,"pick",{roundId,step:0,side:path==="lost"?1:0});
+     await assert.rejects(doors(id,"pick",{roundId,step:0,side:1}));
+     if(path==="finish")r=await doors(id,"finish",{roundId,step:1});
+     if(path==="won")for(let step=1;step<6;step++)r=await doors(id,"pick",{roundId,step,side:0});
+     assert.equal(r.phase,path==="finish"?"finished":path);
+     assert.equal(r.balanceCents,await balance());
+   }
+ }
+ for(const bombs of [1,24]){
+   const prev=await game.handleMines(id,"state");
+   const started=await game.handleMines(id,"start",{stakeCents,bombs,roundId:prev.board?.id||null});
+   const roundId=started.board.id;
+   const {board}= (await query("SELECT board FROM mines_rounds WHERE telegram_id=$1",[id])).rows[0];
+   const cell=Array.from({length:25},(_,i)=>i).find(i=>!board.mines.includes(i));
+   let result=await game.handleMines(id,"pick",{roundId,cell});
+   if(bombs===1){
+     await game.handleMines(id,"pick",{roundId,cell});
+     result=await game.handleMines(id,"cashout",{roundId});
+   }
+   await assert.rejects(game.handleMines(id,"cashout",{roundId}));
+   assert.equal(result.balanceCents,await balance());
+ }
+ const {playFrontier}=await moduleFor('frontier.js');
+ for(const theme of ['frontier','nova','atlantis']){
+   let r=await playFrontier(id,theme,{action:'buy',version:0,amount:100000});
+   await assert.rejects(playFrontier(id,theme,{action:'buy',version:0,amount:100000}));
+   const before=await balance();
+   while(r.state.left)r=await playFrontier(id,theme,{action:'free',version:r.state.version});
+   assert.equal(await balance(),before+r.state.earned);
+ }
+ const route=(path)=>{
+   const code=src('server.js').split('("/api/'+path+'"')[1].split('async (req, res, next) => {')[1].split('\n});')[0];
+   return new Function('pool','groups','return async(req,res,next)=>{'+code+'}')(pool,groups);
+ };
+ const invoke=async(path,body={},query={})=>{
+   let data;
+   await route(path)({telegramUser:{id},body,query},{json:v=>data=v,status(){return this}},e=>{throw e});
+   return data;
+ };
+ const op={operationId:crypto.randomUUID(),telegramId:id,wallet:'virtual',amountCents:123,reason:'fixture'};
+ const before=await balance();
+ await invoke('admin/balances/adjust',op);await invoke('admin/balances/adjust',op);
+ await assert.rejects(invoke('admin/balances/adjust',{...op,amountCents:124}));
+ assert.equal(await balance(),before+123);
+ assert.equal((await query('SELECT * FROM balance_ledger')).rows.length,1);
+ await db.exec("INSERT INTO game_history(telegram_id,game,stake_cents,payout_cents,multiplier,outcome) SELECT 123456,'dice',1000,0,0,'loss' FROM generate_series(1,65)");
+ const ids=new Set();let cursor;
+ do{
+   const r=await invoke('history',{}, {limit:20,cursor});
+   for(const item of r.items){assert.ok(!ids.has(item.id));ids.add(item.id)}
+   cursor=r.nextCursor;
+ }while(cursor);
+ assert.equal(ids.size,(await query('SELECT id FROM game_history')).rows.length);
+ assert.equal((await invoke('history',{}, {group:'plinko',limit:8})).items.length,8);
+});

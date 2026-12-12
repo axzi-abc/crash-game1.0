@@ -1,4 +1,4 @@
-import {accountApi} from "./game-account.js";
+import {accountApi} from "./game-account.js?v=287";
 const $=id=>document.getElementById(id);
 const symbols={
  corgi:"./assets/gems/amethyst.svg?v=1",husky:"./assets/gems/sapphire.svg?v=1",
@@ -119,7 +119,7 @@ async function spinOnce(isBonus=false){
   },55);
  });
  try{
-  const result=await accountApi("/api/games/slots/spin",{method:"POST",body:JSON.stringify({stakeCents:stake})});
+  const result=await accountApi("/api/games/slots/spin",{method:"POST",body:JSON.stringify({stakeCents:stake,expectedFree:freeSpins})});
   for(let reel=0;reel<cols.length;reel++){
    await wait(430);
    const col=cols[reel];
@@ -166,17 +166,20 @@ async function playBonusSeries(){
  $("winMessage").textContent="ИТОГ БОНУСА: +"+fmt(totalPayout)+" ₵";
 }
 async function runSpins(autoCount=null){
+  const resuming=freeSpins>0;
+
  if(busy||buyingBonus)return;
  busy=true;autoRunning=autoCount!==null;stopAutoRequested=false;update();
  try{
   await refreshBalance();
   let paidDone=0;
-  const targetPaid=autoCount===null?(freeSpins>0?0:1):autoCount;
+  const targetPaid=autoCount===null?(resuming || freeSpins>0?0:1):autoCount;
   if(freeSpins>0)await playBonusSeries();
   while(paidDone<targetPaid){
    if(autoRunning&&stopAutoRequested)break;
    if(stake>balance){$("winMessage").textContent="АВТОСТАВКА ОСТАНОВЛЕНА · НЕДОСТАТОЧНО МОНЕТ";break;}
    if(paidDone>0)await wait(850);
+    if(stopAutoRequested || document.hidden)break;
    if(autoRunning)$("winMessage").textContent="АВТОСТАВКА · "+paidDone+" / "+targetPaid;
    const result=await spinOnce(false);
    paidDone++;
@@ -231,3 +234,7 @@ async function init(){
 window.addEventListener("focus",()=>{if(!busy)refreshBalance().catch(()=>{});});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!busy)refreshBalance().catch(()=>{});});
 init();
+
+function pausePaidSeries(){ stopAutoRequested=true; }
+window.addEventListener("pagehide",pausePaidSeries);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pausePaidSeries()});

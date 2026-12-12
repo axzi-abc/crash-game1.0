@@ -35,7 +35,7 @@
             </div>
             <div class="stage-actions">
               <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Включить звук"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="m17 9 5 6m0-6-5 6"/></svg><span>ЗВУК ВЫКЛ</span></button>
-              <div class="stage-status balance-inline" id="plinkoStatus" aria-label="Текущий баланс"><span class="balance-value" id="balance">— <small>₽</small></span><a class="balance-add" href="./account.html" aria-label="Открыть личный кабинет">+</a></div>
+              <div class="stage-status balance-inline" id="plinkoStatus" aria-label="Текущий баланс"><span class="balance-value" id="balance">— <small>₵</small></span><a class="balance-add" href="./account.html" aria-label="Открыть личный кабинет">+</a></div>
             </div>
           </div>
 
@@ -69,9 +69,9 @@
                 </div>
                 <div class="win-eyebrow" id="plinkoWinEyebrow">РАУНД ЗАВЕРШЁН</div>
                 <h2 id="plinkoWinTitle">ВЫИГРЫШ!</h2>
-                <div class="win-amount" id="plinkoWinAmount">+0 ₽</div>
+                <div class="win-amount" id="plinkoWinAmount">+0 ₵</div>
                 <div class="win-multiplier" id="plinkoWinMultiplier">МНОЖИТЕЛЬ 1.00x</div>
-                <div class="win-profit" id="plinkoWinProfit">Чистый плюс +0 ₽</div>
+                <div class="win-profit" id="plinkoWinProfit">Чистый плюс +0 ₵</div>
                 <button type="button" class="win-continue" id="plinkoWinContinue">ПРОДОЛЖИТЬ</button>
               </section>
             </div>
@@ -106,7 +106,7 @@
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5h15M2.5 10h15M2.5 15h15"/><path d="M6 3v4M13.5 8v4M9 13v4"/></svg>
               ПАРАМЕТРЫ РАУНДА
             </span>
-            <span class="virtual-label">ВИРТУАЛЬНЫЕ ₽ <i>ⓘ</i></span>
+            <span class="virtual-label">ВИРТУАЛЬНЫЕ ₵ <i>ⓘ</i></span>
           </div>
           <div class="risk-caption"><span>УРОВЕНЬ РИСКА</span><strong id="riskLabel">СРЕДНИЙ</strong></div>
           <div class="round-settings">
@@ -114,7 +114,7 @@
               <label for="betInput">Общая ставка</label>
               <div class="amount-box">
                 <button id="minusBet" type="button" aria-label="Уменьшить ставку">−</button>
-                <div class="amount-value"><input id="betInput" type="number" min="10" max="10000000" step="1" value="400" inputmode="numeric"><span>₽</span></div>
+                <div class="amount-value"><input id="betInput" type="number" min="10" max="10000000" step="1" value="400" inputmode="numeric"><span>₵</span></div>
                 <button id="plusBet" type="button" aria-label="Увеличить ставку">+</button>
               </div>
             </div>
@@ -126,11 +126,11 @@
                 <button type="button" data-balls="5" aria-pressed="false">5</button>
                 <button type="button" data-balls="10" aria-pressed="false">10</button>
               </div>
-              <div class="per-ball-note" id="perBallNote">1 шарик · 400 ₽ на каждый</div>
+              <div class="per-ball-note" id="perBallNote">1 шарик · 400 ₵ на каждый</div>
             </div>
           </div>
           <div class="quick-bets" role="group" aria-label="Быстрый выбор общей ставки">
-            <button type="button" data-bet="100">100 ₽</button><button type="button" data-bet="250">250 ₽</button><button type="button" data-bet="400" class="active">400 ₽</button><button type="button" data-bet="1000">1 000 ₽</button><button type="button" data-bet="5000">5 000 ₽</button>
+            <button type="button" data-bet="100">100 ₵</button><button type="button" data-bet="250">250 ₵</button><button type="button" data-bet="400" class="active">400 ₵</button><button type="button" data-bet="1000">1 000 ₵</button><button type="button" data-bet="5000">5 000 ₵</button>
           </div>
           <div class="auto-panel" id="autoPanel">
             <div class="auto-heading"><span>АВТОСТАВКА</span><span class="auto-state" id="autoState">ВЫКЛЮЧЕНА</span></div>
@@ -161,10 +161,10 @@
   </div>
 
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script type="module" src="./js/plinko.js?v=51"></script>
+  <script type="module" src="./js/plinko.js?v=287"></script>
   <script>
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=90", { updateViaCache: "none" })
+      navigator.serviceWorker.register("./sw.js?v=287", { updateViaCache: "none" })
         .then(registration => registration.update())
         .catch(() => {});
     }

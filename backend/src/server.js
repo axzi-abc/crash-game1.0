@@ -1,3 +1,4 @@
+import {groups} from "./catalog.mjs";
 import {playFrontier} from "./frontier.js";
 import "dotenv/config";
 import express from "express";
@@ -7,7 +8,7 @@ import { doors } from "./doors.js";
 import {towerState,towerStart,towerPick,towerFinish} from "./towers.js";
 import { verifyTelegramInitData } from "./telegram-auth.js";
 import { startBot, stopBot } from "./bot.js";
-import { handleMines, playDice, placeCrashBet, getCrashState, cashOutCrash, playRoulette, playPlinko, playSlots, buySlotsBonus, playFruitSlots, buyFruitSlotsBonus, playSakuraSlots, buySakuraSlotsBonus, playSakuraXSlots, buySakuraXBonus, getAltrState, playAltr, playCoinFlip } from "./games.js";
+import { settleDueCrashes, handleMines, playDice, placeCrashBet, getCrashState, cashOutCrash, playRoulette, playPlinko, playSlots, buySlotsBonus, playFruitSlots, buyFruitSlotsBonus, playSakuraSlots, buySakuraSlotsBonus, playSakuraXSlots, buySakuraXBonus, getAltrState, playAltr, playCoinFlip } from "./games.js";
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
@@ -141,7 +142,7 @@ app.post("/api/games/crash/bet", telegramUser, async (req, res, next) => {
 
 app.get("/api/games/crash/status", telegramUser, async (req, res, next) => {
   try {
-    const result = await getCrashState(req.telegramUser.id);
+    const result = await getCrashState(req.telegramUser.id,req.query.roundKey||null);
     res.json(result);
   } catch (error) { next(error); }
 });
@@ -191,14 +192,20 @@ app.post("/api/games/sakura-x-slots/buy-bonus", telegramUser, async (req,res,nex
 
 app.get("/api/history", telegramUser, async (req, res, next) => {
   try {
-    const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 20));
+    const limit = Math.trunc(Math.min(50, Math.max(1, Number(req.query.limit) || 20)));
+    const group=req.query.group||"all", cursor=req.query.cursor||null;
+    if((group!=="all"&&!Object.hasOwn(groups,group))||(cursor&&!/^\d{1,19}$/.test(cursor)))
+      return res.status(400).json({error:"Проверьте фильтр истории"});
     const result = await pool.query(
       `SELECT id, game, stake_cents, payout_cents, multiplier, outcome, pocket, created_at
-       FROM game_history WHERE telegram_id = $1
-       ORDER BY created_at DESC LIMIT $2`,
-      [String(req.telegramUser.id), limit]
+       FROM game_history WHERE telegram_id=$1
+         AND ($2::text[] IS NULL OR game=ANY($2))
+         AND ($3::bigint IS NULL OR (created_at,id)<(SELECT created_at,id FROM game_history WHERE id=$3 AND telegram_id=$1))
+       ORDER BY created_at DESC,id DESC LIMIT $4`,
+      [String(req.telegramUser.id),group==="all"?null:groups[group],cursor,limit+1]
     );
-    res.json({ items: result.rows.map((row) => ({
+    const hasMore=result.rows.length>limit;
+    res.json({hasMore,nextCursor:hasMore?String(result.rows[limit-1].id):null,items: result.rows.slice(0,limit).map((row) => ({
       id: row.id, game: row.game, stakeCents: Number(row.stake_cents),
       payoutCents: Number(row.payout_cents), multiplier: row.multiplier,
       outcome: row.outcome, pocket: row.pocket === null ? null : Number(row.pocket), createdAt: row.created_at
@@ -322,13 +329,25 @@ app.post("/api/admin/balances/adjust", telegramUser, requireAdmin, async (req, r
     await client.query("BEGIN");
     const locked = await client.query(`SELECT ${column} FROM users WHERE telegram_id = $1 FOR UPDATE`, [telegramId]);
     if (!locked.rowCount) { const error = new Error("Пользователь не найден."); error.status = 404; throw error; }
+    const operationId=req.body.operationId;
+    if(!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(operationId||"")){
+      throw Object.assign(new Error("Обновите страницу перед операцией."),{status:400});
+    }
+    const prior=await client.query("SELECT * FROM balance_ledger WHERE admin_telegram_id=$1 AND operation_id=$2",[String(req.telegramUser.id),operationId]);
+    if(prior.rowCount){
+      const prev=prior.rows[0];
+      if(String(prev.telegram_id)!==telegramId || prev.wallet!==wallet || Number(prev.amount_cents)!==amountCents || prev.reason!==reason)
+        throw Object.assign(new Error("Номер операции уже использован."),{status:409});
+      await client.query("COMMIT");
+      return res.json({ok:true,telegramId,wallet,balanceCents:Number(prev.balance_after_cents),amountCents});
+    }
     const before = Number(locked.rows[0][column]);
     const after = before + amountCents;
     if (!Number.isSafeInteger(after) || after < 0) { const error = new Error("Недостаточно средств для списания."); error.status = 409; throw error; }
     const updated = await client.query(`UPDATE users SET ${column} = $2 WHERE telegram_id = $1 RETURNING ${column}`, [telegramId, after]);
     await client.query(
-      "INSERT INTO balance_ledger (telegram_id, admin_telegram_id, wallet, amount_cents, balance_after_cents, reason) VALUES ($1,$2,$3,$4,$5,$6)",
-      [telegramId, String(req.telegramUser.id), wallet, amountCents, after, reason]
+      "INSERT INTO balance_ledger (telegram_id, admin_telegram_id, wallet, amount_cents, balance_after_cents, reason, operation_id) VALUES ($1,$2,$3,$4,$5,$6,$7)",
+      [telegramId, String(req.telegramUser.id), wallet, amountCents, after, reason, operationId]
     );
     await client.query("COMMIT");
     res.json({ ok: true, telegramId, wallet, balanceCents: Number(updated.rows[0][column]), amountCents });
@@ -357,6 +376,14 @@ app.use((error, req, res, _next) => {
 });
 
 await initializeDatabase();
+let settling=false;
+const crashTimer=setInterval(async()=>{
+  if(settling)return;
+  settling=true;
+  try {await settleDueCrashes()} catch(error){console.error("Crash settlement",error.message)}
+  finally{settling=false}
+},1000);
+crashTimer.unref();
 
 // RUN_BOT_IN_API=false: the API serves HTTP only and a separate bot worker
 // (npm run start:bot) owns Telegram long polling. Default (unset/true) keeps the old behaviour.
@@ -372,6 +399,7 @@ async function shutdown(signal) {
   console.log(`${signal} received, shutting down.`);
   const force = setTimeout(() => process.exit(1), 10_000);
   force.unref();
+  clearInterval(crashTimer);
   server.close();
   await stopBot();
   await pool.end().catch(() => {});

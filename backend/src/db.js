@@ -78,6 +78,8 @@ export async function initializeDatabase() {
       reason TEXT NOT NULL,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+    ALTER TABLE balance_ledger ADD COLUMN IF NOT EXISTS operation_id UUID;
+    CREATE UNIQUE INDEX IF NOT EXISTS ledger_once ON balance_ledger(admin_telegram_id,operation_id);
     CREATE INDEX IF NOT EXISTS balance_ledger_user_date_idx ON balance_ledger(telegram_id, created_at DESC);
     CREATE INDEX IF NOT EXISTS game_history_user_date_idx
       ON game_history(telegram_id, created_at DESC);
@@ -100,6 +102,12 @@ export async function initializeDatabase() {
       starts_at TIMESTAMPTZ NOT NULL,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+    ALTER TABLE active_crash_games ADD COLUMN IF NOT EXISTS round_key UUID DEFAULT gen_random_uuid();
+    ALTER TABLE active_crash_games ADD COLUMN IF NOT EXISTS target1 NUMERIC(12,2);
+    ALTER TABLE active_crash_games ADD COLUMN IF NOT EXISTS target2 NUMERIC(12,2);
+    ALTER TABLE game_history ADD COLUMN IF NOT EXISTS round_key UUID;
+    ALTER TABLE game_history ADD COLUMN IF NOT EXISTS crash_slot SMALLINT;
+    CREATE UNIQUE INDEX IF NOT EXISTS crash_once ON game_history(round_key,crash_slot);
     ALTER TABLE active_crash_games ADD COLUMN IF NOT EXISTS stake2_cents BIGINT;
     ALTER TABLE active_crash_games ADD COLUMN IF NOT EXISTS cashed_out1 BOOLEAN NOT NULL DEFAULT FALSE;
     ALTER TABLE active_crash_games ADD COLUMN IF NOT EXISTS cashed_out2 BOOLEAN NOT NULL DEFAULT FALSE;

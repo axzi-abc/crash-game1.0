@@ -1,4 +1,4 @@
-import {accountApi,hasTelegramAccount} from "./game-account.js";
+import {accountApi,hasTelegramAccount} from "./game-account.js?v=287";
 import {layouts,floors,multiplier,start,move,view} from "../backend/src/towers-rules.mjs?v=6";
 
 const $=id=>document.getElementById(id);
@@ -231,4 +231,4 @@ $("run").onclick=async()=>{
   finally{auto=false;stop=false;controls()}
 };
 draw();manual("state");
-if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js?v=97",{updateViaCache:"none"}).catch(()=>{});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js?v=287",{updateViaCache:"none"}).catch(()=>{});

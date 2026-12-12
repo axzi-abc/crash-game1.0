@@ -1,4 +1,4 @@
-import { accountApi } from "./game-account.js";
+import { accountApi } from "./game-account.js?v=287";
 const $=id=>document.getElementById(id);
 const symbols={sakura:{icon:"🌸",name:"桜"},fan:{icon:"扇",name:"Веер",kanji:true},koi:{icon:"鯉",name:"Кои",kanji:true},temari:{icon:"毬",name:"Тэмари",kanji:true},crane:{icon:"鶴",name:"Журавль",kanji:true},mask:{icon:"狐",name:"Маска",kanji:true},torii:{icon:"⛩️",name:"Тории"},bonus:{icon:"福",name:"Бонус",kanji:true}};
 let balance=0,stake=1000,freeSpins=0,busy=false,buying=false,autoRunning=false,stopRequested=false;
@@ -75,15 +75,17 @@ async function reveal(result){
 }
 async function showBonus(){const o=$("sakuraBonusOverlay");o.classList.add("show");await wait(2200);o.classList.remove("show");await wait(420)}
 async function showBonusResult(sum,played){const o=$("sakuraBonusResultOverlay");$("sakuraBonusResultAmount").textContent=fmt(sum)+" ₵";$("sakuraBonusResultSpins").textContent=played+" ИЗ 5 БОНУСНЫХ ИГР";$("sakuraBonusResultCaption").textContent=sum>0?"НАГРАДА ЗА ЦЕПОЧКУ HANAMI":"СЕРИЯ ЗАВЕРШЕНА";o.classList.add("show");await wait(4200);o.classList.remove("show");await wait(450)}
-async function spinOnce(){const result=await accountApi("/api/games/sakura-slots/spin",{method:"POST",body:JSON.stringify({stakeCents:stake})});return reveal(result)}
+async function spinOnce(){const result=await accountApi("/api/games/sakura-slots/spin",{method:"POST",body:JSON.stringify({stakeCents:stake,expectedFree:freeSpins})});return reveal(result)}
 async function playSeries(target=null){
+  const resuming=freeSpins>0;
+
  if(busy)return;busy=true;autoRunning=target!==null;stopRequested=false;update();
  try{await refresh()}catch(e){$("sakuraMessage").textContent=e.message||"Не удалось загрузить баланс";busy=false;autoRunning=false;update();return}
- const paidTarget=target===null?(freeSpins>0?0:1):target;let paidDone=0;
+ const paidTarget=target===null?(resuming || freeSpins>0?0:1):target;let paidDone=0;
  const bonusRun=async()=>{let sum=0,played=0;while(freeSpins>0){$("sakuraMessage").textContent="HANAMI BONUS · ОСТАЛОСЬ "+freeSpins;await wait(700);const r=await spinOnce();sum+=Number(r.payoutCents||0);played++}await showBonusResult(sum,played)};
  try{
   if(freeSpins>0)await bonusRun();
-  while(paidDone<paidTarget){if(autoRunning&&stopRequested)break;if(stake>balance){$("sakuraMessage").textContent="АВТОИГРА ОСТАНОВЛЕНА · НЕДОСТАТОЧНО МОНЕТ";break}if(paidDone>0)await wait(645);const r=await spinOnce();paidDone++;if(r.awardedFreeSpins>0)await bonusRun()}
+  while(paidDone<paidTarget){if(autoRunning&&stopRequested)break;if(stake>balance){$("sakuraMessage").textContent="АВТОИГРА ОСТАНОВЛЕНА · НЕДОСТАТОЧНО МОНЕТ";break}if(paidDone>0)await wait(645);if(stopRequested || document.hidden)break;const r=await spinOnce();paidDone++;if(r.awardedFreeSpins>0)await bonusRun()}
   if(autoRunning&&stopRequested)$("sakuraMessage").textContent="АВТОИГРА ОСТАНОВЛЕНА · "+paidDone+" / "+paidTarget;
   else if(autoRunning&&paidDone===paidTarget)$("sakuraMessage").textContent="АВТОИГРА ЗАВЕРШЕНА · "+paidDone+" ИГР";
  }catch(e){$("sakuraMessage").textContent=e.message||"Ошибка запуска"}
@@ -101,3 +103,7 @@ $("sakuraAutoStart").addEventListener("click",()=>playSeries(Number($("sakuraAut
 $("sakuraAutoStop").addEventListener("click",()=>{if(autoRunning){stopRequested=true;$("sakuraMessage").textContent="ОСТАНОВКА ПОСЛЕ ТЕКУЩЕГО КАСКАДА…"}});
 render(Array.from({length:6},(_,r)=>Array.from({length:6},(_,c)=>Object.keys(symbols)[(r*3+c)%6])));refresh().then(()=>{if(freeSpins>0)playSeries(null)}).catch(e=>$("sakuraMessage").textContent=e.message||"Не удалось загрузить аккаунт");
 window.addEventListener("focus",()=>{if(!busy)refresh().catch(()=>{})});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!busy)refresh().catch(()=>{})});
+
+function pausePaidSeries(){ stopRequested=true; }
+window.addEventListener("pagehide",pausePaidSeries);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pausePaidSeries()});

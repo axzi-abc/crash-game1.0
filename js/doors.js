@@ -1,5 +1,5 @@
 import { buildBridge } from "./bridge.js?v=2";
-import { accountApi, hasTelegramAccount } from "./game-account.js";
+import { accountApi, hasTelegramAccount } from "./game-account.js?v=287";
 import { steps, maxStake, minStake, multiplier, start, move, view } from "../backend/src/doors-rules.mjs?v=1";
 
 const byId = id => document.getElementById(id);

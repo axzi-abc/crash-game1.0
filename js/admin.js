@@ -1,4 +1,4 @@
-import {accountApi} from "./game-account.js";
+import {accountApi} from "./game-account.js?v=287";
 const $=id=>document.getElementById(id);
 const fmt=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 let searchTimer;
@@ -18,9 +18,12 @@ async function boot(){
   await Promise.all([searchUsers(""),loadLedger()]);
  }catch{$("adminDenied").hidden=false;}
 }
+let searchVersion=0, adjusting=false;
 async function searchUsers(q){
+ const version=++searchVersion;
  try{
   const data=await accountApi("/api/admin/users?q="+encodeURIComponent(q));
+  if(version!==searchVersion)return;
   const root=$("usersList");root.replaceChildren();
   if(!data.items.length){root.append(el("div","empty","Игроки не найдены"));return;}
   data.items.forEach(u=>{
@@ -28,7 +31,7 @@ async function searchUsers(q){
    title.append(el("b","",u.firstName||u.username||"Игрок"),el("small","","@"+(u.username||"—")+" · ID "+u.telegramId));
    const pills=el("div","wallet-pills");
    pills.append(el("span","","VIRTUAL "+fmt(u.virtualBalanceCents)+" ₵"),el("span","","CASH "+fmt(u.cashBalanceCents)+" ед."));
-   const choose=el("button","","Выбрать");choose.type="button";choose.addEventListener("click",()=>{$("targetId").value=u.telegramId;$("wallet").focus();});
+   const choose=el("button","","Выбрать");choose.type="button";choose.addEventListener("click",()=>{if(adjusting)return;$("targetId").value=u.telegramId;$("wallet").focus();});
    card.append(title,pills,choose);
    if(isOwner){
     const access=el("button","admin-grant",delegatedAdminIds.has(u.telegramId)?"АДМИН":"Выдать доступ");
@@ -38,7 +41,7 @@ async function searchUsers(q){
    }
    root.append(card);
   });
- }catch(e){$("usersList").textContent=e.message;}
+ }catch(e){if(version===searchVersion)$("usersList").textContent=e.message;}
 }
 async function loadAdminAccess(){
  const root=$("adminAccessList");
@@ -91,16 +94,30 @@ async function loadLedger(){
   });
  }catch(e){root.textContent=e.message;}
 }
-$("userSearch").addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>searchUsers($("userSearch").value.trim()),250);});
+$("userSearch").addEventListener("input",()=>{searchVersion++;$("usersList").replaceChildren();clearTimeout(searchTimer);searchTimer=setTimeout(()=>searchUsers($("userSearch").value.trim()),250);});
 $("adjustForm").addEventListener("submit",async e=>{
  e.preventDefault();
- const amount=Math.round(Number($("amount").value)*100),signed=$("direction").value==="debit"?-amount:amount;
+ if(adjusting)return;
+ const form=e.currentTarget, wallet=$("wallet").value, telegramId=$("targetId").value.trim();
+ const amount=Math.round(Number($("amount").value)*100), amountCents=$("direction").value==="debit"?-amount:amount;
+ const payload={telegramId,wallet,amountCents,reason:$("reason").value.trim()};
+ const key="arcade.adjust."+window.Telegram.WebApp.initDataUnsafe.user.id;
+ if(!confirm("ID "+telegramId+" · "+wallet+" · "+(amountCents>0?"+":"")+fmt(amountCents)+"\n"+payload.reason))return;
+ adjusting=true;
+ const controls=Array.from(form.elements).filter(c=>!c.disabled);
+ controls.forEach(c=>c.disabled=true);
  $("adjustStatus").textContent="Обрабатываем операцию…";
  try{
-  const result=await accountApi("/api/admin/balances/adjust",{method:"POST",body:JSON.stringify({telegramId:$("targetId").value.trim(),wallet:$("wallet").value,amountCents:signed,reason:$("reason").value.trim()})});
-  $("adjustStatus").textContent="Готово. Новый баланс: "+fmt(result.balanceCents)+($("wallet").value==="virtual"?" ₵":" ед.");
+  const pending=JSON.parse(sessionStorage.getItem(key)||"null");
+  const fingerprint=JSON.stringify(payload);
+  const operationId=pending?.fingerprint===fingerprint?pending.operationId:crypto.randomUUID();
+  sessionStorage.setItem(key,JSON.stringify({fingerprint,operationId}));
+  const result=await accountApi("/api/admin/balances/adjust",{method:"POST",body:JSON.stringify({...payload,operationId})});
+  sessionStorage.removeItem(key);
+  $("adjustStatus").textContent="ID "+telegramId+" · Баланс после операции "+fmt(result.balanceCents)+(wallet==="virtual"?" ₵":" ед.");
   $("amount").value="";$("reason").value="";
   await Promise.all([searchUsers($("userSearch").value.trim()),loadLedger()]);
- }catch(err){$("adjustStatus").textContent=err.message;}
+ }catch(err){$("adjustStatus").textContent=err.message+" · Проверьте журнал перед повтором";}
+ finally{controls.forEach(c=>c.disabled=false);adjusting=false;}
 });
 boot();

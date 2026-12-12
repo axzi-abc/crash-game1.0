@@ -782,3 +782,9 @@ body{
  background-size:cover!important;
  background-repeat:no-repeat!important;
 }
+
+.side-drawer{max-height:100dvh;max-height:var(--tg-viewport-height,100dvh);padding-top:max(12px,env(safe-area-inset-top),var(--tg-content-safe-area-inset-top,0px));padding-bottom:max(12px,env(safe-area-inset-bottom),var(--tg-content-safe-area-inset-bottom,0px));overscroll-behavior:contain;overflow-y:auto}
+.drawer-head,.drawer-balance,.drawer-foot{flex:none}
+.drawer-links{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;align-content:start}
+.drawer-links a[hidden]{display:none!important}
+@media(max-height:440px){.side-drawer .drawer-links{flex:none;overflow:visible}.drawer-balance,.drawer-foot{display:none}}

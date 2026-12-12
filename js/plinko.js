@@ -1,4 +1,4 @@
-import {loadServerBalance,playPlinkoOnServer,loadPlinkoHistory} from "./game-account.js";
+import {loadServerBalance,playPlinkoOnServer,loadPlinkoHistory} from "./game-account.js?v=287";
 
 const $=id=>document.getElementById(id);
 let balance=0,risk="medium",busy=false,ready=false,lastBoardWidth=0;
@@ -44,9 +44,10 @@ function updateSoundButton(){
   ?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"/></svg><span>ЗВУК ВКЛ</span>'
   :'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="m17 9 5 6m0-6-5 6"/></svg><span>ЗВУК ВЫКЛ</span>';
 }
+const MAX_STAKE=10000000;
 const rawBet=()=>Math.max(1,Math.floor(Number($("betInput").value)||1));
 const minTotal=()=>ballCount*10;
-const bet=()=>Math.max(minTotal(),Math.floor(rawBet()/ballCount)*ballCount);
+const bet=()=>Math.max(minTotal(),Math.floor(Math.min(MAX_STAKE,rawBet())/ballCount)*ballCount);
 const ballPose=(x,y,angle,scale=1)=>"translate3d("+x+"px,"+y+"px,0) translate(-50%,-50%) rotate("+angle+"deg) scale("+scale+")";
 
 function setStatus(message){
@@ -54,12 +55,12 @@ function setStatus(message){
  if(node)node.textContent=message;
 }
 function render(){
- $("balance").innerHTML=fmt(balance)+' <small>₽</small>';
+ $("balance").innerHTML=fmt(balance)+' <small>₵</small>';
  $("betInput").min=String(minTotal());
- $("betInput").max=String(Math.min(10000000,Math.floor(balance/100)));
+ $("betInput").max=String(Math.min(MAX_STAKE,Math.floor(balance/100)));
  $("dropButton").disabled=!ready||busy||autoRunning||balance<bet()*100||bet()*100>balance;
  document.querySelectorAll("[data-bet]").forEach(button=>button.classList.toggle("active",Number(button.dataset.bet)===bet()));
- $("perBallNote").textContent=ballCount+" "+(ballCount===1?"шарик":ballCount<5?"шарика":"шариков")+" · "+fmt((bet()*100)/ballCount)+" ₽ на каждый";
+ $("perBallNote").textContent=ballCount+" "+(ballCount===1?"шарик":ballCount<5?"шарика":"шариков")+" · "+fmt((bet()*100)/ballCount)+" ₵ на каждый";
  document.querySelectorAll("[data-balls]").forEach(button=>{
   const selected=Number(button.dataset.balls)===ballCount;
   button.classList.toggle("selected",selected);
@@ -242,7 +243,7 @@ async function animateRound(balls){
 
 async function loadHistory(){
  try{
-  const data=await loadPlinkoHistory(30);
+  const data=await loadPlinkoHistory(8);
   const items=(data.items||[]).filter(item=>item.game==="plinko").slice(0,8);
   const list=$("plinkoHistory");list.replaceChildren();
   if(!items.length){list.innerHTML='<div class="history-empty">Пока нет завершённых раундов</div>';return;}
@@ -252,10 +253,10 @@ async function loadHistory(){
    const stamp=Number.isNaN(date.getTime())?"":date.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
    const left=document.createElement("div");left.className="history-main";
    const title=document.createElement("strong");title.textContent="Plinko · "+stamp;
-   const detail=document.createElement("span");detail.textContent="Ставка "+fmt(item.stakeCents)+" ₽";
+   const detail=document.createElement("span");detail.textContent="Ставка "+fmt(item.stakeCents)+" ₵";
    left.append(title,detail);
    const right=document.createElement("div");right.className="history-result";
-   const payout=document.createElement("strong");payout.textContent=(item.outcome==="win"?"+":"")+fmt(item.payoutCents)+" ₽";
+   const payout=document.createElement("strong");payout.textContent=(item.outcome==="win"?"+":"")+fmt(item.payoutCents)+" ₵";
    const multiplier=document.createElement("span");multiplier.textContent=Number(item.multiplier||0).toFixed(2)+"x";
    right.append(payout,multiplier);row.append(left,right);list.append(row);
   });
@@ -300,9 +301,9 @@ function showWinPopup(result){
  overlay.className="plinko-win-overlay is-"+tier;
  $("plinkoWinEyebrow").textContent=tier==="jackpot"?"ГРАНДИОЗНЫЙ РЕЗУЛЬТАТ":"РАУНД ЗАВЕРШЁН";
  $("plinkoWinTitle").textContent=caption;
- animateWinValue($("plinkoWinAmount"),Number(result.payoutCents),value=>"+"+fmt(Math.round(value))+" ₽",1350);
+ animateWinValue($("plinkoWinAmount"),Number(result.payoutCents),value=>"+"+fmt(Math.round(value))+" ₵",1350);
  animateWinValue($("plinkoWinMultiplier"),multiplier,value=>"МНОЖИТЕЛЬ "+value.toFixed(2)+"x",1050);
- animateWinValue($("plinkoWinProfit"),Number(result.payoutCents-result.stakeCents),value=>"Чистый плюс +"+fmt(Math.round(value))+" ₽",1250);
+ animateWinValue($("plinkoWinProfit"),Number(result.payoutCents-result.stakeCents),value=>"Чистый плюс +"+fmt(Math.round(value))+" ₵",1250);
  overlay.hidden=false;overlay.setAttribute("aria-hidden","false");
  $("plinkoWinContinue").focus({preventScroll:true});
  return new Promise(resolve=>{
@@ -330,7 +331,7 @@ async function playRound(stakeRubles,count){
   balance=result.balanceCents;
   try { await animateRound(result.balls); } catch (error) { console.warn("Plinko animation failed", error); }
   render();
-  $("plinkoResult").textContent=count+" ШАР. · "+Number(result.multiplier).toFixed(2)+"x · ВЫПЛАТА "+fmt(result.payoutCents)+" ₽";
+  $("plinkoResult").textContent=count+" ШАР. · "+Number(result.multiplier).toFixed(2)+"x · ВЫПЛАТА "+fmt(result.payoutCents)+" ₵";
   setStatus(result.payoutCents>result.stakeCents?"ВЫИГРЫШ":result.payoutCents<result.stakeCents?"ПРОИГРЫШ":"ВОЗВРАТ СТАВКИ");
   await showWinPopup(result);
   void loadHistory();
@@ -363,8 +364,8 @@ async function startAuto(){
   }
   if(index<rounds-1&&!autoStopRequested)await new Promise(resolve=>setTimeout(resolve,350));
  }
- autoRunning=false;autoStopRequested=false;autoRoundsLeft=0;render();
- if(!$("autoHint").textContent.startsWith("Автоставка остановлена"))$("autoHint").textContent="Автоставка завершена";
+ const stopped=autoStopRequested,reason=$("autoHint").textContent;autoRunning=false;autoStopRequested=false;autoRoundsLeft=0;render();
+ $("autoHint").textContent=reason.startsWith("Автоставка остановлена")?reason:stopped?"Автоставка остановлена":"Автоставка завершена";
 }
 function stopAuto(){
  if(!autoRunning)return;
@@ -392,7 +393,7 @@ $("minusBet").addEventListener("click",()=>{
 });
 $("plusBet").addEventListener("click",()=>{
  if(busy||autoRunning)return;
- const maximum=Math.min(1000000,Math.floor(balance/100));
+ const maximum=Math.min(MAX_STAKE,Math.floor(balance/100));
  $("betInput").value=String(Math.min(Math.floor(maximum/ballCount)*ballCount,bet()+ballCount));render();
 });
 $("betInput").addEventListener("input",render);
@@ -409,3 +410,7 @@ window.addEventListener("resize",()=>{
  if(Math.abs($("plinkoBoard").clientWidth-lastBoardWidth)>1){buildBoard();updateRisk();}
 });
 buildBoard();updateRisk();render();updateSoundButton();refresh();loadHistory();
+
+function pausePaidSeries(){ autoStopRequested=true; }
+window.addEventListener("pagehide",pausePaidSeries);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pausePaidSeries()});

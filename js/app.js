@@ -1,5 +1,5 @@
-import {CrashEngine} from "./engine.js?v=5";
-import {GameUI} from "./ui.js?v=6";
+import {CrashEngine} from "./engine.js?v=287";
+import {GameUI} from "./ui.js?v=287";
 
 const engine = new CrashEngine({
   countdownMs: 7000,
@@ -12,5 +12,5 @@ new GameUI(engine);
 engine.start();
 
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=287").catch(() => {}));
 }

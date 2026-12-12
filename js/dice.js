@@ -1,4 +1,4 @@
-import { loadServerBalance, playDiceOnServer } from "./game-account.js";
+import { loadServerBalance, playDiceOnServer } from "./game-account.js?v=287";
 const $ = id => document.getElementById(id);
 const MAX_STAKE = 10000000;
 let balance = 0, rolling = false, balanceReady = false, die = null;
@@ -172,3 +172,7 @@ document.querySelectorAll("[data-add]").forEach(button => button.addEventListene
 $("maxBet").addEventListener("click", () => { $("betInput").value = Math.min(MAX_STAKE, Math.floor(balance / 100)); render(); });
 render();
 refresh();
+
+function pausePaidSeries(){ autoStopRequested=true; }
+window.addEventListener("pagehide",pausePaidSeries);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pausePaidSeries()});

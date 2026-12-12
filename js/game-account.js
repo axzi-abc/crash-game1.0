@@ -7,21 +7,28 @@ export function hasTelegramAccount() {
 
 export async function accountApi(path, options = {}) {
   if (!telegram?.initData) throw new Error("Не удалось подтвердить игровую сессию.");
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  if(options.signal?.aborted)cancel();
+  options.signal?.addEventListener("abort",cancel,{once:true});
+  const timer = setTimeout(cancel,12000);
+  try {
   const response = await fetch(API_BASE + path, {
-    ...options,
+    ...options, signal:controller.signal, cache:"no-store",
     headers: {
       "X-Telegram-Init-Data": telegram.initData,
       ...(options.body ? { "Content-Type": "application/json" } : {}),
       ...(options.headers || {})
     }
   });
-  const data = await response.json().catch(() => ({}));
+  const data = await response.json();
   if (!response.ok) {
     const error = new Error(data.error || `Ошибка сервера (HTTP ${response.status})`);
     error.status = response.status;
     throw error;
   }
   return data;
+  } finally {clearTimeout(timer);options.signal?.removeEventListener("abort",cancel);}
 }
 
 export async function loadServerBalance() {
@@ -56,11 +63,12 @@ export async function playCoinFlipOnServer(stakeCents, choice) {
     clearTimeout(timeoutId);
   }
 }
-export const placeCrashBetOnServer = (stakeCents, startsInMs) =>
-  accountApi("/api/games/crash/bet", { method: "POST", body: JSON.stringify({ stakeCents, startsInMs }), signal: AbortSignal.timeout(12000) });
-export const getCrashStateFromServer = () => accountApi("/api/games/crash/status");
-export const cashOutCrashOnServer = (slot = 1, targetMultiplier = null) =>
-  accountApi("/api/games/crash/cashout", { method: "POST", body: JSON.stringify({ slot, targetMultiplier }) });
+export const placeCrashBetOnServer = (stakeCents, startsInMs, slot, roundKey, target) =>
+  accountApi("/api/games/crash/bet",{method:"POST",body:JSON.stringify({stakeCents,startsInMs,slot,roundKey,target})});
+export const getCrashStateFromServer = key =>
+  accountApi("/api/games/crash/status"+(key?"?roundKey="+encodeURIComponent(key):""));
+export const cashOutCrashOnServer = (slot,roundKey) =>
+  accountApi("/api/games/crash/cashout",{method:"POST",body:JSON.stringify({slot,roundKey})});
 
 export const playRouletteOnServer = (stakeCents, choice) =>
   accountApi("/api/games/roulette/play", { method: "POST", body: JSON.stringify({ stakeCents, choice }) });
@@ -70,8 +78,7 @@ export const playAltrOnServer = (stakeCents) =>
   accountApi("/api/games/altr/play", { method: "POST", body: JSON.stringify({ stakeCents }) });
 export const playPlinkoOnServer = (stakeCents, risk, ballCount = 1) =>
   accountApi("/api/games/plinko/play", { method: "POST", body: JSON.stringify({ stakeCents, risk, ballCount }) });
-export const loadPlinkoHistory = (limit = 8) =>
-  accountApi("/api/history?limit=" + encodeURIComponent(limit));
+export const loadPlinkoHistory = (limit = 8) => accountApi("/api/history?group=plinko&limit=" + encodeURIComponent(limit));
 
 export const playSlotsOnServer = (stakeCents) =>
   accountApi("/api/games/slots/spin", { method: "POST", body: JSON.stringify({ stakeCents }) });

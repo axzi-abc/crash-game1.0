@@ -1,4 +1,4 @@
-import { accountApi, hasTelegramAccount } from "./game-account.js";
+import { accountApi, hasTelegramAccount } from "./game-account.js?v=287";
 import { initial, advance, pays, cols, rows, middle, upgrade } from "../backend/src/frontier-rules.mjs?v=3";
 
 const games = [
@@ -194,6 +194,10 @@ async function run(count=0,price=0,auto=false) {
     }
   } catch(error) {
     ready = false;
+    try { accept(await request()); restore();
+      $("fruitMessage").textContent = state.left ? "БОНУС СОХРАНЁН · ПРОДОЛЖИТЬ" : "ПОЛЕ И БАЛАНС СВЕРЕНЫ · "+error.message;
+      return;
+    } catch {}
     restore();
     $("fruitMessage").textContent = error.name==="AbortError" ? "Связь прервалась. Обновите игру." : error.message;
   } finally {
@@ -229,3 +233,7 @@ $("fruitMax").addEventListener("click", () => {
 $("showRules").onclick = () => $("rules").showModal();
 restore();
 void run();
+
+function pausePaidSeries(){ stopAutoRequested=true; }
+window.addEventListener("pagehide",pausePaidSeries);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pausePaidSeries()});

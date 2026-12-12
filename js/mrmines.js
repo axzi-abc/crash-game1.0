@@ -1,4 +1,4 @@
-import { accountApi, hasTelegramAccount } from "./game-account.js";
+import { accountApi, hasTelegramAccount } from "./game-account.js?v=287";
 import { CELLS, odds, startBoard, move, publicBoard } from "../backend/src/mines-rules.mjs";
 
 const $ = id => document.getElementById(id);
@@ -169,12 +169,13 @@ $("run").onclick = async () => {
     for (let round = 1; !stopping && (!total || round <= total); round++) {
       if (!stakeOK()) {status("Автоставка остановлена: недостаточно монет."); break;}
       await start();
-      for (let n = 0; active() && n < picks; n++) {
+      for (let n = 0; !stopping && !document.hidden && active() && n < picks; n++) {
         const closed = cells.map((_,i)=>i).filter(i=>!board.opened.includes(i));
         await pick(closed[Math.floor(Math.random()*closed.length)]);
         if (stopping) break;
       }
-      if (active()) await collect();
+      if (active() && board.opened.length) await collect();
+      if(active()) {status("Продолжите раунд вручную"); break;}
       status("Авто · "+round+(total ? "/"+total : "")+" · "+$("status").textContent);
       if (!stopping && (!total || round < total)) await sleep(80);
     }
