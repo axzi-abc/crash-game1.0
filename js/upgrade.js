@@ -53,10 +53,9 @@ function select(n){
   const span=360/x;
   $("arc").setAttribute("transform","rotate("+(-90-span/2)+" 160 160)");
   $("arc").setAttribute("stroke-dasharray",span+" "+(360-span));
-  $("sector").textContent="Сектор "+Math.round(100/x)+"%";
-  $("caption").textContent="Шанс успеха";
-  $("value").textContent=chances[x]+"%";
-  $("factor").textContent="×"+x;
+  $("chance").textContent="Шанс успеха "+chances[x]+"%";
+  $("caption").textContent="";
+  $("value").textContent="×"+x;
   $("status").textContent="Попадите в мятный сектор";
   controls();
 }
@@ -118,7 +117,6 @@ function result(round){
   $("status").textContent=won?"Выигрыш  +"+money(round.payout):"Промах  −"+money(round.stake);
   $("caption").textContent=won?"Попадание":"Мимо сектора";
   $("value").textContent=won?"×"+round.x:"×0";
-  $("factor").textContent="Шанс "+chances[round.x]+"%";
   (won?[523,659,784,1047]:[247,165,123]).forEach((f,i)=>note(f,.32,i*.09));
 }
 async function run(play=false){

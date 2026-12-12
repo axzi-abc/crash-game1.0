@@ -26,7 +26,8 @@ h1 svg{color:var(--mint);stroke-width:3}
 .readout{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.5cqmin}
 small{font-size:clamp(10px,3.8cqmin,15px)}
 #value{font-size:15cqmin;line-height:1.08;letter-spacing:-.05em}
-#factor{color:var(--mint);font-size:5cqmin;font-weight:750}
+#caption:empty{display:none}
+#chance{color:var(--mint);font-weight:650}
 #status{text-align:center;min-height:1.3em}
 .win :is(#value,#status),#potential{color:var(--mint)}
 .loss :is(#value,#status){color:#ff9288}
