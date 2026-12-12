@@ -1,5 +1,5 @@
-import {bindTargets} from "./crash-controls.js?v=287";
-import {Phase} from "./engine.js?v=287";
+import {bindTargets} from "./crash-controls.js?v=288";
+import {Phase} from "./engine.js?v=288";
 import {formatCoins,payoutCents} from "./math.js";
 const el=id=>document.getElementById(id);
 export class GameUI{

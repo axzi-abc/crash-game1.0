@@ -82,3 +82,6 @@ export const loadPlinkoHistory = (limit = 8) => accountApi("/api/history?group=p
 
 export const playSlotsOnServer = (stakeCents) =>
   accountApi("/api/games/slots/spin", { method: "POST", body: JSON.stringify({ stakeCents }) });
+
+export const updateCrashTargetOnServer = (slot,roundKey,target) =>
+  accountApi("/api/games/crash/target",{method:"POST",body:JSON.stringify({slot,roundKey,target})});

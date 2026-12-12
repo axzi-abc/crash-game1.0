@@ -1,4 +1,4 @@
-import {accountApi,loadServerBalance} from "./game-account.js?v=287";
+import {accountApi,loadServerBalance} from "./game-account.js?v=288";
 const $=id=>document.getElementById(id);
 const fmt=c=>(Number(c||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 import {names,net} from "../backend/src/catalog.mjs";

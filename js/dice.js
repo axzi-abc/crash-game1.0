@@ -1,4 +1,4 @@
-import { loadServerBalance, playDiceOnServer } from "./game-account.js?v=287";
+import { loadServerBalance, playDiceOnServer } from "./game-account.js?v=288";
 const $ = id => document.getElementById(id);
 const MAX_STAKE = 10000000;
 let balance = 0, rolling = false, balanceReady = false, die = null;

@@ -185,6 +185,24 @@ export async function cashOutCrash(id,input={}){
     return {...view,slot,outcome:b.cashedOut?"win":"loss",multiplier:b.cashoutMultiplier||Number(g.crash_at),payoutCents:b.payoutCents};
   });
 }
+export async function updateCrashTarget(id,input={}){
+  const slot=Number(input.slot),target=input.target==null?null:Math.round(Number(input.target)*100)/100;
+  if(![1,2].includes(slot)||!input.roundKey||target!==null&&!(target>=1.01&&target<=MAX_MULTIPLIER))
+    fail(400,"Проверьте цель автовывода.");
+  return transaction(id,async(c,user)=>{
+    const g=await activeCrash(c,id),now=Date.now();
+    if(!g||g.round_key!==input.roundKey) return receipt(c,user,input.roundKey);
+    const done=await resolveCrash(c,user,g,now);
+    if(done||g["cashed_out"+slot]||!stakeOf(g,slot))return crashView(user,g,now,done);
+    // A target enabled after it was reached cashes out at the current multiplier.
+    // Previously registered targets are settled above before allowing changes.
+    const reached=target!==null&&now>=+new Date(g.starts_at)+Math.log(target)/GROWTH_RATE;
+    const value=reached?null:target;
+    g["target"+slot]=value;
+    await c.query("UPDATE active_crash_games SET target"+slot+"=$2 WHERE telegram_id=$1",[id,value]);
+    return crashView(user,g,now,await resolveCrash(c,user,g,now,reached?slot:0));
+  });
+}
 // Settle registered targets even if the WebView has gone away.
 export async function settleDueCrashes(){
   const {rows}=await pool.query(`SELECT telegram_id,round_key FROM active_crash_games

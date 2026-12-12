@@ -1,6 +1,6 @@
-import {bindTargets} from "./crash-controls.js?v=287";
+import {bindTargets} from "./crash-controls.js?v=288";
 import {scenery} from "./scenery.js?v=5";
-import {CrashEngine,Phase} from "./engine.js?v=287";
+import {CrashEngine,Phase} from "./engine.js?v=288";
 import {formatCoins,payoutCents} from "./math.js";
 const $=id=>document.getElementById(id);
 const options=[["orbit","Orbit Rush","Полет к кольцам Сатурна","СВЯЗЬ ПОТЕРЯНА","ВЫХОД НА ОРБИТУ","#bd98ff"],["deep","Deep Blue","Погружение в бездну","КРИТИЧЕСКАЯ ГЛУБИНА","ПОГРУЖЕНИЕ","#4aeedf"],["sun","Sunset Ride","Полёт над каньоном","ПОРЫВ ВЕТРА","НАБОР ВЫСОТЫ","#ffbd60"],["drift","Neon Drift","Ночная трасса в Токио","ЗАНОС","РАЗГОН","#ff9254"],["wave","Wave Rider","Гонка на тихоокеанской волне","НАКРЫЛО ВОЛНОЙ","НА ГЛИССЕРЕ","#47e6ff"],["alpine","Alpine Air","Вираж среди вершин","ШТОПОР","ВЫСОТА РАСТЁТ","#ff796b"]];

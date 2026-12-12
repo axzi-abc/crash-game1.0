@@ -1,5 +1,5 @@
 import {crashPoint,multiplierAt,payoutCents,HOUSE_EDGE} from "./math.js";
-import {hasTelegramAccount,loadServerBalance,placeCrashBetOnServer,getCrashStateFromServer,cashOutCrashOnServer} from "./game-account.js?v=287";
+import {hasTelegramAccount,loadServerBalance,updateCrashTargetOnServer,placeCrashBetOnServer,getCrashStateFromServer,cashOutCrashOnServer} from "./game-account.js?v=288";
 export const Phase=Object.freeze({COUNTDOWN:"countdown",RUNNING:"running",CRASHED:"crashed"});
 export class CrashEngine extends EventTarget{
  constructor({countdownMs=7000,growthRate=.000075,edge=HOUSE_EDGE,random=Math.random}={}){
@@ -110,6 +110,22 @@ export class CrashEngine extends EventTarget{
    this.emit("error",{message:"Сверяем результат…"});
    setTimeout(()=>{if(this.syncing)void this.reconcile(error)},2000);
   }
+ }
+ async setTarget(slot,target){
+  const bet=this.bets.find(b=>b.slot===slot);
+  if(this.pending)return false;
+  if(!bet||bet.cashedOut)return true;
+  if(!this.serverMode){
+   bet.target=target;
+   if(target&&this.phase===Phase.RUNNING&&this.multiplier>=target)await this.cashOut(slot);
+   this.emit("balance");return true;
+  }
+  this.pending=true;this.epoch++;this.emit("pending");
+  try{
+   const state=await updateCrashTargetOnServer(slot,this.roundKey,target);
+   if(!state.bet&&!state.outcome)throw new Error("Сверьте раунд");
+   this.pending=false;this.applyServer(state);this.emit("balance");return true;
+  }catch(error){await this.reconcile(error);return false;}
  }
  async cashOut(slot=1,targetMultiplier=null){
   const target=this.bets.find(b=>b.slot===slot);

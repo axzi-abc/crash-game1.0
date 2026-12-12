@@ -1,4 +1,4 @@
-import { accountApi } from "./game-account.js?v=287";
+import { accountApi } from "./game-account.js?v=288";
 
 async function refreshBalance() {
   const me = await accountApi("/api/me");

@@ -8,7 +8,7 @@ import { doors } from "./doors.js";
 import {towerState,towerStart,towerPick,towerFinish} from "./towers.js";
 import { verifyTelegramInitData } from "./telegram-auth.js";
 import { startBot, stopBot } from "./bot.js";
-import { settleDueCrashes, handleMines, playDice, placeCrashBet, getCrashState, cashOutCrash, playRoulette, playPlinko, playSlots, buySlotsBonus, playFruitSlots, buyFruitSlotsBonus, playSakuraSlots, buySakuraSlotsBonus, playSakuraXSlots, buySakuraXBonus, getAltrState, playAltr, playCoinFlip } from "./games.js";
+import { updateCrashTarget, settleDueCrashes, handleMines, playDice, placeCrashBet, getCrashState, cashOutCrash, playRoulette, playPlinko, playSlots, buySlotsBonus, playFruitSlots, buyFruitSlotsBonus, playSakuraSlots, buySakuraSlotsBonus, playSakuraXSlots, buySakuraXBonus, getAltrState, playAltr, playCoinFlip } from "./games.js";
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
@@ -145,6 +145,11 @@ app.get("/api/games/crash/status", telegramUser, async (req, res, next) => {
     const result = await getCrashState(req.telegramUser.id,req.query.roundKey||null);
     res.json(result);
   } catch (error) { next(error); }
+});
+
+app.post("/api/games/crash/target", telegramUser, async (req,res,next)=>{
+  try{res.json(await updateCrashTarget(req.telegramUser.id,req.body||{}))}
+  catch(error){next(error)}
 });
 
 app.post("/api/games/crash/cashout", telegramUser, async (req, res, next) => {

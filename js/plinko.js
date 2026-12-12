@@ -1,4 +1,4 @@
-import {loadServerBalance,playPlinkoOnServer,loadPlinkoHistory} from "./game-account.js?v=287";
+import {loadServerBalance,playPlinkoOnServer,loadPlinkoHistory} from "./game-account.js?v=288";
 
 const $=id=>document.getElementById(id);
 let balance=0,risk="medium",busy=false,ready=false,lastBoardWidth=0;

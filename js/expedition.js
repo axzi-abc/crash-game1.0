@@ -1,4 +1,4 @@
-import { accountApi, hasTelegramAccount } from "./game-account.js?v=287";
+import { accountApi, hasTelegramAccount } from "./game-account.js?v=288";
 import { initial, advance, pays, cols, rows, middle, upgrade } from "../backend/src/frontier-rules.mjs?v=3";
 
 const games = [

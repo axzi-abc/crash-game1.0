@@ -1,4 +1,4 @@
-import { accountApi, hasTelegramAccount } from "./game-account.js?v=287";
+import { accountApi, hasTelegramAccount } from "./game-account.js?v=288";
 import { CELLS, odds, startBoard, move, publicBoard } from "../backend/src/mines-rules.mjs";
 
 const $ = id => document.getElementById(id);

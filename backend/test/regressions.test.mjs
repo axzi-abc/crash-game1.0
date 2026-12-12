@@ -117,3 +117,30 @@ test("23: optional image failure still activates the shell",async()=>{
  let pending;install({waitUntil:p=>{pending=p}});await pending;
  assert.equal(activated,true);assert.ok(required.includes("./index.html"));assert.ok(!required.some(x=>x.includes("assets/")));
 });
+test("autoplay allows changing auto cashout on an accepted bet",async()=>{
+ const controls=new Map();
+ for(const slot of [1,2])for(const kind of ["Toggle","Multiplier"]){
+   controls.set("autoCashout"+kind+slot,{checked:false,value:"2",disabled:false,handlers:{},addEventListener(e,cb){this.handlers[e]=cb}});
+ }
+ for(const id of ["autoBetToggle","autoBetToggle2"])controls.set(id,{checked:true});
+ const callbacks={},sent=[];
+ const engine={pending:false,bets:[{slot:1,target:null,cashedOut:false}],
+   addEventListener(name,fn){callbacks[name]=fn},
+   async setTarget(slot,target){sent.push([slot,target]);this.bets[0].target=target;callbacks.balance();return true}};
+ const ctx={document:{getElementById:id=>controls.get(id),addEventListener(){}}};
+ vm.runInNewContext(read("js/crash-controls.js").replace("export ",""),ctx);
+ ctx.bindTargets(engine);
+ const toggle=controls.get("autoCashoutToggle1"),input=controls.get("autoCashoutMultiplier1");
+ assert.equal(toggle.disabled,false);
+ toggle.checked=true;await toggle.handlers.change();
+ assert.deepEqual(sent[0],[1,2]);assert.equal(toggle.checked,true);
+ input.value="3";await input.handlers.change();
+ // The input listener starts the async operation before returning.
+ await Promise.resolve();
+ assert.deepEqual(sent[1],[1,3]);
+ toggle.checked=false;await toggle.handlers.change();
+ assert.deepEqual(sent[2],[1,null]);
+ assert.equal(controls.get("autoBetToggle").checked,true);
+ engine.pending=true;callbacks.pending();assert.equal(toggle.disabled,true);
+ engine.pending=false;callbacks.balance();assert.equal(toggle.disabled,false);
+});

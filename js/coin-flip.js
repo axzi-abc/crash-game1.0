@@ -1,6 +1,6 @@
 import {runCoinPhysics} from "./coin-flip-physics.js?v=2";
 let accountModule=null;
-async function getAccountModule(){if(!accountModule)accountModule=await import("./game-account.js?v=287");return accountModule;}
+async function getAccountModule(){if(!accountModule)accountModule=await import("./game-account.js?v=288");return accountModule;}
 const $=id=>document.getElementById(id);
 const fmt=n=>(Number(n||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const reducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false;

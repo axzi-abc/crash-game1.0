@@ -1,4 +1,4 @@
-import {loadServerBalance,playRouletteOnServer} from "./game-account.js?v=287";
+import {loadServerBalance,playRouletteOnServer} from "./game-account.js?v=288";
 const $=id=>document.getElementById(id);
 let balance=0,choice="red",busy=false,ready=false,currentRotation=0,autoRunning=false,autoRemaining=0;
 // UI history lives only in this page instance. Never read or write it to storage.

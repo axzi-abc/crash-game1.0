@@ -1,4 +1,4 @@
-import { accountApi } from "./game-account.js?v=287";
+import { accountApi } from "./game-account.js?v=288";
 const $=id=>document.getElementById(id);
 const symbols={sakura:{icon:"🌸",name:"桜"},fan:{icon:"扇",name:"Веер",kanji:true},koi:{icon:"鯉",name:"Кои",kanji:true},temari:{icon:"毬",name:"Тэмари",kanji:true},crane:{icon:"鶴",name:"Журавль",kanji:true},mask:{icon:"狐",name:"Маска",kanji:true},torii:{icon:"⛩️",name:"Тории"},bonus:{icon:"福",name:"Бонус",kanji:true}};
 let balance=0,stake=1000,freeSpins=0,busy=false,buying=false,autoRunning=false,stopRequested=false;

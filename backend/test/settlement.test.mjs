@@ -66,6 +66,33 @@ test('isolated PostgreSQL: receipts, targets, history, adjustment and game settl
    await assert.rejects(game[spin](id,{stakeCents,expectedFree:1}));
    assert.equal(await balance(),endBalance);
  }
+
+ // Targets can be changed while an autoplay bet is already accepted.
+ const active=await game.placeCrashBet(id,{slot:1,stakeCents,startsInMs:10000});
+ await game.placeCrashBet(id,{slot:2,roundKey:active.roundKey,stakeCents,startsInMs:10000});
+ let changed=await game.updateCrashTarget(id,{slot:1,roundKey:active.roundKey,target:2});
+ assert.equal(changed.bets[0].target,2);
+ changed=await game.updateCrashTarget(id,{slot:2,roundKey:active.roundKey,target:2});
+ assert.equal(changed.bets[1].target,2);
+ changed=await game.updateCrashTarget(id,{slot:1,roundKey:active.roundKey,target:null});
+ assert.equal(changed.bets[0].target,null);
+ await query("UPDATE active_crash_games SET crash_at=6,starts_at=now()-interval '10 seconds'");
+ const pre=await balance();
+ changed=await game.updateCrashTarget(id,{slot:1,roundKey:active.roundKey,target:1.5});
+ assert.equal(changed.bets[0].cashedOut,true);
+ assert.ok(changed.bets[0].cashoutMultiplier>=2.11);
+ assert.ok(changed.bets[0].payoutCents>1500);
+ assert.equal(changed.bets[1].cashedOut,true);
+ assert.equal(changed.bets[1].payoutCents,2000);
+ assert.equal(await balance(),pre+changed.bets[0].payoutCents+2000);
+ const finalBalance=await balance();
+ await game.updateCrashTarget(id,{slot:1,roundKey:active.roundKey,target:1.5});
+ assert.equal(await balance(),finalBalance);
+ // Enabling after a crash cannot turn a lost bet into a winner.
+ const lost=await game.placeCrashBet(id,{slot:1,stakeCents,startsInMs:10000});
+ await query("UPDATE active_crash_games SET crash_at=1.1,starts_at=now()-interval '10 seconds'");
+ changed=await game.updateCrashTarget(id,{slot:1,roundKey:lost.roundKey,target:1.01});
+ assert.equal(changed.outcome,"loss");
  const {doors}=await moduleFor("doors.js");
  for(const mode of ["doors","bridge"]){
    for(const path of ["finish","lost","won"]){

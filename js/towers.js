@@ -1,4 +1,4 @@
-import {accountApi,hasTelegramAccount} from "./game-account.js?v=287";
+import {accountApi,hasTelegramAccount} from "./game-account.js?v=288";
 import {layouts,floors,multiplier,start,move,view} from "../backend/src/towers-rules.mjs?v=6";
 
 const $=id=>document.getElementById(id);

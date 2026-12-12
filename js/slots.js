@@ -1,4 +1,4 @@
-import {accountApi} from "./game-account.js?v=287";
+import {accountApi} from "./game-account.js?v=288";
 const $=id=>document.getElementById(id);
 const symbols={
  corgi:"./assets/gems/amethyst.svg?v=1",husky:"./assets/gems/sapphire.svg?v=1",
