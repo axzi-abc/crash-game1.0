@@ -1,0 +1,48 @@
+.flight{--accent:#bc9aff;background:radial-gradient(ellipse at 50% 0,#221d42,transparent 65%),#0a0916}
+#gameName{color:var(--accent);font:italic 950 clamp(22px,5vw,36px)/1 system-ui;letter-spacing:-.7px;text-transform:uppercase;margin:16px 0 2px}
+.flight .flight-arena{border-color:var(--accent)!important;overflow:hidden}
+.flight .status-pill{color:var(--accent);font-size:10px;letter-spacing:.6px}
+#world{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.75;background:#121633;width:100%}
+#sky,.drift,#world:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#world:after{content:"";background:linear-gradient(#05081966,transparent 34%,transparent 72%,#07071bc9)}
+.vehicle{position:absolute;width:43%;left:28.5%;top:29%;z-index:1}
+#ship{display:block;width:100%}
+[data-mode=sun] .vehicle{width:37%;left:31.5%;top:34%}
+#multiplier,#arenaMessage{position:absolute;z-index:3;left:0;right:0;text-align:center;text-shadow:0 2px 6px #080822aa;color:white}
+#multiplier{top:4%;font:950 clamp(35px,10vw,62px)/1 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-1.6px}
+#arenaMessage{bottom:6%;font:700 clamp(12px,3vw,16px)/1.2 system-ui}
+.drift{inset:0 -125px -140px 0;width:calc(100% + 125px);height:calc(100% + 140px);background:radial-gradient(ellipse 4px 1.4px,#fff,transparent) 0 0/78px 63px,radial-gradient(ellipse 7px 1px,#fff9,transparent) 13px 15px/78px 101px;opacity:.7}
+[data-mode=deep] .drift{background:radial-gradient(circle,transparent 2px,#bcffff99 3px,transparent 4px) 0 0/89px 70px,radial-gradient(circle,#fff8 1px,transparent 2px) 4px 12px/43px 70px}
+[data-mode=sun] .drift{background:radial-gradient(ellipse 44px 7px,#fff7d780,transparent) 0 0/125px 112px}
+:is(.is-running,.is-crashed) .drift{animation:stars .55s linear infinite}
+[data-mode=deep] :is(.is-running,.is-crashed) .drift{animation:bubbles 1.35s linear infinite}
+[data-mode=sun] :is(.is-running,.is-crashed) .drift{animation:clouds 6s linear infinite}
+:is(.is-running,.is-crashed) .vehicle{animation:rise 5s ease-out both}
+.is-running #ship{animation:hoverShip 1.75s ease-in-out infinite alternate}
+[data-mode=deep] :is(.is-running,.is-crashed) .vehicle{animation:descend 5s ease-out both}
+[data-mode=sun] :is(.is-running,.is-crashed) .vehicle{animation:lift 5s ease-out both}
+:is(.is-running,.is-crashed) #sky{animation:zoomSky 20s linear forwards}
+@keyframes zoomSky{to{transform:scale(1.16)}}
+@keyframes rise{to{transform:translate(24%,-12%)}}
+@keyframes descend{to{transform:translate(20%,18%)}}
+@keyframes lift{to{transform:translate(-23%,-15%)}}
+@keyframes stars{to{transform:translate(-78px,0)}}
+@keyframes bubbles{to{transform:translateY(-70px)}}
+@keyframes clouds{to{transform:translate(-125px,0)}}
+@keyframes hoverShip{from{transform:translateY(-3%) rotate(-3deg)}to{transform:translateY(4%) rotate(3deg)}}
+.burst{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at center,#fff 0%,var(--accent) 15%,transparent 65%);z-index:2}
+.is-crashed .burst{animation:flash .65s ease-out both}
+.is-crashed #arenaMessage{bottom:40%;font-weight:950;letter-spacing:1px;font-size:clamp(17px,5vw,36px);animation:stamp .32s .32s both;text-shadow:0 3px 8px #000}
+.is-crashed #multiplier{color:#ffb1ad}
+.is-crashed #ship{animation:spinOut .88s ease-in forwards}
+[data-mode=deep] .is-crashed #ship{animation:sink 1s ease-in forwards}
+[data-mode=sun] .is-crashed #ship{animation:deflate 1s ease-in forwards;transform-origin:50% 90%}
+@keyframes spinOut{30%{transform:translate(14%,-6%) rotate(38deg)}to{transform:translate(110%,125%) rotate(255deg) scale(.25);opacity:0}}
+@keyframes sink{20%{transform:rotate(-13deg)}to{transform:translate(18%,160%) rotate(55deg);opacity:0}}
+@keyframes deflate{30%{transform:skewX(-18deg) scale(.68,1)}to{transform:translate(-40%,95%) rotate(-40deg) scale(.32,.44);opacity:0}}
+@keyframes flash{0%{transform:scale(.1)}25%{opacity:.9}100%{opacity:0;transform:scale(1.8)}}
+@keyframes stamp{from{transform:scale(1.4);opacity:0}to{transform:scale(1);opacity:1}}
+@media(max-width:700px){#world{aspect-ratio:1.55}.flight .game-layout{display:flex;flex-direction:column}.flight .game-column{width:100%;min-width:0}.flight .bet-panel{width:100%}}
+@media(prefers-reduced-motion:reduce){#world *{animation:none!important}.is-crashed .vehicle{opacity:.2}}
+
+.flight .is-crashed :is(.vehicle,#sky,.drift){animation-play-state:paused!important}

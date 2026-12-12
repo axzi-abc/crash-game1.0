@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180"><defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#e6f4ff"/><stop offset="1" stop-color="#7384be"/></linearGradient><linearGradient id="glass" x2=".4" y2="1"><stop stop-color="#78ffff"/><stop offset="1" stop-color="#1265bd"/></linearGradient></defs><path d="m98 118 12 35h20l12-35" stroke="#511e2b" stroke-width="4" fill="none"/>
+<path fill="#f0444c" d="M99 130C-35-34 275-34 141 130Z"/>
+<path fill="#ffe696" d="M104 130C5-34 235-34 136 130Z"/>
+<path fill="#dd3546" d="M112 130C52-34 188-34 128 130Z"/>
+<path fill="#ff9860" d="M118 130C97-34 143-34 122 130Z"/>
+<path d="M64 78Q120 97 176 78L169 92Q120 109 71 92Z" fill="#722550"/>
+<path d="M99 125H141V133H99Z" fill="#5b2549"/>
+<path fill="#8a372a" d="M104 151H136L132 173H108Z"/><path stroke="#ffca65" stroke-width="5" d="M103 153H137"/>
+<path fill="#ffde79" d="M113 144 120 131 127 144Z"/></svg>
