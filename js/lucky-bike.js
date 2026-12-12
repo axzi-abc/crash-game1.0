@@ -1,4 +1,4 @@
-import {bikeAudio} from "./bike-audio.js";
+import {bikeAudio} from "./bike-audio.js?v=310";
 import {bindTargets} from "./crash-controls.js?v=288";
 import {CrashEngine,Phase} from "./engine.js?v=288";
 import {formatCoins,payoutCents} from "./math.js";

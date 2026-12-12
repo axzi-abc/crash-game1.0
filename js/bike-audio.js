@@ -1,5 +1,5 @@
 export function bikeAudio(button){
- let ctx,enabled=true,active=false,voices=null,phase,round;
+ let ctx,wave,enabled=true,active=false,voices=null,phase,round;
  const paid=new Set();
  try{enabled=localStorage.getItem("lucky-bike.sound")!=="off"}catch{}
  function icon(){
@@ -8,7 +8,7 @@ export function bikeAudio(button){
  }
  function voice(hz,volume,type="sine"){
   const osc=ctx.createOscillator(),gain=ctx.createGain();
-  osc.type=type;osc.frequency.value=hz;gain.gain.value=volume;
+  if(type==="exhaust")osc.setPeriodicWave(wave);else osc.type=type;osc.frequency.value=hz;gain.gain.value=volume;
   osc.connect(gain);gain.connect(ctx.destination);osc.start();
   return {osc,gain};
  }
@@ -29,8 +29,11 @@ export function bikeAudio(button){
  }
  function start(){
   if(!enabled||!ctx||!active||voices||document.hidden)return;
-  const motor=voice(67,.065,"triangle"),bass=voice(34,.038);
-  const siren=voice(730,.012),sweep=voice(.78,175);
+  // Pulse-rich exhaust harmonics remain audible on small speakers.
+  const harmonics=new Float32Array([0,.66,.85,1,.48,.56,.27,.39,.2,.17,.1,.13,.06,.09,.04,.05]);
+  wave??=ctx.createPeriodicWave(new Float32Array(harmonics.length),harmonics);
+  const motor=voice(46,.18,"exhaust"),bass=voice(92,.042,"triangle");
+  const siren=voice(730,.006),sweep=voice(.78,175);
   sweep.gain.disconnect();sweep.gain.connect(siren.osc.frequency);
   voices=[motor,bass,siren,sweep];
  }
@@ -44,11 +47,13 @@ export function bikeAudio(button){
  }
  icon();
  document.addEventListener("pointerdown",unlock,{passive:true});
+ document.addEventListener("touchend",unlock,{passive:true});
+ document.addEventListener("keydown",unlock);
  button.addEventListener("click",()=>{
   enabled=!enabled;icon();
   try{localStorage.setItem("lucky-bike.sound",enabled?"on":"off")}catch{}
   if(enabled){unlock();chirp(420,830,.16,.045)}
-  else{stop();ctx?.close().catch(()=>{});ctx=null}
+  else{stop();ctx?.close().catch(()=>{});ctx=null;wave=null}
  });
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start()});
  window.addEventListener("pagehide",stop);
@@ -60,9 +65,15 @@ export function bikeAudio(button){
    if(active)start();else stop();
   }
   if(voices){
-   const f=72+Math.min(134,Math.log(s.multiplier)*75)+Math.sin(ctx.currentTime*12)*3;
-   voices[0].osc.frequency.setTargetAtTime(f,ctx.currentTime,.06);
-   voices[1].osc.frequency.setTargetAtTime(f*.5,ctx.currentTime,.06);
+   const seconds=Math.max(0,(performance.now()-s.startedAt)/1000);
+   const gear=Math.min(4,Math.floor(seconds/3.2));
+   const ramp=seconds-gear*3.2;
+   const rpm=46+gear*6+Math.min(1,ramp/3.2)*(48-gear*5);
+   const f=rpm+Math.sin(ctx.currentTime*29)*1.1+Math.sin(ctx.currentTime*13)*.85;
+   const t=ctx.currentTime;
+   voices[0].osc.frequency.setTargetAtTime(f,t,.055);
+   voices[1].osc.frequency.setTargetAtTime(f*2.013,t,.055);
+   voices[0].gain.gain.setTargetAtTime((gear && ramp<.14) ? .055 : .18,t,.036);
   }
   if(type==="bet")chirp(320,530,.11,.04);
   if(type==="crash"){chirp(1100,90,.32,.052,"triangle");chirp(165,30,.55,.13)}
