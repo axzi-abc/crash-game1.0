@@ -14,7 +14,6 @@ h1{font-size:clamp(22px,6.6vw,32px);line-height:1;margin:0;font-weight:950;lette
 .wallet{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}
 .wallet span,.stake label{display:block;color:#aab8ca;font-size:11px}
 #scene{position:relative;isolation:isolate;overflow:hidden;height:clamp(310px,53dvh,435px);border:1px solid #9df9e155;border-radius:20px;background:#101829 radial-gradient(ellipse at 50% 68%,#32435f,transparent 62%);box-shadow:0 12px 30px #04081169}
-#scene[data-mode=bridge]{background:#393a5b url('./assets/doors-valley.svg?v=1') center/cover}
 #scene::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0a0e20ad,transparent 32%,transparent 73%,#080d19c7)}
 .fog{display:none;pointer-events:none}
 [data-mode=bridge] .fog{display:block;position:absolute;inset:34% -22% 0;background:radial-gradient(ellipse at 32% 38%,#ffe4d92e,transparent 48%),radial-gradient(ellipse at 67% 67%,#9ee3ed33,transparent 52%);animation:fog 9s ease-in-out infinite alternate}
@@ -23,21 +22,13 @@ h1{font-size:clamp(22px,6.6vw,32px);line-height:1;margin:0;font-weight:950;lette
 .hud span,.hud strong{background:#12192bd4;border:1px solid #ffffff29;border-radius:11px;padding:5px 11px;font-variant-numeric:tabular-nums}
 .hud strong{color:var(--mint);font-size:clamp(20px,5.6vw,28px)}
 #doorway{position:absolute;inset:15% 11% 11%;display:flex;gap:8%;align-items:center;justify-content:center;perspective:600px}
-.door{width:42%;max-width:175px;height:78%;max-height:228px;background:#0b1425;border:1px solid #889eb13f;position:relative;padding:0;border-radius:48% 48% 8px 8px / 24% 24% 8px 8px;box-shadow:0 16px 28px #080b14}
-.leaf{position:absolute;inset:5px;border:1px solid #8b9ac477;border-radius:inherit;background:repeating-linear-gradient(90deg,transparent 0 13%,#a6c2ff09 13% 14%),linear-gradient(153deg,#344964,#111c2c 80%);box-shadow:inset 0 0 0 5px #11192f, inset 0 0 0 6px #9caac34f;transform-origin:left center}
-.door:nth-child(2) .leaf{transform-origin:right center;background:repeating-linear-gradient(90deg,transparent 0 13%,#edbbff09 13% 14%),linear-gradient(153deg,#53415f,#251c36 80%)}
-.leaf::after{content:"";position:absolute;right:13%;top:57%;width:9px;height:9px;border-radius:50%;background:#ffe0a6;box-shadow:0 0 15px #fbc17494}
-.door:nth-child(2) .leaf::after{right:auto;left:13%}
 .choice.ready{border-color:#baffea;box-shadow:0 0 18px #76efcb66}
 .choice.ready:active{scale:.97}
 .door.safe{background:radial-gradient(ellipse at bottom,#84edcb,#0b4a57 60%,#0b1425)}
 .door.safe .leaf,.door.trap .leaf{animation:open .46s cubic-bezier(.15,.65,.25,1) both}
 .door.trap{background:radial-gradient(ellipse at bottom,#ab3c57,#231528 65%)}
-@keyframes open{to{transform:rotateY(-68deg);opacity:.28}}
 #bridge{position:absolute;inset:18% 0 5%;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
-#bridge::before{content:"";position:absolute;inset:-1% 13% -7%;background:#101b2c94;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);pointer-events:none}
 .bridge-row{position:relative;width:min(var(--span),440px);display:grid;grid-template-columns:1fr 1fr;gap:7%;height:15.5%;align-items:stretch}
-.glass{position:relative;border:1px solid #95d5eb91;background:linear-gradient(161deg,#c8f5fb52 5%,#77abc541 36%,#86d2ec86 37% 40%,#30698161 41% 100%);border-radius:8px;transform:skewX(-11deg);box-shadow:inset 0 -4px 0 #79ccdf80;min-height:36px}
 .glass:nth-child(2){transform:skewX(11deg)}
 .glass.safe{background:#75fac69c;border-color:#c4ffe8}
 .glass.trap{background:#e7759294;border-color:#ffb4c5;animation:fracture .52s ease-in both}
@@ -60,7 +51,6 @@ details p{margin:6px 0}
 body.paused .fog{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.door.safe .leaf,.door.trap .leaf{opacity:.22}.glass.trap{opacity:.42}}
 
-body{background:radial-gradient(ellipse at 60% 0,#241c40,transparent 65%),#0b0914;min-height:100dvh}
 h1{text-transform:uppercase}
 [data-game=bridge] h1{font-size:clamp(13px,4vw,20px);letter-spacing:.03em;max-width:12ch}
 .top{margin-bottom:20px}
@@ -71,24 +61,9 @@ h1{text-transform:uppercase}
 .cover .door{height:70%;width:29%;margin-bottom:6%}
 .lobby strong{position:absolute;inset:auto 6px 6px;border-radius:0 0 17px 17px;padding:45px 5% 13px;background:linear-gradient(transparent,#0b0719ed);font:italic 1000 clamp(21px,6.6vw,29px)/1 system-ui;text-transform:uppercase;letter-spacing:-.05em;text-shadow:0 2px 6px #000}
 .lobby strong:after{content:"↗";float:right;color:#ffdca1}
-.valley{background:url("./assets/doors-valley.svg?v=1") center/cover;perspective:300px}
 .path{width:53%;height:130%;display:grid;grid-template-columns:1fr 1fr;gap:7px;transform:rotateX(53deg) translateY(3%)}
-.path i,.glass{background:linear-gradient(145deg,#dcffffb0,#61c4f64f 31%,#f9ffff80 32% 36%,#3a94bc5c 37% 68%,#acfaff73 69%,#284569cc);border:1px solid #cafaff;border-radius:6px;box-shadow:inset 0 -4px 1px #389cb7,0 4px 0 #092241,0 7px 10px #10102e99}
-#scene[data-mode=doors],.palace{background:radial-gradient(ellipse at 23% 60%,#3e51ac85,transparent 48%),radial-gradient(ellipse at 80% 60%,#963d978c,transparent 48%),repeating-linear-gradient(90deg,transparent 0 9%,#ffd48612 9.2% 9.5%,transparent 10%),#110d25;border-color:#ffc46d66}
-.palace:before,#scene[data-mode=doors]:after{content:"";position:absolute;inset:81% -20% -15%;background:repeating-linear-gradient(#edce9036 0 1px,transparent 2px 21px),repeating-conic-gradient(from 4deg at 50% -150%,#eeb6ff19 0 6deg,#08071738 6deg 12deg);pointer-events:none}
-.door{--gem:#8ddfff;border:2px solid #e8bb7e;box-shadow:0 0 0 4px #251634,0 0 0 5px #bf8d5c,0 4px 32px #77b8ff6b}
-.door:nth-child(2){--gem:#ffa3f2;box-shadow:0 0 0 4px #28112b,0 0 0 5px #bf8d5c,0 4px 32px #ed72f780}
-.door .leaf,.door:nth-child(2) .leaf{border-color:#f1c28a;box-shadow:inset 0 0 0 5px #150f28,inset 0 0 0 6px #b08766;background:repeating-conic-gradient(from 0deg at 50% 43%,#110f2830 0 10deg,transparent 10deg 20deg),radial-gradient(ellipse at 50% 43%,#545594,#15112d 70%)}
-.door:nth-child(2) .leaf{background-color:#672353;background-blend-mode:normal,luminosity}
-.leaf:before{content:"✦";position:absolute;top:43%;left:50%;transform:translate(-50%,-50%) rotate(45deg);display:grid;place-items:center;width:34%;aspect-ratio:1;border:2px solid #ffd794;outline:1px solid #c08959;outline-offset:4px;background:#1a102f;color:var(--gem);font-size:26px;box-shadow:0 0 24px var(--gem);text-shadow:0 0 10px currentColor}
-.door.safe,.door.trap{box-shadow:0 0 40px #94ffe5}
-.door.trap{box-shadow:0 0 40px #f84272}
 .door:nth-child(2) .leaf{--turn:73deg}
 @keyframes open{to{transform:perspective(460px) rotateY(var(--turn,-73deg));opacity:.3}}
-.dust{position:absolute;inset:-40% -10%;background:radial-gradient(circle,#fff6c1 0 1px,transparent 1.8px) 0 0/83px 97px,radial-gradient(circle,#fff8 0 1px,transparent 1.6px) 15px 25px/59px 69px;opacity:.5;pointer-events:none;animation:drift 9s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(5%,-14%)}}
-.paused .dust{animation-play-state:paused}
-#bridge:before{background:linear-gradient(90deg,#ffdfa6,transparent 18% 82%,#ffdfa6);clip-path:polygon(32% 0,33% 0,1% 100%,0 100%,32% 0,67% 0,68% 0,100% 100%,99% 100%,67% 0)}
 .glass.ready{background-color:#65dce469;box-shadow:inset 0 -4px 0 #3ca8b8,0 0 15px #8dfaff}
 .glass.ready:before{content:"⌃";font-size:22px;color:white}
 .glass.safe:before{content:"✓";font-weight:900;color:#082f37}
@@ -96,7 +71,30 @@ h1{text-transform:uppercase}
 @keyframes land{40%{translate:0 5px;scale:.96}75%{translate:0 -3px}}
 .shard{position:absolute;pointer-events:none;width:7px;height:12px;background:#afffec;clip-path:polygon(50% 0,100% 53%,50% 100%,0 53%)}
 .broken{width:15px;height:21px;background:linear-gradient(130deg,#fff,#ee6f92);clip-path:polygon(0 0,100% 30%,30% 100%)}
-.controls{background:#1b172b}
-[data-game=doors] #play:enabled{background:linear-gradient(120deg,#ffefc0,#efa963);color:#281528}
 #scene{height:clamp(320px,57dvh,490px)}
 @media(prefers-reduced-motion:reduce){.dust,.glass.safe{animation:none}}
+
+body{background:#101216}
+.dust{display:none}
+#scene[data-mode=doors],.palace{background:linear-gradient(180deg,#1c2026 0%,#353b43 80%,#171a20 80.3%,#24272d);border-color:#ffffff20}
+.door{position:relative;width:43%;max-width:170px;height:81%;max-height:262px;padding:0;border:4px solid #111419;border-radius:3px;background:#0d1014;box-shadow:0 0 0 1px #ffffff38,0 8px 18px #0005}
+.leaf{position:absolute;inset:1px;transform-origin:left;background:linear-gradient(108deg,#454b54,#292e36 72%);box-shadow:inset 1px 1px #ffffff25}
+.door:nth-child(2) .leaf{transform-origin:right}
+.leaf:before{content:"01";position:absolute;top:17%;left:0;right:0;text-align:center;color:#eee;font:500 21px system-ui;letter-spacing:.04em}
+.door:nth-child(2) .leaf:before{content:"02"}
+.leaf:after{content:"";position:absolute;right:10%;top:55%;width:20%;height:4px;border-radius:1px;background:linear-gradient(#fff,#8f959f);box-shadow:0 3px 4px #0008}
+.door:nth-child(2) .leaf:after{right:auto;left:10%}
+.door.ready{border:4px solid #111419;box-shadow:0 0 0 1px #c5d6e5,0 5px 15px #0005}
+[data-game=doors] #play:enabled{background:#f4f6fa;color:#131619}
+[data-game=doors] .controls,[data-game=doors] .back{background:#1b1e23}
+[data-game=doors] .hud strong,[data-game=doors] #next{color:white}
+[data-game=doors] h1{font-weight:650;letter-spacing:.06em}
+#scene[data-mode=bridge],.valley{background:#375776 url("./assets/alpine-sky.jpg") center/cover;border-color:#aabfce77}
+#bridge:before,#bridge:after{content:"";position:absolute;top:-2%;bottom:-9%;width:6px;left:50%;background:linear-gradient(90deg,#182731,#e1edf0 35%,#73899b 60%,#142531);transform-origin:top;transform:translateX(-1px);border-radius:1px;box-shadow:0 2px 6px #0007}
+#bridge:after{display:none}
+.glass,.path i{position:relative;min-height:0;border-radius:3px;border:1px solid #edffffba;background:linear-gradient(132deg,#efffff60,#b5e9f323 36%,#ffffff52 37%,#fff2 43%,#22526c47 44%,#a7ddeb42 95%),linear-gradient(#0b466452,#002b4080);box-shadow:inset 0 1px #fff9,inset 0 -3px #8cd8dc89,0 3px #123345,0 6px 6px #0006}
+.glass{transform:skewX(-11deg)}
+.glass:after,.path i:after{content:"";position:absolute;inset:3px;background:radial-gradient(circle at 4px 4px,#dce8f1 1px,#273a49 2px,transparent 3px) 0 0/50% 50%;background-size:calc(100% - 8px) calc(100% - 8px);pointer-events:none}
+.glass.ready{background-color:#90f2fc42;border-color:#ecffff;box-shadow:inset 0 -3px #adf9ff,0 4px 0 #104058,0 0 12px #fff8}
+.glass.safe{background-color:#23c796cc}
+.glass.trap{background-color:#ea4968bb}
