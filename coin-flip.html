@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0b0b0a"><meta name="description" content="COIN FLIP — подбрось монету в ARCADE.">
 <title>COIN FLIP — ARCADE</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./coin-flip.css?v=312"></head>
+<link rel="stylesheet" href="./coin-flip.css?v=313"></head>
 <body data-view="coin-flip" class="coin-page">
 <div class="coin-shell">
 <header class="coin-header"><a class="coin-back" href="./#games">← ВСЕ ИГРЫ</a><a class="coin-brand" href="./">ARCADE<span>.</span></a><div class="coin-balance"><small>БАЛАНС</small><strong id="coinBalance">— ₵</strong></div></header>
@@ -20,7 +20,7 @@
 </section>
 <section class="coin-controls">
 <div class="coin-choice-label">ТВОЙ ПРОГНОЗ</div>
-<div class="coin-choices"><button type="button" class="coin-choice selected" data-choice="heads" aria-pressed="true"><img src="./assets/flip-heads.webp" alt=""><span><b>ОРЁЛ</b><small>HEADS</small></span></button><button type="button" class="coin-choice" data-choice="tails" aria-pressed="false"><img src="./assets/flip-tails.webp" alt=""><span><b>РЕШКА</b><small>TAILS</small></span></button></div>
+<div class="coin-choices"><button type="button" class="coin-choice selected" data-choice="heads" aria-pressed="true"><img src="./assets/flip-heads.webp?v=313" alt=""><span><b>ОРЁЛ</b><small>HEADS</small></span></button><button type="button" class="coin-choice" data-choice="tails" aria-pressed="false"><img src="./assets/flip-tails.webp?v=313" alt=""><span><b>РЕШКА</b><small>TAILS</small></span></button></div>
 <div class="coin-stake-head"><label for="coinStake">РАЗМЕР СТАВКИ</label><span>ВИРТУАЛЬНЫЕ ₵</span></div>
 <div class="coin-stake-row"><button type="button" id="coinMinus">−</button><input id="coinStake" type="number" min="10" step="1" value="10" inputmode="decimal"><button type="button" id="coinPlus">+</button></div>
 <div class="coin-quick"><button type="button" data-add="-100">−100</button><button type="button" data-add="-10">−10</button><button type="button" data-add="10">+10</button><button type="button" data-add="100">+100</button><button type="button" id="coinMax">MAX</button></div>
@@ -31,6 +31,6 @@
 </main>
 <footer class="coin-footer"><span>COIN FLIP · ARCADE</span><span>ТОЛЬКО ВИРТУАЛЬНЫЕ МОНЕТЫ</span></footer>
 </div>
-<script src="https://telegram.org/js/telegram-web-app.js"></script><script type="module" src="./js/coin-flip.js?v=312"></script>
-<script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=312",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script type="module" src="./js/coin-flip.js?v=313"></script>
+<script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=313",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));</script>
 </body></html>

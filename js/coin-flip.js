@@ -1,5 +1,5 @@
-import {createCoin} from "./coin-model.js?v=312";
-import {runCoinPhysics} from "./coin-flip-physics.js?v=312";
+import {createCoin} from "./coin-model.js?v=313";
+import {runCoinPhysics} from "./coin-flip-physics.js?v=313";
 let accountModule=null;
 async function getAccountModule(){if(!accountModule)accountModule=await import("./game-account.js?v=288");return accountModule;}
 const $=id=>document.getElementById(id);

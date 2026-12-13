@@ -9,7 +9,7 @@ export function runCoinPhysics(coin, { resultPromise, duration = 3500, reducedMo
   const arena = coin.closest(".coin-arena");
   const shadow = arena?.querySelector(".coin-shadow");
   const size = coin.offsetWidth || 156;
-  const apex = Math.max(12, arena.clientHeight * .56 - size * .58 - 30);
+  const apex = Math.max(12, arena.clientHeight * .56 - size * .60 - 34);
   const initial = coin.restAngle || 0;
   if (reducedMotion) return resultPromise.then(result => {
     if (!["heads","tails"].includes(result?.side)) throw new Error("Invalid coin side");
