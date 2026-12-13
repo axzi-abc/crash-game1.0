@@ -91,7 +91,8 @@ function locate(s){
 }
 const models=["","blue","reef butterfly","reef parrot","reef puffer","reef betta","reef mahi","reef angler"];
 export function setModel(node,index,gold=false){
-  node.className="sprite "+(gold?"gold":models[index]||"");
+  const name="sprite "+(gold?"gold":models[index]||"");
+  if(node.className!==name)node.className=name;
 }
 function species(s){
   setModel(fish,s.level-1,s.gold);
@@ -101,6 +102,7 @@ function flash(){
 }
 export function restore(s){
   locate(s);species(s);
+  rig.style.animationPlayState=s.active||!s.level?"":"paused";
   show(rig,s.active||!s.level);
   show(fish,s.active);
   show(shark,false);
@@ -169,6 +171,7 @@ export async function animate(s,action){
     sound(!s.factor?"snap":s.gold?"gold":s.payout?"paid":"bite");
     return;
   }
+  rig.style.animationPlayState="paused";
   if(action!=="take"){
     const cast=action==="cast";
     show(rig,true);

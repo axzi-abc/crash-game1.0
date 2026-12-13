@@ -127,7 +127,7 @@ async function simulate({balance=10000,random=lucky,drop=false,animate}={}){
       moves.push(input.action);
       state=step(state,balance,input,random);
       balance+=state.payout-(input.action==="cast"?state.stake:0);
-      if(drop)throw new Error("offline after debit");
+      if(drop===true||drop===moves.length)throw new Error("response dropped");
     }
     return {state,balance};
   },animate);
@@ -203,4 +203,46 @@ test("Gold Fish: active rounds retain prices until the next cast",()=>{
   const bank=step(next,0,{action:"take",version:7},lucky);
   assert.equal(bank.payout,1850);
   assert.equal(step(bank,1850,{...cast,version:8},lucky).factor,105);
+});
+
+test("Gold Fish: mid-round gold, one auto payout and no stale bonus on next cast",async()=>{
+  let catches=0,finish;
+  const ui=await simulate({
+    random:n=>n===25&&++catches===2?0:1,
+    animate:s=>s.payout?new Promise(resolve=>{finish=resolve}):undefined
+  });
+  await ui.start(1,3);
+  await ui.tick();
+  assert.equal(ui.nodes.factor.textContent,"×2,60");
+  assert.equal(ui.balance(),9000);
+  await ui.tick();
+  assert.equal(ui.nodes.balance.textContent,"90 ₵");
+  assert.equal(ui.pending(),false);
+  finish();await ui.flush();
+  assert.equal(ui.nodes.balance.textContent,"124 ₵");
+  assert.equal(ui.nodes.factor.textContent,"×3,40");
+  assert.match(ui.nodes.status.textContent,/С бонусом · 34 ₵/);
+  await ui.start(1,3);
+  assert.equal(ui.nodes.factor.textContent,"×1,05");
+  assert.equal(ui.balance(),11400);
+});
+test("Gold Fish: losing the response after a golden payout cannot replay the series",async()=>{
+  const ui=await simulate({random:()=>0,drop:2});
+  await ui.start(50,2);
+  await ui.tick();
+  ui.listeners.online();await ui.flush();
+  assert.deepEqual(ui.moves,["cast","dive"]);
+  assert.equal(ui.balance(),11600);
+  assert.equal(ui.nodes.balance.textContent,"116 ₵");
+  assert.equal(ui.pending(),false);
+});
+test("Gold Fish: 50 automated casts with gold at the target, then full stop",async()=>{
+  let catches=0;
+  const ui=await simulate({random:n=>n===25&&++catches%8===0?0:1});
+  await ui.start(50,8);
+  for(let i=1;i<400;i++)await ui.tick();
+  assert.equal(ui.moves.filter(action=>action==="cast").length,50);
+  assert.equal(ui.balance(),10000+50*(60000-1000));
+  assert.equal(ui.pending(),false);
+  assert.equal(ui.nodes.play.textContent,"Забросить");
 });

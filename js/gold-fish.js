@@ -1,8 +1,9 @@
 import {accountApi,hasTelegramAccount} from "./game-account.js?v=288";
 import {initial,step,factors,depths,ladderFor} from "../backend/src/gold-fish-rules.mjs?v=318";
-import {audio,animate,restore,setModel} from "./gold-ocean.js";
+import {audio,animate,restore,setModel} from "./gold-ocean.js?v=319";
 const $=id=>document.getElementById(id);
-const money=c=>(c/100).toLocaleString("ru-RU",{maximumFractionDigits:2})+" ₵";
+const formatter=new Intl.NumberFormat("ru-RU",{maximumFractionDigits:2});
+const money=c=>formatter.format(c/100)+" ₵";
 const x=n=>"×"+(n/100).toFixed(2).replace(".",",");
 const live=hasTelegramAccount();
 if(live){window.Telegram.WebApp.ready();window.Telegram.WebApp.expand()}
@@ -11,7 +12,11 @@ const stake=() => Number($("stake").value)*100;
 let s=initial(),balance=1000000,busy=false,retry=true;
 const counts=[0,1,5,10,25,50];
 let count=0,series=null,timer;
-const school=[document.querySelector(".near"),document.querySelector(".far")];
+const school=[".near",".far"].map(selector=>{
+  const el=document.querySelector(selector);
+  return {el,label:el.querySelector("b"),sprite:el.querySelector(".sprite")};
+});
+let lastBlocked,lastCount,lastLadder;
 const track=Array.from({length:5},()=>{
   const el=document.createElement("span");
   el.append(document.createElement("small"),document.createTextNode(""));
@@ -37,16 +42,19 @@ async function request(input){
 }
 function status(){
   if(s.active)return s.gold?"Золотая рыба! Улов удвоен":s.goldLevel?"Удвоение действует":"Улов на крючке";
-  if(s.payout)return (s.gold?"Золотая рыба! ":"Получено ")+money(s.payout);
+  if(s.payout)return (s.goldLevel?"С бонусом · ":"Получено ")+money(s.payout);
   return s.level?"Акула сорвала улов":"Забросьте крючок";
 }
 function controls(){
   const blocked=busy||retry||s.active||!!series;
-  for(const key of ["stake","half","twice","auto"])$(key).disabled=blocked;
-  for(const n of counts){
-    const button=$("series"+n);
-    button.disabled=blocked;
-    button.setAttribute("aria-pressed",String(n===count));
+  if(blocked!==lastBlocked){
+    for(const key of ["stake","half","twice","auto"])$(key).disabled=blocked;
+    for(const n of counts)$("series"+n).disabled=blocked;
+    lastBlocked=blocked;
+  }
+  if(count!==lastCount){
+    for(const n of counts)$("series"+n).setAttribute("aria-pressed",String(n===count));
+    lastCount=count;
   }
   const amount=stake();
   const invalid=!/^\d+$/.test($("stake").value)||amount<1000||amount>1e9;
@@ -84,26 +92,32 @@ function schedule(batch){
 function render(){
   const l=s.active?s.level:0;
   const ladder=ladderFor(s);
-  targets.forEach((option,i)=>{
-    const label=depths[i]+" м · "+x(ladder[i]).replace(/,00$/,"");
-    if(option.text!==label)option.text=label;
-  });
+  if(!lastLadder||ladder.some((v,i)=>v!==lastLadder[i])){
+    targets.forEach((option,i)=>{
+      option.text=depths[i]+" м · "+x(ladder[i]).replace(/,00$/,"");
+    });
+    lastLadder=ladder;
+  }
   $("balance").textContent=money(balance);
   $("depth").textContent=(depths[s.level-1]||0)+" м";
-  $("caption").textContent=s.active?"Ваш улов":s.payout?s.gold?"Золотая рыба":"Улов забран":s.level?"Обрыв лески":"Первый улов";
+  $("caption").textContent=s.active?"Ваш улов":s.payout?s.goldLevel?"Золотая рыба":"Улов забран":s.level?"Обрыв лески":"Первый улов";
   $("factor").textContent=x(s.level?s.factor:factors[0]);
   $("next").textContent=(s.active?"Глубже":"Заброс")+" · "+depths[l]+" м · "+x(ladder[l]);
-  if(s.active){$("stake").value=s.stake/100;$("auto").value=s.auto}
+  if(s.active){
+    if(stake()!==s.stake)$("stake").value=s.stake/100;
+    if(Number($("auto").value)!==s.auto)$("auto").value=s.auto;
+  }
   track.forEach((el,i)=>{
     const n=i+Math.max(0,Math.min(l-2,depths.length-track.length));
     el.className=n===l?"next":n<l?"done":"";
-    el.firstChild.textContent=depths[n]+" м";
-    el.lastChild.textContent=x(ladder[n]);
+    const depth=depths[n]+" м",value=x(ladder[n]);
+    if(el.firstChild.textContent!==depth)el.firstChild.textContent=depth;
+    if(el.lastChild.textContent!==value)el.lastChild.textContent=value;
   });
-  school.forEach((el,i)=>{
+  school.forEach(({el,label,sprite},i)=>{
     el.hidden=l+i>=depths.length;
-    el.querySelector("b").textContent=el.hidden?"":x(ladder[l+i]);
-    setModel(el.querySelector(".sprite"),l+i);
+    label.textContent=el.hidden?"":x(ladder[l+i]);
+    setModel(sprite,l+i);
   });
 }
 async function run(action){
@@ -125,9 +139,9 @@ async function run(action){
       action=null;
     }
     const before=data.balance-data.state.payout;
+    if(action&&balance!==before)$("balance").textContent=money(before);
     s=data.state;balance=data.balance;retry=false;
     if(action){
-      $("balance").textContent=money(before);
       try{await animate(s,action)}catch{restore(s)}
     }else restore(s);
     render();
