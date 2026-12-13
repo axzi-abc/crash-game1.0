@@ -20,6 +20,13 @@
 </header>
 <section id="sea" aria-label="Погружение">
 <div id="reef"></div>
+<div id="rays" aria-hidden="true"></div>
+<svg id="shoal" viewBox="0 0 160 60" aria-hidden="true" fill="#02395e" stroke="none">
+<defs><path id="minnow" d="M1 7Q10 -3 25 6L34 1Q30 7 34 13L25 8Q10 17 1 7"/></defs>
+<use href="#minnow" x="3" y="21"/><use href="#minnow" x="34" y="4"/>
+<use href="#minnow" x="42" y="34"/><use href="#minnow" x="67" y="17"/>
+<use href="#minnow" x="94" y="39"/><use href="#minnow" x="112" y="8"/>
+</svg>
 <div id="foam" aria-hidden="true"></div>
 <div class="school far"><div class="sprite blue"></div><b></b></div>
 <div class="school near"><div class="sprite"></div><b></b></div>
@@ -36,6 +43,7 @@
 <div id="catch" class="sprite"></div>
 </div>
 <div id="shark" class="sprite"></div><div id="burst"></div>
+<div id="impact" aria-hidden="true"></div>
 <div class="depth"><svg viewBox="0 0 24 24"><path d="M4 5q2-3 5 0t6 0 5 0M12 9v12m-5-5 5 5 5-5"/></svg><b id="depth">0 м</b></div>
 <div id="result" aria-live="polite"><small id="caption">Первый улов</small><strong id="factor">×1,10</strong></div>
 <p id="status" role="status">Подключение…</p>
