@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#04192c">
 <title>Gold Fish · ARCADE</title>
 <link rel="stylesheet" href="./gold-fish.css">
+<link rel="preload" href="./assets/gold-species.png" as="image">
 <link rel="preload" href="./assets/gold-school.png" as="image">
 <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
@@ -55,6 +56,15 @@
 <label>Ставка · ₵<span><input id="stake" inputmode="numeric" value="10" maxlength="8" autocomplete="off" aria-label="Ставка"><button id="half" aria-label="Половина ставки">½</button><button id="twice" aria-label="Удвоить ставку">×2</button></span></label>
 <label>Автовывод<select id="auto"><option value="0">Выкл.</option></select></label>
 </div>
+<div class="series" role="group" aria-label="Количество автоматических забросов">
+<span>Автоставки</span>
+<button id="series0" aria-pressed="true">Выкл.</button>
+<button id="series1" aria-pressed="false">1</button>
+<button id="series5" aria-pressed="false">5</button>
+<button id="series10" aria-pressed="false">10</button>
+<button id="series25" aria-pressed="false">25</button>
+<button id="series50" aria-pressed="false">50</button>
+</div>
 <div class="actions">
 <button id="play" disabled>Забросить</button>
 <button id="take" disabled>Забрать <b id="prize">—</b></button>
@@ -65,7 +75,9 @@
 <h2>Как играть</h2>
 <p>Выберите ставку от 10 виртуальных монет. Заброс сразу опускает крючок на 5 м. После удачной поклёвки заберите улов или опуститесь глубже.</p>
 <p>На каждом шаге акула может сорвать весь улов. Шанс поймать рыбу указан перед ходом. В 4% успешных поклёвок попадается золотая рыба. Она удваивает множитель этой глубины и сразу приносит выплату.</p>
-<p>Автовывод забирает улов на выбранной глубине. Погружайтесь вручную. На 250 м выплата автоматическая. Теоретический возврат — 88%.</p>
+<p>Автовывод забирает улов на выбранной глубине. На 250 м выплата автоматическая. Теоретический возврат — 88%.</p>
+<p>Для автоставок выберите глубину и число забросов. Каждый заброс стоит одну ставку. Погружения до цели идут автоматически. Акула или золотая рыба завершают текущий заброс.</p>
+<p>«Стоп» отменяет следующие ходы. Начатый ход завершится, а оставшийся на крючке улов можно забрать вручную. При сворачивании игры или потере связи серия остановится.</p>
 <p>В Telegram раунд сохраняется на сервере. Вне Telegram баланс локальный для этой вкладки.</p>
 <form method="dialog"><button>Понятно</button></form>
 </dialog>

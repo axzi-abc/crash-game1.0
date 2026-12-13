@@ -43,14 +43,39 @@ test("Gold Fish: auto settlement, stale requests, forged payout, invalid actions
 
 import vm from "node:vm";
 import {readFileSync} from "node:fs";
-test("Gold Fish client: double taps, lost responses and offline reconnect",async()=>{
+async function clientFixture(accountApi,animate=()=>{}){
+  const noop=()=>{};
   const el=()=>({
-    value:"0",classList:{toggle(){}},add(){},append(a,b){this.firstChild=a;this.lastChild=b},
+    value:"0",firstChild:{},setAttribute:noop,classList:{toggle(){}},add(){},append(a,b){this.firstChild=a;this.lastChild=b},
     querySelector:()=>el()
   });
   const nodes={},listeners={};
   const getElementById=id=>nodes[id]??=el();
   getElementById("stake").value="10";
+  let next;
+  const listen=(k,fn)=>listeners[k]=fn;
+  const document={addEventListener:listen,getElementById,createElement:el,createTextNode:el,querySelector:el};
+  const client=readFileSync(new URL("../../js/gold-fish.js",import.meta.url),"utf8").replace(/^import .*$/gm,"");
+  vm.runInNewContext(client,{
+    window:{Telegram:{WebApp:{ready:noop,expand:noop}},addEventListener:(k,fn)=>listeners[k]=fn},
+    setTimeout(fn){assert.equal(next,undefined);next=fn;return fn},clearTimeout(){next=undefined},
+    document,
+    audio:noop,restore:noop,setModel:noop,animate,Option:class{},hasTelegramAccount:()=>true,
+    initial,step,factors,depths,odds,accountApi
+  });
+  const flush=()=>new Promise(resolve=>setImmediate(resolve));
+  await flush();
+  return {nodes,document,listeners,flush,pending:()=>!!next,
+    async tick(){const fn=next;next=undefined;fn();await flush()},
+    start(rounds,depth){
+      nodes["series"+rounds].onclick();
+      nodes.auto.value=String(depth);nodes.auto.onchange();
+      nodes.play.onclick();nodes.play.onclick();
+      return flush();
+    }
+  };
+}
+test("Gold Fish client: double taps, lost responses and offline reconnect",async()=>{
   let state=initial(),balance=10000,posts=0,offline=false;
   async function accountApi(path,opts){
     if(opts.method==="POST"){
@@ -64,16 +89,7 @@ test("Gold Fish client: double taps, lost responses and offline reconnect",async
     if(offline)throw new Error("offline");
     return {state,balance};
   }
-  const client=readFileSync(new URL("../../js/gold-fish.js",import.meta.url),"utf8").replace(/^import .*$/gm,"");
-  const noop=()=>{};
-  vm.runInNewContext(client,{
-    window:{Telegram:{WebApp:{ready:noop,expand:noop}},addEventListener:(k,fn)=>listeners[k]=fn},
-    document:{getElementById,createElement:el,createTextNode:el,querySelector:el},
-    audio:noop,restore:noop,animate:noop,Option:class{},hasTelegramAccount:()=>true,
-    initial,step,factors,depths,odds,accountApi
-  });
-  const flush=()=>new Promise(resolve=>setImmediate(resolve));
-  await flush();
+  const {nodes,listeners,flush}=await clientFixture(accountApi);
   nodes.play.onclick();nodes.play.onclick();await flush();
   assert.equal(posts,1);
   assert.equal(nodes.take.disabled,false);
@@ -86,4 +102,78 @@ test("Gold Fish client: double taps, lost responses and offline reconnect",async
   assert.equal(balance,10100);
   assert.equal(nodes.balance.textContent,"101 ₵");
   assert.equal(nodes.play.textContent,"Забросить");
+});
+
+async function simulate({balance=10000,random=lucky,drop=false,animate}={}){
+  const moves=[];
+  let state=initial();
+  const ui=await clientFixture(async(path,opts)=>{
+    if(opts.method==="POST"){
+      const input=JSON.parse(opts.body);
+      moves.push(input.action);
+      state=step(state,balance,input,random);
+      balance+=state.payout-(input.action==="cast"?state.stake:0);
+      if(drop)throw new Error("offline after debit");
+    }
+    return {state,balance};
+  },animate);
+  return {...ui,moves,balance:()=>balance};
+}
+test("Gold Fish series: every target, exact stakes, dives and automatic payouts",async()=>{
+  for(let n=1;n<=depths.length;n++){
+    const ui=await simulate();
+    await ui.start(5,n);
+    while(ui.pending()){assert.ok(ui.moves.length<5*n);await ui.tick()}
+    assert.deepEqual(ui.moves,Array(5).fill(["cast",...Array(n-1).fill("dive")]).flat());
+    assert.equal(ui.balance(),10000+5*(10*factors[n-1]-1000));
+    assert.equal(ui.nodes.play.textContent,"Забросить");
+  }
+});
+test("Gold Fish series: gold, sharks, insufficient funds and missing depth",async()=>{
+  const ui=await simulate({random:()=>0});
+  await ui.start(5,8);
+  for(let i=0;i<4;i++)await ui.tick();
+  assert.equal(ui.moves.length,5);
+  assert.equal(ui.balance(),16000);
+  assert.equal(ui.pending(),false);
+  const lost=await simulate({random:n=>n-1,balance:2000});
+  await lost.start(10,0);
+  assert.equal(lost.moves.length,0);
+  await lost.start(10,4);
+  await lost.tick();
+  assert.equal(lost.balance(),0);
+  assert.equal(lost.pending(),false);
+  assert.equal(lost.nodes.play.disabled,true);
+});
+test("Gold Fish series: stop, background, offline and lost response leave a manual catch",async()=>{
+  for(const event of ["stop","pagehide","offline","hidden","drop"]){
+    const ui=await simulate({drop:event==="drop"});
+    await ui.start(10,4);
+    if(event==="stop")ui.nodes.take.onclick();
+    else if(event==="hidden"){ui.document.hidden=true;ui.listeners.visibilitychange();ui.document.hidden=false}
+    else if(event!=="drop")ui.listeners[event]();
+    assert.equal(ui.pending(),false);
+    assert.equal(ui.nodes.take.disabled,false);
+    ui.nodes.take.onclick();await ui.flush();
+    assert.deepEqual(ui.moves,["cast","take"]);
+    assert.equal(ui.balance(),10100);
+  }
+  let finish;
+  const ui=await simulate({animate:()=>new Promise(resolve=>{finish=resolve})});
+  await ui.start(5,3);
+  ui.nodes.take.onclick();
+  finish();await ui.flush();
+  assert.equal(ui.pending(),false);
+  assert.equal(ui.nodes.take.disabled,false);
+  assert.deepEqual(ui.moves,["cast"]);
+});
+
+test("Gold Fish series: stop between casts never debits the next stake",async()=>{
+  const ui=await simulate();
+  await ui.start(50,1);
+  assert.equal(ui.pending(),true);
+  ui.nodes.take.onclick();
+  assert.equal(ui.pending(),false);
+  assert.deepEqual(ui.moves,["cast"]);
+  assert.equal(ui.balance(),10100);
 });

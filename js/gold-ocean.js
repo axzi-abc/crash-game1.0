@@ -89,8 +89,12 @@ function locate(s){
   $("reef").style.transform="translateY("+(-s.level*6.81)+"%)";
   sea.classList.toggle("lost",!!s.level&&!s.factor);
 }
+const models=["","blue","reef butterfly","reef parrot","reef puffer","reef betta","reef mahi","reef angler"];
+export function setModel(node,index,gold=false){
+  node.className="sprite "+(gold?"gold":models[index]||"");
+}
 function species(s){
-  fish.className="sprite"+(s.gold?" gold":s.level%2?"":" blue");
+  setModel(fish,s.level-1,s.gold);
 }
 function flash(){
   if(!light)void move($("burst"),[{opacity:0},{opacity:.78},{opacity:0}],440);
