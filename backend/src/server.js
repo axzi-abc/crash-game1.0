@@ -1,3 +1,4 @@
+import {goldFishRound} from "./gold-fish.js";
 import {hiloRound} from "./hilo.js";
 import {limboRound,settleLimbos} from "./limbo.js";
 import {upgradeRound,settleUpgrades} from "./upgrade.js";
@@ -47,7 +48,7 @@ app.use((req, res, next) => {
       console.warn(`CORS blocked preflight: origin=${origin}; allowedOrigins=${allowedOrigins.join(",") || "(empty)"}`);
       return res.status(403).json({ error: "Origin not allowed by CORS" });
     }
-    if (/^\/api\/games\/(towers|doors|upgrade|limbo|hilo)\//.test(req.path)) res.setHeader("Access-Control-Max-Age","600");
+    if (/^\/api\/games\/(towers|doors|upgrade|limbo|hilo|gold-fish)\//.test(req.path)) res.setHeader("Access-Control-Max-Age","600");
     return res.sendStatus(204);
   }
 
@@ -138,6 +139,16 @@ app.get("/api/games/hilo/state",telegramUser,async(req,res,next)=>{
 });
 app.post("/api/games/hilo/play",telegramUser,async(req,res,next)=>{
   try {res.json(await hiloRound(req.telegramUser.id,req.body||{}))} catch(e){next(e)}
+});
+
+app.get("/api/games/gold-fish/state",telegramUser,async(req,res,next)=>{
+  try {
+    await ensureUser(req.telegramUser);
+    res.set("Cache-Control","no-store").json(await goldFishRound(req.telegramUser.id));
+  } catch(e){next(e)}
+});
+app.post("/api/games/gold-fish/play",telegramUser,async(req,res,next)=>{
+  try {res.json(await goldFishRound(req.telegramUser.id,req.body||{}))} catch(e){next(e)}
 });
 
 app.get("/api/games/limbo/state",telegramUser,async(req,res,next)=>{

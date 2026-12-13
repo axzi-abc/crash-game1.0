@@ -50,6 +50,22 @@ test('isolated PostgreSQL: receipts, targets, history, adjustment and game settl
  }
  assert.equal(await balance(),h.balance+paid);
  assert.equal((await query("SELECT * FROM game_history WHERE game IN ('hilo','limbo')")).rows.length,2);
+ const {goldFishRound}=await moduleFor("gold-fish.js");
+ for(const auto of [0,1]){
+   const before=await goldFishRound(id);
+   const cast={action:"cast",version:before.state.version,stake:1200,auto};
+   let r=await goldFishRound(id,cast);
+   await assert.rejects(goldFishRound(id,cast));
+   assert.deepEqual(await goldFishRound(id),r);
+   if(auto)assert.equal(r.state.active,false);
+   if(r.state.active){
+     assert.equal(r.balance,before.balance-1200);
+     const take={action:"take",version:r.state.version};
+     r=await goldFishRound(id,take);
+     await assert.rejects(goldFishRound(id,take));
+   }
+   assert.equal(await balance(),before.balance-1200+r.state.payout);
+ }
  const {upgradeRound,settleUpgrades}=await moduleFor('upgrade.js');
  const upgradeStart=await balance();
  const bet={version:0,x:3,stake:1000};
@@ -244,5 +260,6 @@ test('isolated PostgreSQL: receipts, targets, history, adjustment and game settl
    cursor=r.nextCursor;
  }while(cursor);
  assert.equal(ids.size,(await query('SELECT id FROM game_history')).rows.length);
+ assert.equal((await invoke('history',{}, {group:'gold_fish',limit:8})).items.length,2);
  assert.equal((await invoke('history',{}, {group:'plinko',limit:8})).items.length,8);
 });

@@ -57,7 +57,8 @@ test('12,20: roulette session and error state',()=>{matches('js/roulette.js',/au
 test('13,14,21: history uses signed net, cursor and game groups',async()=>{
  matches('js/account.js',/nextCursor/);
  const {groups,names,net}=await import('../src/catalog.mjs');
- assert.equal(groups.slots.length,7);assert.equal(Object.keys(groups).length,14);
+ assert.equal(groups.slots.length,7);assert.equal(Object.keys(groups).length,15);
+ assert.deepEqual(groups.gold_fish,["gold_fish"]);
  assert.deepEqual(groups.hilo,["hilo"]);
  assert.deepEqual(groups.limbo,["limbo"]);
  assert.deepEqual(groups.upgrade,["upgrade"]);
