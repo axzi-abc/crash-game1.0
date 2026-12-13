@@ -4,7 +4,7 @@ import {pool} from "./db.js";
 const MIN_STAKE=1000,MAX_STAKE=1000000000,MAX_LEVEL=12;
 const multiplier=level=>Math.round((1+level*.22)*100)/100;
 const fail=(status,message)=>{throw Object.assign(new Error(message),{status})};
-const triangle=(elapsed,speed,phase)=>{const p=((elapsed*speed+phase)%2+2)%2;return (p<=1?p:2-p)*100};
+const triangle=(elapsed,speed,phase)=>{const p=((Math.max(0,elapsed)*speed+phase)%2+2)%2;return (p<=1?p:2-p)*100};
 function view(round){return round?{...round,position:triangle((Date.now()-round.startedAt)/1000,round.speed,round.phase)}:null}
 async function tx(id,work){
  const c=await pool.connect();
