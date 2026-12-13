@@ -5,7 +5,7 @@ const money=n=>(Number(n||0)/100).toLocaleString("ru-RU",{maximumFractionDigits:
 const MIN_STAKE=1000,MAX_STAKE=1000000000,MAX_LEVEL=12;
 const tg=window.Telegram?.WebApp,live=hasTelegramAccount();
 if(live){tg.ready();tg.expand()}else $("balance").textContent="Локальный баланс";
-let state=null,busy=false,clockOffset=0,localBalance=1000000;
+let state=null,busy=false,clockOffset=0,localBalance=1000000,terminal=null;
 try{localBalance=Number(localStorage.getItem("perfect-stack.balance"))||localBalance}catch{}
 const localKey="perfect-stack.round";
 const mult=level=>Math.round((1+level*.22)*100)/100;
@@ -33,6 +33,7 @@ function render(){
  $("result-value").textContent=r?(r.level+" / 12 ЭТАЖЕЙ"):"12 ЭТАЖЕЙ";
  $("stage-status").textContent=r?"Лови момент и опускай блок":"Собери идеальную башню";
  $("hint").textContent=r?(r.level?"Продолжай строить или забери текущую выплату.":"Останови движущийся блок над основанием."):"Останови блок точно над предыдущим. Каждый этаж повышает множитель.";
+ if(!r&&terminal){$("result-label").textContent=terminal.label;$("result-value").textContent=terminal.value;$("stage-status").textContent=terminal.status;app.classList.toggle("is-win",terminal.type==="win");app.classList.toggle("is-loss",terminal.type==="loss")}
  renderTower(r);
 }
 function validStake(){const n=Math.round(Number($("stake").value)*100);return Number.isSafeInteger(n)&&n>=MIN_STAKE&&n<=MAX_STAKE&&n<=(state?.balanceCents??localBalance)}
@@ -91,7 +92,7 @@ $("double").onclick=()=>setStake(Math.round(Number($("stake").value)*200));
 $("max").onclick=()=>setStake(state?.balanceCents??localBalance);
 $("info").onclick=()=>$("rules").showModal();
 async function action(name){
- if(busy)return;busy=true;render();
+ if(busy)return;if(name==="start")terminal=null;busy=true;render();
  try{
    const payload=name==="start"?{stakeCents:Math.round(Number($("stake").value)*100)}:{};
    const before=state?.round;
@@ -99,11 +100,11 @@ async function action(name){
    clockOffset=(data.serverNow||Date.now())-Date.now();
    if(name==="place"&&data.success){
      const placed=data.placed;
-     if(placed){moving.style.transition="left .34s cubic-bezier(.2,.8,.2,1),width .34s,bottom .34s";moving.style.left=placed.center+"%";moving.style.width=placed.width+"%";moving.style.bottom=(22+placed.level*15)+"px";await new Promise(r=>setTimeout(r,360));moving.style.transition=""}
+     if(placed){moving.style.transition="left .34s cubic-bezier(.2,.8,.2,1),width .34s,bottom .34s";moving.style.left=placed.center+"%";moving.style.width=placed.width+"%";moving.style.bottom=(13+(placed.level-1)*15)+"px";await new Promise(r=>setTimeout(r,360));moving.style.transition=""}
    }
    if(name==="place"&&!data.success){
-     app.classList.add("is-loss");$("result-label").textContent="БАШНЯ ОБРУШИЛАСЬ";$("result-value").textContent="×0";$("stage-status").textContent="Блок не попал на башню";
-     state={balanceCents:data.balanceCents,round:null};render();$("result-label").textContent="БАШНЯ ОБРУШИЛАСЬ";$("result-value").textContent="×0";return;
+     terminal={label:"БАШНЯ ОБРУШИЛАСЬ",value:"×0",status:"Блок не попал на башню",type:"loss"};
+     state={balanceCents:data.balanceCents,round:null};render();return;
    }
    state={...data,round:data.round??null};
    render();
