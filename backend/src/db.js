@@ -140,10 +140,7 @@ export async function initializeDatabase() {
       recent JSONB NOT NULL DEFAULT '[]'::jsonb
     );
     CREATE INDEX IF NOT EXISTS limbo_due ON limbo_rounds(due_at) WHERE due_at IS NOT NULL;
-    CREATE TABLE IF NOT EXISTS perfect_stack_rounds (
-      telegram_id BIGINT PRIMARY KEY REFERENCES users(telegram_id) ON DELETE CASCADE,
-      state JSONB NOT NULL
-    );
+    DROP TABLE IF EXISTS perfect_stack_rounds;
     CREATE TABLE IF NOT EXISTS upgrade_rounds (
       telegram_id BIGINT PRIMARY KEY REFERENCES users(telegram_id) ON DELETE CASCADE,
       version INTEGER NOT NULL, receipt JSONB NOT NULL, due_at TIMESTAMPTZ
