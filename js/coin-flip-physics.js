@@ -2,28 +2,34 @@
 // horizontal axis, a fall whose rotation is retargeted smoothly to the server result,
 // then a damped bounce and a flat-settling wobble. Result is decided by the server;
 // the animation only chooses how many half-turns to make so it lands on the right face.
-const TAU = Math.PI * 2, PI = Math.PI;
+const PI = Math.PI;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 export function runCoinPhysics(coin, { resultPromise, duration = 3500, reducedMotion = false } = {}) {
   const arena = coin.closest(".coin-arena");
   const shadow = arena?.querySelector(".coin-shadow");
   const size = coin.offsetWidth || 156;
-  const apex = reducedMotion ? size * 0.55 : clamp(size * 1.15, 120, 190);   // px
-  const flight = duration * (reducedMotion ? 0.55 : 0.68) / 1000;            // s, up+down
+  const apex = Math.max(12, arena.clientHeight * .56 - size * .58 - 30);
+  const initial = coin.restAngle || 0;
+  if (reducedMotion) return resultPromise.then(result => {
+    if (!["heads","tails"].includes(result?.side)) throw new Error("Invalid coin side");
+    coin.restAngle = result.side === "tails" ? PI : 0;
+    coin.drawPose(0,coin.restAngle,0,0,0);
+    return result;
+  });
+  const flight = duration * 0.68 / 1000;            // s, up+down
   const g = 8 * apex / (flight * flight);                                    // apex at flight/2
   const vy0 = g * flight / 2;
-  const omega = reducedMotion ? 9 : 22 + Math.random() * 3;                  // rad/s
+  const omega = 16 + Math.random() * 2;                  // rad/s
   const tilt0 = (Math.random() - 0.5) * 0.16;                                // slight off-axis spin
   const roll0 = (Math.random() - 0.5) * 0.10;
   const drift = (Math.random() - 0.5) * size * 0.25;
 
   let result = null, failure = null, settled = false;
-  resultPromise.then(r => { result = r; }, e => { failure = e || new Error("Coin flip failed"); });
+  resultPromise.then(r => { if (r) result = r; else failure = new Error("Нет результата"); }, e => { failure = e || new Error("Coin flip failed"); });
 
   const apply = (h, theta, tilt, roll, x) => {
-    const lift = 1 + h / 700;
-    coin.style.transform = `translate3d(${x}px,${-h}px,0) scale(${lift}) rotateX(${theta}rad) rotateY(${tilt}rad) rotateZ(${roll}rad)`;
+    coin.drawPose(h, theta, tilt, roll, x);
     if (shadow) {
       const k = 1 / (1 + h / 160);
       shadow.style.transform = `translateX(-50%) scale(${(0.45 + 0.6 * k).toFixed(3)})`;
@@ -33,12 +39,13 @@ export function runCoinPhysics(coin, { resultPromise, duration = 3500, reducedMo
 
   return new Promise((resolve, reject) => {
     let t0 = performance.now(), last = t0;
-    let phase = "rise", theta = 0, h = 0, vy = vy0;
+    let phase = "rise", theta = initial, h = 0, vy = vy0;
     let fall = null, bounce = null, settleStart = 0, landTheta = 0;
 
     const finish = () => {
       if (settled) return; settled = true;
       apply(0, landTheta, 0, 0, 0);
+      coin.restAngle = result.side === "tails" ? PI : 0;
       resolve(result);
     };
 
@@ -89,8 +96,8 @@ export function runCoinPhysics(coin, { resultPromise, duration = 3500, reducedMo
         const s = (now - settleStart) / 1000;
         const decay = Math.exp(-s * 7);
         const rock = decay * Math.cos(s * 22) * 0.07;      // flat-settling rock, dies out
-        apply(0, landTheta + rock, tilt0 * decay * 0.5, roll0 * decay, drift * 0);
-        if (s > 0.55 || reducedMotion) { finish(); return; }
+        apply(0, landTheta + rock, tilt0 * decay * 0.5, roll0 * decay, 0);
+        if (s > 0.55) { finish(); return; }
         requestAnimationFrame(frame); return;
       }
 
@@ -99,7 +106,7 @@ export function runCoinPhysics(coin, { resultPromise, duration = 3500, reducedMo
       apply(h, theta, tilt0 * spread, roll0 * spread, x);
       requestAnimationFrame(frame);
     }
-    apply(0, 0, 0, 0, 0);
+    apply(0, initial, 0, 0, 0);
     requestAnimationFrame(frame);
   });
 }
