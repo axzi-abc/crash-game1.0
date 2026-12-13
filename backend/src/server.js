@@ -1,6 +1,7 @@
 import {hiloRound} from "./hilo.js";
 import {limboRound,settleLimbos} from "./limbo.js";
 import {upgradeRound,settleUpgrades} from "./upgrade.js";
+import {perfectStack} from "./perfect-stack.js";
 import {groups} from "./catalog.mjs";
 import {playFrontier} from "./frontier.js";
 import "dotenv/config";
@@ -158,6 +159,15 @@ app.get("/api/games/upgrade/state",telegramUser,async(req,res,next)=>{
 app.post("/api/games/upgrade/play",telegramUser,async(req,res,next)=>{
   try {res.json(await upgradeRound(req.telegramUser.id,req.body||{}))} catch(e){next(e)}
 });
+
+app.get("/api/games/perfect-stack/state",telegramUser,async(req,res,next)=>{
+  try{await ensureUser(req.telegramUser);res.set("Cache-Control","no-store").json(await perfectStack(req.telegramUser.id,"state"))}catch(e){next(e)}
+});
+for(const action of ["start","place","cashout"]){
+  app.post("/api/games/perfect-stack/"+action,telegramUser,async(req,res,next)=>{
+    try{res.json(await perfectStack(req.telegramUser.id,action,req.body||{}))}catch(e){next(e)}
+  });
+}
 
 app.post("/api/games/dice/play", telegramUser, async (req, res, next) => {
   try {
