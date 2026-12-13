@@ -150,7 +150,7 @@ async function bite(s){
     {transform:"translate(14%,2%) rotate(4deg)",offset:.74},
     {transform:"rotate(16deg)"}
   ],365,"linear");
-  sound("bite");spray(.78);
+  sound(s.gold&&s.active?"gold":"bite");spray(.78);
   if(s.gold)flash();
   void move(fish,[
     {transform:"rotate(16deg)"},{transform:"rotate(-6deg)",offset:.2},

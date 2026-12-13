@@ -1,25 +1,39 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {initial,step,depths,factors,odds} from "../src/gold-fish-rules.mjs";
+import {initial,step,depths,factors,odds,ladderFor} from "../src/gold-fish-rules.mjs";
 const cast={action:"cast",stake:1100,auto:0,version:0};
 const lucky=()=>1;
 test("Gold Fish: exact expected value for every stopping depth, including gold",()=>{
   let s=initial();
   for(let i=0;i<depths.length;i++){
-    const [hits,total]=odds(i);
+    const [hits,total]=odds(s);
     const input=i?{action:"dive",version:s.version}:cast;
     const loss=step(s,1100,input,()=>hits);
     assert.equal(loss.active,false);
     assert.equal(loss.payout,0);
     assert.throws(()=>step(loss,1100,{action:"take",version:loss.version},lucky));
     const gold=step(s,1100,input,()=>0);
-    assert.equal(gold.active,false);
-    assert.equal(gold.payout,22*factors[i]);
+    assert.equal(gold.active,i<depths.length-1);
+    assert.equal(gold.payout,gold.active?0:22*factors[i]);
+    const bank=gold.active?step(gold,0,{action:"take",version:gold.version},lucky):gold;
+    assert.equal(bank.payout,22*factors[i]);
+    if(gold.active){
+      const [hit,all]=odds(gold);
+      const dive={action:"dive",version:gold.version};
+      const next=step(gold,0,dive,()=>0);
+      assert.equal(next.gold,false);
+      assert.equal(next.factor,2*factors[i+1]);
+      assert.equal(next.factor*hit,all*gold.factor);
+      const lost=step(gold,0,dive,()=>hit);
+      assert.equal(lost.payout,0);
+      assert.equal(lost.active,false);
+      assert.equal(lost.goldLevel,0);
+    }
     assert.throws(()=>step(gold,1100,input,lucky));
     const ordinary=step(s,1100,input,n=>n===25?24:hits-1);
     const paid=ordinary.active?step(ordinary,0,{action:"take",version:ordinary.version},lucky):ordinary;
     assert.equal(paid.payout,11*factors[i]);
-    assert.equal(hits*(24*paid.payout+gold.payout),25*total*11*(s.factor||88));
+    assert.equal(hits*(24*paid.payout+bank.payout),25*total*11*(s.factor||88));
     assert.equal(ordinary.active,i<depths.length-1);
     s=ordinary;
   }
@@ -61,7 +75,7 @@ async function clientFixture(accountApi,animate=()=>{}){
     setTimeout(fn){assert.equal(next,undefined);next=fn;return fn},clearTimeout(){next=undefined},
     document,
     audio:noop,restore:noop,setModel:noop,animate,Option:class{},hasTelegramAccount:()=>true,
-    initial,step,factors,depths,odds,accountApi
+    initial,step,factors,depths,ladderFor,accountApi
   });
   const flush=()=>new Promise(resolve=>setImmediate(resolve));
   await flush();
@@ -99,8 +113,8 @@ test("Gold Fish client: double taps, lost responses and offline reconnect",async
   assert.equal(nodes.take.disabled,true);
   offline=false;listeners.online();await flush();
   assert.equal(posts,2);
-  assert.equal(balance,10100);
-  assert.equal(nodes.balance.textContent,"101 ₵");
+  assert.equal(balance,10050);
+  assert.equal(nodes.balance.textContent,"100,5 ₵");
   assert.equal(nodes.play.textContent,"Забросить");
 });
 
@@ -132,9 +146,13 @@ test("Gold Fish series: every target, exact stakes, dives and automatic payouts"
 test("Gold Fish series: gold, sharks, insufficient funds and missing depth",async()=>{
   const ui=await simulate({random:()=>0});
   await ui.start(5,8);
-  for(let i=0;i<4;i++)await ui.tick();
-  assert.equal(ui.moves.length,5);
-  assert.equal(ui.balance(),16000);
+  assert.equal(ui.balance(),9000);
+  assert.equal(ui.nodes.factor.textContent,"×2,10");
+  assert.match(ui.nodes.next.textContent,/×2,60/);
+  for(let i=1;i<40;i++)await ui.tick();
+  assert.equal(ui.moves.length,40);
+  assert.equal(ui.moves.filter(m=>m==="cast").length,5);
+  assert.equal(ui.balance(),10000+5*(20*factors[7]-1000));
   assert.equal(ui.pending(),false);
   const lost=await simulate({random:n=>n-1,balance:2000});
   await lost.start(10,0);
@@ -156,7 +174,7 @@ test("Gold Fish series: stop, background, offline and lost response leave a manu
     assert.equal(ui.nodes.take.disabled,false);
     ui.nodes.take.onclick();await ui.flush();
     assert.deepEqual(ui.moves,["cast","take"]);
-    assert.equal(ui.balance(),10100);
+    assert.equal(ui.balance(),10050);
   }
   let finish;
   const ui=await simulate({animate:()=>new Promise(resolve=>{finish=resolve})});
@@ -175,5 +193,14 @@ test("Gold Fish series: stop between casts never debits the next stake",async()=
   ui.nodes.take.onclick();
   assert.equal(ui.pending(),false);
   assert.deepEqual(ui.moves,["cast"]);
-  assert.equal(ui.balance(),10100);
+  assert.equal(ui.balance(),10050);
+});
+
+test("Gold Fish: active rounds retain prices until the next cast",()=>{
+  const existing={version:6,level:2,active:true,stake:1000,factor:140,auto:0,payout:0,gold:false};
+  const next=step(existing,0,{action:"dive",version:6},lucky);
+  assert.equal(next.factor,185);
+  const bank=step(next,0,{action:"take",version:7},lucky);
+  assert.equal(bank.payout,1850);
+  assert.equal(step(bank,1850,{...cast,version:8},lucky).factor,105);
 });

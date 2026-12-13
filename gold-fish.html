@@ -46,12 +46,12 @@
 <div id="shark" class="sprite"></div><div id="burst"></div>
 <div id="impact" aria-hidden="true"></div>
 <div class="depth"><svg viewBox="0 0 24 24"><path d="M4 5q2-3 5 0t6 0 5 0M12 9v12m-5-5 5 5 5-5"/></svg><b id="depth">0 м</b></div>
-<div id="result" aria-live="polite"><small id="caption">Первый улов</small><strong id="factor">×1,10</strong></div>
+<div id="result" aria-live="polite"><small id="caption">Первый улов</small><strong id="factor">×1,05</strong></div>
 <p id="status" role="status">Подключение…</p>
 </section>
 <section class="panel">
 <div id="track" aria-label="Глубины и обычные множители"></div>
-<div class="metrics"><span id="next">Следующий улов</span><span id="chance"></span></div>
+<div class="metrics"><span id="next">Следующий улов</span></div>
 <div class="settings">
 <label>Ставка · ₵<span><input id="stake" inputmode="numeric" value="10" maxlength="8" autocomplete="off" aria-label="Ставка"><button id="half" aria-label="Половина ставки">½</button><button id="twice" aria-label="Удвоить ставку">×2</button></span></label>
 <label>Автовывод<select id="auto"><option value="0">Выкл.</option></select></label>
@@ -74,12 +74,12 @@
 <dialog id="rules">
 <h2>Как играть</h2>
 <p>Выберите ставку от 10 виртуальных монет. Заброс сразу опускает крючок на 5 м. После удачной поклёвки заберите улов или опуститесь глубже.</p>
-<p>На каждом шаге акула может сорвать весь улов. Шанс поймать рыбу указан перед ходом. В 4% успешных поклёвок попадается золотая рыба. Она удваивает множитель этой глубины и сразу приносит выплату.</p>
+<p>На каждом шаге акула может сорвать весь улов. Золотая рыба удваивает множитель на текущей и всех следующих глубинах до конца заброса. За один заброс она может попасться только один раз. Заберите улов или продолжайте погружение.</p>
 <p>Автовывод забирает улов на выбранной глубине. На 250 м выплата автоматическая. Теоретический возврат — 88%.</p>
-<p>Для автоставок выберите глубину и число забросов. Каждый заброс стоит одну ставку. Погружения до цели идут автоматически. Акула или золотая рыба завершают текущий заброс.</p>
+<p>Для автоставок выберите глубину и число забросов. Каждый заброс стоит одну ставку. Погружения до цели идут автоматически. При встрече с акулой серия переходит к следующей ставке.</p>
 <p>«Стоп» отменяет следующие ходы. Начатый ход завершится, а оставшийся на крючке улов можно забрать вручную. При сворачивании игры или потере связи серия остановится.</p>
 <p>В Telegram раунд сохраняется на сервере. Вне Telegram баланс локальный для этой вкладки.</p>
 <form method="dialog"><button>Понятно</button></form>
 </dialog>
-<script type="module" src="./js/gold-fish.js"></script>
+<script type="module" src="./js/gold-fish.js?v=318"></script>
 </body></html>

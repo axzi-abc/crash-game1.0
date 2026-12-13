@@ -18,8 +18,8 @@ test('isolated PostgreSQL: receipts, targets, history, adjustment and game settl
  const balance=async()=>Number((await query("SELECT balance_cents FROM users WHERE telegram_id=123456")).rows[0].balance_cents);
  globalThis.testPool=pool;
  t.after(()=>delete globalThis.testPool);
- async function moduleFor(file){
-   const code=src(file).replace(/import\s*\{\s*pool\s*\}\s*from "\.\/db.js";/,'const pool=globalThis.testPool;')
+ async function moduleFor(file,source=src(file)){
+   const code=source.replace(/import\s*\{\s*pool\s*\}\s*from "\.\/db.js";/,'const pool=globalThis.testPool;')
      .replace(/"\.\/([^"]+.mjs)"/g,(_,p)=>JSON.stringify(new URL('../src/'+p,import.meta.url).href));
    return import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
  }
@@ -65,6 +65,26 @@ test('isolated PostgreSQL: receipts, targets, history, adjustment and game settl
      await assert.rejects(goldFishRound(id,take));
    }
    assert.equal(await balance(),before.balance-1200+r.state.payout);
+ }
+ // Force a gold catch and successful dive only in the isolated test module.
+ const fixture=src("gold-fish.js").replace('import {randomInt} from "node:crypto";','const randomInt=()=>0;');
+ const {goldFishRound:catchGold}=await moduleFor("gold-fish.js",fixture);
+ for(const auto of [0,2]){
+   const before=await goldFishRound(id);
+   const count=async()=>Number((await query("SELECT count(*) AS n FROM game_history WHERE game='gold_fish'")).rows[0].n);
+   const prior=await count();
+   const caught=await catchGold(id,{action:"cast",version:before.state.version,stake:1000,auto});
+   assert.equal(caught.state.gold,true);
+   assert.equal(caught.state.active,true);
+   assert.equal(await balance(),before.balance-1000);
+   assert.equal(await count(),prior);
+   assert.deepEqual(await goldFishRound(id),caught);
+   const move={action:auto?"dive":"take",version:caught.state.version};
+   const end=await catchGold(id,move);
+   assert.equal(end.state.payout,auto?2600:2100);
+   await assert.rejects(goldFishRound(id,move));
+   assert.equal(await balance(),before.balance-1000+end.state.payout);
+   assert.equal(await count(),prior+1);
  }
  const {upgradeRound,settleUpgrades}=await moduleFor('upgrade.js');
  const upgradeStart=await balance();
@@ -260,6 +280,6 @@ test('isolated PostgreSQL: receipts, targets, history, adjustment and game settl
    cursor=r.nextCursor;
  }while(cursor);
  assert.equal(ids.size,(await query('SELECT id FROM game_history')).rows.length);
- assert.equal((await invoke('history',{}, {group:'gold_fish',limit:8})).items.length,2);
+ assert.equal((await invoke('history',{}, {group:'gold_fish',limit:8})).items.length,4);
  assert.equal((await invoke('history',{}, {group:'plinko',limit:8})).items.length,8);
 });
