@@ -70,7 +70,7 @@ async function request(action,payload={}){
    const r=localRound,x=position(r),left=Math.max(r.center-r.width/2,x-r.width/2),right=Math.min(r.center+r.width/2,x+r.width/2),overlap=Math.max(0,right-left);
    if(overlap<9){localRound=null;try{localStorage.removeItem(localKey)}catch{};try{localStorage.setItem("perfect-stack.balance",String(localBalance))}catch{};return {success:false,balanceCents:localBalance,serverNow:Date.now()}}
    r.center=(left+right)/2;r.width=overlap;r.level++;r.blocks.push({center:r.center,width:r.width});const placed={center:r.center,width:r.width,level:r.level};r.startedAt=Date.now();r.speed=.58+Math.random()*.2;r.phase=Math.random();
-   if(r.level>=MAX_LEVEL){const payout=Math.floor(r.stakeCents*mult(r.level));localBalance+=payout;localRound=null;return {success:true,complete:true,payoutCents:payout,balanceCents:localBalance,round:null,placed}}
+   if(r.level>=MAX_LEVEL){const payout=Math.floor(r.stakeCents*mult(r.level));localBalance+=payout;localRound=null;try{localStorage.setItem("perfect-stack.balance",String(localBalance));localStorage.removeItem(localKey)}catch{};return {success:true,complete:true,payoutCents:payout,balanceCents:localBalance,round:null,placed}}
  }
  if(action==="cashout"){
    if(!localRound||!localRound.level)throw new Error("Сначала построй хотя бы один этаж");
