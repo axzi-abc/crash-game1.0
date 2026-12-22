@@ -1,5 +1,5 @@
-body:is([data-view=account],[data-view=admin]){background:radial-gradient(ellipse 75% 360px at 85% 0,#292043,transparent),#0e0f16!important;color:#fafaff;--accent:#d3fc57}
-body[data-view] :is(.admin-hero,.profile-card){background:repeating-radial-gradient(ellipse at 85% 120%,transparent 0 14px,#fff1 15px 16px),linear-gradient(125deg,#06352e,#118461)!important;border:1px solid #ffffff26!important;border-radius:22px}
-body[data-view] :is(.admin-section,.history-section,.account-bottom){background:#191a24!important;border-color:#ffffff12!important}
-body[data-view] :is(.account-bottom a.active,.account-crown,.profile-kicker,.section-kicker){color:#d3fc57!important}
-body[data-view] :is(.primary,.history-filters button.active){background:#d3fc57!important;color:#142111!important}
+body[data-view]{font-family:Manrope,system-ui,sans-serif!important;background:#101012!important}
+body[data-view] :is(.admin-hero,.profile-card){background:#2946df!important;border-radius:14px!important}
+body[data-view] :is(.admin-section,.history-section,.account-bottom){background:#19191c!important;border-color:#ffffff12!important}
+body[data-view] :is(.account-bottom a.active,.account-crown,.section-kicker){color:#ff774c!important}
+body[data-view] :is(.primary,.history-filters button.active){background:#ff774c!important;color:#141418!important}

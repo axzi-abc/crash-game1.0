@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 224">
  <defs>
-  <linearGradient id="silk" x2="1" y2="1"><stop stop-color="#183d39"/><stop offset="1" stop-color="#081e20"/></linearGradient>
-  <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 4L4 0 8 4 4 8Z" fill="none" stroke="#ded0a5" stroke-width=".5" opacity=".14"/></pattern>
+  <linearGradient id="silk" x2="1" y2="1"><stop stop-color="#1e384e"/><stop offset="1" stop-color="#0b1b2c"/></linearGradient>
+  <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 4L4 0 8 4 4 8Z" fill="none" stroke="#ded0a5" stroke-width=".5" opacity=".19"/></pattern>
  </defs>
  <rect width="160" height="224" fill="#efe9d9" rx="10"/>
  <rect x="3" y="3" width="154" height="218" rx="7" fill="url(#silk)"/>
  <rect x="10" y="10" width="140" height="204" rx="4" fill="url(#weave)" stroke="#d4bb87"/>
- <path d="M80 68L109 112 80 156 51 112Z" fill="#102d2b" stroke="#d4bb87"/>
+ <g stroke="#d4bb87" fill="none" stroke-width=".8">
+  <path d="M16 82L80 16 144 82M16 142L80 208 144 142M16 89L80 23 144 89M16 135L80 201 144 135"/>
+  <circle cx="80" cy="112" r="48"/>
+ </g>
+ <path d="M80 68L109 112 80 156 51 112Z" fill="#102234" stroke="#d4bb87"/>
  <path d="M80 85L97 112 80 139 63 112Z" fill="#d4bb87"/>
- <path d="M80 92L83 109 93 112 83 115 80 132 77 115 67 112 77 109Z" fill="#112d2b"/>
+ <path d="M80 92L83 109 93 112 83 115 80 132 77 115 67 112 77 109Z" fill="#102234"/>
 </svg>

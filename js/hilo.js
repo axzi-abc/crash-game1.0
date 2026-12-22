@@ -45,7 +45,7 @@ function slide(delay=0){
   src.buffer=noise;src.connect(ctx.destination);src.start(ctx.currentTime+delay);
 }
 const paths=[
- "M0 22C-64-30-10-33 0-13C10-33 64-30 0 22",
+ "M0 23C-6 15-27 4-27-10C-27-25-9-29 0-15C9-29 27-25 27-10C27 4 6 15 0 23",
  "M0-27L19 0 0 27-19 0Z",
  "M-3 9C-36 33-38-16-12-7C-39-45 39-45 12-7C38-16 36 33 3 9L10 25H-10Z",
  "M0-27C-57 17-11 24-3 10L-10 26H10L3 10C11 24 57 17 0-27"
@@ -62,37 +62,43 @@ const ladder=names.map(name=>{
 let highlighted;
 const mirrored=art=>art+'<g transform="rotate(180 80 112)">'+art+'</g>';
 function ace(pip){
-  return pip(80,112,1.48);
+  return `<g fill="none" stroke="#ae8952" stroke-width=".8">
+    <path d="M56 59H104M56 165H104"/>
+    <path fill="#ae8952" stroke="none" d="M80 48l3 5-3 4-3-4zM80 176l3-5-3-4-3 4z"/>
+  </g>${pip(80,112,1.56)}<path d="M80 100L82 109 88 112 82 115 80 124 78 115 72 112 78 109Z" fill="#fff9eb"/>`;
 }
 function portrait(n,pip,ink){
-  const crown=n===11
-    ? '<path d="M46 51Q41 33 67 31L99 41 102 53Z" fill="#21584e"/><path d="M74 43Q66 16 39 22Q46 41 74 43Z"/><path d="M47 25L71 41" stroke="#895627"/>'
-    : '<path d="M52 51L44 26L64 37L77 18L90 37L109 26L101 51Z"/><path d="M77 26L83 38L77 45L71 38Z" fill="#28635b"/>';
+  const gold="#bc9357",navy="#15283a",paper="#faf5e8";
+  const hat=n===11
+    ? '<path d="M52 57Q41 35 65 34Q82 33 104 48L98 56Z"/><path d="M73 48Q40 44 43 23Q68 25 73 48" fill="#bb965a"/><path d="M50 30L73 48" stroke="#fff9ec"/>'
+    : n===12
+      ? '<path d="M49 54L55 32 68 43 80 23 92 43 105 32 101 54Z" fill="#bc9357"/><path d="M80 32L85 42 80 48 75 42Z"/>'
+      : '<path d="M53 53L45 22 65 36 78 17 92 36 110 22 101 53Z" fill="#bc9357"/><path d="M78 26L84 36 78 42 72 36Z"/>';
   const hair=n===12
-    ? '<path d="M67 52Q41 54 46 78Q32 86 41 100L63 88Q79 75 67 52" fill="#b17636"/><path d="M59 57Q41 80 57 83M66 58Q48 81 67 79" fill="none" stroke="#ffdb83" stroke-width="2"/><circle cx="68" cy="71" r="4" fill="#ffedb9"/>'
-    : '<path d="M51 53Q37 64 49 73L45 80 63 84 73 53Z" fill="#152436"/>';
-  const beard=n===13?'<path d="M72 60L81 72L94 71L101 75 97 76 91 74 85 77 96 79Q98 90 83 98L68 78Z" fill="#172334"/><path d="M75 76L82 90M80 79L86 87" stroke="#c4974d"/>':'';
-  return '<g transform="translate(8 11.2) scale(.9)">'+mirrored(`<path fill="#f3efe3" d="M36 112V53Q36 18 80 18T124 53V112Z"/>
-    <path fill="#183936" d="M36 112V98L60 79 92 83 124 98V112Z"/>
-    <path d="M67 49H97L95 62 102 69 96 71 94 81H80L77 94 60 81Z" stroke="#965731" fill="#f3d9b8"/>
-    <path d="M80 59L93 57 89 61Z M84 62H92L88 65Z" fill="#18202c"/>
-    <path d="M88 74H96L92 77Z" fill="#b52340"/>
-    ${hair}${beard}
-    <g fill="#cdac70" stroke="#916029" stroke-width=".8">${crown}
-      <path d="M46 47H104V54H46Z"/>
-      <path d="M36 102L60 85L104 112H88L60 96L36 112ZM98 90L123 103V111L93 96Z"/>
-    </g>
-    <path d="M50 50H100" stroke="${ink}" stroke-width="2" stroke-dasharray="4 3"/>
-    <path d="M47 112L60 103L73 112" fill="${ink}" stroke="#e5b459" stroke-width="2"/>
-    ${pip(114,72,.3)}`)+'</g>';
+    ? '<path d="M57 54Q31 75 52 98L74 79V54Z" fill="#bc9357"/><path d="M59 56Q42 74 55 88M67 56Q52 72 61 85" fill="none" stroke="#fff5da"/><circle cx="69" cy="73" r="3" fill="#fff7eb"/>'
+    : '<path d="M55 54Q44 62 49 73L45 81 63 86 73 54Z" fill="#162435"/>';
+  const beard=n===13?'<path d="M70 60L83 75 94 72 100 76 90 76 97 81 83 99 68 78Z" fill="#162435"/><path d="M76 76L83 89M82 79L86 85" stroke="#bc9357"/>':'';
+  return mirrored(`<path d="M38 112V64a42 42 0 0 1 84 0v48" fill="#eee7d7"/>
+    <path d="M38 112V97L68 78 91 83 122 99V112" fill="${navy}"/>
+    <path d="M65 52H96L94 63 101 69 95 71 93 81H80L78 93 60 81Z" fill="${paper}" stroke="#c19764" stroke-width=".8"/>
+    <path d="M80 60L92 58 89 61Z M83 63H91L88 65Z" fill="${navy}"/>
+    <path d="M87 75H95L92 77Z" fill="#b8233f"/>
+    ${hair}${beard}${hat}
+    <path d="M50 49H103V55H50Z" fill="${gold}"/>
+    <path d="M53 52H100" stroke="${navy}" stroke-width="1.7" stroke-dasharray="6 3"/>
+    <path d="M38 109L61 89 95 112H79L61 100 48 112H38Z" fill="${gold}"/>
+    <path d="M38 101L60 84 102 112H97L60 88 38 105Z" fill="${paper}"/>
+    <path d="M69 112L115 96 122 101V112Z" fill="${ink}"/>
+    <path d="M77 112L116 99M91 112L120 103M106 112L122 107" stroke="${gold}" stroke-width="1.25"/>
+    ${pip(112,74,.28)}`);
 }
 function face(c){
-  const n=rank(c),symbol=paths[suit(c)],ink=suit(c)<2?"#b3213e":"#162326";
+  const n=rank(c),symbol=paths[suit(c)],ink=suit(c)<2?"#ba203b":"#122334";
   highlighted?.classList.remove("current");
   highlighted=ladder[n-1];
   highlighted.classList.add("current");
   const pip=(x,y,k)=>'<path transform="translate('+x+' '+y+') scale('+k+')" d="'+symbol+'"/>';
-  const corner='<text x="22" y="35" font-family="Georgia,serif" text-anchor="middle" font-weight="600" font-size="27">'+names[n-1]+'</text>'+pip(22,52,.35);
+  const corner='<text x="22" y="35" font-family="Georgia,serif" text-anchor="middle" font-weight="bold" font-size="26">'+names[n-1]+'</text>'+pip(22,50,.34);
   const pos={2:[[80,59],[80,165]],3:[[80,59],[80,112],[80,165]]};
   let center="";
   if(n===1)center=ace(pip);
@@ -105,7 +111,7 @@ function face(c){
       if(n===7||n===8||n===10)points.push([80,72]);
       if(n===8||n===10)points.push([80,152]);
     }
-    center=points.map(([x,y])=>pip(x,y,(y>112?-1:1)*(n>=6?.54:.72))).join("");
+    center=points.map(([x,y])=>pip(x,y,(y>112?-1:1)*(n>=6?.49:.65))).join("");
   }else center=portrait(n,pip,ink);
   $("face").setAttribute("aria-label",short(c));
   $("face").innerHTML='<g fill="'+ink+'">'+mirrored(corner)+center+'</g>';
