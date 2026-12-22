@@ -1,4 +1,4 @@
-@import url("./covers.css");
+@import url("./covers.css?v=328");
 :root{color-scheme:dark;--lime:#d3fc57;--soft:#a4a8ba;--tile:#1c1e29;background:#0e0f16;color:#fcfcfc;font:550 14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -118,3 +118,4 @@ body{background:#101012}
 @media (min-width: 650px) {
   .lounge-banner { margin-bottom: 28px; }
 }
+

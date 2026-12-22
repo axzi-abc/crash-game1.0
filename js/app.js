@@ -1,5 +1,5 @@
 import {CrashEngine} from "./engine.js?v=288";
-import {GameUI} from "./ui.js?v=287";
+import {GameUI} from "./ui.js?v=328";
 
 const engine = new CrashEngine({
   countdownMs: 7000,

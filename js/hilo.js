@@ -2,7 +2,8 @@ import {accountApi,hasTelegramAccount} from "./game-account.js?v=288";
 import {initial,next,step,rank} from "../backend/src/hilo-rules.mjs";
 const $=id=>document.getElementById(id);
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-const money=c=>(c/100).toLocaleString("ru-RU",{maximumFractionDigits:2})+" ₵";
+const coinFormatter=new Intl.NumberFormat("ru-RU",{maximumFractionDigits:2});
+const money=c=>coinFormatter.format(c/100)+" ₵";
 const live=hasTelegramAccount();
 if(live){window.Telegram.WebApp.ready();window.Telegram.WebApp.expand()}
 else $("wallet").textContent="Локально";
@@ -205,12 +206,29 @@ async function run(action){
       if(!reduced){
         const start=performance.now();
         await new Promise(resolve=>{
-          function frame(t){
-            const f=Math.min(1,Math.max(0,(t-start)/600));
-            $("status").textContent="+"+money(Math.round(s.payout*(1-(1-f)**3)));
-            if(f<1)requestAnimationFrame(frame);else resolve();
+          let pending=0,last=-Infinity;
+          const status=$("status");
+          function finish(){
+            if(pending)cancelAnimationFrame(pending);
+            document.removeEventListener("visibilitychange",onVisibility);
+            status.textContent="+"+money(s.payout);
+            resolve();
           }
-          requestAnimationFrame(frame);
+          function onVisibility(){if(document.hidden)finish();}
+          function frame(t){
+            pending=0;
+            const f=Math.min(1,Math.max(0,(t-start)/600));
+            if(f>=1||document.hidden){finish();return;}
+            if(t-last>=32){
+              last=t;
+              const value="+"+money(Math.round(s.payout*(1-(1-f)**3)));
+              if(status.textContent!==value)status.textContent=value;
+            }
+            pending=requestAnimationFrame(frame);
+          }
+          document.addEventListener("visibilitychange",onVisibility);
+          if(document.hidden)finish();
+          else pending=requestAnimationFrame(frame);
         });
       }
     }

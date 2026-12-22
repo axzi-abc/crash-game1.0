@@ -22,16 +22,72 @@ export class GameUI{
   let ctx=null;try{ctx=canvas.getContext("2d",{alpha:true});}catch{}if(!ctx)return;
   let width=0,height=0,raf=0,last=0;
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const flakes=Array.from({length:64},()=>({x:Math.random(),y:Math.random(),r:.45+Math.random()*1.7,v:.12+Math.random()*.42,drift:(Math.random()-.5)*.11,a:.22+Math.random()*.55,phase:Math.random()*6.28}));
-  const resize=()=>{const rect=scene.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);width=rect.width;height=rect.height;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=width+"px";canvas.style.height=height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);};
-  resize();try{if(typeof ResizeObserver==="function")new ResizeObserver(resize).observe(scene);else window.addEventListener("resize",resize,{passive:true});}catch{window.addEventListener("resize",resize,{passive:true});}
-  const draw=time=>{
-   if(!width||!height)return;const dt=Math.min(40,time-last||16)/16;last=time;ctx.clearRect(0,0,width,height);
-   for(const f of flakes){if(!reduced){f.y+=f.v*dt/height*13;f.x+=f.drift*dt/width*8+Math.sin(time*.00045+f.phase)*.0007;}if(f.y>1.03){f.y=-.03;f.x=Math.random();}if(f.x>1.02)f.x=-.02;if(f.x<-.02)f.x=1.02;ctx.beginPath();ctx.fillStyle="rgba(245,248,255,"+f.a+")";ctx.arc(f.x*width,f.y*height,f.r,0,Math.PI*2);ctx.fill();}
-   if(!reduced){const wind=Math.sin(time*.00115)*3.2;ctx.save();ctx.globalCompositeOperation="screen";ctx.lineCap="round";for(let i=0;i<5;i++){const x=width*(.585+i*.019),y=height*(.315+i*.027);ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x+wind*.22,y+height*.035,x+wind*.9+4,y+height*.09,x+wind+8,y+height*(.145+i*.009));ctx.strokeStyle="rgba(255,218,206,"+(.12+i*.018)+")";ctx.lineWidth=1+(i%2)*.45;ctx.stroke();}ctx.restore();raf=requestAnimationFrame(draw);}
+  const lite=(navigator.hardwareConcurrency>0&&navigator.hardwareConcurrency<=4)||
+    (navigator.deviceMemory>0&&navigator.deviceMemory<=3);
+  const flakes=Array.from({length:lite?32:64},()=>({x:Math.random(),y:Math.random(),r:.45+Math.random()*1.7,v:.12+Math.random()*.42,drift:(Math.random()-.5)*.11,a:.22+Math.random()*.55,phase:Math.random()*6.28}));
+  function paint(time, dt){
+   ctx.clearRect(0,0,width,height);
+   for(const f of flakes){
+    if(!reduced){f.y+=f.v*dt/height*13;f.x+=f.drift*dt/width*8+Math.sin(time*.00045+f.phase)*.0007;}
+    if(f.y>1.03){f.y=-.03;f.x=Math.random();}
+    if(f.x>1.02)f.x=-.02;
+    if(f.x<-.02)f.x=1.02;
+    ctx.beginPath();ctx.fillStyle="rgba(245,248,255,"+f.a+")";ctx.arc(f.x*width,f.y*height,f.r,0,Math.PI*2);ctx.fill();
+   }
+   if(!reduced){
+    const wind=Math.sin(time*.00115)*3.2;
+    ctx.save();ctx.globalCompositeOperation="screen";ctx.lineCap="round";
+    for(let i=0;i<(lite?3:5);i++){
+     const x=width*(.585+i*.019),y=height*(.315+i*.027);
+     ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x+wind*.22,y+height*.035,x+wind*.9+4,y+height*.09,x+wind+8,y+height*(.145+i*.009));
+     ctx.strokeStyle="rgba(255,218,206,"+(.12+i*.018)+")";ctx.lineWidth=1+(i%2)*.45;ctx.stroke();
+    }
+    ctx.restore();
+   }
+  }
+  function queue(){
+   if(!raf&&!reduced&&!document.hidden&&width&&height)raf=requestAnimationFrame(draw);
+  }
+  function draw(time){
+   raf=0;
+   if(document.hidden||!width||!height)return;
+   if(!lite||!last||time-last>=31){
+    const dt=Math.min(40,time-last||16)/16;
+    last=time;paint(time,dt);
+   }
+   queue();
+  }
+  let scale=0;
+  const resize=()=>{
+   const rect=scene.getBoundingClientRect();
+   const dpr=Math.min(window.devicePixelRatio||1,lite?1:2);
+   if(rect.width===width&&rect.height===height&&scale===dpr)return;
+   width=rect.width;height=rect.height;scale=dpr;
+   canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+   canvas.style.width=width+"px";canvas.style.height=height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);
+   if(!document.hidden&&width&&height)paint(performance.now(),0);
+   queue();
   };
-  draw(0);if(!reduced)raf=requestAnimationFrame(draw);
-  this.sceneAnimationCleanup=()=>cancelAnimationFrame(raf);
+  const visibility=()=>{
+   if(raf)cancelAnimationFrame(raf);
+   raf=0;last=0;
+   if(!document.hidden&&width&&height){
+    paint(performance.now(),0);
+    queue();
+   }
+  };
+  let observer;
+  if(typeof ResizeObserver==="function"){
+   observer=new ResizeObserver(resize);observer.observe(scene);
+  }else window.addEventListener("resize",resize,{passive:true});
+  document.addEventListener("visibilitychange",visibility);
+  resize();
+  this.sceneAnimationCleanup=()=>{
+   if(raf)cancelAnimationFrame(raf);
+   raf=0;observer?.disconnect();
+   window.removeEventListener("resize",resize);
+   document.removeEventListener("visibilitychange",visibility);
+  };
  }
 
  bind(){
