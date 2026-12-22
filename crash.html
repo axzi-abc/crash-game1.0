@@ -1,51 +1,23 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0c19"><meta name="description" content="Выберите режим CRASH: восемь игр.">
+<meta name="theme-color" content="#0b0c19"><meta name="description" content="Выберите режим CRASH: десять игр.">
 <title>CRASH — выбор игры | ARCADE</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./lobby-redesign.css?v=14">
-<style>
-.crash-select{width:min(1120px,calc(100% - 32px));margin:0 auto;min-height:100vh;padding:24px 0 60px}
-.crash-select-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 22px;border-bottom:1px solid #ffffff20}
-.crash-select-header a{color:#e6d7ff;text-decoration:none;font-size:13px;font-weight:700}
-.crash-select-header .select-brand{font-size:20px;letter-spacing:2px;font-weight:800}
-.crash-select-header .select-brand b{color:#b89cf3}
-.crash-select-heading{padding:42px 0 22px}
-.crash-select-heading small{font:10px "DM Mono",monospace;letter-spacing:2px;color:#c5a9fa}
-.crash-select-heading h1{font-size:clamp(32px,5vw,52px);margin:10px 0 8px;line-height:1.1}
-.crash-select-heading p{color:#b7a9c8;font-size:14px;margin:0}
-.crash-select-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.crash-select-tile{min-width:0;display:block;padding:9px;border:1px solid #594477;border-radius:20px;background:linear-gradient(155deg,#21182f,#100c18);color:#fff;text-decoration:none;box-shadow:0 14px 34px #0007;transition:transform .2s,border-color .2s}
-.crash-select-tile:hover{transform:translateY(-3px);border-color:#b99aef}
-.crash-select-preview{position:relative;display:block;aspect-ratio:5/3;overflow:hidden;border-radius:13px;background:#171125}
-.crash-select-preview img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-.crash-select-copy{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:16px 10px 12px}
-.crash-select-copy strong{font-size:clamp(17px,2.4vw,25px);letter-spacing:.04em}
-.crash-select-copy p{margin:5px 0 0;font-size:12px;color:#b8accb}
-.crash-select-copy .arrow{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid #8065ac;border-radius:11px;color:#e3cfff;font-size:21px}
-.crash-select-footer{margin-top:24px;color:#8f82a5;font-size:11px}
-@media(max-width:600px){.crash-select{width:calc(100% - 26px);padding-top:12px}.crash-select-heading{padding:27px 0 17px}.crash-select-heading p{font-size:12px}.crash-select-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.crash-select-tile{padding:6px;border-radius:14px}.crash-select-preview{border-radius:9px;aspect-ratio:4/3}.crash-select-copy{padding:11px 5px 8px}.crash-select-copy strong{font-size:13px}.crash-select-copy p{font-size:9px;line-height:1.4}.crash-select-copy .arrow{width:26px;height:26px;font-size:16px}}
-.crash-select-tile:active{border-color:var(--glow,#ac93f3)}
-@media(min-width:950px){.crash-select-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.crash-select-preview:has(.cover-title){background:radial-gradient(ellipse at 60% 22%,color-mix(in srgb,var(--glow) 45%,#22132f),#090b1f 85%);container-type:inline-size}
-.crash-select-preview canvas{display:block;width:100%;height:100%;object-fit:cover}
-.cover-title{position:absolute;inset:auto 0 0;padding:16% 5% 5%;font-size:clamp(15px,12cqi,38px);font-weight:950;line-height:1;text-align:center;white-space:nowrap;letter-spacing:-.043em;font-style:italic;text-transform:uppercase;color:#fff4fb;text-shadow:0 2px 0 #181126,0 3px 13px var(--glow);background:linear-gradient(transparent,#070719c9 72%,#070719ef)}
-.crash-select-preview .cover-title{letter-spacing:-.025em;font-weight:950;text-shadow:0 2px 1px #0a0723,0 0 12px var(--glow);padding-bottom:6%}
-.crash-select-tile:active{transform:scale(.985)}
-</style><link rel="stylesheet" href="./arcade-ui.css?v=1"></head>
+
+<link rel="stylesheet" href="./hall.css?v=320"></head>
 <body data-view="crash"><main class="crash-select">
 <header class="crash-select-header"><a href="./" aria-label="На главную">← ВСЕ ИГРЫ</a><a href="./" class="select-brand">ARCADE<b>.</b></a></header>
-<section class="crash-select-heading"><small>CRASH / SELECT MODE</small><h1>Выбери свой CRASH</h1><p>Десять разных режимов. Выбери игру, чтобы начать.</p></section>
+<section class="crash-select-heading"><small>CRASH / SELECT MODE</small><h1>CRASH</h1><p>10 игр</p></section>
 <section class="crash-select-grid" aria-label="Режимы Crash">
-<a class="crash-select-tile" href="./snowcrash.html"><span class="crash-select-preview"><img src="./assets/crash-preview.webp" alt="SnowCrash — девушка на фоне снежных гор"></span><span class="crash-select-copy"><span><strong>SnowCrash</strong><p>Снежный заезд на подъёмнике</p></span><span class="arrow" aria-hidden="true">↗</span></span></a>
-<a class="crash-select-tile" href="./lucky-bike.html"><span class="crash-select-preview"><img src="./assets/lucky_bike.webp" alt="Lucky Bike — мотоциклист"></span><span class="crash-select-copy"><span><strong>Lucky Bike</strong><p>Побег на байке</p></span><span class="arrow" aria-hidden="true">↗</span></span></a>
-<a class="crash-select-tile" href="./stonks.html" style="--glow:#52edbb"><span class="crash-select-preview"><img src="./assets/stonks.jpg" alt="STONKS — золотой бык"></span><span class="crash-select-copy"><span><strong style="color:#67efbf">STONKS</strong><p>Продай до обвала рынка</p></span><span class="arrow" aria-hidden="true">↗</span></span></a>
-<a class="crash-select-tile" href="./overheat.html" style="--glow:#ff7224"><span class="crash-select-preview"><img src="./assets/overheat.jpg" alt="Двигатель V8"><span class="cover-title" aria-hidden="true">OVERHEAT</span></span><span class="crash-select-copy"><span><strong style="color:#ff994e">OVERHEAT</strong><p>На пределе оборотов</p></span><span class="arrow" aria-hidden="true">↗</span></span></a>
-<a class="crash-select-tile orbit" href="./flight.html?mode=orbit" style="--glow:#bd98ff"><span class="crash-select-preview"><canvas width="432" height="279" data-cover="orbit" aria-hidden="true"></canvas><span class="cover-title" aria-hidden="true">Orbit Rush</span></span><span class="crash-select-copy"><span><strong style="color:#bd98ff">Orbit Rush</strong><p>Полет к кольцам Сатурна</p></span><span class="arrow" aria-hidden="true">↗</span></span></a>
-<a class="crash-select-tile deep" href="./flight.html?mode=deep" style="--glow:#4aeedf"><span class="crash-select-preview"><canvas width="432" height="279" data-cover="deep" aria-hidden="true"></canvas><span class="cover-title" aria-hidden="true">Deep Blue</span></span><span class="crash-select-copy"><span><strong style="color:#4aeedf">Deep Blue</strong><p>Погружение в бездну</p></span><span class="arrow" aria-hidden="true">↗</span></span></a>
-<a class="crash-select-tile sun" href="./flight.html?mode=sun" style="--glow:#ffbd60"><span class="crash-select-preview"><canvas width="432" height="279" data-cover="sun" aria-hidden="true"></canvas><span class="cover-title" aria-hidden="true">Sunset Ride</span></span><span class="crash-select-copy"><span><strong style="color:#ffbd60">Sunset Ride</strong><p>Полёт над каньоном</p></span><span class="arrow" aria-hidden="true">↗</span></span></a>
-<a class="crash-select-tile drift" href="./flight.html?mode=drift" style="--glow:#ff9254"><span class="crash-select-preview"><canvas width="432" height="279" data-cover="drift" aria-hidden="true"></canvas><span class="cover-title" aria-hidden="true">Neon Drift</span></span><span class="crash-select-copy"><span><strong style="color:#ff9254">Neon Drift</strong><p>Ночная трасса в Токио</p></span><span class="arrow" aria-hidden="true">↗</span></span></a>
-<a class="crash-select-tile wave" href="./flight.html?mode=wave" style="--glow:#47e6ff"><span class="crash-select-preview"><canvas width="432" height="279" data-cover="wave" aria-hidden="true"></canvas><span class="cover-title" aria-hidden="true">Wave Rider</span></span><span class="crash-select-copy"><span><strong style="color:#47e6ff">Wave Rider</strong><p>Гонка на тихоокеанской волне</p></span><span class="arrow" aria-hidden="true">↗</span></span></a>
-<a class="crash-select-tile alpine" href="./flight.html?mode=alpine" style="--glow:#ff796b"><span class="crash-select-preview"><canvas width="432" height="279" data-cover="alpine" aria-hidden="true"></canvas><span class="cover-title" aria-hidden="true">Alpine Air</span></span><span class="crash-select-copy"><span><strong style="color:#ff796b">Alpine Air</strong><p>Вираж среди вершин</p></span><span class="arrow" aria-hidden="true">↗</span></span></a></section><p class="crash-select-footer">ARCADE · Только виртуальные монеты</p>
-</main><script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=287",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));}</script><script type="module" src="./js/crash-covers.js?v=3"></script></body></html>
+<a class="crash-select-tile" href="./snowcrash.html"><span aria-hidden="true" class="poster sheet-N art-N2"></span><span class="crash-select-copy"><span><strong>SnowCrash</strong><p>Снежный заезд на подъёмнике</p></span><span class="arrow" aria-hidden="true">↗</span></span></a>
+<a class="crash-select-tile" href="./lucky-bike.html"><span aria-hidden="true" class="poster sheet-C art-C1"></span><span class="crash-select-copy"><span><strong>Lucky Bike</strong><p>Побег на байке</p></span><span class="arrow" aria-hidden="true">↗</span></span></a>
+<a class="crash-select-tile" href="./stonks.html" style="--glow:#52edbb"><span aria-hidden="true" class="poster sheet-C art-C2"></span><span class="crash-select-copy"><span><strong style="color:#67efbf">STONKS</strong><p>Продай до обвала рынка</p></span><span class="arrow" aria-hidden="true">↗</span></span></a>
+<a class="crash-select-tile" href="./overheat.html" style="--glow:#ff7224"><span aria-hidden="true" class="poster sheet-B art-B8"></span><span class="crash-select-copy"><span><strong style="color:#ff994e">OVERHEAT</strong><p>На пределе оборотов</p></span><span class="arrow" aria-hidden="true">↗</span></span></a>
+<a class="crash-select-tile orbit" href="./flight.html?mode=orbit" style="--glow:#bd98ff"><span aria-hidden="true" class="poster sheet-C art-C3"></span><span class="crash-select-copy"><span><strong style="color:#bd98ff">Orbit Rush</strong><p>Полет к кольцам Сатурна</p></span><span class="arrow" aria-hidden="true">↗</span></span></a>
+<a class="crash-select-tile deep" href="./flight.html?mode=deep" style="--glow:#4aeedf"><span aria-hidden="true" class="poster sheet-C art-C4"></span><span class="crash-select-copy"><span><strong style="color:#4aeedf">Deep Blue</strong><p>Погружение в бездну</p></span><span class="arrow" aria-hidden="true">↗</span></span></a>
+<a class="crash-select-tile sun" href="./flight.html?mode=sun" style="--glow:#ffbd60"><span aria-hidden="true" class="poster sheet-C art-C5"></span><span class="crash-select-copy"><span><strong style="color:#ffbd60">Sunset Ride</strong><p>Полёт над каньоном</p></span><span class="arrow" aria-hidden="true">↗</span></span></a>
+<a class="crash-select-tile drift" href="./flight.html?mode=drift" style="--glow:#ff9254"><span aria-hidden="true" class="poster sheet-C art-C6"></span><span class="crash-select-copy"><span><strong style="color:#ff9254">Neon Drift</strong><p>Ночная трасса в Токио</p></span><span class="arrow" aria-hidden="true">↗</span></span></a>
+<a class="crash-select-tile wave" href="./flight.html?mode=wave" style="--glow:#47e6ff"><span aria-hidden="true" class="poster sheet-C art-C7"></span><span class="crash-select-copy"><span><strong style="color:#47e6ff">Wave Rider</strong><p>Гонка на тихоокеанской волне</p></span><span class="arrow" aria-hidden="true">↗</span></span></a>
+<a class="crash-select-tile alpine" href="./flight.html?mode=alpine" style="--glow:#ff796b"><span aria-hidden="true" class="poster sheet-C art-C8"></span><span class="crash-select-copy"><span><strong style="color:#ff796b">Alpine Air</strong><p>Вираж среди вершин</p></span><span class="arrow" aria-hidden="true">↗</span></span></a></section><p class="crash-select-footer">ARCADE · Только виртуальные монеты</p>
+</main><script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=287",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));}</script></body></html>

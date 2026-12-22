@@ -8,12 +8,12 @@
 <title>ARCADE — Game Lounge</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./lobby-redesign.css?v=17">
+
+
+
+
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="./arcade-ui.css?v=1"></head>
+<link rel="stylesheet" href="./hall.css?v=321"></head>
 <body data-view="index">
 <div class="hub-shell">
  <header class="hub-header">
@@ -22,35 +22,32 @@
   <a class="header-balance" href="./account.html" aria-label="Открыть профиль и баланс"><span class="balance-symbol">₵</span><strong id="headerBalance">—</strong><span class="balance-add">+</span></a>
  </header>
  <main class="hub-main">
-  <section class="hero-panel">
-   <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
-   <div class="hero-copy">
-    <div class="hero-kicker"><i></i> ARCADE PRIVATE GAME LOUNGE</div>
-    <h1>ТВОЯ ЖИЗНЬ<br><em>ТВОЙ ВЫБОР</em></h1>
-    <p>Один зал и много типажей, выбери свой.</p>
-    <a class="hero-cta" href="#games">Выбрать игру <span>↗</span></a>
-   </div>
-   <div class="hero-character" aria-hidden="true"><img src="./assets/porsche-911-gt3rs-waterfront.webp" alt=""></div>
-   <div class="hero-index"><span>01</span><i></i><span>THE NIGHT LOUNGE</span></div>
-  </section>
+  <a class="feature" href="./hilo.html">
+    <span><small>КАРТОЧНЫЙ СТОЛ</small><b>HI<i>LO</i></b>Выше или ниже?<em>Играть →</em></span>
+    <svg viewBox="0 0 280 210" aria-hidden="true">
+     <g transform="translate(48 18) rotate(-17 65 93)"><rect width="130" height="186" rx="10" fill="#ffe2a1"/><rect x="4" y="4" width="122" height="178" rx="8" fill="url(#brocade)"/><pattern id="brocade" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#073732"/><path d="M7 0L14 7 7 14 0 7Z" stroke="#dfb671" fill="none"/></pattern><g stroke="#ebcc91" fill="#06233a"><circle cx="65" cy="93" r="40"/><circle cx="65" cy="93" r="35" stroke-dasharray="1 3" stroke-width="4"/><path fill="#edc480" d="M65 61L72 86 96 93 72 100 65 125 58 100 34 93 58 86Z"/></g></g>
+     <g transform="translate(114 30) rotate(14 65 93)"><rect width="130" height="186" rx="10" fill="#fff9e9"/><rect x="5" y="5" width="120" height="176" rx="7" stroke="#bb8f45" fill="none"/><circle cx="65" cy="93" r="44" stroke="#c69d59" fill="none" stroke-dasharray="1 3" stroke-width="5"/><g fill="#cc203e"><text x="12" y="33" font-family="Georgia" font-weight="bold" font-size="26">A</text><path id="heart" d="M65 122C-4 68 51 51 65 78C79 51 134 68 65 122"/><use href="#heart" transform="translate(9 26) scale(.24)"/></g></g>
+    </svg></a>
   <section class="lobby-section" id="games">
-   <div class="section-heading"><div><span class="section-kicker">CHOOSE YOUR GAME</span><h2>Игровой зал</h2></div><span class="game-count">15 <i>ИГР</i></span></div>
+   <div class="section-heading"><h2>Игровой зал</h2><button id="saved" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg>Избранное <b>0</b></button></div>
+   <nav class="tabs" aria-label="Подборки"><button aria-pressed="true" data-filter="">Все</button><button aria-pressed="false" data-filter="fast">Быстрые</button><button aria-pressed="false" data-filter="table">За столом</button><button aria-pressed="false" data-filter="series">Серии</button></nav>
+   <div class="no-saves" hidden>Здесь появятся любимые игры. Нажми на сердечко под обложкой.<button>Ко всем играм</button></div>
    <div class="game-cards">
-    <a class="game-card crash-card" href="./crash.html"><div class="card-art crash-combined-preview"></div><div class="card-copy"><div><h3>CRASH</h3><p>Поймай момент до падения</p></div><span class="card-arrow">↗</span></div></a>
-    <a class="game-card roulette-card" href="./roulette.html"><div class="card-art"><span class="card-index">02 / CLASSIC</span><span class="art-caption">PLACE YOUR BET</span></div><div class="card-copy"><div><h3>РУЛЕТКА</h3><p>Классика большого азарта</p></div><span class="card-arrow">↗</span></div></a>
-    <a class="game-card altr-card" href="./altr.html"><div class="card-art"><span class="card-index">03 / EXP</span><span class="altr-card-symbol">ALTR</span><span class="art-caption">SPIN · LEVEL · REPEAT</span></div><div class="card-copy"><div><h3>ALTR</h3><p>Множители и коллекция моделей</p></div><span class="card-arrow">↗</span></div></a>
-    <a class="game-card dice-card" href="./dice.html"><div class="card-art"><span class="card-index">04 / CHANCE</span><span class="art-caption">ROLL YOUR LUCK</span></div><div class="card-copy"><div><h3>DICE</h3><p>Один бросок — один шанс</p></div><span class="card-arrow">↗</span></div></a>
-    <a class="game-card coin-card" href="./coin-flip.html"><div class="card-art" style="background:#130f20 url('./assets/coin_flip_750x450.webp') center/cover no-repeat"></div><div class="card-copy"><div><h3>COIN FLIP</h3><p>Один свайп — орёл или решка</p></div><span class="card-arrow">↗</span></div></a>
-    <a class="game-card plinko-card" href="./plinko.html"><div class="card-art"><span class="card-index">05 / DROP</span><span class="art-caption">LET IT FALL</span></div><div class="card-copy"><div><h3>ПЛИНКО</h3><p>Путь шара решает всё</p></div><span class="card-arrow">↗</span></div></a>
-    <a class="game-card slots-card" href="./slots.html"><div class="card-art"><span class="card-index">06 / BONUS</span><span class="art-caption">SPIN FOR REWARDS</span></div><div class="card-copy"><div><h3>SLOTS</h3><p>Семь слотов с бонусными вращениями</p></div><span class="card-arrow">↗</span></div></a>
-    <a class="game-card mines-card" href="./mrmines.html" style="--tile-accent:#83eab0"><div class="card-art" style="background:#16322b url('./assets/mr_mines.webp') center/cover no-repeat"></div><div class="card-copy"><div><h3>MrMines</h3><p>Открывай сейфы и забирай выигрыш</p></div><span class="card-arrow">↗</span></div></a>
-    <a class="game-card limbo-card" href="./limbo.html" style="--tile-accent:#b698ff"><div class="card-art" style="background:#081323 url('./assets/limbo.svg') center/cover no-repeat!important"></div><div class="card-copy"><div><h3>LIMBO</h3><p>Цель до ×1000</p></div><span class="card-arrow">↗</span></div></a>
-    <a class="game-card hilo-card" href="./hilo.html" style="--tile-accent:#f2ca84"><div class="card-art" style="background:#081323 url('./assets/hilo.svg') center/cover no-repeat!important"></div><div class="card-copy"><div><h3>HILO</h3><p>Выше или ниже</p></div><span class="card-arrow">↗</span></div></a>
-    <a class="game-card gold-fish-card" href="./gold-fish.html" style="--tile-accent:#f2ca84"><div class="card-art" style="background:#081323 url('./assets/gold-fish.jpg') center/cover no-repeat!important"></div><div class="card-copy"><div><h3>GOLD FISH</h3><p>Рыбалка на глубине</p></div><span class="card-arrow">↗</span></div></a>
-    <a class="game-card upgrade-card" href="./upgrade.html" style="--tile-accent:#66f3ca"><div class="card-art" style="background:#081323 url('./assets/upgrade.svg') center/cover no-repeat!important"></div><div class="card-copy"><div><h3>UPGRADE</h3><p>Попади в сектор · до ×30</p></div><span class="card-arrow">↗</span></div></a>
-    <a class="game-card towers-card" href="./towers.html" style="--tile-accent:#63f9db"><div class="card-art" style="background-image:url('./assets/towers-preview.svg?v=4')!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important"></div><div class="card-copy"><div><h3>TOWERS</h3><p>9 этажей небесной цитадели</p></div><span class="card-arrow">↗</span></div></a>
-    <a class="game-card doors-card" href="./doors.html" style="--tile-accent:#9ef9de"><div class="card-art" style="background:#243854 url('./assets/doors-valley.svg?v=1') center/cover"></div><div class="card-copy"><div><h3>DOORS</h3><p>Двери и стеклянный мост</p></div><span class="card-arrow">↗</span></div></a>
-    <div class="game-card cases-card coming-soon" aria-label="Кейсы скоро"><div class="card-art"><span class="card-index">COMING SOON</span><span class="art-caption">SOMETHING NEW</span></div><div class="card-copy"><div><h3>КЕЙСЫ</h3><p>Новые возможности скоро</p></div><span class="card-arrow">✦</span></div></div>
+    <div class="entry" data-category="series"><a class="game-card crash-card" href="./crash.html"><span aria-hidden="true" class="poster sheet-N art-N0"></span><div class="card-copy"><div><h3>CRASH</h3><p>Поймай момент до падения</p></div></div></a><button class="save" aria-label="Избранное · CRASH" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg></button></div>
+    <div class="entry" data-category="table"><a class="game-card roulette-card" href="./roulette.html"><span aria-hidden="true" class="poster sheet-A art-A1"></span><div class="card-copy"><div><h3>РУЛЕТКА</h3><p>Классика большого азарта</p></div></div></a><button class="save" aria-label="Избранное · РУЛЕТКА" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg></button></div>
+    <div class="entry" data-category="fast"><a class="game-card altr-card" href="./altr.html"><span aria-hidden="true" class="poster sheet-N art-N1"></span><div class="card-copy"><div><h3>ALTR</h3><p>Множители и коллекция моделей</p></div></div></a><button class="save" aria-label="Избранное · ALTR" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg></button></div>
+    <div class="entry" data-category="fast"><a class="game-card dice-card" href="./dice.html"><span aria-hidden="true" class="poster sheet-N art-N3"></span><div class="card-copy"><div><h3>DICE</h3><p>Один бросок — один шанс</p></div></div></a><button class="save" aria-label="Избранное · DICE" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg></button></div>
+    <div class="entry" data-category="fast"><a class="game-card coin-card" href="./coin-flip.html"><span aria-hidden="true" class="poster sheet-A art-A4"></span><div class="card-copy"><div><h3>COIN FLIP</h3><p>Один свайп — орёл или решка</p></div></div></a><button class="save" aria-label="Избранное · COIN FLIP" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg></button></div>
+    <div class="entry" data-category="fast"><a class="game-card plinko-card" href="./plinko.html"><span aria-hidden="true" class="poster sheet-N art-N4"></span><div class="card-copy"><div><h3>ПЛИНКО</h3><p>Путь шара решает всё</p></div></div></a><button class="save" aria-label="Избранное · ПЛИНКО" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg></button></div>
+    <div class="entry" data-category="series"><a class="game-card slots-card" href="./slots.html"><span aria-hidden="true" class="poster sheet-lobby art-lobby6"></span><div class="card-copy"><div><h3>SLOTS</h3><p>Семь слотов с бонусными вращениями</p></div></div></a><button class="save" aria-label="Избранное · SLOTS" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg></button></div>
+    <div class="entry" data-category="series"><a class="game-card mines-card" href="./mrmines.html" style="--tile-accent:#83eab0"><span aria-hidden="true" class="poster sheet-N art-N5"></span><div class="card-copy"><div><h3>MrMines</h3><p>Открывай сейфы и забирай выигрыш</p></div></div></a><button class="save" aria-label="Избранное · MrMines" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg></button></div>
+    <div class="entry" data-category="fast"><a class="game-card limbo-card" href="./limbo.html" style="--tile-accent:#b698ff"><span aria-hidden="true" class="poster sheet-N art-N6"></span><div class="card-copy"><div><h3>LIMBO</h3><p>Цель до ×1000</p></div></div></a><button class="save" aria-label="Избранное · LIMBO" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg></button></div>
+    <div class="entry" data-category="table"><a class="game-card hilo-card" href="./hilo.html" style="--tile-accent:#f2ca84"><span aria-hidden="true" class="poster sheet-A art-A8"></span><div class="card-copy"><div><h3>HILO</h3><p>Выше или ниже</p></div></div></a><button class="save" aria-label="Избранное · HILO" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg></button></div>
+    <div class="entry" data-category="series"><a class="game-card gold-fish-card" href="./gold-fish.html" style="--tile-accent:#f2ca84"><span aria-hidden="true" class="poster sheet-B art-B0"></span><div class="card-copy"><div><h3>GOLD FISH</h3><p>Рыбалка на глубине</p></div></div></a><button class="save" aria-label="Избранное · GOLD FISH" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg></button></div>
+    <div class="entry" data-category="fast"><a class="game-card upgrade-card" href="./upgrade.html" style="--tile-accent:#66f3ca"><span aria-hidden="true" class="poster sheet-N art-N7"></span><div class="card-copy"><div><h3>UPGRADE</h3><p>Попади в сектор · до ×30</p></div></div></a><button class="save" aria-label="Избранное · UPGRADE" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg></button></div>
+    <div class="entry" data-category="series"><a class="game-card towers-card" href="./towers.html" style="--tile-accent:#63f9db"><span aria-hidden="true" class="poster sheet-N art-N8"></span><div class="card-copy"><div><h3>TOWERS</h3><p>9 этажей небесной цитадели</p></div></div></a><button class="save" aria-label="Избранное · TOWERS" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg></button></div>
+    <div class="entry" data-category="series"><a class="game-card doors-card" href="./doors.html" style="--tile-accent:#9ef9de"><span aria-hidden="true" class="poster sheet-B art-B4"></span><div class="card-copy"><div><h3>DOORS</h3><p>Двери и стеклянный мост</p></div></div></a><button class="save" aria-label="Избранное · DOORS" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg></button></div>
+    <div data-category="soon" class="game-card cases-card coming-soon" aria-label="Кейсы скоро"><span aria-hidden="true" class="poster sheet-B art-B5"></span><div class="card-copy"><div><h3>КЕЙСЫ</h3><p>Новые возможности скоро</p></div><span class="card-arrow">Скоро</span></div></div>
    </div>
   </section>
   <a class="club-strip" id="club" href="./account.html"><span class="club-emblem"><svg class="ui-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6L8 10L12 4L16 10L21 6L19 17H5ZM6 20H18"/></svg></span><span class="club-copy"><b>ARCADE CLUB</b><small>Твой профиль, история и рейтинг</small></span><span class="club-arrow">↗</span></a>
@@ -91,4 +88,44 @@
 if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=293",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}
 </script>
 <script type="module" src="./js/telegram.js?v=287"></script>
-</body></html>
+<script>
+(()=>{
+ const key='arcade.favorites.v1', saved=document.querySelector('#saved');
+ const tabs=[...document.querySelectorAll('.tabs button')];
+ const empty=document.querySelector('.no-saves');
+ const entries=[...document.querySelectorAll('[data-category]')];
+ const id=el=>el.querySelector('a')?.getAttribute('href');
+ let favorites=new Set(), category='';
+ try{
+   const data=JSON.parse(localStorage.getItem(key));
+   if(Array.isArray(data)) favorites=new Set(data.filter(v=>entries.some(el=>id(el)===v)));
+ }catch{}
+ function update(){
+   const onlySaved=category==='saved';
+   saved.setAttribute('aria-pressed',String(onlySaved));
+   saved.querySelector('b').textContent=favorites.size;
+   empty.hidden=!onlySaved||favorites.size>0;
+   tabs.forEach(tab=>tab.setAttribute('aria-pressed',String(tab.dataset.filter===category)));
+   entries.forEach(el=>{
+     const liked=favorites.has(id(el));
+     el.hidden=onlySaved?!liked:!!category&&el.dataset.category!==category;
+     el.querySelector('button')?.setAttribute('aria-pressed',String(liked));
+   });
+ }
+ tabs.forEach(tab=>tab.onclick=()=>{category=tab.dataset.filter;update()});
+ saved.onclick=()=>{category=category==='saved'?'':'saved';update()};
+ empty.querySelector('button').onclick=()=>tabs[0].click();
+ for(const el of entries){
+   const btn=el.querySelector('button');
+   if(!btn)continue;
+   btn.onclick=()=>{
+     const game=id(el);
+     if(!favorites.delete(game))favorites.add(game);
+     try{localStorage.setItem(key,JSON.stringify([...favorites]))}catch{}
+     update();
+     if(el.hidden)saved.focus({preventScroll:true});
+   };
+ }
+ update();
+})();
+</script></body></html>

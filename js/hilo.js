@@ -53,13 +53,50 @@ const paths=[
 const names=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
 const suit=c=>Math.floor(c/13);
 const short=c=>names[c%13]+["♥","♦","♣","♠"][suit(c)];
+const ladder=names.map(name=>{
+  const label=document.createElement("span");
+  label.textContent=name;
+  $("ranks").prepend(label);
+  return label;
+});
+let highlighted;
+const mirrored=art=>art+'<g transform="rotate(180 80 112)">'+art+'</g>';
+function ace(pip){
+  return pip(80,112,1.48);
+}
+function portrait(n,pip,ink){
+  const crown=n===11
+    ? '<path d="M46 51Q41 33 67 31L99 41 102 53Z" fill="#21584e"/><path d="M74 43Q66 16 39 22Q46 41 74 43Z"/><path d="M47 25L71 41" stroke="#895627"/>'
+    : '<path d="M52 51L44 26L64 37L77 18L90 37L109 26L101 51Z"/><path d="M77 26L83 38L77 45L71 38Z" fill="#28635b"/>';
+  const hair=n===12
+    ? '<path d="M67 52Q41 54 46 78Q32 86 41 100L63 88Q79 75 67 52" fill="#b17636"/><path d="M59 57Q41 80 57 83M66 58Q48 81 67 79" fill="none" stroke="#ffdb83" stroke-width="2"/><circle cx="68" cy="71" r="4" fill="#ffedb9"/>'
+    : '<path d="M51 53Q37 64 49 73L45 80 63 84 73 53Z" fill="#152436"/>';
+  const beard=n===13?'<path d="M72 60L81 72L94 71L101 75 97 76 91 74 85 77 96 79Q98 90 83 98L68 78Z" fill="#172334"/><path d="M75 76L82 90M80 79L86 87" stroke="#c4974d"/>':'';
+  return '<g transform="translate(8 11.2) scale(.9)">'+mirrored(`<path fill="#f3efe3" d="M36 112V53Q36 18 80 18T124 53V112Z"/>
+    <path fill="#183936" d="M36 112V98L60 79 92 83 124 98V112Z"/>
+    <path d="M67 49H97L95 62 102 69 96 71 94 81H80L77 94 60 81Z" stroke="#965731" fill="#f3d9b8"/>
+    <path d="M80 59L93 57 89 61Z M84 62H92L88 65Z" fill="#18202c"/>
+    <path d="M88 74H96L92 77Z" fill="#b52340"/>
+    ${hair}${beard}
+    <g fill="#cdac70" stroke="#916029" stroke-width=".8">${crown}
+      <path d="M46 47H104V54H46Z"/>
+      <path d="M36 102L60 85L104 112H88L60 96L36 112ZM98 90L123 103V111L93 96Z"/>
+    </g>
+    <path d="M50 50H100" stroke="${ink}" stroke-width="2" stroke-dasharray="4 3"/>
+    <path d="M47 112L60 103L73 112" fill="${ink}" stroke="#e5b459" stroke-width="2"/>
+    ${pip(114,72,.3)}`)+'</g>';
+}
 function face(c){
-  const n=rank(c),symbol=paths[suit(c)],ink=suit(c)<2?"#b7213f":"#102520";
+  const n=rank(c),symbol=paths[suit(c)],ink=suit(c)<2?"#b3213e":"#162326";
+  highlighted?.classList.remove("current");
+  highlighted=ladder[n-1];
+  highlighted.classList.add("current");
   const pip=(x,y,k)=>'<path transform="translate('+x+' '+y+') scale('+k+')" d="'+symbol+'"/>';
-  const corner='<text x="21" y="33" font-family="Georgia,serif" text-anchor="middle" font-weight="bold" font-size="26">'+names[n-1]+'</text>'+pip(21,51,.41);
-  const pos={1:[[80,112]],2:[[80,59],[80,165]],3:[[80,59],[80,112],[80,165]]};
+  const corner='<text x="22" y="35" font-family="Georgia,serif" text-anchor="middle" font-weight="600" font-size="27">'+names[n-1]+'</text>'+pip(22,52,.35);
+  const pos={2:[[80,59],[80,165]],3:[[80,59],[80,112],[80,165]]};
   let center="";
-  if(n<=10){
+  if(n===1)center=ace(pip);
+  else if(n<=10){
     const points=pos[n]||[];
     if(n>=4){
       const rows=n<6?[60,164]:n<9?[48,112,176]:[43,89,135,181];
@@ -68,13 +105,10 @@ function face(c){
       if(n===7||n===8||n===10)points.push([80,72]);
       if(n===8||n===10)points.push([80,152]);
     }
-    center=points.map(([x,y])=>pip(x,y,(y>112?-1:1)*(n===1?1.7:n>=6?.55:.75))).join("");
-  }else{
-    const crest='<path d="M43 63l19 11 18-25 18 25 19-11-9 33H52Z" fill="#c69d46" stroke="#996629"/>'+pip(80,78,.38);
-    center=crest+'<g transform="rotate(180 80 112)">'+crest+'</g><text x="80" y="126" font-family="Georgia" font-size="40" font-weight="bold" text-anchor="middle">'+names[n-1]+'</text>';
-  }
+    center=points.map(([x,y])=>pip(x,y,(y>112?-1:1)*(n>=6?.54:.72))).join("");
+  }else center=portrait(n,pip,ink);
   $("face").setAttribute("aria-label",short(c));
-  $("face").innerHTML='<rect x="5" y="5" width="150" height="214" rx="8" fill="none" stroke="#d3ba83"/><g fill="'+ink+'">'+corner+'<g transform="rotate(180 80 112)">'+corner+'</g>'+center+'</g>';
+  $("face").innerHTML='<g fill="'+ink+'">'+mirrored(corner)+center+'</g>';
 }
 let s=initial(),balance=1000000,busy=false,retry=true;
 async function request(input){
@@ -104,6 +138,7 @@ function controls(){
 }
 function render(){
   $("balance").textContent=money(balance);
+  $("table").classList.toggle("in-round",s.active);
   $("factor").textContent=factor(s.active||s.payout?s.x:1);
   $("skip").textContent="Пропуск · "+s.skips;
   for(const key of ["up","down"])$(key).querySelector("b").textContent=s.active?factor(next(s,key)):"—";
@@ -124,15 +159,23 @@ async function deal(action){
     if(action!=="start"){
       const ghost=$("ghost");
       ghost.innerHTML=$("face").outerHTML.replace('id="face"','');
-      ghost.animate([{visibility:"visible"},{visibility:"visible",transform:"translate(-95%,-80%) scale(.15) rotate(-28deg)",opacity:0}],310);
+      ghost.animate([{visibility:"visible"},{visibility:"visible",transform:"translate(-34%,-61%) scale(.12) rotate(-12deg)",opacity:0}],260);
     }
     slide();if(action==="start"){slide(.05);slide(.11)}
     face(s.hand[0]);
-    const animation=card.animate([{transform:"translateX(110%) rotateY(180deg) scale(.7)"},{transform:"rotateY(180deg)",offset:.34},{transform:"rotateY(0deg)"}],{duration:480,easing:"ease-out"});
-    await animation.finished;
+    const animation=card.animate([
+      {transform:"translateX(83%) rotateZ(11deg) rotateY(180deg) scale(.62)"},
+      {transform:"translate(15%,-3%) rotateZ(-4deg) rotateY(154deg) scale(.93)",offset:.32},
+      {transform:"translateY(-2%) rotateY(18deg) scale(1.025)",offset:.8},
+      {transform:"none"}
+    ],{duration:430,easing:"cubic-bezier(.22,.62,.34,1)"});
+    await animation.finished.catch(()=>{});
     tone(155,52,.1,0,.12);
   }else face(s.hand[0]??0);
   if(!action||action==="start"||action==="skip")return;
+  if(s.payout&&!reduced)$("factor").animate([
+    {transform:"scale(1)"},{transform:"scale(1.14)",color:"#fff"},{transform:"scale(1)"}
+  ],420);
   if(!s.active&&!s.payout){
     card.classList.add("bad");tone(160,45,.45);
     if(!reduced)card.animate([{transform:"translateY(-7%) rotate(-7deg)"},{transform:"translateY(4%)"},{transform:"none"}],250);

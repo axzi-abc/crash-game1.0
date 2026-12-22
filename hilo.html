@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#041f1b"><title>HILO · ARCADE</title>
-<link rel="stylesheet" href="./hilo.css">
+<meta name="theme-color" content="#0b1516"><title>HILO · ARCADE</title>
+<link rel="stylesheet" href="./hilo.css?v=323">
 <script src="https://telegram.org/js/telegram-web-app.js"></script></head>
 <body><main>
 <header><a href="./index.html#games" aria-label="В игровой зал"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
@@ -10,13 +10,14 @@
 <button id="sound" aria-label="Звук" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="off" d="M16 10l5 5m0-5-5 5"/></svg></button></header>
 <div id="history" aria-label="Последние 24 карты" tabindex="0"></div>
 <section id="table">
+<div id="ranks" aria-hidden="true"></div>
 <div class="deck back"></div>
 <div class="card" id="card"><div class="back"></div><svg id="face" viewBox="0 0 160 224" role="img"></svg></div>
-<div id="ghost" class="card"></div>
+<div aria-hidden="true" id="ghost" class="card"></div>
 </section>
 <div class="score"><strong id="factor">×1.00</strong><span id="status" role="status">Начните раунд</span></div>
 <section class="panel">
-<div class="moves"><button id="up">Выше или равно<b>—</b></button><button id="down">Ниже или равно<b>—</b></button></div>
+<div class="moves"><button id="up"><span>↑ Выше или равно</span><b>—</b></button><button id="down"><span>↓ Ниже или равно</span><b>—</b></button></div>
 <div class="settings"><button id="skip">Пропуск · 3</button><button id="info" aria-label="Как играть">?</button></div>
 <div class="pair"><label>Ставка · ₵<input inputmode="numeric" id="stake" value="10" maxlength="8"></label><label>Автовывод ×<input inputmode="decimal" id="auto" placeholder="Выкл." maxlength="7"></label></div>
 <button id="play" disabled>Загрузка…</button>
@@ -24,4 +25,4 @@
 <dialog id="rules"><h2>Выше или ниже</h2><p>Ставка от 10 целых виртуальных монет. Туз младший, король старший. Каждая карта независимо выбирается из полной колоды. Равенство выигрывает в обоих направлениях. Три пропуска за раунд не меняют выплату.</p>
 <p>Первая успешная ставка даёт 0,88 / вероятность хода. Далее накопленный коэффициент делится на вероятность следующего хода. На первом лёгком ходе выплата может быть меньше ставки. Расчёт ведётся без округления до вывода.</p>
 <p>Заберите выигрыш после верного ответа или заранее задайте автовывод от ×1,01 до ×1000. При достижении ×1000 игра автоматически выплатит результат. Пустое поле отключает личную цель. Лента хранит до 24 предыдущих карт. Вне Telegram баланс локальный.</p><form method="dialog"><button>Понятно</button></form></dialog>
-<script type="module" src="./js/hilo.js"></script></body></html>
+<script type="module" src="./js/hilo.js?v=323"></script></body></html>
